@@ -19,7 +19,8 @@
   "files": [
     "dist",
     "README.md",
-    "LICENSE"
+    "LICENSE",
+    "skills/android-widget-adapter"
   ],
   "main": "./dist/index.js",
   "types": "./dist/index.d.ts",
@@ -61,7 +62,8 @@
     "react-native",
     "typescript",
     "frame",
-    "adapter"
+    "adapter",
+    "tanstack-intent"
   ],
   "homepage": "https://github.com/priemskiyyy/frame/tree/main/packages/adapters/android-widget#readme"
 }
