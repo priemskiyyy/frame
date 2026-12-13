@@ -14,7 +14,7 @@ import type { VoltraLayout } from "src/types/VoltraLayout";
 export type VoltraPayloadOptions<TData extends JsonRecord> = {
   /** The `@use-voltra/ios-client` module the application imported. Frame never configures it. */
   sdk: VoltraIosClientLike;
-  /** Builds the Voltra JSX from the data. It runs before every SDK call, and a throw is answered `failed`. */
+  /** Builds the Voltra JSX from the data. It runs before every `updateWidget` and `scheduleWidget` call, and a throw is answered `failed`. */
   render: VoltraLayout<TData>;
   /**
    * Whether this runtime is Apple, asked each time Frame opens the adapter.

@@ -59,11 +59,11 @@ Creating the adapter, even at module scope, calls nothing. Off Apple it answers 
 
 ## Options
 
-| Option      | Type                                    | Meaning                                                                                                                                                                                  |
-| ----------- | --------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `sdk`       | `VoltraIosClientLike`                   | The `@use-voltra/ios-client` module, passed as `import * as VoltraClient`. It names only `assertRunningOnApple`, `updateWidget`, `scheduleWidget` and `reloadWidgets`.                   |
-| `render`    | `(data: TData) => VoltraWidgetVariants` | Builds the Voltra JSX for each widget family from the data. It is your code, and it runs before every SDK call: a throw is answered `failed` and nothing reaches Voltra.                 |
-| `available` | `() => boolean`                         | Optional. Whether this runtime can use Voltra, asked each time Frame opens the adapter. By default it asks the SDK's `assertRunningOnApple`, which logs an error where it answers false. |
+| Option      | Type                                    | Meaning                                                                                                                                                                                                  |
+| ----------- | --------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `sdk`       | `VoltraIosClientLike`                   | The `@use-voltra/ios-client` module, passed as `import * as VoltraClient`. It names only `assertRunningOnApple`, `updateWidget`, `scheduleWidget` and `reloadWidgets`.                                   |
+| `render`    | `(data: TData) => VoltraWidgetVariants` | Builds the Voltra JSX for each widget family from the data. It is your code, and it runs before every `updateWidget` and `scheduleWidget` call: a throw is answered `failed` and nothing reaches Voltra. |
+| `available` | `() => boolean`                         | Optional. Whether this runtime can use Voltra, asked each time Frame opens the adapter. By default it asks the SDK's `assertRunningOnApple`, which logs an error where it answers false.                 |
 
 ## Capabilities
 
