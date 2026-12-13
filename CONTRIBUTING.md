@@ -70,3 +70,7 @@ A new test is watched failing once before it is trusted. When the implementation
 ## Documentation
 
 Every page under `docs/` starts with a frontmatter `description`, has one `h1`, links to sibling pages as `page.md` and shows snippets that compile against the current API. Documentation examples must compile against the current API. Use commas, colons or separate sentences instead of em dashes.
+
+## Skills
+
+Each package's `skills/` folder ships in its npm package and teaches coding agents to use it, through [TanStack Intent](https://tanstack.com/intent). `pnpm check` validates the skills and type-checks their examples against the sources. A change to an API or behavior a skill describes updates that skill in the same commit. Record the outcome with `pnpm exec intent maintainer review --updated "<what changed>"`, or `--unchanged "<why>"` when no skill needed a change, so `pnpm exec intent maintainer check` passes.

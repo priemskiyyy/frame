@@ -302,6 +302,18 @@
       "evidence": [
         "Changed: scripts/verify-release.mjs at b72970a8d8f56dae0a9a7b6531e6e748b64c9f6d"
       ]
+    },
+    "source:CONTRIBUTING.md": {
+      "fingerprint": "4918053d7c67402d09100822e6bff816746c82593e0686278c10c5a77149e981",
+      "snapshot": {
+        "CONTRIBUTING.md": "d3774a9732b0d6d34b361ae5edfbbcc586c7a5a557fc605ab85f9af77fd19f98"
+      },
+      "head": "bcafb987e4f26e322e7ae4bce2461df43a59026b",
+      "outcome": "no-change",
+      "reason": "Contributor guide and check script only; no skill teaches them",
+      "evidence": [
+        "Changed: CONTRIBUTING.md at bcafb987e4f26e322e7ae4bce2461df43a59026b"
+      ]
     }
   }
 }
