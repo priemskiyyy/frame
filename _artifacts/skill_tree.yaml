@@ -1,0 +1,303 @@
+library:
+  name: frame-workspace
+generated_from:
+  domain_map: _artifacts/domain_map.yaml
+  skill_spec: _artifacts/skill_spec.md
+skills:
+  - name: define-widgets
+    slug: define-widgets
+    domain: widget-definitions
+    package: packages/core
+    path: skills/define-widgets/SKILL.md
+    description: "Use when describing a home screen widget for Frame
+      (@priemskiyyy/frame): widget({ name, schema, fallback }), choosing the
+      native name that matches the provider's widget declaration, writing a
+      Standard Schema such as zod that accepts exactly what it returns, keeping
+      data plain JSON (no Date, no class instances), picking the fallback, Frame
+      limits, or typing layouts with WidgetData. Not for publishing or observing
+      (frame-runtime) or choosing adapters (platform-adapters)."
+    sources:
+      - src/utils/widget.ts
+      - src/types/WidgetOptions.ts
+      - src/types/UnchangedSchema.ts
+      - src/types/JsonRecord.ts
+      - src/types/FrameLimits.ts
+      - src/utils/internal/options/resolveFallbacks.ts
+      - src/utils/internal/validation/validateSnapshot.ts
+      - priemskiyyy/frame:docs/getting-started.md
+      - priemskiyyy/frame:docs/mental-model.md
+      - priemskiyyy/frame:docs/outcomes.md
+    requires: []
+    purpose:
+      Teach how to describe each widget once as a native name, a schema of its
+      final display data and a fallback, so Frame can refuse bad data before any
+      provider sees it instead of the application checking and reshaping values
+      by hand.
+  - name: frame-runtime
+    slug: frame-runtime
+    domain: runtime
+    package: packages/core
+    path: skills/frame-runtime/SKILL.md
+    description: "Use when creating or driving a Frame (@priemskiyyy/frame) in a
+      React Native or Expo app: new Frame({ widgets, adapters, timeout }),
+      prepare() at launch, publish, reset, publishTimeline, reload and readback
+      on a widget handle, reading the eleven outcomes and their evidence,
+      observing a widget with get, subscribe and status outside components,
+      starting a new context with frame.context() when the account changes or
+      the user signs out, dispose, or frame.diagnostics for logs. Not for
+      schemas (define-widgets), React hooks (react-widgets) or tests
+      (test-widgets)."
+    sources:
+      - src/utils/Frame.ts
+      - src/types/WidgetHandle.ts
+      - src/types/ObservableValue.ts
+      - src/types/WidgetStatus.ts
+      - src/types/PublicationOutcome.ts
+      - src/types/FrameDiagnostics.ts
+      - src/utils/internal/widgets/WidgetHost.ts
+      - src/utils/internal/widgets/WidgetRuntime.ts
+      - priemskiyyy/frame:docs/mental-model.md
+      - priemskiyyy/frame:docs/outcomes.md
+      - priemskiyyy/frame:docs/recipes.md
+      - priemskiyyy/frame:docs/timelines.md
+    requires:
+      - define-widgets
+    references:
+      - references/outcomes.md
+    purpose:
+      "Teach how one module-level Frame owns every widget's writes: open it at
+      launch, publish whenever state changes and let Frame order, coalesce and
+      deduplicate, read each outcome for exactly what it proves, observe through
+      subscriptions instead of copies, and end a context when the account
+      changes."
+  - name: platform-adapters
+    slug: platform-adapters
+    domain: providers
+    package: packages/core
+    path: skills/platform-adapters/SKILL.md
+    description: "Use when deciding which Frame adapters host a widget on iOS,
+      Android and the web: ordering the adapters list so one Frame serves every
+      platform, answering available for providers without a platform probe,
+      platform file extensions (frame.ios.ts) for SDKs that cannot be imported
+      everywhere, a Frame with no adapters for web or server builds, reading
+      unavailable reasons and remediation, finding which adapter hosts a widget,
+      and which operations (timeline, reload, readback) each provider offers.
+      Not for one provider's details (expo-widget-adapter, voltra-ios-adapter,
+      android-widget-adapter)."
+    sources:
+      - src/utils/internal/widgets/WidgetHost.ts
+      - src/utils/internal/widgets/getUnavailableAnswer.ts
+      - src/utils/internal/options/resolveAdapters.ts
+      - src/types/FrameOptions.ts
+      - priemskiyyy/frame:docs/adapters.md
+      - priemskiyyy/frame:docs/timelines.md
+      - priemskiyyy/frame:docs/limitations.md
+    requires:
+      - frame-runtime
+    purpose:
+      Teach how a Frame picks the first adapter that can work in the current
+      runtime, so application code publishes through one handle on every
+      platform and reads unavailable outcomes instead of branching on the
+      platform or calling a provider that is not there.
+  - name: test-widgets
+    slug: test-widgets
+    domain: testing
+    package: packages/core
+    path: skills/test-widgets/SKILL.md
+    description: "Use when writing unit tests for code that publishes to Frame
+      widgets (@priemskiyyy/frame): createMockAdapter from
+      @priemskiyyy/frame/mock instead of mocking expo-widgets or another SDK,
+      asserting control.calls() and control.stored(), scripting failed,
+      indeterminate, skipped or held provider calls, interleaving requests with
+      settle(), testing timeouts and blocked write domains with createTestClock,
+      unavailable runtimes, and running the ESM packages under Jest or Vitest.
+      Not for proving a new adapter (write-adapter) or React rendering details
+      (react-widgets)."
+    sources:
+      - src/mock/createMockAdapter.ts
+      - src/mock/createTestClock.ts
+      - src/mock/settle.ts
+      - src/mock/types/MockPlan.ts
+      - src/mock/types/MockWidgetControl.ts
+      - priemskiyyy/frame:docs/testing.md
+    requires:
+      - frame-runtime
+    purpose:
+      Teach tests to swap the provider for Frame's mock adapter and drive time
+      and provider answers deterministically, so they assert exactly what Frame
+      handed the provider and every outcome path, without sleeping or mocking a
+      native SDK.
+  - name: write-adapter
+    slug: write-adapter
+    domain: providers
+    package: packages/core
+    path: skills/write-adapter/SKILL.md
+    description:
+      "Use when writing a Frame adapter for a widget provider Frame does
+      not ship, or reviewing one: the WidgetAdapter, WidgetSession and
+      SubmissionResult types from @priemskiyyy/frame/adapter, a cold factory
+      over an injected SDK typed structurally, answering unavailable from open,
+      naming a stable writeDomain, mapping each provider call to submitted,
+      skipped, failed or indeterminate with honest evidence, leaving out
+      operations the provider lacks, dispose, and proving it with
+      testWidgetAdapter from @priemskiyyy/frame/testing and a fake modelled on a
+      named SDK version. Not for using the shipped adapters
+      (expo-widget-adapter, voltra-ios-adapter, android-widget-adapter)."
+    sources:
+      - src/adapter.ts
+      - src/types/WidgetAdapter.ts
+      - src/types/WidgetSession.ts
+      - src/types/WidgetOpening.ts
+      - src/types/SubmissionResult.ts
+      - src/types/SubmissionEvidence.ts
+      - src/utils/internal/widgets/mapSubmissionResult.ts
+      - src/testing/testWidgetAdapter.ts
+      - src/testing/types/WidgetAdapterHarness.ts
+      - priemskiyyy/frame:docs/writing-an-adapter.md
+      - priemskiyyy/frame:docs/testing.md
+    requires:
+      - frame-runtime
+    purpose: Teach how to translate a widget provider onto Frame's small adapter
+      contract and nothing more, so the adapter stays cold, never owns the SDK,
+      never claims more than the provider proved, and passes the conformance
+      suite.
+  - name: react-widgets
+    slug: react-widgets
+    domain: framework-bindings
+    package: packages/react
+    path: skills/react-widgets/SKILL.md
+    description:
+      "Use when reading or publishing Frame widgets from React or React
+      Native components with @priemskiyyy/frame-react: the Register
+      augmentation, FrameProvider, useWidget for a handle to publish to,
+      useWidgetData and useWidgetStatus to render what Frame wants shown and
+      what it is waiting on, useFrame for context changes on sign-out or account
+      switch, useFrameDiagnostics for a debug screen, mirroring app state into a
+      widget from an effect, Strict Mode, server rendering and testing hooks
+      over the mock adapter. Not for creating or disposing the Frame
+      (frame-runtime)."
+    sources:
+      - src/index.ts
+      - src/context/FrameProvider.tsx
+      - src/types/Register.ts
+      - src/hooks/useWidget.ts
+      - src/hooks/useWidgetData.ts
+      - src/hooks/useWidgetStatus.ts
+      - src/hooks/useFrame.ts
+      - src/hooks/useFrameDiagnostics.ts
+      - priemskiyyy/frame:docs/react.md
+      - priemskiyyy/frame:docs/recipes.md
+      - priemskiyyy/frame:docs/testing.md
+    requires:
+      - "@priemskiyyy/frame#frame-runtime"
+    purpose:
+      Teach components to observe a Frame through hooks that subscribe tear-free
+      and only to what they read, and to publish through the handle of the
+      current context, instead of copying widget data into state, caching
+      handles or owning the Frame's lifecycle in a component.
+  - name: expo-widget-adapter
+    slug: expo-widget-adapter
+    domain: providers
+    package: packages/adapters/expo
+    path: skills/expo-widget-adapter/SKILL.md
+    description: "Use when hosting a Frame widget on the iOS home screen through
+      expo-widgets with @priemskiyyy/frame-expo: expoWidget(definition, { sdk,
+      render }) over import * as ExpoWidgets, writing an ExpoLayout render
+      function with the 'widget' directive and Expo UI, its environment
+      argument, calling frame.prepare() at launch so the extension registers the
+      current layout, App Group and development build requirements, null values
+      the property list refuses, timelines, reload and readback, and taps
+      through widgetURL. Not for choosing between platforms
+      (platform-adapters)."
+    sources:
+      - src/expoWidget.ts
+      - src/types/ExpoLayout.ts
+      - src/types/ExpoWidgetsLike.ts
+      - src/types/ExpoWidgetEnvironmentLike.ts
+      - src/utils/getNullRefusal.ts
+      - src/utils/constants/unavailable.ts
+      - README.md
+      - priemskiyyy/frame:docs/getting-started.md
+      - priemskiyyy/frame:docs/recipes.md
+    requires:
+      - "@priemskiyyy/frame#platform-adapters"
+    purpose: "Teach how the Expo adapter maps Frame onto expo-widgets, what its
+      outcomes do and do not prove, and the provider constraints Frame does not
+      hide: a self-contained layout, a layout registered only when the adapter
+      opens, property-list storage that cannot hold null, and a widget host that
+      never reports placement or drawing."
+  - name: voltra-ios-adapter
+    slug: voltra-ios-adapter
+    domain: providers
+    package: packages/adapters/voltra-ios
+    path: skills/voltra-ios-adapter/SKILL.md
+    description: "Use when hosting a Frame widget on the iOS home screen through
+      Voltra's payload mode with @priemskiyyy/frame-voltra-ios:
+      voltraPayloadWidget(definition, { sdk, render, available }) over import *
+      as VoltraClient from @use-voltra/ios-client, a render function that
+      returns Voltra JSX for each widget family, matching the definition name to
+      the Voltra widget id, the available option beside Android or web adapters,
+      timelines and reload, why readback is unavailable, keeping Voltra out of
+      web bundles, and taps through Voltra.Link. Not for Live Activities or
+      Dynamic Widgets, which the adapter does not cover."
+    sources:
+      - src/voltraPayloadWidget.ts
+      - src/types/VoltraPayloadOptions.ts
+      - src/types/VoltraLayout.ts
+      - src/types/VoltraWidgetVariants.ts
+      - src/utils/attemptRender.ts
+      - src/utils/constants/unavailable.ts
+      - README.md
+      - priemskiyyy/frame:docs/adapters.md
+      - priemskiyyy/frame:docs/recipes.md
+    requires:
+      - "@priemskiyyy/frame#platform-adapters"
+    purpose:
+      "Teach how the Voltra adapter renders Frame data into Voltra's payload and
+      calls updateWidget, scheduleWidget and reloadWidgets in order, what its
+      outcomes prove, and the Voltra behaviors Frame does not hide: family
+      fallback, undeclared ids, schedules cleared by snapshots, server updates
+      and a module that cannot load on the web."
+  - name: android-widget-adapter
+    slug: android-widget-adapter
+    domain: providers
+    package: packages/adapters/android-widget
+    path: skills/android-widget-adapter/SKILL.md
+    description:
+      "Use when hosting a Frame widget on the Android home screen through
+      react-native-android-widget with @priemskiyyy/frame-android-widget:
+      androidWidget(definition, { sdk, render, available }) over import * as
+      AndroidWidgets, the required available answer, an AndroidLayout render
+      function per placed widget with light and dark trees, matching the
+      definition name to the config plugin's widget name, skipped publications
+      before a widget is placed, drawing widgets placed later from
+      registerWidgetTaskHandler with frame.widget(key).get(), and why timeline,
+      reload and readback are unavailable. Not for choosing between platforms
+      (platform-adapters)."
+    sources:
+      - src/androidWidget.ts
+      - src/types/AndroidWidgetOptions.ts
+      - src/types/AndroidLayout.ts
+      - src/types/WidgetRepresentationLike.ts
+      - src/utils/publishToPlacements.ts
+      - src/utils/attemptRender.ts
+      - src/utils/constants/unavailable.ts
+      - README.md
+      - priemskiyyy/frame:docs/limitations.md
+    requires:
+      - "@priemskiyyy/frame#platform-adapters"
+    purpose:
+      "Teach how the Android adapter lists placed widgets, renders each one and
+      asks the SDK to update it, what skipped, failed and indeterminate mean
+      there, and what the application still owns: the platform answer, the
+      widget task handler for widgets placed later, and a misspelled name that
+      is skipped forever."
+  - name: migrate-to-frame
+    slug: migrate-to-frame
+    domain: providers
+    package: packages/core
+    path: skills/migrate-to-frame/SKILL.md
+    status: planned
+    description: Replace direct widget SDK calls in an existing app with one Frame.
+distribution:
+  mode: none

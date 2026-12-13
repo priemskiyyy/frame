@@ -1,0 +1,704 @@
+library:
+  name: frame-workspace
+  version: 0.1.0
+  repository: https://github.com/priemskiyyy/frame
+  description: Typed, provider-independent home screen widget publication for
+    React Native, with adapters for expo-widgets, Voltra and
+    react-native-android-widget.
+  primary_framework: framework-agnostic
+domains:
+  - name: Describing widgets
+    slug: widget-definitions
+    description: Widget names, schemas, fallbacks and the data types derived from them.
+  - name: Running Frame
+    slug: runtime
+    description:
+      The Frame lifecycle, publications and their outcomes, observation,
+      contexts and diagnostics.
+  - name: Hosting widgets on a platform
+    slug: providers
+    description:
+      Choosing, configuring and writing the adapters that hand values to
+      a widget provider.
+  - name: Testing widget code
+    slug: testing
+    description:
+      Tests for code that publishes widgets, with the mock adapter and the
+      test clock.
+  - name: Reading widgets in components
+    slug: framework-bindings
+    description: The React binding over one Frame.
+skills:
+  - name: define-widgets
+    slug: define-widgets
+    domain: widget-definitions
+    description: "Define a Frame widget: name, schema and fallback."
+    type: core
+    packages:
+      - "@priemskiyyy/frame"
+    tasks:
+      - Define each widget once with widget() and a native-safe name
+      - Write a schema that accepts exactly what it returns, over plain JSON data
+      - Choose a fallback and derive the data type with WidgetData
+    covers:
+      - widget
+      - WidgetOptions
+      - UnchangedSchema
+      - WidgetData
+      - JsonRecord
+      - FrameLimits
+    failure_modes:
+      - mistake: A schema that rewrites the value
+        mechanism: A same-type transform, trim or stripped key ends invalid with
+          changed-value at runtime; a default, coercion or type-changing transform
+          does not compile.
+        source: src/types/UnchangedSchema.ts,
+          src/utils/internal/validation/validateSnapshot.ts
+        priority: HIGH
+        status: active
+      - mistake: Spreading application objects into a publication
+        mechanism:
+          Extra keys are stripped by the schema, which counts as a changed
+          value, and a publication replaces the whole content.
+        source: docs/mental-model.md#a-publication-is-a-complete-replacement
+        priority: HIGH
+        status: active
+      - mistake: Dates, class instances or functions in the data
+        mechanism:
+          Widget data is plain JSON; anything else is refused before any
+          provider call.
+        source: docs/outcomes.md#invalid
+        priority: HIGH
+        status: active
+      - mistake: A name that differs from the native declaration
+        mechanism:
+          Voltra answers submitted and displays nothing; Android answers
+          skipped forever.
+        source: packages/adapters/voltra-ios/README.md,
+          packages/adapters/android-widget/README.md
+        priority: HIGH
+        status: active
+        skills:
+          - define-widgets
+          - voltra-ios-adapter
+          - android-widget-adapter
+      - mistake: Asynchronous refinements
+        mechanism:
+          The fallback is validated synchronously, so an async schema throws
+          INVALID_CONFIGURATION.
+        source: src/utils/widget.ts
+        priority: MEDIUM
+        status: active
+      - mistake: Calling frame.widget() with the native name
+        mechanism:
+          Handles are looked up by the key in widgets, not the definition
+          name.
+        source: src/utils/Frame.ts
+        priority: MEDIUM
+        status: active
+  - name: frame-runtime
+    slug: frame-runtime
+    domain: runtime
+    description: Create, prepare, publish to, observe and dispose a Frame.
+    type: core
+    packages:
+      - "@priemskiyyy/frame"
+    tasks:
+      - Create one Frame at module scope and prepare it at launch
+      - Publish, reset, schedule, reload and read back, and read each outcome
+        for what it proves
+      - Observe a widget through get, subscribe and status instead of copies
+      - Start a new context when the account changes, and dispose the Frame
+    covers:
+      - Frame
+      - WidgetHandle
+      - ObservableValue
+      - WidgetStatus
+      - PublicationOutcome
+      - FrameDiagnostics
+      - FrameError
+    reference_candidates:
+      - topic: Publication outcomes, invalid and indeterminate reasons, evidence
+        reason: Eleven outcome statuses with their own fields; kept in
+          references/outcomes.md.
+    failure_modes:
+      - mistake: Signing out without a context change
+        mechanism:
+          The widget keeps the previous account's data until frame.context()
+          resets it.
+        source: docs/mental-model.md#contexts, docs/recipes.md#switch-accounts
+        priority: CRITICAL
+        status: active
+      - mistake: Reading submitted as the widget shows it
+        mechanism:
+          Submitted names the boundary a provider call reached; no provider
+          reports what the host draws.
+        source: docs/outcomes.md
+        priority: HIGH
+        status: active
+      - mistake: Wrapping publish in try/catch or retry loops
+        mechanism:
+          Publish answers an outcome instead of throwing, and indeterminate
+          is left for the next publish.
+        source: src/types/WidgetHandle.ts,
+          docs/outcomes.md#why-a-throw-is-not-a-failure
+        priority: HIGH
+        status: active
+      - mistake: Keeping a handle across a context change
+        mechanism:
+          An old handle reads null, its lifecycle is retired and its requests
+          end expired.
+        source: src/types/WidgetLifecycle.ts, packages/core/README.md#read-and-observe
+        priority: HIGH
+        status: active
+      - mistake: Polling get() or status.get() instead of subscribing
+        mechanism:
+          subscribe notifies on change and status objects are replaced only
+          when a field changes.
+        source: src/types/ObservableValue.ts
+        priority: HIGH
+        status: active
+      - mistake: A Frame per screen, or two Frames for one widget
+        mechanism: Deduplication, ordering and write domains live in one Frame
+          instance.
+        source: src/utils/Frame.ts
+        priority: HIGH
+        status: active
+      - mistake: force on every publish, or writing to the SDK beside Frame
+        mechanism: Writes outside Frame leave its record of what was submitted stale.
+        source: src/types/PublishOptions.ts, docs/limitations.md#what-a-provider-decides
+        priority: MEDIUM
+        status: active
+      - mistake: Expecting a publish to reopen an unavailable adapter
+        mechanism: A publish keeps an unavailable answer; prepare() asks again.
+        source: src/utils/internal/widgets/WidgetHost.ts
+        priority: MEDIUM
+        status: active
+      - mistake: Expecting get() to follow a timeline
+        mechanism: get() holds the value Frame wants shown, not the entry the
+          provider is showing now.
+        source: docs/timelines.md#publish-a-timeline
+        priority: MEDIUM
+        status: active
+  - name: platform-adapters
+    slug: platform-adapters
+    domain: providers
+    description: Choose which adapters host a widget on each platform.
+    type: core
+    packages:
+      - "@priemskiyyy/frame"
+    tasks:
+      - List adapters in order of preference so one Frame serves iOS, Android
+        and the web
+      - Keep a provider that cannot be imported out of a platform's bundle
+      - Read why a widget is unavailable and which adapter hosts it
+    covers:
+      - FrameOptions.adapters
+      - WidgetLifecycle unavailable
+      - FrameDiagnostics adapter
+      - Metro platform extensions
+    subsystems:
+      - name: Expo
+        package: "@priemskiyyy/frame-expo"
+        config_surface: sdk and render
+      - name: Voltra iOS
+        package: "@priemskiyyy/frame-voltra-ios"
+        config_surface: sdk, render and optional available
+      - name: Android widget
+        package: "@priemskiyyy/frame-android-widget"
+        config_surface: sdk, render and required available
+    failure_modes:
+      - mistake: Branching on the platform around publishes
+        mechanism:
+          A runtime without a host answers unavailable with a reason and no
+          provider call.
+        source: docs/adapters.md#one-frame-for-every-platform
+        priority: HIGH
+        status: active
+      - mistake: An Android adapter that is always available
+        mechanism:
+          Off Android the SDK lists no widgets, so publications end skipped
+          and shadow later adapters.
+        source: packages/adapters/android-widget/src/types/AndroidWidgetOptions.ts
+        priority: HIGH
+        status: active
+        skills:
+          - platform-adapters
+          - android-widget-adapter
+      - mistake: Importing Voltra in a module the web bundle includes
+        mechanism: Voltra has no stub, so the import throws before any adapter exists.
+        source: docs/adapters.md#when-a-provider-cannot-be-imported
+        priority: HIGH
+        status: active
+        skills:
+          - platform-adapters
+          - voltra-ios-adapter
+      - mistake: Expecting a throwing adapter to be skipped
+        mechanism:
+          Only an unavailable answer moves to the next adapter; a throw ends
+          the request failed.
+        source: src/utils/internal/widgets/WidgetHost.ts
+        priority: MEDIUM
+        status: active
+      - mistake: Voltra's default probe beside other platforms' adapters
+        mechanism: assertRunningOnApple logs console.error on every opening off Apple.
+        source: packages/adapters/voltra-ios/README.md#capabilities
+        priority: MEDIUM
+        status: active
+        skills:
+          - platform-adapters
+          - voltra-ios-adapter
+      - mistake: Emulating reload or readback where the provider has none
+        mechanism: Frame answers unavailable and never fakes an operation.
+        source: docs/limitations.md#what-frame-does-not-do
+        priority: MEDIUM
+        status: active
+  - name: test-widgets
+    slug: test-widgets
+    domain: testing
+    description: Test code that publishes widgets with the mock adapter and test clock.
+    type: core
+    packages:
+      - "@priemskiyyy/frame"
+    tasks:
+      - Replace the provider with createMockAdapter and assert the calls it
+        received
+      - Script failures, hold calls and interleave requests with settle
+      - Control deadlines with createTestClock
+    covers:
+      - createMockAdapter
+      - MockPlan
+      - MockWidgetControl
+      - settle
+      - createTestClock
+    failure_modes:
+      - mistake: Mocking the native SDK instead of the adapter
+        mechanism:
+          A hand-made SDK fake asserts nothing about what Frame decided to
+          send.
+        source: docs/testing.md#the-mock-adapter
+        priority: HIGH
+        status: active
+      - mistake: Sleeping instead of holding
+        mechanism:
+          Real timers make tests slow and flaky; a hold plan stops the call
+          where the test needs it.
+        source: docs/testing.md#time
+        priority: HIGH
+        status: active
+      - mistake: Advancing the clock before the call started
+        mechanism: A call's deadline timer exists only once the call reached the
+          provider.
+        source: docs/testing.md#time
+        priority: HIGH
+        status: active
+      - mistake: Asserting that something was called, not what
+        mechanism:
+          control.calls() records operations and data; a spy count passes
+          for the wrong data.
+        source: CONTRIBUTING.md#testing
+        priority: HIGH
+        status: active
+      - mistake: One Frame shared by several tests
+        mechanism:
+          A Frame remembers what it submitted, so equal content in a later
+          test ends unchanged.
+        source: docs/mental-model.md#order-coalescing-and-duplicates
+        priority: MEDIUM
+        status: active
+      - mistake: Treating simulated evidence as device evidence
+        mechanism:
+          The mock answers simulated so a test is never read as a device
+          run.
+        source: docs/testing.md#device-tests
+        priority: MEDIUM
+        status: active
+  - name: write-adapter
+    slug: write-adapter
+    domain: providers
+    description: Write a Frame adapter for a widget provider and prove it.
+    type: core
+    packages:
+      - "@priemskiyyy/frame"
+    tasks:
+      - Translate a provider SDK onto the cold adapter contract
+      - Answer only the evidence the provider gives
+      - Prove the adapter with testWidgetAdapter
+    covers:
+      - WidgetAdapter
+      - WidgetSession
+      - WidgetOpening
+      - SubmissionResult
+      - SubmissionEvidence
+      - testWidgetAdapter
+      - WidgetAdapterHarness
+    failure_modes:
+      - mistake: Catching the provider's error
+        mechanism: Failed tells Frame nothing changed; a throw is read as
+          indeterminate because effects may have happened.
+        source: docs/writing-an-adapter.md#what-a-call-answers,
+          docs/outcomes.md#why-a-throw-is-not-a-failure
+        priority: HIGH
+        status: active
+      - mistake: A factory that touches the SDK
+        mechanism:
+          Creating an adapter runs at module scope on every platform and must
+          call nothing.
+        source: docs/writing-an-adapter.md#the-rules
+        priority: HIGH
+        status: active
+      - mistake: Throwing from open on the wrong platform
+        mechanism:
+          A throw stops the search for an adapter; unavailable moves on with
+          a reason.
+        source: docs/adapters.md#one-frame-for-every-platform
+        priority: HIGH
+        status: active
+      - mistake: Emulating an operation the provider lacks
+        mechanism: A missing session member makes handles answer unavailable.
+        source: docs/writing-an-adapter.md#the-rules
+        priority: HIGH
+        status: active
+      - mistake: Stronger evidence than the call proved
+        mechanism:
+          sdk-promise-resolved claims a resolved promise that waited for the
+          effect.
+        source: src/types/SubmissionEvidence.ts,
+          packages/adapters/android-widget/README.md
+        priority: MEDIUM
+        status: active
+      - mistake: A write domain per session, or shared across widget kinds
+        mechanism:
+          Calls in one write domain run one at a time across every session
+          naming it.
+        source: docs/mental-model.md#write-domains
+        priority: MEDIUM
+        status: active
+      - mistake: Importing the SDK or configuring it
+        mechanism: The application owns the SDK and passes it in as sdk, typed
+          structurally.
+        source: docs/writing-an-adapter.md#the-rules
+        priority: MEDIUM
+        status: active
+  - name: react-widgets
+    slug: react-widgets
+    domain: framework-bindings
+    description: Read Frame widgets in React and React Native with the hooks.
+    type: framework
+    packages:
+      - "@priemskiyyy/frame-react"
+    tasks:
+      - Register the Frame type and provide it with FrameProvider
+      - Read data, status and handles with the hooks instead of copies
+      - Mirror application state to a widget and follow account changes
+    covers:
+      - Register
+      - FrameProvider
+      - useWidget
+      - useWidgetData
+      - useWidgetStatus
+      - useFrame
+      - useFrameDiagnostics
+    failure_modes:
+      - mistake: Copying widget data into state
+        mechanism:
+          A copy misses changes between render and effect, tears and keeps
+          the old context's handle.
+        source: docs/react.md#read-a-widget
+        priority: HIGH
+        status: active
+      - mistake: Creating or disposing the Frame in a component
+        mechanism:
+          A remount reopens adapters and Strict Mode's effect replay disposes
+          the Frame for good.
+        source: docs/react.md#provide-it, src/context/FrameProvider.tsx
+        priority: HIGH
+        status: active
+      - mistake: No Register augmentation
+        mechanism: Unregistered, the provider refuses every Frame at compile time.
+        source: src/types/Register.ts
+        priority: HIGH
+        status: active
+      - mistake: Holding a handle across an account change
+        mechanism:
+          useWidget returns the new context's handle; a cached one reads null
+          and publishes expire.
+        source: docs/react.md#accounts
+        priority: HIGH
+        status: active
+        skills:
+          - react-widgets
+          - frame-runtime
+      - mistake: Reading data in a component that only publishes
+        mechanism: useWidgetData and useWidgetStatus render on every change they
+          observe.
+        source: docs/react.md#read-a-widget
+        priority: MEDIUM
+        status: active
+      - mistake: Publishing during render
+        mechanism:
+          A render body runs on every render, twice in Strict Mode and on the
+          server.
+        source: docs/recipes.md#mirror-application-state-to-the-widget
+        priority: MEDIUM
+        status: active
+      - mistake: Hooks outside a provider
+        mechanism: Every hook throws INVALID_CONFIGURATION.
+        source: src/hooks/useFrame.ts
+        priority: MEDIUM
+        status: active
+  - name: expo-widget-adapter
+    slug: expo-widget-adapter
+    domain: providers
+    description: Host a Frame widget on iOS through expo-widgets.
+    type: core
+    packages:
+      - "@priemskiyyy/frame-expo"
+    tasks:
+      - Create an expoWidget adapter over the injected expo-widgets module
+      - Write a self-contained widget layout and prepare at launch
+      - Keep null out of the data and read what the adapter answers
+    covers:
+      - expoWidget
+      - ExpoLayout
+      - ExpoWidgetsLike
+      - ExpoWidgetEnvironmentLike
+    failure_modes:
+      - mistake: null in the widget's data
+        mechanism:
+          expo-widgets stores a property list, so the adapter refuses null as
+          failed before any call.
+        source: README.md#what-frame-does-not-normalize, src/utils/getNullRefusal.ts
+        priority: HIGH
+        status: active
+      - mistake: A layout that reaches outside its own body
+        mechanism:
+          The widget runtime evaluates the function alone; the publish still
+          answers submitted.
+        source: README.md#what-frame-does-not-normalize, src/types/ExpoLayout.ts
+        priority: HIGH
+        status: active
+      - mistake: Skipping prepare() at launch
+        mechanism:
+          The extension keeps the last registered layout until the adapter
+          opens.
+        source: README.md#create-an-adapter
+        priority: HIGH
+        status: active
+      - mistake: Calling expo-widgets beside Frame
+        mechanism:
+          A second registration and writes outside the write domain leave
+          Frame's record stale.
+        source: packages/core/src/types/PublishOptions.ts
+        priority: HIGH
+        status: active
+      - mistake: Treating unavailable on iOS as a Frame bug
+        mechanism: A null widgets directory means no App Group or no entitlement.
+        source: src/utils/constants/unavailable.ts,
+          docs/limitations.md#native-project-setup
+        priority: MEDIUM
+        status: active
+      - mistake: Running in Expo Go
+        mechanism:
+          Importing expo-widgets without its native module throws before any
+          adapter exists.
+        source: README.md#create-an-adapter
+        priority: MEDIUM
+        status: active
+      - mistake: Expecting skipped for an unplaced widget
+        mechanism: expo-widgets does not report placement.
+        source: README.md#what-frame-does-not-normalize
+        priority: MEDIUM
+        status: active
+  - name: voltra-ios-adapter
+    slug: voltra-ios-adapter
+    domain: providers
+    description: Host a Frame widget on iOS through Voltra payload mode.
+    type: core
+    packages:
+      - "@priemskiyyy/frame-voltra-ios"
+    tasks:
+      - Create a voltraPayloadWidget adapter over the injected
+        @use-voltra/ios-client
+      - Render a variant for each declared family
+      - Answer availability quietly when other platforms are listed
+    covers:
+      - voltraPayloadWidget
+      - VoltraLayout
+      - VoltraWidgetVariants
+      - VoltraPayloadOptions
+    failure_modes:
+      - mistake: A render function that skips declared families
+        mechanism: Voltra shows the first variant it finds for a family without one.
+        source: README.md#what-frame-does-not-normalize
+        priority: HIGH
+        status: active
+      - mistake: A name that is not the Voltra widget id
+        mechanism: An undeclared id resolves normally and displays nothing.
+        source: README.md#what-frame-does-not-normalize
+        priority: HIGH
+        status: active
+      - mistake: Importing Voltra where the web bundle loads it
+        mechanism: Voltra has no stub for the web.
+        source: README.md#what-frame-does-not-normalize,
+          docs/adapters.md#when-a-provider-cannot-be-imported
+        priority: HIGH
+        status: active
+      - mistake: Relying on the default probe beside other platforms
+        mechanism: assertRunningOnApple logs an error on every opening off Apple.
+        source: README.md#capabilities
+        priority: MEDIUM
+        status: active
+      - mistake: Reading failed and indeterminate the wrong way round
+        mechanism:
+          Only a throw from render is failed; Voltra rejects unrenderable
+          trees inside its call.
+        source: README.md#how-a-call-is-mapped
+        priority: MEDIUM
+        status: active
+      - mistake: Expecting readback
+        mechanism: Voltra returns nothing it stores.
+        source: README.md#capabilities
+        priority: MEDIUM
+        status: active
+      - mistake: A widget with serverUpdate in its plugin configuration
+        mechanism: Server content replaces the local payload once fetched.
+        source: README.md#what-frame-does-not-normalize
+        priority: MEDIUM
+        status: active
+  - name: android-widget-adapter
+    slug: android-widget-adapter
+    domain: providers
+    description: Host a Frame widget on Android through react-native-android-widget.
+    type: core
+    packages:
+      - "@priemskiyyy/frame-android-widget"
+    tasks:
+      - Create an androidWidget adapter with an explicit available answer
+      - Draw a widget placed after the last publication with the task handler
+      - Read skipped and indeterminate answers for placements
+    covers:
+      - androidWidget
+      - AndroidLayout
+      - AndroidWidgetOptions
+      - WidgetRepresentationLike
+      - registerWidgetTaskHandler
+    failure_modes:
+      - mistake: No widget task handler
+        mechanism: Android asks the task handler, not Frame, to draw a new placement.
+        source: README.md#draw-a-widget-the-app-did-not-publish-to
+        priority: HIGH
+        status: active
+      - mistake: A name that differs from the config plugin's widget
+        mechanism: getWidgetInfo lists nothing, so every publication ends skipped.
+        source: README.md#what-frame-does-not-normalize
+        priority: HIGH
+        status: active
+      - mistake: "available: () => true"
+        mechanism:
+          Off Android the SDK lists no widgets, so publications end skipped
+          instead of unavailable.
+        source: src/types/AndroidWidgetOptions.ts
+        priority: HIGH
+        status: active
+      - mistake: Reading indeterminate as failed
+        mechanism:
+          A tree the SDK cannot build rejects inside requestWidgetUpdateById
+          after other placements may be drawn.
+        source: README.md#what-frame-does-not-normalize
+        priority: HIGH
+        status: active
+      - mistake: Calling requestWidgetUpdate beside Frame
+        mechanism: It loses render errors and leaves Frame's record stale.
+        source: README.md#what-frame-does-not-normalize
+        priority: MEDIUM
+        status: active
+      - mistake: Emulating a schedule with timers
+        mechanism: Timers run only while the app's JavaScript runs.
+        source: docs/limitations.md#what-frame-does-not-do
+        priority: MEDIUM
+        status: active
+tensions:
+  - name: What a submitted publication says about placement
+    skills:
+      - expo-widget-adapter
+      - voltra-ios-adapter
+      - android-widget-adapter
+    description: Expo and Voltra never answer skipped, while the Android adapter
+      answers skipped when no widget is placed.
+    implication:
+      Code that reads skipped as "not placed" works on Android only, and
+      reads submitted on iOS as a placed widget that may not exist.
+  - name: A snapshot after a timeline
+    skills:
+      - frame-runtime
+      - expo-widget-adapter
+      - voltra-ios-adapter
+    description:
+      On both iOS providers a snapshot replaces the scheduled timeline,
+      and Android has no timeline at all.
+    implication: Code that publishes a snapshot to "refresh" a widget silently
+      drops the schedule it set on iOS.
+  - name: A cold Frame and a layout registered on open
+    skills:
+      - frame-runtime
+      - expo-widget-adapter
+    description:
+      Creating a Frame opens nothing, but the Expo extension keeps an old
+      layout until the adapter opens.
+    implication:
+      Skipping prepare() at launch leaves an older build's layout on the
+      home screen until the first publish.
+  - name: Deduplication and widgets placed later
+    skills:
+      - frame-runtime
+      - android-widget-adapter
+    description:
+      Equal content is answered unchanged without a call, while Android
+      draws a new placement only through the task handler.
+    implication:
+      Republishing the same value does not draw a widget placed after it
+      was submitted; the task handler or force does.
+cross_references:
+  - from: platform-adapters
+    to: expo-widget-adapter
+    reason: The adapters list decides when the Expo adapter hosts a widget.
+  - from: platform-adapters
+    to: voltra-ios-adapter
+    reason: Voltra needs a platform file and an available answer beside other
+      platforms' adapters.
+  - from: platform-adapters
+    to: android-widget-adapter
+    reason:
+      The Android adapter needs an available answer to report unavailable off
+      Android.
+  - from: write-adapter
+    to: test-widgets
+    reason:
+      The mock adapter shows the contract a new adapter implements, and the
+      conformance suite proves it.
+  - from: react-widgets
+    to: test-widgets
+    reason: Hook tests render under a provider of a Frame over the mock adapter.
+  - from: define-widgets
+    to: expo-widget-adapter
+    reason: A nullable schema field fails every Expo publication.
+  - from: frame-runtime
+    to: react-widgets
+    reason:
+      Context changes in components go through useFrame and are followed by
+      useWidget.
+gaps:
+  - skill: migrate-to-frame
+    question: Write a skill for replacing direct widget SDK calls with Frame.
+    context:
+      The README explains why Frame replaces direct SDK calls, but no skill
+      walks an existing app through moving its updateSnapshot or updateWidget
+      calls and layouts onto a Frame.
+    status: open
+  - skill: platform-adapters
+    question: Confirm the platform guidance on physical devices.
+    context:
+      The adapters ran on an iOS simulator and an Android emulator only, so
+      device-specific behavior (refresh budgets, launchers) is not covered.
+    status: open
