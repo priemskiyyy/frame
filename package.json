@@ -26,6 +26,7 @@
   "devDependencies": {
     "@eslint/js": "9.39.4",
     "@expo/ui": "57.0.21",
+    "@tanstack/intent": "0.5.7",
     "@testing-library/dom": "10.4.2",
     "@testing-library/react": "16.3.3",
     "@types/node": "22.20.2",
