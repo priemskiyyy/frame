@@ -19,7 +19,8 @@
   "files": [
     "dist",
     "README.md",
-    "LICENSE"
+    "LICENSE",
+    "skills/voltra-ios-adapter"
   ],
   "main": "./dist/index.js",
   "types": "./dist/index.d.ts",
@@ -65,7 +66,8 @@
     "react-native",
     "typescript",
     "frame",
-    "adapter"
+    "adapter",
+    "tanstack-intent"
   ],
   "homepage": "https://github.com/priemskiyyy/frame/tree/main/packages/adapters/voltra-ios#readme"
 }
