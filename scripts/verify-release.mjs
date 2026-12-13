@@ -110,10 +110,25 @@ for (const { directory, manifest } of packages) {
     "has no keywords.",
   );
   expect(manifest.dependencies === undefined, "has runtime dependencies.");
+
+  // TanStack Intent's sync appends each skill directory to files in its own order.
+  const skillsDirectory = path.join(workspace, directory, "skills");
+
+  const expectedSkills = existsSync(skillsDirectory)
+    ? readdirSync(skillsDirectory, { withFileTypes: true })
+        .filter((entry) => entry.isDirectory())
+        .map((entry) => `skills/${entry.name}`)
+        .toSorted()
+    : [];
+
+  const files = manifest.files ?? [];
+  const skills = files.filter((file) => file.startsWith("skills/"));
+
   expect(
-    JSON.stringify(manifest.files) ===
-      JSON.stringify(["dist", "README.md", "LICENSE"]),
-    "files is not dist, README.md and LICENSE.",
+    JSON.stringify(files.filter((file) => !file.startsWith("skills/"))) ===
+      JSON.stringify(["dist", "README.md", "LICENSE"]) &&
+      JSON.stringify(skills.toSorted()) === JSON.stringify(expectedSkills),
+    "files is not dist, README.md, LICENSE and the package's skills.",
   );
   expect(
     existsSync(path.join(workspace, directory, "README.md")),
