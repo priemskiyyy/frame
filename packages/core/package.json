@@ -19,7 +19,12 @@
   "files": [
     "dist",
     "README.md",
-    "LICENSE"
+    "LICENSE",
+    "skills/define-widgets",
+    "skills/frame-runtime",
+    "skills/platform-adapters",
+    "skills/test-widgets",
+    "skills/write-adapter"
   ],
   "main": "./dist/index.js",
   "types": "./dist/index.d.ts",
@@ -60,7 +65,8 @@
     "expo",
     "voltra",
     "typescript",
-    "frame"
+    "frame",
+    "tanstack-intent"
   ],
   "homepage": "https://github.com/priemskiyyy/frame/tree/main/packages/core#readme",
   "typesVersions": {
