@@ -93,7 +93,7 @@ A handle is passive: reading it starts nothing and calls no provider.
 streakWidget.get(); // the value Frame wants shown, or null
 streakWidget.status.get(); // { lifecycle, desired, work, latest }
 
-const stop = streakWidget.subscribe(() => render(streakWidget.get()));
+const stop = streakWidget.subscribe(() => show(streakWidget.get()));
 ```
 
 `get()` is the value Frame wants shown, which is not the value the provider received and not what the host displays. Those are three facts, and Frame never reports one as another. A handle belongs to the context it was taken in. After `frame.context()` the old handle reads `null` and its requests end `expired`, so take `frame.widget("streak")` again, or let the React hooks do it. In React, use the hooks of [`@priemskiyyy/frame-react`](https://github.com/priemskiyyy/frame/tree/main/packages/react).
