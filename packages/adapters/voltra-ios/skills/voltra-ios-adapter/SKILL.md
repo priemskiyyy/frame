@@ -29,6 +29,7 @@ Read platform-adapters first for how this adapter sits in a Frame's `adapters` l
 ```tsx
 // src/frame.ios.tsx
 import { Frame, widget } from "@priemskiyyy/frame";
+import type { WidgetData } from "@priemskiyyy/frame";
 import { voltraPayloadWidget } from "@priemskiyyy/frame-voltra-ios";
 import type { VoltraLayout } from "@priemskiyyy/frame-voltra-ios";
 import * as VoltraClient from "@use-voltra/ios-client";
@@ -43,7 +44,7 @@ export const streak = widget({
   fallback: { habit: "Run", days: 0 },
 });
 
-const renderStreak: VoltraLayout<{ habit: string; days: number }> = (data) => ({
+const renderStreak: VoltraLayout<WidgetData<typeof streak>> = (data) => ({
   systemSmall: <Voltra.Text>{`${data.days} days`}</Voltra.Text>,
   systemMedium: (
     <Voltra.VStack>
@@ -110,12 +111,25 @@ In Voltra 2.3.2 `updateWidget` also clears the scheduled timeline, so a snapshot
 ### Open a screen when the widget is tapped
 
 ```tsx
+import { widget } from "@priemskiyyy/frame";
+import type { WidgetData } from "@priemskiyyy/frame";
 import type { VoltraLayout } from "@priemskiyyy/frame-voltra-ios";
 import * as VoltraClient from "@use-voltra/ios-client";
+import { z } from "zod";
 
-type StreakData = { habit: string; days: number; url: string };
+export const streak = widget({
+  name: "streak",
+  schema: z.object({
+    habit: z.string(),
+    days: z.number().int().nonnegative(),
+    url: z.url(),
+  }),
+  fallback: { habit: "Run", days: 0, url: "myapp://streak" },
+});
 
-export const renderStreak: VoltraLayout<StreakData> = (data) => ({
+export const renderStreak: VoltraLayout<WidgetData<typeof streak>> = (
+  data,
+) => ({
   systemSmall: (
     <VoltraClient.Voltra.Link destination={data.url}>
       <VoltraClient.Voltra.Text>{`${data.days} days`}</VoltraClient.Voltra.Text>
@@ -133,10 +147,15 @@ Put the destination in the data so the schema validates it. The adapter passes n
 Wrong:
 
 ```tsx
+import type { WidgetData } from "@priemskiyyy/frame";
 import type { VoltraLayout } from "@priemskiyyy/frame-voltra-ios";
 import * as VoltraClient from "@use-voltra/ios-client";
 
-export const renderStreak: VoltraLayout<{ days: number }> = (data) => ({
+import type { streak } from "src/frame";
+
+export const renderStreak: VoltraLayout<WidgetData<typeof streak>> = (
+  data,
+) => ({
   systemSmall: (
     <VoltraClient.Voltra.Text>{`${data.days} days`}</VoltraClient.Voltra.Text>
   ),
@@ -146,10 +165,15 @@ export const renderStreak: VoltraLayout<{ days: number }> = (data) => ({
 Correct:
 
 ```tsx
+import type { WidgetData } from "@priemskiyyy/frame";
 import type { VoltraLayout } from "@priemskiyyy/frame-voltra-ios";
 import * as VoltraClient from "@use-voltra/ios-client";
 
-export const renderStreak: VoltraLayout<{ days: number }> = (data) => ({
+import type { streak } from "src/frame";
+
+export const renderStreak: VoltraLayout<WidgetData<typeof streak>> = (
+  data,
+) => ({
   systemSmall: (
     <VoltraClient.Voltra.Text>{`${data.days} days`}</VoltraClient.Voltra.Text>
   ),
