@@ -159,15 +159,7 @@ skills:
     domain: providers
     package: packages/adapters/expo
     path: skills/expo-widget-adapter/SKILL.md
-    description: "Use when hosting a Frame widget on the iOS home screen through
-      expo-widgets with @priemskiyyy/frame-expo: expoWidget(definition, { sdk,
-      render }) over import * as ExpoWidgets, writing an ExpoLayout render
-      function with the 'widget' directive and Expo UI, its environment
-      argument, calling frame.prepare() at launch so the extension registers the
-      current layout, App Group and development build requirements, null values
-      the property list refuses, timelines, reload and readback, and taps
-      through widgetURL. Not for choosing between platforms
-      (platform-adapters)."
+    description: "Use when hosting a Frame widget on the iOS home screen through expo-widgets with @priemskiyyy/frame-expo: creating the adapter over the expo-widgets module, writing a self-contained widget layout with Expo UI, making the widget extension pick up a new layout after an app update, App Group and development build setup, keeping null out of the data, schedules, redraws and readback, and opening a screen from a tap. Not for choosing between platforms (platform-adapters)."
     sources:
       - src/expoWidget.ts
       - src/types/ExpoLayout.ts

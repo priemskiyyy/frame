@@ -1,6 +1,6 @@
 ---
 name: expo-widget-adapter
-description: "Use when hosting a Frame widget on the iOS home screen through expo-widgets with @priemskiyyy/frame-expo: expoWidget(definition, { sdk, render }) over import * as ExpoWidgets, writing an ExpoLayout render function with the 'widget' directive and Expo UI, its environment argument, calling frame.prepare() at launch so the extension registers the current layout, App Group and development build requirements, null values the property list refuses, timelines, reload and readback, and taps through widgetURL. Not for choosing between platforms (platform-adapters)."
+description: "Use when hosting a Frame widget on the iOS home screen through expo-widgets with @priemskiyyy/frame-expo: creating the adapter over the expo-widgets module, writing a self-contained widget layout with Expo UI, making the widget extension pick up a new layout after an app update, App Group and development build setup, keeping null out of the data, schedules, redraws and readback, and opening a screen from a tap. Not for choosing between platforms (platform-adapters)."
 metadata:
   purpose: "Teach how the Expo adapter maps Frame onto expo-widgets, what its outcomes do and do not prove, and the provider constraints Frame does not hide: a self-contained layout, a layout registered only when the adapter opens, property-list storage that cannot hold null, and a widget host that never reports placement or drawing."
   type: core
@@ -22,11 +22,26 @@ requires:
 
 # Expo widgets adapter
 
-Read platform-adapters first for how this adapter sits in a Frame's `adapters` list. The adapter draws one widget definition as an iOS home screen widget through the `expo-widgets` module your app imports. It never initializes, configures or closes `expo-widgets`.
+Read platform-adapters first for how this adapter sits in a Frame's `adapters` list.
+
+## Rules
+
+- Give the definition the `name` of the config plugin's widget, and build with an App Group in a development build (see Setup).
+- Call `frame.prepare()` at launch (see Skipping prepare() at launch).
+- Write the layout as a self-contained `"widget"` function that uses only its props, its environment and Expo UI (see Write a layout that stands alone).
+- Keep `null` out of the data; use optional fields instead (see null in the widget's data).
+- Route every write through the handle, never through `expo-widgets` directly (see Calling expo-widgets beside Frame).
+- Carry a tap destination in the data and attach it with `widgetURL` (see Open a screen when the widget is tapped).
+
+The adapter draws one widget definition as an iOS home screen widget through the `expo-widgets` module your app imports. It never initializes, configures or closes `expo-widgets`.
 
 ## Setup
 
-Set `expo-widgets` up as its documentation says: the config plugin with a widget whose name equals the definition's `name`, an App Group (`groupIdentifier`), and a development build. Expo Go cannot host these widgets.
+Set `expo-widgets` up as its documentation says:
+
+- the config plugin, with a widget whose name equals the definition's `name`;
+- an App Group (`groupIdentifier`);
+- a development build. Expo Go cannot host these widgets.
 
 ```tsx
 // src/frame.tsx
@@ -47,7 +62,7 @@ export const streak = widget({
   fallback: { habit: "Run", days: 0 },
 });
 
-const StreakView: ExpoLayout<WidgetData<typeof streak>> = (props) => {
+export const StreakView: ExpoLayout<WidgetData<typeof streak>> = (props) => {
   "widget";
 
   return (
@@ -80,9 +95,25 @@ Creating the adapter calls nothing, so it may run at module scope. Opening it ca
 | `sdk`    | `import * as ExpoWidgets from "expo-widgets"`. Only `widgetsDirectory` and `createWidget` are read. |
 | `render` | `ExpoLayout<TData>`: `(props, environment) => JSX.Element`, marked with the `"widget"` directive.   |
 
+What each Frame request calls and answers:
+
+| Frame request              | `expo-widgets` call                           | Answer                                                                                                                       |
+| -------------------------- | --------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------- |
+| open                       | reads `widgetsDirectory`, then `createWidget` | `opened`, or `unavailable` when the directory is `null` (no App Group) or empty (no native side, as on Android and the web). |
+| `publish(data)`            | `widget.updateSnapshot(data)`                 | `submitted` with `sdk-call-returned`. A throw is `indeterminate`.                                                            |
+| `publishTimeline(entries)` | `widget.updateTimeline([{ date, props }])`    | The same. Each instant becomes a `Date`.                                                                                     |
+| `reload()`                 | `widget.reload()`                             | The same. It acknowledges the request, never a render.                                                                       |
+| `readback()`               | `widget.getTimeline()`                        | `read` with entries as epoch milliseconds, parsed by your schema. A throw is `failed`.                                       |
+
+- Every write and reload call is synchronous and returns nothing, so the strongest evidence is `sdk-call-returned`. Only `getTimeline()` is asynchronous.
+- The write domain is `expo:<definition name>`.
+- The module does not say whether a widget is placed, so this adapter never answers `skipped`.
+
 ## Core Patterns
 
 ### Write a layout that stands alone
+
+Use this when you write the layout for each widget family and color scheme.
 
 ```tsx
 import type { WidgetData } from "@priemskiyyy/frame";
@@ -114,21 +145,18 @@ export const StreakView: ExpoLayout<WidgetData<typeof streak>> = (
 };
 ```
 
-Expo's Babel preset turns the `"widget"` function into source the widget runtime evaluates alone. It renders Expo UI from its `props` and the `environment` (`widgetFamily`, `colorScheme`, `widgetRenderingMode`, `widgetContentMargins` and the rest), and sees nothing else from your module. Frame does not check the layout: one that throws there is the module's to report, and Frame sees nothing of it.
-
-### Read what each call answers
-
-| Frame request              | `expo-widgets` call                           | Answer                                                                                                                       |
-| -------------------------- | --------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------- |
-| open                       | reads `widgetsDirectory`, then `createWidget` | `opened`, or `unavailable` when the directory is `null` (no App Group) or empty (no native side, as on Android and the web). |
-| `publish(data)`            | `widget.updateSnapshot(data)`                 | `submitted` with `sdk-call-returned`; a throw is `indeterminate`.                                                            |
-| `publishTimeline(entries)` | `widget.updateTimeline([{ date, props }])`    | The same. Each instant becomes a `Date`.                                                                                     |
-| `reload()`                 | `widget.reload()`                             | The same. It acknowledges the request, never a render.                                                                       |
-| `readback()`               | `widget.getTimeline()`                        | `read` with entries as epoch milliseconds, parsed by your schema; a throw is `failed`.                                       |
-
-Every write and reload call is synchronous and returns nothing, so the strongest evidence is `sdk-call-returned`; only `getTimeline()` is asynchronous. The write domain is `expo:<definition name>`. The module does not say whether a widget is placed, so this adapter never answers `skipped`.
+- Expo's Babel preset turns the `"widget"` function into source the widget runtime evaluates alone. It sees nothing else from your module.
+- It renders Expo UI from its `props` and its `environment`.
+- The environment has fields such as these:
+  - `widgetFamily`;
+  - `colorScheme`;
+  - `widgetRenderingMode`;
+  - `widgetContentMargins`.
+- Frame does not check the layout. One that throws there is the module's to report, and Frame sees nothing of it.
 
 ### Open a screen when the widget is tapped
+
+Use this when tapping the widget should open a screen in the app.
 
 ```tsx
 import { widget } from "@priemskiyyy/frame";
@@ -159,9 +187,13 @@ export const StreakView: ExpoLayout<WidgetData<typeof streak>> = (props) => {
 };
 ```
 
-A tap belongs to the layout, so the handle has no press handler. Carry the destination in the data, where the schema validates it and `reset()` restores the fallback's, and handle the URL in the app like any other link.
+- A tap belongs to the layout, so the handle has no press handler.
+- Carry the destination in the data, where the schema validates it and `reset()` restores the fallback's.
+- Handle the URL in the app like any other link.
 
 ### Schedule entries and read them back
+
+Use this when the widget should change at set times, or you need to see what is stored.
 
 ```ts
 import { frame } from "src/frame";
@@ -181,7 +213,10 @@ export const scheduleAndCheck = async (days: number) => {
 };
 ```
 
-The module asks WidgetKit for a new timeline after the last entry. A snapshot is a one-entry schedule stamped with the device's own clock at the time of the call, so a snapshot after a timeline replaces the schedule, and a readback after a snapshot shows device time, not Frame's `clock`. A timeline instant must fit a `Date`, or Frame refuses it as `invalid`. Readback is evidence about storage, not the screen.
+- The module asks WidgetKit for a new timeline after the last entry.
+- A snapshot is a one-entry schedule stamped with the device's own clock at the time of the call. A snapshot after a timeline replaces the schedule, and a readback after a snapshot shows device time, not Frame's `clock`.
+- A timeline instant must fit a `Date`, or Frame refuses it as `invalid`.
+- Readback is evidence about storage, not the screen.
 
 ## Common Mistakes
 
@@ -251,15 +286,56 @@ export const StreakView: ExpoLayout<WidgetData<typeof streak>> = (props) => {
 };
 ```
 
-The widget runtime evaluates the function alone, so `formatDays` does not exist there. The publish still answers `submitted` (the call returned) and the failure stays inside the widget runtime. Compute values before publishing and put them in the data, or keep the logic inside the function body. Source: README.md#what-frame-does-not-normalize, src/types/ExpoLayout.ts.
+The widget runtime evaluates the function alone, so `formatDays` does not exist there. The publish still answers `submitted`, because the call returned, and the failure stays inside the widget runtime. Compute values before publishing and put them in the data, or keep the logic inside the function body. Source: README.md#what-frame-does-not-normalize, src/types/ExpoLayout.ts.
 
 ### HIGH: Skipping `prepare()` at launch
 
-Without it the adapter opens at the first publish, and until then the extension keeps the layout an older build registered, even after an app update. Call `frame.prepare()` once when the app starts. Source: README.md#create-an-adapter.
+Wrong:
+
+```ts
+export const startApp = async (loadHabits: () => Promise<void>) => {
+  await loadHabits();
+};
+```
+
+Correct:
+
+```ts
+import { frame } from "src/frame";
+
+export const startApp = (loadHabits: () => Promise<void>) =>
+  Promise.all([frame.prepare(), loadHabits()]);
+```
+
+Without it the adapter opens at the first publish, and until then the extension keeps the layout an older build registered, even after an app update. Call `frame.prepare()` once when the app starts; it never rejects. Source: README.md#create-an-adapter.
 
 ### HIGH: Calling `expo-widgets` beside Frame
 
-`ExpoWidgets.createWidget("StreakWidget", View).updateSnapshot(...)` elsewhere in the app registers a second layout and writes outside Frame's write domain, so Frame's record of what was submitted is wrong and equal content is answered `unchanged`. Route every write through the handle; use `{ force: true }` once if something outside Frame did change the widget. Source: packages/core/src/types/PublishOptions.ts.
+Wrong:
+
+```ts
+import * as ExpoWidgets from "expo-widgets";
+
+import { StreakView } from "src/frame";
+
+export const publishDays = (days: number) => {
+  ExpoWidgets.createWidget("StreakWidget", StreakView).updateSnapshot({
+    habit: "Run",
+    days,
+  });
+};
+```
+
+Correct:
+
+```ts
+import { frame } from "src/frame";
+
+export const publishDays = (days: number) =>
+  frame.widget("streak").publish({ habit: "Run", days });
+```
+
+The direct call registers a second layout and writes outside Frame's write domain, so Frame's record of what was submitted is wrong and equal content is answered `unchanged`. Route every write through the handle; use `{ force: true }` once if something outside Frame did change the widget. Source: packages/core/src/types/PublishOptions.ts.
 
 ### MEDIUM: Treating `unavailable` on iOS as a Frame bug
 
@@ -275,6 +351,8 @@ The module does not report placement, so publishes before the user places a widg
 
 ## Completion
 
-- The definition's `name` matches the config plugin's widget, the schema has no nullable field, and `frame.prepare()` runs at launch.
-- The layout carries the `"widget"` directive and uses only its props, its environment and Expo UI.
-- On a development build, publishing answers `submitted` with `sdk-call-returned`, an equal publish answers `unchanged`, and `readback()` answers `read`; on Android and the web the adapter answers `unavailable`.
+- The definition's `name` matches the config plugin's widget, and a search of the schemas finds no `.nullable()` or `null` fallback. Copy the name from the plugin, and turn each nullable field into an optional one.
+- A search for `prepare()` finds one call in the startup code. Add it if missing.
+- The layout carries the `"widget"` directive and uses only its props, its environment and Expo UI. Inline any helper it calls into its body.
+- A search for `createWidget(` and `updateSnapshot(` outside the adapter finds nothing. Replace each direct call with a publish through the handle.
+- On a development build, publishing answers `submitted` with `sdk-call-returned`. An equal publish then answers `unchanged`, and `readback()` answers `read`. On Android and the web the adapter answers `unavailable`. If iOS answers `unavailable`, check the App Group and the signing.
