@@ -29,6 +29,7 @@ Read platform-adapters first for how this adapter sits in a Frame's `adapters` l
 ```tsx
 // src/frame.tsx
 import { Frame, widget } from "@priemskiyyy/frame";
+import type { WidgetData } from "@priemskiyyy/frame";
 import { androidWidget } from "@priemskiyyy/frame-android-widget";
 import type { AndroidLayout } from "@priemskiyyy/frame-android-widget";
 import { Platform } from "react-native";
@@ -42,7 +43,7 @@ export const streak = widget({
   fallback: { habit: "Run", days: 0 },
 });
 
-export const renderStreak: AndroidLayout<{ habit: string; days: number }> = (
+export const renderStreak: AndroidLayout<WidgetData<typeof streak>> = (
   data,
   placement,
 ) => (
@@ -110,10 +111,15 @@ Import this module from the Android entry file, after the module that creates th
 ### Draw light and dark trees
 
 ```tsx
+import type { WidgetData } from "@priemskiyyy/frame";
 import type { AndroidLayout } from "@priemskiyyy/frame-android-widget";
 import { TextWidget } from "react-native-android-widget";
 
-export const renderStreak: AndroidLayout<{ days: number }> = (data) => ({
+import type { streak } from "src/frame";
+
+export const renderStreak: AndroidLayout<WidgetData<typeof streak>> = (
+  data,
+) => ({
   light: <TextWidget text={`${data.days} days`} style={{ color: "#1A1A1A" }} />,
   dark: <TextWidget text={`${data.days} days`} style={{ color: "#F2F2F2" }} />,
 });
