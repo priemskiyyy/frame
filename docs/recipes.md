@@ -72,8 +72,9 @@ import { useWidgetStatus } from "@priemskiyyy/frame-react";
 
 const WidgetSupport = () => {
   const { lifecycle } = useWidgetStatus("streak");
+  const isUnavailable = lifecycle.state === "unavailable";
 
-  if (lifecycle.state !== "unavailable") {
+  if (!isUnavailable) {
     return null;
   }
 
@@ -144,36 +145,67 @@ Every handle of the old context ends at once, a request it had not sent expires,
 The report says which resets landed:
 
 ```ts
-const { widgets } = await frame.context({ reset: "fallback" });
+import type { PublicationOutcome } from "@priemskiyyy/frame";
 
-if (widgets.streak?.status !== "submitted") {
+const mayShowOldAccount = {
+  submitted: false,
+  unchanged: false,
+  superseded: false,
+  skipped: false,
+  expired: false,
+  invalid: true,
+  unavailable: true,
+  failed: true,
+  indeterminate: true,
+  blocked: true,
+  disposed: true,
+} satisfies Record<PublicationOutcome["status"], boolean>;
+
+const { widgets } = await frame.context({ reset: "fallback" });
+const reset = widgets.streak;
+
+if (reset === undefined || mayShowOldAccount[reset.status]) {
   console.warn("The old account's widget may still be showing.");
 }
 ```
+
+A reset that ended `expired` was overtaken by a newer context, whose own reset replaces the widget. A widget is missing from the report only when the Frame was disposed.
 
 ## Tell the user what is known
 
 An outcome names what Frame knows, so a message can too:
 
 ```ts
-const outcome = await frame.widget("streak").publish({ habit: "Run", days });
+import type { PublicationOutcome } from "@priemskiyyy/frame";
 
-if (outcome.status === "submitted") {
-  return "Sent to the widget";
-}
+const messages = {
+  submitted: "Sent to the widget",
+  unchanged: "The widget already has this value",
+  superseded: "A newer update carries the value",
+  skipped: "No widget is placed yet",
+  invalid: "Frame refused the value",
+  failed: "Nothing was written, so publishing again is safe",
+  indeterminate: "The widget may or may not have updated",
+  blocked: "An earlier update has not answered yet",
+  expired: "The account changed before this was sent",
+  disposed: "Widgets are shut down",
+} satisfies Record<
+  Exclude<PublicationOutcome["status"], "unavailable">,
+  string
+>;
 
-if (outcome.status === "unavailable") {
-  return outcome.remediation ?? outcome.reason;
-}
+export const describePublish = async (days: number) => {
+  const outcome = await frame.widget("streak").publish({ habit: "Run", days });
 
-if (outcome.status === "indeterminate") {
-  return "The widget may or may not have updated";
-}
+  if (outcome.status === "unavailable") {
+    return outcome.remediation ?? outcome.reason;
+  }
 
-return outcome.status;
+  return messages[outcome.status];
+};
 ```
 
-Do not turn `submitted` into "the widget is up to date": no provider says what the host displays.
+Do not turn `submitted` into "the widget is up to date": no provider says what the host displays. The lookup words every other status, so a status added later fails the build until it has a message.
 
 ## Show which adapter hosts a widget
 
