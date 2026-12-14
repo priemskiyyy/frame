@@ -177,7 +177,7 @@ Frame publishes typed values to home screen widgets in React Native through one 
 - **Framework skills:** react-widgets for `@priemskiyyy/frame-react`, the only binding.
 - **Lifecycle skills:** migrate-to-frame, planned.
 - **Composition skills:** none; the adapters wrap one SDK each and are covered by their own skills.
-- **Reference files:** frame-runtime/references/outcomes.md for the outcome table; test-widgets/references/deadlines.md and jest.md for timeouts and Jest; write-adapter/references/render-before-the-call.md for adapters that render.
+- **Reference files:** frame-runtime/references/outcomes.md for the outcome table; test-widgets/references/deadlines.md and jest.md for timeouts and Jest; write-adapter/references/render-before-the-call.md for adapters that render; react-widgets/references/testing.md and debug-screen.md for hook tests and debug screens.
 
 ## Composition Opportunities
 

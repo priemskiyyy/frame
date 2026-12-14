@@ -131,16 +131,7 @@ skills:
     domain: framework-bindings
     package: packages/react
     path: skills/react-widgets/SKILL.md
-    description:
-      "Use when reading or publishing Frame widgets from React or React
-      Native components with @priemskiyyy/frame-react: the Register
-      augmentation, FrameProvider, useWidget for a handle to publish to,
-      useWidgetData and useWidgetStatus to render what Frame wants shown and
-      what it is waiting on, useFrame for context changes on sign-out or account
-      switch, useFrameDiagnostics for a debug screen, publishing app state from
-      the handler or store that changes it, Strict Mode, server rendering and
-      testing hooks over the mock adapter. Not for creating or disposing the Frame
-      (frame-runtime)."
+    description: "Use when showing or publishing Frame widgets from React or React Native components with @priemskiyyy/frame-react: registering and providing the Frame, rendering what a widget shows and what Frame is waiting on, publishing from a button or a store, clearing widgets on sign-out or account switch, saying when a platform cannot show a widget, a debug screen of hosting adapters, Strict Mode and server rendering, and testing hooks over the mock adapter. Not for creating or disposing the Frame (frame-runtime)."
     sources:
       - src/index.ts
       - src/context/FrameProvider.tsx
@@ -155,6 +146,9 @@ skills:
       - priemskiyyy/frame:docs/testing.md
     requires:
       - "@priemskiyyy/frame#frame-runtime"
+    references:
+      - references/testing.md
+      - references/debug-screen.md
     purpose:
       Teach components to observe a Frame through hooks that subscribe tear-free
       and only to what they read, and to publish through the handle of the

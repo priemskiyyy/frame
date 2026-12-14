@@ -1,6 +1,6 @@
 ---
 name: react-widgets
-description: "Use when reading or publishing Frame widgets from React or React Native components with @priemskiyyy/frame-react: the Register augmentation, FrameProvider, useWidget for a handle to publish to, useWidgetData and useWidgetStatus to render what Frame wants shown and what it is waiting on, useFrame for context changes on sign-out or account switch, useFrameDiagnostics for a debug screen, publishing app state from the handler or store that changes it, Strict Mode, server rendering and testing hooks over the mock adapter. Not for creating or disposing the Frame (frame-runtime)."
+description: "Use when showing or publishing Frame widgets from React or React Native components with @priemskiyyy/frame-react: registering and providing the Frame, rendering what a widget shows and what Frame is waiting on, publishing from a button or a store, clearing widgets on sign-out or account switch, saying when a platform cannot show a widget, a debug screen of hosting adapters, Strict Mode and server rendering, and testing hooks over the mock adapter. Not for creating or disposing the Frame (frame-runtime)."
 metadata:
   purpose: "Teach components to observe a Frame through hooks that subscribe tear-free and only to what they read, and to publish through the handle of the current context, instead of copying widget data into state, caching handles or owning the Frame's lifecycle in a component."
   type: framework
@@ -25,7 +25,18 @@ requires:
 
 # Frame in React and React Native
 
-Read frame-runtime first: the Frame is created at module scope, prepared at launch and, if ever, disposed by its owner outside React. This package is a provider and five hooks that only observe: mounting a component opens no adapter, publishes nothing and calls no provider. It needs React 19.2.
+Read frame-runtime first: the Frame is created at module scope, prepared at launch and, if ever, disposed by its owner outside React.
+
+## Rules
+
+- Register `typeof frame` once and wrap the root in `FrameProvider` (see Setup).
+- Render widget values with `useWidgetData` and `useWidgetStatus`, never a copy in state (see Pick the hook for what the component shows).
+- Publish from the handler that changes the state, or from one store subscription at the app entry, never from an effect that watches the state (see Publish application state where it changes).
+- Log or act on outcomes from `frame.diagnostics.events` at the app entry, or from the outcome `publish` resolves, never from an effect on `useWidgetStatus` (see Acting on a status change in an effect).
+- Take a handle from `useWidget(key)` in the component that publishes, never from a ref or a module constant (see Holding a handle across an account change).
+- Change the account with `useFrame().context()` (see Change the account from a component).
+
+This package is a provider and five hooks that only observe: mounting a component opens no adapter, publishes nothing and calls no provider. It needs React 19.2.
 
 ## Setup
 
@@ -49,11 +60,16 @@ export const Root = ({ children }: RootProps) => (
 );
 ```
 
-Write the `Register` block once, next to the Frame or the root, in a file the TypeScript program includes. Until it names a Frame, the provider refuses every Frame, so registration cannot be forgotten. Adapters are not part of a Frame's type, so a platform file's Frame with other adapters or none fits the same registration; a Frame whose registered widgets have other keys, names or data is refused. The provider puts the Frame in context and does nothing else; giving it another Frame switches every hook below.
+- Write the `Register` block once, next to the Frame or the root, in a file the TypeScript program includes. Until it names a Frame, the provider refuses every Frame, so registration cannot be forgotten.
+- Adapters are not part of a Frame's type, so a platform file's Frame with other adapters, or none, fits the same registration.
+- A Frame whose registered widgets have other keys, names or data is refused.
+- The provider puts the Frame in context and does nothing else. Giving it another Frame switches every hook below.
 
 ## Core Patterns
 
 ### Pick the hook for what the component shows
+
+Use this whenever a component renders widget state or publishes to a widget.
 
 ```tsx
 import {
@@ -88,17 +104,24 @@ export const AddDayButton = ({ days }: AddDayButtonProps) => {
 };
 ```
 
-| Hook                    | Returns                                                                         | Renders again when                   |
-| ----------------------- | ------------------------------------------------------------------------------- | ------------------------------------ |
-| `useWidget(key)`        | The handle in the current context, to publish to                                | A context change replaces the handle |
-| `useWidgetData(key)`    | What Frame wants shown, or `null` before anything is accepted and on the server | That value changes                   |
-| `useWidgetStatus(key)`  | `{ lifecycle, desired, work, latest }`, idle on the server                      | Any of those change                  |
-| `useFrame()`            | The Frame, to change its context or read diagnostics                            | The provider is given another Frame  |
-| `useFrameDiagnostics()` | The diagnostics snapshot: each widget's adapter, lifecycle and work             | The snapshot changes                 |
+| Hook                    | Returns                                                                          | Renders again when                   |
+| ----------------------- | -------------------------------------------------------------------------------- | ------------------------------------ |
+| `useWidget(key)`        | The handle in the current context, to publish to.                                | A context change replaces the handle |
+| `useWidgetData(key)`    | What Frame wants shown, or `null` before anything is accepted and on the server. | That value changes                   |
+| `useWidgetStatus(key)`  | `{ lifecycle, desired, work, latest }`, idle on the server.                      | Any of those change                  |
+| `useFrame()`            | The Frame, to change its context or read diagnostics.                            | The provider is given another Frame  |
+| `useFrameDiagnostics()` | The diagnostics snapshot: each widget's adapter, lifecycle and work.             | The snapshot changes                 |
 
-Keys are the registered widget keys, so `useWidgetData("streak")` is typed by the definition and an unknown key is a compile error. A component that only publishes reads `useWidget` and does not render for data or status. `useWidgetData` ignores a publication of equal content; `useWidgetStatus` renders again for work and the latest outcome.
+- Keys are the registered widget keys, so `useWidgetData("streak")` is typed by the definition and an unknown key is a compile error.
+- A component that only publishes reads `useWidget`, and does not render for data or status.
+- `useWidgetData` ignores a publication of equal content. `useWidgetStatus` renders again for the work and the latest outcome.
+- The hooks are for rendering. They have no change callback, so act on a change where it happens (see the next pattern and Acting on a status change in an effect).
+
+Read [hook tests](references/testing.md) when you test a hook or a component that reads a widget. Read [the debug screen](references/debug-screen.md) when you build a debug or support screen with `useFrameDiagnostics`.
 
 ### Publish application state where it changes
+
+Use this when application state that a widget shows changes, from a button or from anywhere in the app.
 
 ```tsx
 import { useWidget } from "@priemskiyyy/frame-react";
@@ -125,8 +148,6 @@ export const LogRunButton = ({ days, onDaysChange }: LogRunButtonProps) => {
 };
 ```
 
-Publish in the handler that writes the state and let Frame deduplicate: equal content ends `unchanged` without a provider call and a request still waiting when a newer one arrives ends `superseded`. After an account change `useWidget` returns the new context's handle, so the handler never publishes through the old one.
-
 When a store that many places write holds the state, subscribe to it once at the app entry, outside React:
 
 ```ts
@@ -144,9 +165,14 @@ publishStreak();
 habitStore.subscribe(publishStreak);
 ```
 
-`habitStore` is your own store; Zustand and Redux stores both have `getState` and `subscribe`. Their `subscribe` does not call back at once, so publish the current state first. The listener takes the handle from `frame.widget()` each time, so it follows account changes. Import the module once from the entry file.
+- Publish on every change and let Frame deduplicate: equal content ends `unchanged` without a provider call, and a request still waiting when a newer one arrives ends `superseded`.
+- After an account change `useWidget` returns the new context's handle, so the handler never publishes through the old one.
+- `habitStore` is your own store; Zustand and Redux stores both have `getState` and `subscribe`. Their `subscribe` does not call back at once, so publish the current state first.
+- The listener takes the handle from `frame.widget()` each time, so it follows account changes. Import the module once from the entry file.
 
 ### Change the account from a component
+
+Use this when a sign-out or account switch button lives in a component.
 
 ```tsx
 import { useFrame } from "@priemskiyyy/frame-react";
@@ -170,9 +196,13 @@ export const SignOutButton = ({ onSignedOut }: SignOutButtonProps) => {
 };
 ```
 
-The old handle stops at once and never publishes into the new context; `useWidget` renders again with the new handle, and `useWidgetData` and `useWidgetStatus` follow it, so no component shows the previous account's data. A request the old account had not sent ends `expired`.
+- The old handle stops at once and never publishes into the new context.
+- `useWidget` renders again with the new handle, and `useWidgetData` and `useWidgetStatus` follow it, so no component shows the previous account's data.
+- A request the old account had not sent ends `expired`.
 
 ### Say when this platform cannot show the widget
+
+Use this when a screen should explain why the home screen widget is missing.
 
 ```tsx
 import { useWidgetStatus } from "@priemskiyyy/frame-react";
@@ -189,66 +219,7 @@ export const WidgetSupport = () => {
 };
 ```
 
-The lifecycle is `idle` until `frame.prepare()` or a first request opens the adapters, except in a Frame with no adapters, which is `unavailable` from the first render.
-
-### Show which adapter hosts a widget on a debug screen
-
-```tsx
-import { useFrameDiagnostics } from "@priemskiyyy/frame-react";
-import { Text } from "react-native";
-
-export const HostingAdapter = () => {
-  const { widgets } = useFrameDiagnostics();
-
-  return <Text>{widgets.streak.adapter?.name ?? "No adapter yet"}</Text>;
-};
-```
-
-Diagnostics never carry a value a widget shows. The hook reads the live snapshot during server rendering too, so keep it out of markup a server renders.
-
-### Test components over the mock adapter
-
-```tsx
-import { Frame, widget } from "@priemskiyyy/frame";
-import { createMockAdapter } from "@priemskiyyy/frame/mock";
-import { FrameProvider, useWidgetData } from "@priemskiyyy/frame-react";
-import { act, renderHook } from "@testing-library/react";
-import type { ReactNode } from "react";
-import { expect, test } from "vitest";
-import { z } from "zod";
-
-const streak = widget({
-  name: "StreakWidget",
-  schema: z.object({
-    habit: z.string().min(1).max(24),
-    days: z.number().int().nonnegative(),
-  }),
-  fallback: { habit: "Run", days: 0 },
-});
-
-type WrapperProps = { children: ReactNode };
-
-test("useWidgetData follows publications and opens nothing on mount", async () => {
-  const { adapter, control } = createMockAdapter(streak);
-  const frame = new Frame({ widgets: { streak }, adapters: [adapter] });
-  const Wrapper = ({ children }: WrapperProps) => (
-    <FrameProvider frame={frame}>{children}</FrameProvider>
-  );
-
-  const { result } = renderHook(() => useWidgetData("streak"), {
-    wrapper: Wrapper,
-  });
-
-  expect(result.current).toBeNull();
-  expect(control.sessions()).toBe(0);
-
-  await act(() => frame.widget("streak").publish({ habit: "Run", days: 4 }));
-
-  expect(result.current).toEqual({ habit: "Run", days: 4 });
-});
-```
-
-The test's Frame has the same widgets as the registered one, so the provider accepts it. See test-widgets for scripting provider answers.
+The lifecycle is `idle` until `frame.prepare()` or a first request opens the adapters. A Frame with no adapters is the exception: it is `unavailable` from the first render.
 
 ## Common Mistakes
 
@@ -380,19 +351,120 @@ frame.diagnostics.events.subscribe((event) => {
 });
 ```
 
-The effect logs only while that component is mounted, runs again for an outcome it already logged when it remounts, and misses an outcome replaced before it rendered. For app-wide logging, subscribe to `frame.diagnostics.events` once at the app entry. For a message about one publish, read the outcome that `publish` resolves in the handler. Source: src/types/FrameDiagnostics.ts, docs/outcomes.md.
+The effect logs only while that component is mounted, runs again for an outcome it already logged when it remounts, and misses an outcome replaced before it rendered. For a message about one publish, read the outcome that `publish` resolves in the handler instead. Source: src/types/FrameDiagnostics.ts, docs/outcomes.md.
 
 ### HIGH: Creating or disposing the Frame in a component
 
-`const frame = useMemo(() => new Frame(...), [])` or `useEffect(() => () => frame.dispose(), [])` ties the Frame to a mount: a remount reopens adapters and forgets what was submitted, and Strict Mode's effect replay disposes it for good, after which every request answers `disposed`. Create it at module scope; whoever constructed it prepares and disposes it. Source: docs/react.md#provide-it, src/context/FrameProvider.tsx.
+Wrong:
+
+```tsx
+import { Frame } from "@priemskiyyy/frame";
+import { FrameProvider } from "@priemskiyyy/frame-react";
+import { useEffect, useMemo } from "react";
+import type { ReactNode } from "react";
+
+import { streak } from "src/frame";
+
+type RootProps = { children: ReactNode };
+
+export const Root = ({ children }: RootProps) => {
+  const frame = useMemo(() => new Frame({ widgets: { streak } }), []);
+
+  useEffect(() => () => frame.dispose(), [frame]);
+
+  return <FrameProvider frame={frame}>{children}</FrameProvider>;
+};
+```
+
+Correct:
+
+```tsx
+import { FrameProvider } from "@priemskiyyy/frame-react";
+import type { ReactNode } from "react";
+
+import { frame } from "src/frame";
+
+type RootProps = { children: ReactNode };
+
+export const Root = ({ children }: RootProps) => (
+  <FrameProvider frame={frame}>{children}</FrameProvider>
+);
+```
+
+Tying the Frame to a mount means a remount reopens adapters and forgets what was submitted, and Strict Mode's effect replay disposes it for good, after which every request answers `disposed`. Create it at module scope; whoever constructed it prepares and disposes it. Source: docs/react.md#provide-it, src/context/FrameProvider.tsx.
 
 ### HIGH: No `Register` augmentation
 
-Without the `declare module "@priemskiyyy/frame-react"` block, `<FrameProvider frame={frame}>` is a type error and casts creep in to silence it. Add the block once, with `typeof frame`, in a file the program includes. Source: src/types/Register.ts.
+Wrong:
+
+```tsx
+import { FrameProvider } from "@priemskiyyy/frame-react";
+import type { ReactNode } from "react";
+
+import { frame } from "src/frame";
+
+type RootProps = { children: ReactNode };
+
+export const Root = ({ children }: RootProps) => (
+  <FrameProvider frame={frame}>{children}</FrameProvider>
+);
+```
+
+Correct:
+
+```ts
+import type {} from "@priemskiyyy/frame-react";
+
+import type { frame } from "src/frame";
+
+declare module "@priemskiyyy/frame-react" {
+  interface Register {
+    frame: typeof frame;
+  }
+}
+```
+
+Without the block, `<FrameProvider frame={frame}>` is a type error, and casts creep in to silence it. Add the block once, with `typeof frame`, in a file the program includes. Source: src/types/Register.ts.
 
 ### HIGH: Holding a handle across an account change
 
-`const streak = useRef(frame.widget("streak")).current`, a `useMemo` over it, or a module-level handle keeps the old context's handle: after `frame.context()` it reads `null` and every publish ends `expired`. Call `useWidget(key)` in the component that publishes, or `frame.widget(key)` at the moment of publishing outside React. Source: docs/react.md#accounts.
+Wrong:
+
+```tsx
+import { useRef } from "react";
+import { Pressable, Text } from "react-native";
+
+import { frame } from "src/frame";
+
+export const AddDayButton = () => {
+  const streak = useRef(frame.widget("streak")).current;
+
+  return (
+    <Pressable onPress={() => streak.publish({ habit: "Run", days: 1 })}>
+      <Text>Add a day</Text>
+    </Pressable>
+  );
+};
+```
+
+Correct:
+
+```tsx
+import { useWidget } from "@priemskiyyy/frame-react";
+import { Pressable, Text } from "react-native";
+
+export const AddDayButton = () => {
+  const streak = useWidget("streak");
+
+  return (
+    <Pressable onPress={() => streak.publish({ habit: "Run", days: 1 })}>
+      <Text>Add a day</Text>
+    </Pressable>
+  );
+};
+```
+
+A ref, a `useMemo` over the handle or a module-level handle keeps the old context's handle: after `frame.context()` it reads `null` and every publish ends `expired`. Call `useWidget(key)` in the component that publishes, or `frame.widget(key)` at the moment of publishing outside React. Source: docs/react.md#accounts.
 
 ### MEDIUM: Reading data in a component that only publishes
 
@@ -404,11 +476,13 @@ A button that calls `useWidgetData` or `useWidgetStatus` just to reach `publish`
 
 ### MEDIUM: Hooks outside a provider
 
-Every hook throws `FrameError` with `INVALID_CONFIGURATION` and the message `Frame hooks must be used within a FrameProvider.` Render screens and tests under `FrameProvider`. Source: src/hooks/useFrame.ts.
+Every hook throws `FrameError` with `INVALID_CONFIGURATION`. Its message is `Frame hooks must be used within a FrameProvider.` Render screens and tests under `FrameProvider`. Source: src/hooks/useFrame.ts.
 
 ## Completion
 
-- `Register` names `typeof frame` once and `FrameProvider` wraps the root; the Frame is created at module scope.
-- Components read with `useWidgetData`, `useWidgetStatus` or `useFrameDiagnostics`, publish through `useWidget`, and never copy widget values into state or cache a handle.
-- Sign-out and account switches go through `useFrame().context()`, and the next render shows the fallback, not the previous account's data.
-- Hook tests render under a provider of a mock-backed Frame and assert `control.sessions()` is `0` after mount.
+- `tsc` passes, and a search for `interface Register` finds one block naming `typeof frame`. If the provider refuses the Frame, add the block next to the Frame or the root.
+- A search of the components for `new Frame(` and `.dispose(` finds nothing. Move a Frame a component creates to module scope, and its disposal to the Frame's owner.
+- No `useEffect` publishes or logs a widget value. Move a publish into the handler that changes the state, or into one store subscription at the entry. Move logging to `frame.diagnostics.events`.
+- No `useState` holds widget data, and no `useRef` or `useMemo` holds a handle. Read data with the hooks, and take handles from `useWidget`.
+- After signing out through `useFrame().context()`, the next render shows the fallback, not the previous account's data. If it does not, a component reads a copy or a cached handle.
+- Hook tests, as in [hook tests](references/testing.md), render under a provider of a mock-backed Frame and assert `control.sessions()` is `0` after mount. If it is not, something in the tree publishes or prepares during render.
