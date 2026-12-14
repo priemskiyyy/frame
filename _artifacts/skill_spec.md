@@ -21,7 +21,7 @@ Frame publishes typed values to home screen widgets in React Native through one 
 | platform-adapters      | core      | providers          | adapter order, platform files, unavailable reasons, operation matrix        | 6             |
 | test-widgets           | core      | testing            | createMockAdapter, plans, settle, createTestClock, Jest setup               | 6             |
 | write-adapter          | core      | providers          | WidgetAdapter, WidgetSession, SubmissionResult, evidence, testWidgetAdapter | 7             |
-| react-widgets          | framework | framework-bindings | Register, FrameProvider, the five hooks, effects, accounts, hook tests      | 7             |
+| react-widgets          | framework | framework-bindings | Register, FrameProvider, the five hooks, handlers, accounts, hook tests     | 9             |
 | expo-widget-adapter    | core      | providers          | expoWidget, ExpoLayout, prepare at launch, null refusal, readback, taps     | 7             |
 | voltra-ios-adapter     | core      | providers          | voltraPayloadWidget, families, available, schedules, server updates, taps   | 7             |
 | android-widget-adapter | core      | providers          | androidWidget, available, placements, task handler, light and dark trees    | 6             |
@@ -87,7 +87,7 @@ Frame publishes typed values to home screen widgets in React Native through one 
 | 6   | A write domain per session, or across kinds | MEDIUM   | docs/mental-model.md            | -                 |
 | 7   | Importing the SDK or configuring it         | MEDIUM   | docs/writing-an-adapter.md      | -                 |
 
-### react-widgets (7 failure modes)
+### react-widgets (9 failure modes)
 
 | #   | Mistake                                         | Priority | Source                        | Cross-skill?  |
 | --- | ----------------------------------------------- | -------- | ----------------------------- | ------------- |
@@ -98,6 +98,8 @@ Frame publishes typed values to home screen widgets in React Native through one 
 | 5   | Reading data in a component that only publishes | MEDIUM   | docs/react.md                 | -             |
 | 6   | Publishing during render                        | MEDIUM   | docs/recipes.md               | -             |
 | 7   | Hooks outside a provider                        | MEDIUM   | src/hooks/useFrame.ts         | -             |
+| 8   | Publishing application state from an effect     | HIGH     | docs/recipes.md               | -             |
+| 9   | Acting on a status change in an effect          | HIGH     | src/types/FrameDiagnostics.ts | frame-runtime |
 
 ### expo-widget-adapter (7 failure modes)
 

@@ -1,6 +1,6 @@
 ---
 name: react-widgets
-description: "Use when reading or publishing Frame widgets from React or React Native components with @priemskiyyy/frame-react: the Register augmentation, FrameProvider, useWidget for a handle to publish to, useWidgetData and useWidgetStatus to render what Frame wants shown and what it is waiting on, useFrame for context changes on sign-out or account switch, useFrameDiagnostics for a debug screen, mirroring app state into a widget from an effect, Strict Mode, server rendering and testing hooks over the mock adapter. Not for creating or disposing the Frame (frame-runtime)."
+description: "Use when reading or publishing Frame widgets from React or React Native components with @priemskiyyy/frame-react: the Register augmentation, FrameProvider, useWidget for a handle to publish to, useWidgetData and useWidgetStatus to render what Frame wants shown and what it is waiting on, useFrame for context changes on sign-out or account switch, useFrameDiagnostics for a debug screen, publishing app state from the handler or store that changes it, Strict Mode, server rendering and testing hooks over the mock adapter. Not for creating or disposing the Frame (frame-runtime)."
 metadata:
   purpose: "Teach components to observe a Frame through hooks that subscribe tear-free and only to what they read, and to publish through the handle of the current context, instead of copying widget data into state, caching handles or owning the Frame's lifecycle in a component."
   type: framework
@@ -42,7 +42,9 @@ declare module "@priemskiyyy/frame-react" {
   }
 }
 
-export const Root = ({ children }: { children: ReactNode }) => (
+type RootProps = { children: ReactNode };
+
+export const Root = ({ children }: RootProps) => (
   <FrameProvider frame={frame}>{children}</FrameProvider>
 );
 ```
@@ -73,7 +75,9 @@ export const StreakCard = () => {
   );
 };
 
-export const AddDayButton = ({ days }: { days: number }) => {
+type AddDayButtonProps = { days: number };
+
+export const AddDayButton = ({ days }: AddDayButtonProps) => {
   const streak = useWidget("streak");
 
   return (
@@ -94,24 +98,53 @@ export const AddDayButton = ({ days }: { days: number }) => {
 
 Keys are the registered widget keys, so `useWidgetData("streak")` is typed by the definition and an unknown key is a compile error. A component that only publishes reads `useWidget` and does not render for data or status. `useWidgetData` ignores a publication of equal content; `useWidgetStatus` renders again for work and the latest outcome.
 
-### Mirror application state to the widget
+### Publish application state where it changes
 
 ```tsx
 import { useWidget } from "@priemskiyyy/frame-react";
-import { useEffect } from "react";
+import { Pressable, Text } from "react-native";
 
-export const StreakSync = ({ days }: { days: number }) => {
+type LogRunButtonProps = {
+  days: number;
+  onDaysChange: (days: number) => void;
+};
+
+export const LogRunButton = ({ days, onDaysChange }: LogRunButtonProps) => {
   const streak = useWidget("streak");
 
-  useEffect(() => {
-    streak.publish({ habit: "Run", days });
-  }, [streak, days]);
+  const handlePress = () => {
+    onDaysChange(days + 1);
+    streak.publish({ habit: "Run", days: days + 1 });
+  };
 
-  return null;
+  return (
+    <Pressable onPress={handlePress}>
+      <Text>Log a run</Text>
+    </Pressable>
+  );
 };
 ```
 
-Publish whenever the state changes and let Frame deduplicate: equal content ends `unchanged` without a provider call and a request still waiting when a newer one arrives ends `superseded`. Keep `streak` in the dependencies: after an account change `useWidget` returns the new context's handle, so the effect runs again and never publishes through the old one.
+Publish in the handler that writes the state and let Frame deduplicate: equal content ends `unchanged` without a provider call and a request still waiting when a newer one arrives ends `superseded`. After an account change `useWidget` returns the new context's handle, so the handler never publishes through the old one.
+
+When a store that many places write holds the state, subscribe to it once at the app entry, outside React:
+
+```ts
+// src/widgetSync.ts
+import { frame } from "src/frame";
+import { habitStore } from "src/habitStore";
+
+const publishStreak = () => {
+  const { habit, days } = habitStore.getState();
+
+  frame.widget("streak").publish({ habit, days });
+};
+
+publishStreak();
+habitStore.subscribe(publishStreak);
+```
+
+`habitStore` is your own store; Zustand and Redux stores both have `getState` and `subscribe`. Their `subscribe` does not call back at once, so publish the current state first. The listener takes the handle from `frame.widget()` each time, so it follows account changes. Import the module once from the entry file.
 
 ### Change the account from a component
 
@@ -119,7 +152,9 @@ Publish whenever the state changes and let Frame deduplicate: equal content ends
 import { useFrame } from "@priemskiyyy/frame-react";
 import { Pressable, Text } from "react-native";
 
-export const SignOutButton = ({ onSignedOut }: { onSignedOut: () => void }) => {
+type SignOutButtonProps = { onSignedOut: () => void };
+
+export const SignOutButton = ({ onSignedOut }: SignOutButtonProps) => {
   const frame = useFrame();
 
   const handlePress = async () => {
@@ -191,14 +226,18 @@ const streak = widget({
   fallback: { habit: "Run", days: 0 },
 });
 
+type WrapperProps = { children: ReactNode };
+
 test("useWidgetData follows publications and opens nothing on mount", async () => {
   const { adapter, control } = createMockAdapter(streak);
   const frame = new Frame({ widgets: { streak }, adapters: [adapter] });
-  const wrapper = ({ children }: { children: ReactNode }) => (
+  const Wrapper = ({ children }: WrapperProps) => (
     <FrameProvider frame={frame}>{children}</FrameProvider>
   );
 
-  const { result } = renderHook(() => useWidgetData("streak"), { wrapper });
+  const { result } = renderHook(() => useWidgetData("streak"), {
+    wrapper: Wrapper,
+  });
 
   expect(result.current).toBeNull();
   expect(control.sessions()).toBe(0);
@@ -253,6 +292,96 @@ export const StreakCard = () => {
 
 The copy misses a change between render and effect, tears under concurrent rendering, keeps listening to the old context's handle after an account change, and breaks hydration. The hooks use `useSyncExternalStore` and follow the current handle. Source: docs/react.md#read-a-widget.
 
+### HIGH: Publishing application state from an effect
+
+Wrong:
+
+```tsx
+import { useWidget } from "@priemskiyyy/frame-react";
+import { useEffect } from "react";
+
+type StreakSyncProps = { days: number };
+
+export const StreakSync = ({ days }: StreakSyncProps) => {
+  const streak = useWidget("streak");
+
+  useEffect(() => {
+    streak.publish({ habit: "Run", days });
+  }, [streak, days]);
+
+  return null;
+};
+```
+
+Correct:
+
+```tsx
+import { useWidget } from "@priemskiyyy/frame-react";
+import { Pressable, Text } from "react-native";
+
+type LogRunButtonProps = {
+  days: number;
+  onDaysChange: (days: number) => void;
+};
+
+export const LogRunButton = ({ days, onDaysChange }: LogRunButtonProps) => {
+  const streak = useWidget("streak");
+
+  const handlePress = () => {
+    onDaysChange(days + 1);
+    streak.publish({ habit: "Run", days: days + 1 });
+  };
+
+  return (
+    <Pressable onPress={handlePress}>
+      <Text>Log a run</Text>
+    </Pressable>
+  );
+};
+```
+
+The effect acts a render and a commit after the change, publishes again on every mount and in every mounted copy, and stops when its component unmounts, so a change made on another screen never reaches the widget. Publish in the handler that writes the state, or subscribe to the store once at the app entry. Source: docs/recipes.md#mirror-application-state-to-the-widget.
+
+### HIGH: Acting on a status change in an effect
+
+Wrong:
+
+```tsx
+import { useWidgetStatus } from "@priemskiyyy/frame-react";
+import { useEffect } from "react";
+
+export const WidgetFailureLog = () => {
+  const { latest } = useWidgetStatus("streak");
+
+  useEffect(() => {
+    if (latest?.status === "indeterminate") {
+      console.warn("The widget may not have updated", latest.reason);
+    }
+  }, [latest]);
+
+  return null;
+};
+```
+
+Correct:
+
+```ts
+// src/widgetLogging.ts
+import { frame } from "src/frame";
+
+frame.diagnostics.events.subscribe((event) => {
+  if (event.type !== "request-settled") {
+    return;
+  }
+
+  if (event.outcome.status === "indeterminate") {
+    console.warn("The widget may not have updated", event.widget.key);
+  }
+});
+```
+
+The effect logs only while that component is mounted, runs again for an outcome it already logged when it remounts, and misses an outcome replaced before it rendered. For app-wide logging, subscribe to `frame.diagnostics.events` once at the app entry. For a message about one publish, read the outcome that `publish` resolves in the handler. Source: src/types/FrameDiagnostics.ts, docs/outcomes.md.
+
 ### HIGH: Creating or disposing the Frame in a component
 
 `const frame = useMemo(() => new Frame(...), [])` or `useEffect(() => () => frame.dispose(), [])` ties the Frame to a mount: a remount reopens adapters and forgets what was submitted, and Strict Mode's effect replay disposes it for good, after which every request answers `disposed`. Create it at module scope; whoever constructed it prepares and disposes it. Source: docs/react.md#provide-it, src/context/FrameProvider.tsx.
@@ -263,7 +392,7 @@ Without the `declare module "@priemskiyyy/frame-react"` block, `<FrameProvider f
 
 ### HIGH: Holding a handle across an account change
 
-`const streak = useRef(frame.widget("streak")).current`, a `useMemo` over it, or a module-level handle keeps the old context's handle: after `frame.context()` it reads `null` and every publish ends `expired`. Use `useWidget(key)` and keep it in effect dependencies. Source: docs/react.md#accounts.
+`const streak = useRef(frame.widget("streak")).current`, a `useMemo` over it, or a module-level handle keeps the old context's handle: after `frame.context()` it reads `null` and every publish ends `expired`. Call `useWidget(key)` in the component that publishes, or `frame.widget(key)` at the moment of publishing outside React. Source: docs/react.md#accounts.
 
 ### MEDIUM: Reading data in a component that only publishes
 
@@ -271,7 +400,7 @@ A button that calls `useWidgetData` or `useWidgetStatus` just to reach `publish`
 
 ### MEDIUM: Publishing during render
 
-`streak.publish(...)` in a component body runs on every render, twice in Strict Mode, and during server rendering. Publish from an effect or an event handler. Source: docs/recipes.md#mirror-application-state-to-the-widget.
+`streak.publish(...)` in a component body runs on every render, twice in Strict Mode, and during server rendering. Publish from the event handler that changes the data. Source: docs/recipes.md#mirror-application-state-to-the-widget.
 
 ### MEDIUM: Hooks outside a provider
 

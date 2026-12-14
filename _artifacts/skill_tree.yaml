@@ -172,9 +172,9 @@ skills:
       augmentation, FrameProvider, useWidget for a handle to publish to,
       useWidgetData and useWidgetStatus to render what Frame wants shown and
       what it is waiting on, useFrame for context changes on sign-out or account
-      switch, useFrameDiagnostics for a debug screen, mirroring app state into a
-      widget from an effect, Strict Mode, server rendering and testing hooks
-      over the mock adapter. Not for creating or disposing the Frame
+      switch, useFrameDiagnostics for a debug screen, publishing app state from
+      the handler or store that changes it, Strict Mode, server rendering and
+      testing hooks over the mock adapter. Not for creating or disposing the Frame
       (frame-runtime)."
     sources:
       - src/index.ts

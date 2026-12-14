@@ -390,7 +390,7 @@ skills:
     tasks:
       - Register the Frame type and provide it with FrameProvider
       - Read data, status and handles with the hooks instead of copies
-      - Mirror application state to a widget and follow account changes
+      - Publish application state where it changes and follow account changes
     covers:
       - Register
       - FrameProvider
@@ -446,6 +446,20 @@ skills:
         mechanism: Every hook throws INVALID_CONFIGURATION.
         source: src/hooks/useFrame.ts
         priority: MEDIUM
+        status: active
+      - mistake: Publishing application state from an effect
+        mechanism:
+          The effect acts after a commit, republishes on every mount and stops
+          when its component unmounts.
+        source: docs/recipes.md#mirror-application-state-to-the-widget
+        priority: HIGH
+        status: active
+      - mistake: Acting on a status change in an effect
+        mechanism:
+          The effect only runs while its component is mounted, repeats on a
+          remount and misses outcomes replaced before a render.
+        source: src/types/FrameDiagnostics.ts
+        priority: HIGH
         status: active
   - name: expo-widget-adapter
     slug: expo-widget-adapter
