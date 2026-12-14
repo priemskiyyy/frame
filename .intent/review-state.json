@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "baseline": "b72970a8d8f56dae0a9a7b6531e6e748b64c9f6d",
+  "baseline": "246de8188d235b12fda0d4af582fe42497ccec3b",
   "items": {
     "skill:packages/adapters/android-widget/skills/android-widget-adapter/SKILL.md": {
       "fingerprint": "b8f93bd3d4d8055881e12df82bb6c40a21363f0c8fb8bc80a4f2a8e04a82b5b3",
@@ -16,7 +16,7 @@
         "packages/adapters/android-widget/src/utils/constants/unavailable.ts": "abf5b34c4028da1db40e55aa1c0f13b67c77d013a1aa3136e9ba4dc0d143eb70",
         "packages/adapters/android-widget/src/utils/publishToPlacements.ts": "c1439b62d09f95dcc35c3edc32241cb6ee9f106552497690dee184f67bcd7635"
       },
-      "head": "27780ddd6ced04ef927f49f8121c7d9bb984a4dc",
+      "head": "f37fb031c3ebc74cfaa7a80b837cab6f20853976",
       "outcome": "no-change",
       "reason": "Frontmatter only: library_version now names the version the skill ships in",
       "evidence": [
@@ -37,7 +37,7 @@
         "packages/adapters/expo/src/utils/constants/unavailable.ts": "482695abfb00bb5cb5f743c29b63a29d2256051f0f18444596f907b703cda65a",
         "packages/adapters/expo/src/utils/getNullRefusal.ts": "69d6f0f0d23f47453fbe555994b28ca70ca7d37c154b28ec34184ea7adf4ce23"
       },
-      "head": "27780ddd6ced04ef927f49f8121c7d9bb984a4dc",
+      "head": "f37fb031c3ebc74cfaa7a80b837cab6f20853976",
       "outcome": "no-change",
       "reason": "Frontmatter only: library_version now names the version the skill ships in",
       "evidence": [
@@ -58,7 +58,7 @@
         "packages/adapters/voltra-ios/src/utils/constants/unavailable.ts": "5ed702a3e42acae00ff3ad4afd68a13884aca29ed3801bbabab2ec7330a57699",
         "packages/adapters/voltra-ios/src/voltraPayloadWidget.ts": "5f9a5d11c7ad9ad11721c20a3d72e2a2461762da8a81b24bf37e87007a965539"
       },
-      "head": "27780ddd6ced04ef927f49f8121c7d9bb984a4dc",
+      "head": "f37fb031c3ebc74cfaa7a80b837cab6f20853976",
       "outcome": "no-change",
       "reason": "Frontmatter only: library_version now names the version the skill ships in",
       "evidence": [
@@ -80,7 +80,7 @@
         "packages/core/src/utils/internal/validation/validateSnapshot.ts": "bf39b231714d89765bea005b8704352519746de3fb5c1b3f2cd3974d62dd726d",
         "packages/core/src/utils/widget.ts": "6ddda64a5f2ef6212706628ed4f12a3a6744fffb4aa3ce4044d67e7d7dc41e48"
       },
-      "head": "27780ddd6ced04ef927f49f8121c7d9bb984a4dc",
+      "head": "f37fb031c3ebc74cfaa7a80b837cab6f20853976",
       "outcome": "no-change",
       "reason": "Frontmatter only: library_version now names the version the skill ships in",
       "evidence": [
@@ -107,7 +107,7 @@
         "packages/core/src/utils/internal/widgets/WidgetHost.ts": "1ee0aab12f1d706ce259314968287bb31f0c28b0ff8bfdf1024a8e338303c649",
         "packages/core/src/utils/internal/widgets/WidgetRuntime.ts": "47e2972a3c29f992ed74a258334e10c3e5b31cbd28bbce9117363e6ec2bbe4d3"
       },
-      "head": "27780ddd6ced04ef927f49f8121c7d9bb984a4dc",
+      "head": "f37fb031c3ebc74cfaa7a80b837cab6f20853976",
       "outcome": "no-change",
       "reason": "Frontmatter only: library_version now names the version the skill ships in",
       "evidence": [
@@ -126,7 +126,7 @@
         "packages/core/src/utils/internal/widgets/WidgetHost.ts": "1ee0aab12f1d706ce259314968287bb31f0c28b0ff8bfdf1024a8e338303c649",
         "packages/core/src/utils/internal/widgets/getUnavailableAnswer.ts": "9b5cdf36da32e4ee897f29ff0633dae3fa23d83f6755ddaff48f73ae2fe75a14"
       },
-      "head": "27780ddd6ced04ef927f49f8121c7d9bb984a4dc",
+      "head": "f37fb031c3ebc74cfaa7a80b837cab6f20853976",
       "outcome": "no-change",
       "reason": "Frontmatter only: library_version now names the version the skill ships in",
       "evidence": [
@@ -146,7 +146,7 @@
         "packages/core/src/mock/types/MockPlan.ts": "7f45fbd7566a7feeac74a93ed3760668097b26024c9c609c58f1120f6c711841",
         "packages/core/src/mock/types/MockWidgetControl.ts": "69270b1007b81074733bfb374ebd5313095cfc1bcbbf312de0c776473e33186d"
       },
-      "head": "27780ddd6ced04ef927f49f8121c7d9bb984a4dc",
+      "head": "f37fb031c3ebc74cfaa7a80b837cab6f20853976",
       "outcome": "no-change",
       "reason": "Frontmatter only: library_version now names the version the skill ships in",
       "evidence": [
@@ -170,7 +170,7 @@
         "packages/core/src/types/WidgetSession.ts": "a154f06d98542855ef0795946c22628cdfe8a08ba407db242113f3611c41adef",
         "packages/core/src/utils/internal/widgets/mapSubmissionResult.ts": "a453473fcee0d645e76358874309f73eb9dd9911b904d6d479104aac13d1b0fc"
       },
-      "head": "27780ddd6ced04ef927f49f8121c7d9bb984a4dc",
+      "head": "f37fb031c3ebc74cfaa7a80b837cab6f20853976",
       "outcome": "no-change",
       "reason": "Frontmatter only: library_version now names the version the skill ships in",
       "evidence": [
@@ -195,7 +195,7 @@
         "packages/react/src/index.ts": "07055f8aa03d11b5866988c4ab7c35b6c8c44bf9ae49e052fa37fa46770d62aa",
         "packages/react/src/types/Register.ts": "4c80c2e41a1a4560a61001b96cbc22437de7cb64fa107f035345e73d0389606f"
       },
-      "head": "27780ddd6ced04ef927f49f8121c7d9bb984a4dc",
+      "head": "f37fb031c3ebc74cfaa7a80b837cab6f20853976",
       "outcome": "no-change",
       "reason": "Frontmatter only: library_version now names the version the skill ships in",
       "evidence": [
@@ -298,7 +298,7 @@
         "packages/react/src/index.ts": "07055f8aa03d11b5866988c4ab7c35b6c8c44bf9ae49e052fa37fa46770d62aa",
         "packages/react/src/types/Register.ts": "4c80c2e41a1a4560a61001b96cbc22437de7cb64fa107f035345e73d0389606f"
       },
-      "head": "27780ddd6ced04ef927f49f8121c7d9bb984a4dc",
+      "head": "f37fb031c3ebc74cfaa7a80b837cab6f20853976",
       "outcome": "no-change",
       "reason": "Frontmatter only: library_version now names the version the skill ships in",
       "evidence": [
@@ -310,7 +310,7 @@
       "snapshot": {
         "scripts/verify-release.mjs": "5e18bd0a10471b8b644596311c4bc3047ced4ba29f030c60bbca6b81412dfcc9"
       },
-      "head": "b72970a8d8f56dae0a9a7b6531e6e748b64c9f6d",
+      "head": "246de8188d235b12fda0d4af582fe42497ccec3b",
       "outcome": "updated",
       "reason": "First batch: 9 skills authored and checked against the package sources",
       "evidence": [
@@ -322,7 +322,7 @@
       "snapshot": {
         "CONTRIBUTING.md": "d3774a9732b0d6d34b361ae5edfbbcc586c7a5a557fc605ab85f9af77fd19f98"
       },
-      "head": "bcafb987e4f26e322e7ae4bce2461df43a59026b",
+      "head": "e0ab9aee7679dd5454439a55a7c8a5ecc059d44b",
       "outcome": "no-change",
       "reason": "Contributor guide and check script only; no skill teaches them",
       "evidence": [
@@ -334,7 +334,7 @@
       "snapshot": {
         "README.md": "dc3f2b6a59b618747737e7499528c69329d050023644579de89aac65c04c1f64"
       },
-      "head": "a45b7dc6647550060dd5a828890093c8b6b53e0f",
+      "head": "638f9c090f1dc908b7a3a3fa5b45e492d8856ac0",
       "outcome": "no-change",
       "reason": "README wording only: names the preview version",
       "evidence": [
@@ -346,7 +346,7 @@
       "snapshot": {
         "packages/core/README.md": "6f6dcfc4ffdac52db54771a89966f0c7ec530b18417cfa6d474651cc20daa843"
       },
-      "head": "a45b7dc6647550060dd5a828890093c8b6b53e0f",
+      "head": "638f9c090f1dc908b7a3a3fa5b45e492d8856ac0",
       "outcome": "no-change",
       "reason": "README wording only: names the preview version",
       "evidence": [
@@ -358,7 +358,7 @@
       "snapshot": {
         "packages/react/README.md": "261de93ff33e211920bacb90c852680f1f928cca59ab4ebea763eefa58ef8ccb"
       },
-      "head": "a45b7dc6647550060dd5a828890093c8b6b53e0f",
+      "head": "638f9c090f1dc908b7a3a3fa5b45e492d8856ac0",
       "outcome": "no-change",
       "reason": "README wording only: names the preview version",
       "evidence": [
@@ -370,7 +370,7 @@
       "snapshot": {
         "scripts/snippets/ambient.d.ts": "556767d8e86afb915de3bd9ddcbf9d0a8dec5edcc05321395f92720c6a113555"
       },
-      "head": "2e13516e16bc67f9a54cb8ce9700b9fe26166089",
+      "head": "14913201b1dfa24d7db8e1a9349948bd6f5836d6",
       "outcome": "no-change",
       "reason": "The snippet verifier and its stand-ins compile the docs and skill examples; they carry no guidance.",
       "evidence": [
@@ -383,7 +383,7 @@
       "snapshot": {
         "scripts/snippets/src/frame.ts": "4305e15f0197eb8c551e106c02358b628099bff48ae37d8af34c2e69b3e91a5e"
       },
-      "head": "2e13516e16bc67f9a54cb8ce9700b9fe26166089",
+      "head": "14913201b1dfa24d7db8e1a9349948bd6f5836d6",
       "outcome": "no-change",
       "reason": "The snippet verifier and its stand-ins compile the docs and skill examples; they carry no guidance.",
       "evidence": [
@@ -396,7 +396,7 @@
       "snapshot": {
         "scripts/snippets/src/habitStore.ts": "572e524ceeffb8c0a06625c0dd459574e10ffb792d90dec61bf6f0b6a4e06998"
       },
-      "head": "2e13516e16bc67f9a54cb8ce9700b9fe26166089",
+      "head": "14913201b1dfa24d7db8e1a9349948bd6f5836d6",
       "outcome": "no-change",
       "reason": "The snippet verifier and its stand-ins compile the docs and skill examples; they carry no guidance.",
       "evidence": [
@@ -409,7 +409,7 @@
       "snapshot": {
         "scripts/snippets/src/widgets/streak.ts": "85fcc213c621d637189177189201757801380d60297c468d69c0174452e08e42"
       },
-      "head": "2e13516e16bc67f9a54cb8ce9700b9fe26166089",
+      "head": "14913201b1dfa24d7db8e1a9349948bd6f5836d6",
       "outcome": "no-change",
       "reason": "The snippet verifier and its stand-ins compile the docs and skill examples; they carry no guidance.",
       "evidence": [
@@ -422,7 +422,7 @@
       "snapshot": {
         "scripts/verify-snippets.mjs": "bd297d1a11c276e31df9f6c094d6a0f7fc450633dd4f76b430f6ad2706e59ce1"
       },
-      "head": "2e13516e16bc67f9a54cb8ce9700b9fe26166089",
+      "head": "14913201b1dfa24d7db8e1a9349948bd6f5836d6",
       "outcome": "no-change",
       "reason": "The snippet verifier and its stand-ins compile the docs and skill examples; they carry no guidance.",
       "evidence": [
@@ -435,7 +435,7 @@
       "snapshot": {
         "CHANGELOG.md": "dc0b20f2b9f7e928cb51f1c98a1f7ce72aea891a603b89a549da0fad67ca7fc9"
       },
-      "head": "64176f5cb71d09fa8ece460dc1dbc2fe27e5e33f",
+      "head": "1a3e39a9e0c9189e0c962300abf858d1948ea5ef",
       "outcome": "no-change",
       "reason": "Release preparation: versions and changelog only",
       "evidence": [
