@@ -37,7 +37,7 @@ import { FrameProvider } from "@priemskiyyy/frame-react";
 
 export const Application = () => (
   <FrameProvider frame={frame}>
-    <Screen />
+    <HomeScreen />
   </FrameProvider>
 );
 ```
@@ -49,6 +49,12 @@ The provider publishes one Frame to the tree and does nothing else. Whoever cons
 `Button` below is your own component, not React Native's.
 
 ```tsx
+import {
+  useWidget,
+  useWidgetData,
+  useWidgetStatus,
+} from "@priemskiyyy/frame-react";
+
 const Streak = () => {
   const streak = useWidget("streak");
   const data = useWidgetData("streak");
@@ -79,6 +85,8 @@ A component that only publishes reads `useWidget` and does not render for data o
 A handle ends with its context, so one you kept goes stale after `frame.context()`. `useWidget` renders again with the new handle, and its data and status hooks follow it, so a component never shows the previous account's data.
 
 ```tsx
+import { useFrame } from "@priemskiyyy/frame-react";
+
 const SignOut = () => {
   const frame = useFrame();
 
