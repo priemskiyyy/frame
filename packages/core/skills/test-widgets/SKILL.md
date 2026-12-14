@@ -1,6 +1,6 @@
 ---
 name: test-widgets
-description: "Use when writing unit tests for code that publishes to Frame widgets (@priemskiyyy/frame): createMockAdapter from @priemskiyyy/frame/mock instead of mocking expo-widgets or another SDK, asserting control.calls() and control.stored(), scripting failed, indeterminate, skipped or held provider calls, interleaving requests with settle(), testing timeouts and blocked write domains with createTestClock, unavailable runtimes, and running the ESM packages under Jest or Vitest. Not for proving a new adapter (write-adapter) or React rendering details (react-widgets)."
+description: "Use when unit testing code that publishes to Frame widgets with @priemskiyyy/frame: replacing the provider with the mock adapter instead of mocking a widget SDK, asserting exactly what reached the provider, scripting failing, unknown, skipped or stalled provider calls, testing superseded requests, timeouts and blocked writes without real timers, testing a platform with no widget host, and running the packages under Jest or Vitest. Not for proving a new adapter (write-adapter) or React rendering details (react-widgets)."
 metadata:
   purpose: "Teach tests to swap the provider for Frame's mock adapter and drive time and provider answers deterministically, so they assert exactly what Frame handed the provider and every outcome path, without sleeping or mocking a native SDK."
   type: core
@@ -19,7 +19,18 @@ requires:
 
 # Test code that publishes widgets
 
-Read frame-runtime first for the outcomes these tests assert. `@priemskiyyy/frame/mock` replaces the provider, not Frame: validation, ordering, deduplication and contexts run for real, and the mock records exactly what Frame handed it. Nothing here touches a device.
+Read frame-runtime first for the outcomes these tests assert.
+
+## Rules
+
+- Build the mock adapter and the Frame inside each test (see Setup).
+- Replace the provider with `createMockAdapter`; never mock a widget SDK (see Mocking the native SDK instead of the adapter).
+- Assert the operations and data in `control.calls()` and `control.stored()` (see Asserting that something was called, not what).
+- Pass the Frame to the code under test as a parameter (see Test the code that takes a Frame).
+- Stop a call with a `hold` plan, and `await settle()` before reading `held()` or publishing again (see Interleave requests with hold and settle).
+- Drive time with `createTestClock`: `settle` first, then `advance`, and never a real timer (see Sleeping instead of holding).
+
+`@priemskiyyy/frame/mock` replaces the provider, not Frame: validation, ordering, deduplication and contexts run for real, and the mock records exactly what Frame handed it. Nothing here touches a device.
 
 ## Setup
 
@@ -64,7 +75,11 @@ test("publishes the streak to the provider", async () => {
 });
 ```
 
-Create the mock and the Frame inside each test, so no test inherits another's submissions or sessions. The mock provides every operation and answers `simulated` evidence. A snapshot in `stored()` is stamped `0` unless you pass `createMockAdapter(streak, { clock })`, and timeline entries keep their own `at`; `name` and `writeDomain` options tell two mocks apart.
+Create the mock and the Frame inside each test, so no test inherits another's submissions or sessions.
+
+- The mock provides every operation and answers `simulated` evidence.
+- A snapshot in `stored()` is stamped `0` unless you pass `createMockAdapter(streak, { clock })`. Timeline entries keep their own `at`.
+- The `name` and `writeDomain` options tell two mocks apart.
 
 | Control            | What it does                                                                                            |
 | ------------------ | ------------------------------------------------------------------------------------------------------- |
@@ -75,9 +90,13 @@ Create the mock and the Frame inside each test, so no test inherits another's su
 | `seed(entries)`    | Puts entries in place without a call, as another writer would.                                          |
 | `sessions()`       | Sessions opened and not yet disposed.                                                                   |
 
+Read [deadlines and blocked writes](references/deadlines.md) when you test a timeout or a blocked write domain. Read [Jest setup](references/jest.md) when the app's tests run on Jest: the packages are ESM only.
+
 ## Core Patterns
 
 ### Test the code that takes a Frame
+
+Use this when application code publishes and you want to test its decisions.
 
 ```ts
 // src/syncStreak.ts
@@ -113,9 +132,11 @@ test("an equal streak is not sent twice", async () => {
 });
 ```
 
-Adapters are not part of a Frame's type, so the production Frame and a mock-backed Frame are the same type and the function under test needs no test seam beyond its parameter.
+Adapters are not part of a Frame's type, so the production Frame and a mock-backed Frame are the same type. The function under test needs no test seam beyond its parameter.
 
 ### Script how the provider answers
+
+Use this when you test what your code does with each outcome.
 
 ```ts
 import { Frame } from "@priemskiyyy/frame";
@@ -152,9 +173,15 @@ test("each provider answer becomes its outcome", async () => {
 });
 ```
 
-`fail` never reached the provider, so the request ends `failed`. `indeterminate` and `throw` did, so it ends `indeterminate`, and `stored: true` says the effect landed anyway. `skip` is a provider with no placed widget.
+| Plan                       | Outcome         | Why                                                                          |
+| -------------------------- | --------------- | ---------------------------------------------------------------------------- |
+| `fail`                     | `failed`        | The call never reached the provider.                                         |
+| `indeterminate` or `throw` | `indeterminate` | The call reached the provider. `stored: true` says the effect landed anyway. |
+| `skip`                     | `skipped`       | The provider has no placed widget.                                           |
 
 ### Interleave requests with `hold` and `settle`
+
+Use this when you test what happens to a request while an earlier call is still in flight.
 
 ```ts
 import { Frame } from "@priemskiyyy/frame";
@@ -187,58 +214,12 @@ test("a request still waiting is superseded by a newer one", async () => {
 });
 ```
 
-A call reaches the mock a few microtasks after `publish`, so `await settle()` before reading `held()` or publishing the next request. `settle` yields twenty microtask turns and waits for no timer.
-
-### Control deadlines with the test clock
-
-```ts
-import { Frame } from "@priemskiyyy/frame";
-import {
-  createMockAdapter,
-  createTestClock,
-  settle,
-} from "@priemskiyyy/frame/mock";
-import { expect, test } from "vitest";
-
-import { streak } from "src/widgets/streak";
-
-test("a call past the timeout is indeterminate and blocks its write domain", async () => {
-  const clock = createTestClock({ now: 1_760_000_000_000 });
-  const { adapter, control } = createMockAdapter(streak);
-  const frame = new Frame({
-    widgets: { streak },
-    adapters: [adapter],
-    clock,
-    timeout: 500,
-  });
-  const widget = frame.widget("streak");
-
-  control.script({ outcome: "hold" });
-
-  const stuck = widget.publish({ habit: "Run", days: 1 });
-
-  await settle();
-  clock.advance(500);
-
-  expect(await stuck).toMatchObject({
-    status: "indeterminate",
-    reason: "timeout",
-  });
-  expect(widget.status.get().work).toBe("blocked");
-  expect((await widget.publish({ habit: "Run", days: 2 })).status).toBe(
-    "blocked",
-  );
-
-  control.held()[0]?.release();
-  await settle();
-
-  expect(widget.status.get().work).toBe("idle");
-});
-```
-
-Frame reads every instant and timer through `clock`. A call's timer starts when the call does, so `settle` first, then `advance`, which runs every due timer in order. `pending()` counts timers not yet fired.
+- A call reaches the mock a few microtasks after `publish`, so `await settle()` before reading `held()` or publishing the next request.
+- `settle` yields twenty microtask turns and waits for no timer.
 
 ### Test an unavailable runtime
+
+Use this when you test the path for a platform with no widget host.
 
 ```ts
 import { Frame } from "@priemskiyyy/frame";
@@ -266,23 +247,47 @@ test("a runtime without a host says why and calls nothing", async () => {
 
 A Frame with no adapters behaves the same and needs no mock.
 
-### Run the ESM packages under Jest
-
-```js
-// jest.config.js
-module.exports = {
-  preset: "react-native",
-  transformIgnorePatterns: [
-    "node_modules/(?!((jest-)?react-native|@react-native(-community)?|@priemskiyyy)/)",
-  ],
-};
-```
-
-The packages are ESM only. Vitest and Node's test runner load them as they are; Jest needs `@priemskiyyy` in `transformIgnorePatterns`.
-
 ## Common Mistakes
 
 ### HIGH: Mocking the native SDK instead of the adapter
+
+Wrong:
+
+```ts no-check
+import { createWidget } from "expo-widgets";
+import { expect, test, vi } from "vitest";
+
+import { frame } from "src/frame";
+
+vi.mock("expo-widgets");
+
+test("publishes the streak", async () => {
+  await frame.widget("streak").publish({ habit: "Run", days: 12 });
+
+  expect(createWidget).toHaveBeenCalled();
+});
+```
+
+Correct:
+
+```ts
+import { Frame } from "@priemskiyyy/frame";
+import { createMockAdapter } from "@priemskiyyy/frame/mock";
+import { expect, test } from "vitest";
+
+import { streak } from "src/widgets/streak";
+
+test("publishes the streak", async () => {
+  const { adapter, control } = createMockAdapter(streak);
+  const frame = new Frame({ widgets: { streak }, adapters: [adapter] });
+
+  await frame.widget("streak").publish({ habit: "Run", days: 12 });
+
+  expect(control.calls()).toEqual([
+    { operation: "publish", data: { habit: "Run", days: 12 } },
+  ]);
+});
+```
 
 `vi.mock("expo-widgets")` or a hand-rolled `updateSnapshot` spy tests the adapter's mapping with a fake nobody modelled, and asserts nothing about what Frame decided to send. Give the Frame `createMockAdapter(definition)` and assert `control.calls()`. Source: docs/testing.md#the-mock-adapter.
 
@@ -315,15 +320,155 @@ test("times out", async () => {
 });
 ```
 
-Correct: pass `clock: createTestClock()`, `await settle()`, then `clock.advance(timeout)`, as in "Control deadlines with the test clock". Real timers make the test slow and flaky, and a `hold` plan already stops the call exactly where you need it. Source: docs/testing.md#time.
+Correct:
+
+```ts
+import { Frame } from "@priemskiyyy/frame";
+import {
+  createMockAdapter,
+  createTestClock,
+  settle,
+} from "@priemskiyyy/frame/mock";
+import { expect, test } from "vitest";
+
+import { streak } from "src/widgets/streak";
+
+test("times out", async () => {
+  const clock = createTestClock();
+  const { adapter, control } = createMockAdapter(streak);
+  const frame = new Frame({
+    widgets: { streak },
+    adapters: [adapter],
+    clock,
+    timeout: 50,
+  });
+
+  control.script({ outcome: "hold" });
+
+  const stuck = frame.widget("streak").publish({ habit: "Run", days: 1 });
+
+  await settle();
+  clock.advance(50);
+
+  expect((await stuck).status).toBe("indeterminate");
+});
+```
+
+Real timers make the test slow and flaky, and a `hold` plan already stops the call exactly where you need it. Source: docs/testing.md#time.
 
 ### HIGH: Advancing the clock before the call started
 
-`clock.advance(500)` right after `publish(...)` does not reach the provider call's deadline, because that timer starts only when the call does. On the first request it expires the adapter's opening instead, so the request ends `failed`. `await settle()` between them. Source: docs/testing.md#time.
+Wrong:
+
+```ts no-check
+import { Frame } from "@priemskiyyy/frame";
+import { createMockAdapter, createTestClock } from "@priemskiyyy/frame/mock";
+import { expect, test } from "vitest";
+
+import { streak } from "src/widgets/streak";
+
+test("times out", async () => {
+  const clock = createTestClock();
+  const { adapter, control } = createMockAdapter(streak);
+  const frame = new Frame({
+    widgets: { streak },
+    adapters: [adapter],
+    clock,
+    timeout: 500,
+  });
+
+  control.script({ outcome: "hold" });
+
+  const stuck = frame.widget("streak").publish({ habit: "Run", days: 1 });
+
+  clock.advance(500);
+
+  expect((await stuck).status).toBe("indeterminate");
+});
+```
+
+Correct:
+
+```ts
+import { Frame } from "@priemskiyyy/frame";
+import {
+  createMockAdapter,
+  createTestClock,
+  settle,
+} from "@priemskiyyy/frame/mock";
+import { expect, test } from "vitest";
+
+import { streak } from "src/widgets/streak";
+
+test("times out", async () => {
+  const clock = createTestClock();
+  const { adapter, control } = createMockAdapter(streak);
+  const frame = new Frame({
+    widgets: { streak },
+    adapters: [adapter],
+    clock,
+    timeout: 500,
+  });
+
+  control.script({ outcome: "hold" });
+
+  const stuck = frame.widget("streak").publish({ habit: "Run", days: 1 });
+
+  await settle();
+  clock.advance(500);
+
+  expect((await stuck).status).toBe("indeterminate");
+});
+```
+
+The deadline timer of a provider call starts only when the call does, so advancing right after `publish(...)` does not reach it. On the first request it expires the adapter's opening instead, so the request ends `failed`. Source: docs/testing.md#time.
 
 ### HIGH: Asserting that something was called, not what
 
-`expect(spy).toHaveBeenCalled()` passes for the wrong data, the wrong operation and a second duplicate call. Assert `control.calls()` with operations and data, and `control.stored()` for what the provider holds. Source: CONTRIBUTING.md#testing.
+Wrong:
+
+```ts
+import { Frame } from "@priemskiyyy/frame";
+import { createMockAdapter } from "@priemskiyyy/frame/mock";
+import { expect, test } from "vitest";
+
+import { streak } from "src/widgets/streak";
+
+test("publishes the streak", async () => {
+  const { adapter, control } = createMockAdapter(streak);
+  const frame = new Frame({ widgets: { streak }, adapters: [adapter] });
+
+  await frame.widget("streak").publish({ habit: "Run", days: 12 });
+
+  expect(control.calls().length).toBeGreaterThan(0);
+});
+```
+
+Correct:
+
+```ts
+import { Frame } from "@priemskiyyy/frame";
+import { createMockAdapter } from "@priemskiyyy/frame/mock";
+import { expect, test } from "vitest";
+
+import { streak } from "src/widgets/streak";
+
+test("publishes the streak", async () => {
+  const { adapter, control } = createMockAdapter(streak);
+  const frame = new Frame({ widgets: { streak }, adapters: [adapter] });
+
+  await frame.widget("streak").publish({ habit: "Run", days: 12 });
+
+  expect(control.calls()).toEqual([
+    { operation: "publish", data: { habit: "Run", days: 12 } },
+  ]);
+  expect(control.stored()).toEqual([
+    { at: 0, data: { habit: "Run", days: 12 } },
+  ]);
+});
+```
+
+A count, like `expect(spy).toHaveBeenCalled()`, passes for the wrong data, the wrong operation and a second duplicate call. Assert `control.calls()` with operations and data, and `control.stored()` for what the provider holds. Source: CONTRIBUTING.md#testing.
 
 ### MEDIUM: One Frame shared by several tests
 
@@ -335,7 +480,8 @@ The mock answers `evidence: "simulated"` so a test can never be mistaken for a d
 
 ## Completion
 
-- No test imports a provider SDK or mocks it; every Frame under test is built over `createMockAdapter` or no adapter.
-- Every timing test uses `hold`, `settle` and `createTestClock`, with no real timers.
-- Assertions name the operations and data in `control.calls()`, or the exact outcome status and reason.
-- Each test builds its own mock and Frame.
+- A search of the tests for `vi.mock(`, `jest.mock(` and SDK imports such as `expo-widgets` finds nothing. Replace each with a Frame over `createMockAdapter`, or a Frame with no adapter.
+- A search of the tests for `setTimeout` and `sleep` finds nothing. Replace each wait with a `hold` plan, `settle` and `createTestClock`.
+- Every assertion names the operations and data in `control.calls()`, or the exact outcome status and reason. Replace a count or `toHaveBeenCalled` with that.
+- A search for `new Frame(` outside a `test` body in a test file finds nothing. Move it into each test.
+- The test run passes twice in a row and in any order. If a test passes alone and fails in the suite, it shares a Frame or a mock with another test.

@@ -1,6 +1,6 @@
 ---
 name: frame-runtime
-description: "Use when creating or driving a Frame (@priemskiyyy/frame) in a React Native or Expo app: new Frame({ widgets, adapters, timeout }), prepare() at launch, publish, reset, publishTimeline, reload and readback on a widget handle, reading the eleven outcomes and their evidence, observing a widget with get, subscribe and status outside components, starting a new context with frame.context() when the account changes or the user signs out, dispose, or frame.diagnostics for logs. Not for schemas (define-widgets), React hooks (react-widgets) or tests (test-widgets)."
+description: "Use when creating or driving a Frame with @priemskiyyy/frame in a React Native or Expo app: opening the adapters at launch, publishing, resetting, scheduling, redrawing or reading back a widget, telling the user what a publish proved, watching a widget outside components, clearing widgets when the user signs out or switches account, disposing, and logging what Frame does. Not for schemas (define-widgets), React hooks (react-widgets) or tests (test-widgets)."
 metadata:
   purpose: "Teach how one module-level Frame owns every widget's writes: open it at launch, publish whenever state changes and let Frame order, coalesce and deduplicate, read each outcome for exactly what it proves, observe through subscriptions instead of copies, and end a context when the account changes."
   type: core
@@ -25,7 +25,18 @@ requires:
 
 # Run a Frame
 
-Read define-widgets first for the definitions this Frame lists. A Frame owns each widget's adapters, the order in which writes reach the provider, what each widget is known to show, and the boundary between one account's data and the next. Nothing about it is React specific; react-widgets observes the same Frame from components.
+Read define-widgets first for the definitions this Frame lists.
+
+## Rules
+
+- Create one Frame at module scope and call `frame.prepare()` once at launch (see Setup).
+- Publish from the code that changes your state, every time it changes, and let Frame order and deduplicate (see Publish on every change and let Frame coalesce).
+- Branch on `outcome.status`: a request never rejects (see Publish and read what the outcome proves).
+- Call `frame.context()` before anything else when the user signs out or switches account (see Change the context when the account changes).
+- Take the handle from `frame.widget(key)` where you use it, never from a cached constant (see Keeping a handle across a context change).
+- Outside components, read once and then subscribe, keeping the unsubscriber (see Observe a widget without copying it).
+
+A Frame owns each widget's adapters, the order in which writes reach the provider, what each widget is known to show, and the boundary between one account's data and the next. Nothing about it is React specific; react-widgets observes the same Frame from components.
 
 ## Setup
 
@@ -73,13 +84,25 @@ export const startWidgets = async () => {
 };
 ```
 
-Create the Frame once, at module scope, and export it. Constructing it and its adapters calls no provider. Adapters open at the first request or at `frame.prepare()`; call `prepare()` once at launch, because some providers keep the layout they last registered until the adapter opens. `prepare()` never rejects: each widget is `ready`, `unavailable` (the adapter's own answer), `failed` (opening threw) or `disposed`.
+Create the Frame once, at module scope, and export it. Constructing it and its adapters calls no provider. Adapters open at the first request or at `frame.prepare()`. Call `prepare()` once at launch, because some providers keep the layout they last registered until the adapter opens.
 
-`timeout` (default 5000 ms) bounds each provider call, each adapter opening and each asynchronous schema answer. The only synchronous throw anywhere is `FrameError` with `INVALID_CONFIGURATION`, for misconfiguration.
+`prepare()` never rejects. It reports one status per widget:
+
+| Status        | Meaning                        |
+| ------------- | ------------------------------ |
+| `ready`       | The adapter opened.            |
+| `unavailable` | The adapter's own answer.      |
+| `failed`      | Opening threw.                 |
+| `disposed`    | The Frame was disposed before. |
+
+- `timeout` (default 5000 ms) bounds each provider call, each adapter opening and each asynchronous schema answer.
+- The only synchronous throw anywhere is `FrameError` with `INVALID_CONFIGURATION`, for misconfiguration.
 
 ## Core Patterns
 
 ### Publish and read what the outcome proves
+
+Use this when code tells the user or the logs what a publish did.
 
 ```ts
 import { frame } from "src/frame";
@@ -109,9 +132,14 @@ export const describePublish = async (days: number) => {
 };
 ```
 
-`publish`, `reset`, `publishTimeline`, `reload` and `readback` resolve with an outcome and never reject. `submitted` means the adapter reached the boundary its `evidence` names (`sdk-call-returned`, `sdk-promise-resolved`, or `simulated` for the mock), never that the host redrew. When you need the meaning of every status, the `invalid` reasons or the `indeterminate` reasons, read [the outcome reference](references/outcomes.md).
+- Every request on a handle resolves with an outcome and never rejects, from `publish` to `readback`.
+- `submitted` means the adapter reached the boundary its `evidence` names, never that the host redrew.
+- The evidence is `sdk-call-returned`, `sdk-promise-resolved`, or `simulated` for the mock.
+- Read [the outcome reference](references/outcomes.md) when you need the meaning of every status, the `invalid` reasons or the `indeterminate` reasons.
 
 ### Publish on every change and let Frame coalesce
+
+Use this when your state changes often. Call the function from the handler or store subscription that changes the state; react-widgets shows both.
 
 ```ts
 import { frame } from "src/frame";
@@ -123,9 +151,14 @@ export const mirrorHabit = (state: HabitState) => {
 };
 ```
 
-Requests are ordered by when you made them. One write domain (one native widget kind) takes one call at a time, a request still waiting when a newer one arrives ends `superseded` without being sent, and content equal to what was last submitted for sure ends `unchanged` without a provider call. No throttle, debounce or "last value" cache is needed. After `indeterminate` or `skipped` nothing is known to be submitted, so the next publish goes out even with equal content; Frame never retries on its own.
+- Requests are ordered by when you made them. One write domain, one native widget kind, takes one call at a time.
+- A request still waiting when a newer one arrives ends `superseded` without being sent.
+- Content equal to what was last submitted for sure ends `unchanged` without a provider call. No throttle, debounce or "last value" cache is needed.
+- After `indeterminate` or `skipped` nothing is known to be submitted, so the next publish goes out even with equal content. Frame never retries on its own.
 
 ### Observe a widget without copying it
+
+Use this when code outside components logs or reacts to a widget.
 
 ```ts
 import { frame } from "src/frame";
@@ -151,9 +184,14 @@ export const logStreak = () => {
 };
 ```
 
-A handle is passive: `get()`, `subscribe`, `status.get()` and `status.subscribe` start nothing and call no provider. `subscribe` never calls back at once, so read the current value first, then react to notices; it answers its unsubscriber. `get()` is the value Frame wants shown (`null` before one is accepted), not what the provider received and not what the host displays. `status` is `{ lifecycle, desired, work, latest }` and is a new frozen object only when a field changes, so it is safe to compare by reference. A listener that throws stops no other; its error is rethrown in a microtask.
+- A handle is passive: reading it and subscribing to it start nothing and call no provider.
+- `subscribe` never calls back at once, so read the current value first, then react to notices. It answers its unsubscriber.
+- `get()` is the value Frame wants shown, `null` before one is accepted. It is not what the provider received and not what the host displays.
+- `status` is `{ lifecycle, desired, work, latest }`. It is a new frozen object only when a field changes, so it is safe to compare by reference. A listener that throws stops no other, and its error is rethrown in a microtask.
 
 ### Change the context when the account changes
+
+Use this when the user signs out or switches account.
 
 ```ts
 import { frame } from "src/frame";
@@ -169,9 +207,14 @@ export const signOut = async () => {
 };
 ```
 
-Every handle of the old context ends at once, before anything is awaited: its `get()` reads `null`, its lifecycle is `retired`, its requests that had not reached the provider end `expired`, and it never publishes into the new context. `reset` defaults to `"fallback"`, which replaces every widget with its fallback behind any call still in flight; the report carries each reset's outcome. Use `{ reset: "preserve" }` only for content that is the same for every account. Take the handle again from `frame.widget()` after a context change.
+- Every handle of the old context ends at once, before anything is awaited. Its `get()` reads `null` and its lifecycle is `retired`. Its requests that had not reached the provider end `expired`, and it never publishes into the new context.
+- `reset` defaults to `"fallback"`, which replaces every widget with its fallback behind any call still in flight. The report carries each reset's outcome.
+- Use `{ reset: "preserve" }` only for content that is the same for every account.
+- Take the handle again from `frame.widget()` after a context change.
 
 ### Schedule, redraw and read back
+
+Use this when the widget should change at set times, when the host should redraw, or when you need what the provider stores.
 
 ```ts
 import { frame } from "src/frame";
@@ -196,9 +239,17 @@ export const scheduleTomorrow = async (days: number) => {
 };
 ```
 
-A timeline replaces the whole schedule: at least one entry, at most `limits.entries`, instants strictly increasing safe-integer epoch milliseconds, and a first entry that is not in the future, or the outcome is `invalid` with `invalid-timeline` (or `limit-exceeded`). `get()` is the entry current when you publish and does not move on later; Frame schedules nothing. `reload()` `submitted` acknowledges the request, never a render. `readback()` ends `read` with the stored `entries` the schema still accepts and a `rejected` count; it is evidence about storage, not the screen. An adapter without an operation answers `unavailable` for it (platform-adapters lists which have which).
+- A timeline replaces the whole schedule. Otherwise the outcome is `invalid` with `invalid-timeline`, or with `limit-exceeded` for too many entries. A valid timeline has:
+  - at least one entry and at most `limits.entries`;
+  - instants that are safe-integer epoch milliseconds, strictly increasing;
+  - a first entry that is not in the future.
+- `get()` is the entry current when you publish and does not move on later. Frame schedules nothing.
+- `reload()` ending `submitted` acknowledges the request, never a render.
+- `readback()` ends `read` with the stored entries the schema still accepts and a count of `rejected` ones. It is evidence about storage, not the screen. An adapter without an operation answers `unavailable` for it; platform-adapters lists which adapter has which.
 
 ### Log what Frame is doing
+
+Use this for logs or a debug screen.
 
 ```ts
 import { frame } from "src/frame";
@@ -213,9 +264,14 @@ export const hostingAdapter = () =>
   frame.diagnostics.get().widgets.streak.adapter?.name ?? null;
 ```
 
-`frame.diagnostics` is an observable snapshot (`state`, `epoch`, per-widget `adapter`, `lifecycle`, `desired`, `work`, `latest`) plus an event stream that never replays. Neither carries a published value, a schema message or a provider error, so both are safe to send to logs. Events are built only while someone listens.
+- `frame.diagnostics` is an observable snapshot plus an event stream that never replays.
+- The snapshot has the Frame's `state` and `epoch`. For each widget it has the hosting `adapter`, the lifecycle, the desired value, the work and the latest outcome.
+- Neither carries a published value, a schema message or a provider error, so both are safe to send to logs.
+- Events are built only while someone listens.
 
 ### Dispose only when the Frame's owner is done
+
+Use this only when the code that created a Frame is done with it.
 
 ```ts
 import { frame } from "src/frame";
@@ -225,7 +281,10 @@ export const shutDownWidgets = () => {
 };
 ```
 
-`dispose()` is synchronous and final: waiting requests end `disposed`, a call in flight ends `indeterminate` with reason `disposed`, and every opened adapter session is released. It never removes an installed widget or closes the SDK. A disposed Frame answers `disposed` to every later request; create a new Frame instead of reusing it. An app that keeps one Frame for its lifetime never needs to call it.
+- `dispose()` is synchronous and final. Waiting requests end `disposed`, a call in flight ends `indeterminate` with reason `disposed`, and every opened adapter session is released.
+- It never removes an installed widget or closes the SDK.
+- A disposed Frame answers `disposed` to every later request. Create a new Frame instead of reusing it.
+- An app that keeps one Frame for its lifetime never needs to call it.
 
 ## Common Mistakes
 
@@ -288,11 +347,37 @@ export const save = async (days: number) => {
 };
 ```
 
-No provider reports what the host displays, and refresh budgets decide when it redraws. `unchanged` and `superseded` are successes too: the value is already there or a newer one carries it. Source: docs/outcomes.md.
+No provider reports what the host displays, and refresh budgets decide when it redraws. `unchanged` and `superseded` are successes too: the value is already there, or a newer one carries it. Source: docs/outcomes.md.
 
-### HIGH: Wrapping publish in try/catch or retry loops
+### HIGH: Wrapping publish in try and catch, or in a retry
 
-`try { await widget.publish(data) } catch {}` never catches anything, because the promise never rejects, and a loop that republishes after `indeterminate` duplicates a write that may already have landed. Branch on `outcome.status`; the next ordinary publish after `indeterminate` is sent anyway. Source: src/types/WidgetHandle.ts, docs/outcomes.md#why-a-throw-is-not-a-failure.
+Wrong:
+
+```ts
+import { frame } from "src/frame";
+
+export const publishDays = async (days: number) => {
+  try {
+    await frame.widget("streak").publish({ habit: "Run", days });
+  } catch {
+    await frame.widget("streak").publish({ habit: "Run", days });
+  }
+};
+```
+
+Correct:
+
+```ts
+import { frame } from "src/frame";
+
+export const publishDays = async (days: number) => {
+  const outcome = await frame.widget("streak").publish({ habit: "Run", days });
+
+  return outcome.status;
+};
+```
+
+The catch never runs, because the promise never rejects. A loop that republishes after `indeterminate` duplicates a write that may already have landed, and the next ordinary publish after `indeterminate` is sent anyway. Source: src/types/WidgetHandle.ts, docs/outcomes.md#why-a-throw-is-not-a-failure.
 
 ### HIGH: Keeping a handle across a context change
 
@@ -316,15 +401,70 @@ export const publishDays = (days: number) =>
   frame.widget("streak").publish({ habit: "Run", days });
 ```
 
-After `frame.context()` the cached handle reads `null` and every request through it ends `expired`, so the widget silently stops updating. Ask the Frame for the handle where you use it (it is cheap), or let `useWidget` follow the context. Source: src/types/WidgetLifecycle.ts, packages/core/README.md#read-and-observe.
+After `frame.context()` the cached handle reads `null` and every request through it ends `expired`, so the widget silently stops updating. Ask the Frame for the handle where you use it, which is cheap, or let `useWidget` follow the context. Source: src/types/WidgetLifecycle.ts, packages/core/README.md#read-and-observe.
 
 ### HIGH: Polling `get()` or `status.get()` instead of subscribing
 
-`setInterval(() => render(widget.status.get()), 500)` misses changes between ticks and runs forever. Read once, then `subscribe` (it does not replay), and keep the unsubscriber. In React use the hooks of react-widgets instead. Source: src/types/ObservableValue.ts.
+Wrong:
+
+```ts
+import type { WidgetStatus } from "@priemskiyyy/frame";
+
+import { frame } from "src/frame";
+
+export const watchWork = (show: (work: WidgetStatus["work"]) => void) => {
+  const timer = setInterval(
+    () => show(frame.widget("streak").status.get().work),
+    500,
+  );
+
+  return () => clearInterval(timer);
+};
+```
+
+Correct:
+
+```ts
+import type { WidgetStatus } from "@priemskiyyy/frame";
+
+import { frame } from "src/frame";
+
+export const watchWork = (show: (work: WidgetStatus["work"]) => void) => {
+  const { status } = frame.widget("streak");
+
+  show(status.get().work);
+
+  return status.subscribe(() => show(status.get().work));
+};
+```
+
+An interval misses changes between ticks and runs forever. `subscribe` does not replay, so read once first and keep the unsubscriber; in React, use the hooks of react-widgets instead. Source: src/types/ObservableValue.ts.
 
 ### HIGH: A Frame per screen, or two Frames for one widget
 
-Ordering, coalescing, deduplication and write domains live inside one Frame. A Frame created in a component or per call reopens adapters and forgets what was submitted, and two Frames over the same native widget race each other's writes. Create one Frame at module scope and import it everywhere. Source: src/utils/Frame.ts.
+Wrong:
+
+```ts
+import { Frame } from "@priemskiyyy/frame";
+
+import { streak } from "src/frame";
+
+export const publishFromScreen = (days: number) =>
+  new Frame({ widgets: { streak } })
+    .widget("streak")
+    .publish({ habit: "Run", days });
+```
+
+Correct:
+
+```ts
+import { frame } from "src/frame";
+
+export const publishFromScreen = (days: number) =>
+  frame.widget("streak").publish({ habit: "Run", days });
+```
+
+Ordering, coalescing, deduplication and write domains live inside one Frame. A Frame created in a component or per call reopens adapters and forgets what was submitted, and two Frames over the same native widget race each other's writes. Source: src/utils/Frame.ts.
 
 ### MEDIUM: `force: true` on every publish, or writing to the SDK beside Frame
 
@@ -332,7 +472,7 @@ Ordering, coalescing, deduplication and write domains live inside one Frame. A F
 
 ### MEDIUM: Expecting a publish to reopen an unavailable adapter
 
-A publish keeps the `unavailable` answer it got and never asks the adapters again; only `frame.prepare()` does. After `failed` (opening threw), the next publish tries again. If availability can change while the app runs, call `prepare()` after the change. Source: src/utils/internal/widgets/WidgetHost.ts.
+A publish keeps the `unavailable` answer it got and never asks the adapters again; only `frame.prepare()` does. After `failed`, when opening threw, the next publish tries again. If availability can change while the app runs, call `prepare()` after the change. Source: src/utils/internal/widgets/WidgetHost.ts.
 
 ### MEDIUM: Expecting `get()` to follow a timeline
 
@@ -340,7 +480,9 @@ A publish keeps the `unavailable` answer it got and never asks the adapters agai
 
 ## Completion
 
-- One Frame is created at module scope; `prepare()` runs once at launch and its report is read.
-- Every request's outcome is branched on `status`; no code awaits a rejection, retries in a loop, throttles publishes or calls `force` by habit.
-- Sign-out and account switches call `frame.context()` before anything else, and no handle is cached across it.
-- Code outside components reads with `get()` and `status.get()` once and then subscribes, keeping the unsubscriber.
+- A search for `new Frame(` finds one call, at module scope, and `prepare()` runs once at launch with its report read. Move a Frame a component or a function creates to module scope.
+- A search for `catch` and `setInterval` around Frame calls finds nothing, and every outcome is branched on `status`. Replace a catch, a retry loop or a timer with a branch on `outcome.status` or a subscription.
+- A search for `force: true` finds only calls that follow a write outside Frame. Remove the others.
+- Signing out calls `frame.context()` before anything else, and afterwards the home screen widget shows the fallback. If it shows the previous account's data, add the call.
+- No module-level constant holds a handle from `frame.widget()`. Move the call to where the handle is used.
+- Code outside components reads with `get()` or `status.get()` once, then subscribes and keeps the unsubscriber. Replace any copy or polling with that.

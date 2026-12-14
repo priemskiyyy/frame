@@ -4,7 +4,7 @@ Every request ends in exactly one outcome and never rejects. Each outcome carrie
 
 ## Publications
 
-`publish`, `reset` and `publishTimeline` resolve a `PublicationOutcome`:
+A publication resolves a `PublicationOutcome`. That covers `publish`, `reset` and `publishTimeline`:
 
 | Status          | What it proves                                                                                                                | What to do                                                                       |
 | --------------- | ----------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------- |
@@ -55,8 +55,26 @@ No evidence says the host redrew.
 
 ## Reload and readback
 
-`reload()` resolves `submitted` with `evidence` when the host acknowledged the request (never a render), `skipped` with `no-placements`, or a `RequestFailure`. `readback()` resolves `read` with `entries` (only those the schema still accepts, instants as epoch milliseconds) and `rejected` (how many it refused, such as data an older build wrote, or an instant that is not a safe integer), or a `RequestFailure`. A readback whose schema does not answer within `timeout` ends `failed`. Both answer `unavailable` on an adapter that lacks the operation.
+`reload()` resolves one of these:
+
+- `submitted` with `evidence`, when the host acknowledged the request. It is never a render.
+- `skipped` with `no-placements`.
+- a `RequestFailure`.
+
+`readback()` resolves one of these:
+
+- `read` with `entries` and `rejected`. The entries are only those the schema still accepts, with instants as epoch milliseconds.
+- a `RequestFailure`.
+
+`rejected` counts what the schema refused, such as data an older build wrote, or an instant that is not a safe integer. A readback whose schema does not answer within `timeout` ends `failed`. Both answer `unavailable` on an adapter that lacks the operation.
 
 ## Status instead of outcomes
 
-`widget.status.get().latest` is the last settled publication outcome that was not `superseded`, or `null`; reload and readback do not replace it. `work` is `blocked`, `submitting`, `validating` or `idle`, most urgent first. `desired` is `{ state: "absent" }` or `{ state: "accepted", origin: "fallback" | "publication", revision }`.
+`widget.status.get().latest` is the last settled publication outcome that was not `superseded`, or `null`; reload and readback do not replace it. `work` is one of these, most urgent first:
+
+- `blocked`
+- `submitting`
+- `validating`
+- `idle`
+
+`desired` is `{ state: "absent" }` or `{ state: "accepted", origin: "fallback" | "publication", revision }`.
