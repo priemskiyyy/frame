@@ -210,8 +210,9 @@ import { Text } from "react-native";
 
 export const WidgetSupport = () => {
   const { lifecycle } = useWidgetStatus("streak");
+  const isUnavailable = lifecycle.state === "unavailable";
 
-  if (lifecycle.state !== "unavailable") {
+  if (!isUnavailable) {
     return null;
   }
 
