@@ -128,18 +128,17 @@ export const StreakView: ExpoLayout<WidgetData<typeof streak>> = (
 ) => {
   "widget";
 
-  if (environment.widgetFamily === "accessoryInline") {
+  const isInline = environment.widgetFamily === "accessoryInline";
+  const isDark = environment.colorScheme === "dark";
+
+  if (isInline) {
     return <Text>{`${props.days}d`}</Text>;
   }
 
   return (
     <VStack>
       <Text>{props.habit}</Text>
-      <Text>
-        {environment.colorScheme === "dark"
-          ? `${props.days} days`
-          : `${props.days} days today`}
-      </Text>
+      <Text>{isDark ? `${props.days} days` : `${props.days} days today`}</Text>
     </VStack>
   );
 };
@@ -208,15 +207,20 @@ export const scheduleAndCheck = async (days: number) => {
   ]);
 
   const stored = await streak.readback();
+  const isRead = stored.status === "read";
 
-  return stored.status === "read" ? stored.entries : [];
+  if (!isRead) {
+    return stored.status;
+  }
+
+  return stored.entries;
 };
 ```
 
 - The module asks WidgetKit for a new timeline after the last entry.
 - A snapshot is a one-entry schedule stamped with the device's own clock at the time of the call. A snapshot after a timeline replaces the schedule, and a readback after a snapshot shows device time, not Frame's `clock`.
 - A timeline instant must fit a `Date`, or Frame refuses it as `invalid`.
-- Readback is evidence about storage, not the screen.
+- Readback is evidence about storage, not the screen. A readback that is not `read` answers its status instead of an empty list, because a failed read says nothing about what is stored.
 
 ## Common Mistakes
 
