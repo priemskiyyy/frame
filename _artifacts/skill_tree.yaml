@@ -182,15 +182,7 @@ skills:
     domain: providers
     package: packages/adapters/voltra-ios
     path: skills/voltra-ios-adapter/SKILL.md
-    description: "Use when hosting a Frame widget on the iOS home screen through
-      Voltra's payload mode with @priemskiyyy/frame-voltra-ios:
-      voltraPayloadWidget(definition, { sdk, render, available }) over import *
-      as VoltraClient from @use-voltra/ios-client, a render function that
-      returns Voltra JSX for each widget family, matching the definition name to
-      the Voltra widget id, the available option beside Android or web adapters,
-      timelines and reload, why readback is unavailable, keeping Voltra out of
-      web bundles, and taps through Voltra.Link. Not for Live Activities or
-      Dynamic Widgets, which the adapter does not cover."
+    description: "Use when hosting a Frame widget on the iOS home screen through Voltra's payload mode with @priemskiyyy/frame-voltra-ios: creating the adapter over the Voltra client, rendering Voltra JSX for each widget family, matching the definition name to the Voltra widget id, silencing the platform probe beside Android or web adapters, schedules and redraws, why readback is missing, keeping Voltra out of web bundles, and opening a screen from a tap. Not for Live Activities or Dynamic Widgets, which the adapter does not cover."
     sources:
       - src/voltraPayloadWidget.ts
       - src/types/VoltraPayloadOptions.ts
