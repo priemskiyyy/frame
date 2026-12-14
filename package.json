@@ -17,10 +17,11 @@
     "test:unit": "vitest run",
     "test:coverage": "vitest run --coverage",
     "test:unit:watch": "vitest",
-    "check": "pnpm build && pnpm lint:typescript && pnpm lint:eslint && pnpm test:lint && pnpm lint:prettier && pnpm lint:skills && pnpm test:coverage",
+    "check": "pnpm build && pnpm lint:typescript && pnpm lint:eslint && pnpm test:lint && pnpm lint:prettier && pnpm lint:skills && pnpm verify:snippets && pnpm test:coverage",
     "test:package": "node scripts/verify-packages.mjs",
     "test:mutation": "node scripts/mutate.mjs",
     "verify:docs": "node scripts/verify-docs.mjs",
+    "verify:snippets": "node scripts/verify-snippets.mjs",
     "verify:release": "node scripts/verify-release.mjs",
     "check:release": "pnpm check && pnpm test:mutation && pnpm test:package && pnpm verify:docs && pnpm verify:release"
   },

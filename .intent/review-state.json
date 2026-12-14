@@ -3,11 +3,11 @@
   "baseline": "b72970a8d8f56dae0a9a7b6531e6e748b64c9f6d",
   "items": {
     "skill:packages/adapters/android-widget/skills/android-widget-adapter/SKILL.md": {
-      "fingerprint": "ee04375cfcd357e2757bfaafe575ebb82fc361cffe96cb0db6fd1cb9b548d66c",
+      "fingerprint": "e5813deff1a863f95230cc3bca09396d268face73484ea5f24adfe81eb1fc32d",
       "snapshot": {
         "docs/limitations.md": "77e86efa13701442720062e7accd4d5d5fec3ca120ccc900651f40e609d075ae",
         "packages/adapters/android-widget/README.md": "7094e3fa1650c629bd2006d21b76e518436ab533a61d103a049df44cd83594f0",
-        "packages/adapters/android-widget/skills/android-widget-adapter/SKILL.md": "178c24417929604382bc474c0c2a76cec2babef5a009f26cf2d8a812fc9dc240",
+        "packages/adapters/android-widget/skills/android-widget-adapter/SKILL.md": "aad96ad66c227a92afd8defad6564693e794429678970a71fa48dba4ab94b014",
         "packages/adapters/android-widget/src/androidWidget.ts": "872c8ee120a574bd8d82e45139dc7b107e86bcc4515735da03e34da8b61eecd2",
         "packages/adapters/android-widget/src/types/AndroidLayout.ts": "bc922d3e622d508e86934572d398a3dd35c91c3cbed0fd282a1bd4905a3f0551",
         "packages/adapters/android-widget/src/types/AndroidWidgetOptions.ts": "2a1543dc17775fa6043048986c2d4df7d3214b13020cbf783f3e44b12a85940b",
@@ -16,20 +16,21 @@
         "packages/adapters/android-widget/src/utils/constants/unavailable.ts": "abf5b34c4028da1db40e55aa1c0f13b67c77d013a1aa3136e9ba4dc0d143eb70",
         "packages/adapters/android-widget/src/utils/publishToPlacements.ts": "c1439b62d09f95dcc35c3edc32241cb6ee9f106552497690dee184f67bcd7635"
       },
-      "head": "3a7a229c81886964ef61fdfa15b1f4b0e32a6308",
+      "head": "2e13516e16bc67f9a54cb8ce9700b9fe26166089",
       "outcome": "updated",
-      "reason": "Restructured every skill around rules, fenced mistakes and checks; publishing moved out of effects into handlers and entry subscriptions; layout types derived from the widget definition",
+      "reason": "The indeterminate mistake words every publication status in a satisfies Record lookup, so a status added later fails the build.",
       "evidence": [
-        "Changed: packages/adapters/android-widget/skills/android-widget-adapter/SKILL.md at 3a7a229c81886964ef61fdfa15b1f4b0e32a6308"
+        "Changed: packages/adapters/android-widget/skills/android-widget-adapter/SKILL.md at 2e13516e16bc67f9a54cb8ce9700b9fe26166089",
+        "node scripts/verify-snippets.mjs compiles every fence; intent maintainer validate passes"
       ]
     },
     "skill:packages/adapters/expo/skills/expo-widget-adapter/SKILL.md": {
-      "fingerprint": "479619a51eb367416c374c1c8148eec4841ae056fcdf73114579b832f8790320",
+      "fingerprint": "f9c5df9e6b7cd8c99b8aab2fd6301ce12c7116acaee4272a7bed015ca3581f11",
       "snapshot": {
-        "docs/getting-started.md": "55ec61b9cf3330e4f47d9885cac5c5a9e3b32108d22c1d8c37d333d9501888db",
-        "docs/recipes.md": "0e4f36e6af9b420a4104b8972b17f0a5c908bbefdbc624d1765f3f6acf7ffafb",
+        "docs/getting-started.md": "9397ca5eec1a2d421b94f310d0cd7a030ea97d4f2a41a0566ff71004e375b22b",
+        "docs/recipes.md": "b3ef7a7b03d208a995a9bcc3795e9153c57ce4cd8905e3016a96021eab73110c",
         "packages/adapters/expo/README.md": "5e24b22d8df50323b1b58f27511991525a6df1bc5eff5a31f281149e0ac33c1d",
-        "packages/adapters/expo/skills/expo-widget-adapter/SKILL.md": "254d60a68dac8f72355f06f0a5e1014b9b8f4a2520c9ebee8d7041328cfc083d",
+        "packages/adapters/expo/skills/expo-widget-adapter/SKILL.md": "dc88ff7c89fc8c2b597e6f1daf240e28c0a59d5f9a851883ef82ffee558e0c23",
         "packages/adapters/expo/src/expoWidget.ts": "71b2ae5a04ccd3d31ac5ad481fee09ecc514e5fb6a55bf7a39abc2cf214dfb2a",
         "packages/adapters/expo/src/types/ExpoLayout.ts": "7f5763150ef179d10bcf2ba5f5bdf09deef437b6fff3be7c97d00125ea714f92",
         "packages/adapters/expo/src/types/ExpoWidgetEnvironmentLike.ts": "cce0e377d5dc662f82e5a7b11abbf2465d3327da1b7a89073ce8774693e8c3a2",
@@ -37,20 +38,21 @@
         "packages/adapters/expo/src/utils/constants/unavailable.ts": "482695abfb00bb5cb5f743c29b63a29d2256051f0f18444596f907b703cda65a",
         "packages/adapters/expo/src/utils/getNullRefusal.ts": "69d6f0f0d23f47453fbe555994b28ca70ca7d37c154b28ec34184ea7adf4ce23"
       },
-      "head": "3a7a229c81886964ef61fdfa15b1f4b0e32a6308",
+      "head": "2e13516e16bc67f9a54cb8ce9700b9fe26166089",
       "outcome": "updated",
-      "reason": "Restructured every skill around rules, fenced mistakes and checks; publishing moved out of effects into handlers and entry subscriptions; layout types derived from the widget definition",
+      "reason": "A readback that is not read answers its status instead of an empty list, and the layout names its family and color scheme checks.",
       "evidence": [
-        "Changed: docs/recipes.md, packages/adapters/expo/skills/expo-widget-adapter/SKILL.md at 3a7a229c81886964ef61fdfa15b1f4b0e32a6308"
+        "Changed: docs/getting-started.md, docs/recipes.md, packages/adapters/expo/skills/expo-widget-adapter/SKILL.md at 2e13516e16bc67f9a54cb8ce9700b9fe26166089",
+        "node scripts/verify-snippets.mjs compiles every fence; intent maintainer validate passes"
       ]
     },
     "skill:packages/adapters/voltra-ios/skills/voltra-ios-adapter/SKILL.md": {
-      "fingerprint": "d8890fcb4ce7e1684a1431e4cd90d835f1bedb43df1ebf1d4cbcb20e394aa977",
+      "fingerprint": "5a2257db451b85103449d91d9d77ef54257198e0328c6edf0c5dacf6c2c479f1",
       "snapshot": {
-        "docs/adapters.md": "95b97aa5f22f0fdc4db80101bd9a68fc593d9f3dcc0c48f14a6ed05da5637b87",
-        "docs/recipes.md": "0e4f36e6af9b420a4104b8972b17f0a5c908bbefdbc624d1765f3f6acf7ffafb",
+        "docs/adapters.md": "d90e947f4aaf50ceeadce2ccfb457ec953fa74b1f399edb461c4ceef27f57dd9",
+        "docs/recipes.md": "b3ef7a7b03d208a995a9bcc3795e9153c57ce4cd8905e3016a96021eab73110c",
         "packages/adapters/voltra-ios/README.md": "dbfa274395a945df0ef95443816849926009fffdb3816eb7fbec5e2fe63c0173",
-        "packages/adapters/voltra-ios/skills/voltra-ios-adapter/SKILL.md": "725cb5a99e129abf628489c2959cd8f17436f18923f264f632a77a9395fcb6f9",
+        "packages/adapters/voltra-ios/skills/voltra-ios-adapter/SKILL.md": "4b6ac785549893ec2c6b58b6cf4887b661b398d781521c65b837915f10a84889",
         "packages/adapters/voltra-ios/src/types/VoltraLayout.ts": "9005e0bcb0eeb6332fa078609438d648f3a68dc02bdc8ad76e681c33d3258752",
         "packages/adapters/voltra-ios/src/types/VoltraPayloadOptions.ts": "f07eb9b72096016517fbe2274ef3bdfe627abed46e4693545f18cac26a8b90b9",
         "packages/adapters/voltra-ios/src/types/VoltraWidgetVariants.ts": "26e26e04fcb6c9177e463c551e9b2c2fbc1361a9cd8d9295a0981995c499f597",
@@ -58,18 +60,19 @@
         "packages/adapters/voltra-ios/src/utils/constants/unavailable.ts": "5ed702a3e42acae00ff3ad4afd68a13884aca29ed3801bbabab2ec7330a57699",
         "packages/adapters/voltra-ios/src/voltraPayloadWidget.ts": "5f9a5d11c7ad9ad11721c20a3d72e2a2461762da8a81b24bf37e87007a965539"
       },
-      "head": "3a7a229c81886964ef61fdfa15b1f4b0e32a6308",
+      "head": "2e13516e16bc67f9a54cb8ce9700b9fe26166089",
       "outcome": "updated",
-      "reason": "Restructured every skill around rules, fenced mistakes and checks; publishing moved out of effects into handlers and entry subscriptions; layout types derived from the widget definition",
+      "reason": "The streak definition has its own src/widgets/streak.ts module, which the iOS Frame and the examples import.",
       "evidence": [
-        "Changed: docs/recipes.md, packages/adapters/voltra-ios/skills/voltra-ios-adapter/SKILL.md at 3a7a229c81886964ef61fdfa15b1f4b0e32a6308"
+        "Changed: docs/adapters.md, docs/recipes.md, packages/adapters/voltra-ios/skills/voltra-ios-adapter/SKILL.md at 2e13516e16bc67f9a54cb8ce9700b9fe26166089",
+        "node scripts/verify-snippets.mjs compiles every fence; intent maintainer validate passes"
       ]
     },
     "skill:packages/core/skills/define-widgets/SKILL.md": {
-      "fingerprint": "9f44913da7a7a01c8d8edf4523d93a3f0dca79d2b755a3de65762b52bf7339d0",
+      "fingerprint": "fc894d0d60572812384a9d2a43b1e62066b597c7d5b758ee567ba2b5a0f8b354",
       "snapshot": {
-        "docs/getting-started.md": "55ec61b9cf3330e4f47d9885cac5c5a9e3b32108d22c1d8c37d333d9501888db",
-        "docs/mental-model.md": "4772de067ac1488263a1e1e76019e35e4f362df721854615567d89a0556e127e",
+        "docs/getting-started.md": "9397ca5eec1a2d421b94f310d0cd7a030ea97d4f2a41a0566ff71004e375b22b",
+        "docs/mental-model.md": "a8695c6ea4b06576b2740d81fffd539c5bc93aa8d8f0f8534d42d82cbdc63b7d",
         "docs/outcomes.md": "92cb59d8d01daf50892e1d102d11f6fb798700a39b77d216366b92557c240c05",
         "packages/core/skills/define-widgets/SKILL.md": "239eafa6bf1141d23a966bb8ccdeba91d2169841207cdc51e2929d4d43085cd6",
         "packages/core/src/types/FrameLimits.ts": "164eab04d48e9ada17318471b70e6e817517eb8019d4854905f93515c1169ba4",
@@ -80,22 +83,25 @@
         "packages/core/src/utils/internal/validation/validateSnapshot.ts": "bf39b231714d89765bea005b8704352519746de3fb5c1b3f2cd3974d62dd726d",
         "packages/core/src/utils/widget.ts": "6ddda64a5f2ef6212706628ed4f12a3a6744fffb4aa3ce4044d67e7d7dc41e48"
       },
-      "head": "3a7a229c81886964ef61fdfa15b1f4b0e32a6308",
-      "outcome": "updated",
-      "reason": "Restructured every skill around rules, fenced mistakes and checks; publishing moved out of effects into handlers and entry subscriptions; layout types derived from the widget definition",
+      "head": "2e13516e16bc67f9a54cb8ce9700b9fe26166089",
+      "outcome": "no-change",
+      "reason": "Only docs pages changed, to add imports and module headers so their examples compile; the skill still matches them.",
       "evidence": [
-        "Changed: packages/core/skills/define-widgets/SKILL.md at 3a7a229c81886964ef61fdfa15b1f4b0e32a6308"
+        "Changed: docs/getting-started.md, docs/mental-model.md at 2e13516e16bc67f9a54cb8ce9700b9fe26166089",
+        "node scripts/verify-snippets.mjs compiles every fence; intent maintainer validate passes"
       ]
     },
     "skill:packages/core/skills/frame-runtime/SKILL.md": {
-      "fingerprint": "c191ff0e71643ffe162fad7251095c50dca7b0789e9cd364713703f3a01c66ed",
+      "fingerprint": "717fd36e9ba9dca1d84b4e7f4a2a07cb3c9ee20f232b5730183b3e98e7c0a7b1",
       "snapshot": {
-        "docs/mental-model.md": "4772de067ac1488263a1e1e76019e35e4f362df721854615567d89a0556e127e",
+        "docs/mental-model.md": "a8695c6ea4b06576b2740d81fffd539c5bc93aa8d8f0f8534d42d82cbdc63b7d",
         "docs/outcomes.md": "92cb59d8d01daf50892e1d102d11f6fb798700a39b77d216366b92557c240c05",
-        "docs/recipes.md": "0e4f36e6af9b420a4104b8972b17f0a5c908bbefdbc624d1765f3f6acf7ffafb",
+        "docs/recipes.md": "b3ef7a7b03d208a995a9bcc3795e9153c57ce4cd8905e3016a96021eab73110c",
         "docs/timelines.md": "8dff19bab5c4774aee0776f9b52c95f8ecaee3c7d2c9f1d9fab6ab096136e02c",
-        "packages/core/skills/frame-runtime/SKILL.md": "5efbe554f636682dd41cbbc6a1497f224b619091b3533b04b3a218def16536b9",
+        "packages/core/skills/frame-runtime/SKILL.md": "9697c7cc326e03b8f1f72bde1f47cff09f5559cfecfa1b7bb134da71364c4535",
+        "packages/core/skills/frame-runtime/references/diagnostics.md": "baa8e02b3af5582a3273b4b0393f6936fc663746db76331f4f0811cbef7d55d7",
         "packages/core/skills/frame-runtime/references/outcomes.md": "c333bd2140cc2ec9b29ab3619e34207e54196b450f5376baf38e25862a410d82",
+        "packages/core/skills/frame-runtime/references/timelines.md": "b7a317f0db6f2cac79e8c704ca751eebd171c5f429bbc175294bbf5f527220fa",
         "packages/core/src/types/FrameDiagnostics.ts": "99ee9271b9fd568627a2a9610d49a1adbd05dd9a44f983381df79ec39c110e9b",
         "packages/core/src/types/ObservableValue.ts": "b5d0f8c1e1aadb19e350e5802678384242df3827bb64eb090adb9565d0ee4ec5",
         "packages/core/src/types/PublicationOutcome.ts": "d2461986c365e2598168391cd7e915dcd245eef3aa125971b54a62c1eead2310",
@@ -105,37 +111,39 @@
         "packages/core/src/utils/internal/widgets/WidgetHost.ts": "1ee0aab12f1d706ce259314968287bb31f0c28b0ff8bfdf1024a8e338303c649",
         "packages/core/src/utils/internal/widgets/WidgetRuntime.ts": "47e2972a3c29f992ed74a258334e10c3e5b31cbd28bbce9117363e6ec2bbe4d3"
       },
-      "head": "3a7a229c81886964ef61fdfa15b1f4b0e32a6308",
+      "head": "2e13516e16bc67f9a54cb8ce9700b9fe26166089",
       "outcome": "updated",
-      "reason": "Restructured every skill around rules, fenced mistakes and checks; publishing moved out of effects into handlers and entry subscriptions; layout types derived from the widget definition",
+      "reason": "describeOutcome words every publication status and ends with assertNever, the account reset reads a satisfies Record lookup, and schedules and diagnostics moved to references to stay under 500 lines.",
       "evidence": [
-        "Changed: docs/recipes.md, packages/core/skills/frame-runtime/SKILL.md, packages/core/skills/frame-runtime/references/outcomes.md at 3a7a229c81886964ef61fdfa15b1f4b0e32a6308"
+        "Changed: docs/mental-model.md, docs/recipes.md, packages/core/skills/frame-runtime/SKILL.md, packages/core/skills/frame-runtime/references/diagnostics.md, packages/core/skills/frame-runtime/references/timelines.md at 2e13516e16bc67f9a54cb8ce9700b9fe26166089",
+        "node scripts/verify-snippets.mjs compiles every fence; intent maintainer validate passes"
       ]
     },
     "skill:packages/core/skills/platform-adapters/SKILL.md": {
-      "fingerprint": "f145243d25b18dbb46bb5f549e8940c91605196090db4ae33905171a1443639a",
+      "fingerprint": "832258c3723e9049d2850e69744a48000d248aa78ae8604c34e30df2b21df7dc",
       "snapshot": {
-        "docs/adapters.md": "95b97aa5f22f0fdc4db80101bd9a68fc593d9f3dcc0c48f14a6ed05da5637b87",
+        "docs/adapters.md": "d90e947f4aaf50ceeadce2ccfb457ec953fa74b1f399edb461c4ceef27f57dd9",
         "docs/limitations.md": "77e86efa13701442720062e7accd4d5d5fec3ca120ccc900651f40e609d075ae",
         "docs/timelines.md": "8dff19bab5c4774aee0776f9b52c95f8ecaee3c7d2c9f1d9fab6ab096136e02c",
-        "packages/core/skills/platform-adapters/SKILL.md": "9a09fe3d2a6243dc73b885dda20b08d1331a87afc1cd950e5dc0736b0c5fa5ed",
+        "packages/core/skills/platform-adapters/SKILL.md": "4b9fef2010ac0e261b5735b427137675b2d596d8796bcffb64788a0859cb9b7e",
         "packages/core/src/types/FrameOptions.ts": "19ea5c391a90e8b17d4b579846af6bce8acedbe92f4689d9b8d149d65e92679d",
         "packages/core/src/utils/internal/options/resolveAdapters.ts": "f57d982d5b555421abfd6c412213d2ec6b7e3347086eea573f5aad4c8c00917d",
         "packages/core/src/utils/internal/widgets/WidgetHost.ts": "1ee0aab12f1d706ce259314968287bb31f0c28b0ff8bfdf1024a8e338303c649",
         "packages/core/src/utils/internal/widgets/getUnavailableAnswer.ts": "9b5cdf36da32e4ee897f29ff0633dae3fa23d83f6755ddaff48f73ae2fe75a14"
       },
-      "head": "3a7a229c81886964ef61fdfa15b1f4b0e32a6308",
+      "head": "2e13516e16bc67f9a54cb8ce9700b9fe26166089",
       "outcome": "updated",
-      "reason": "Restructured every skill around rules, fenced mistakes and checks; publishing moved out of effects into handlers and entry subscriptions; layout types derived from the widget definition",
+      "reason": "The redraw example words every reload status in a satisfies Record lookup, and the support check is a named guard.",
       "evidence": [
-        "Changed: packages/core/skills/platform-adapters/SKILL.md at 3a7a229c81886964ef61fdfa15b1f4b0e32a6308"
+        "Changed: docs/adapters.md, packages/core/skills/platform-adapters/SKILL.md at 2e13516e16bc67f9a54cb8ce9700b9fe26166089",
+        "node scripts/verify-snippets.mjs compiles every fence; intent maintainer validate passes"
       ]
     },
     "skill:packages/core/skills/test-widgets/SKILL.md": {
-      "fingerprint": "0cd225a4fe1c2d72a88930555869a6afa3528258f9361070632a0a4f0c830e80",
+      "fingerprint": "939fde3dc5df4904f60f7bbcf2799094fca20ee888f10d699c81dddecdf0d040",
       "snapshot": {
-        "docs/testing.md": "dd39c147ecee9bb816a2fb6a0e3f40a3ab691e7302ed5ffbe89632756f42f268",
-        "packages/core/skills/test-widgets/SKILL.md": "795b332259a9e91c080dc91ccdcb71c9ac5b59c24eb546414ac87335fb57964b",
+        "docs/testing.md": "f8c6c931caadfb261d69861ac17ab2581a775e61e25b2713161d94a105cc2faa",
+        "packages/core/skills/test-widgets/SKILL.md": "803e579375d7fdd4ce43b8e28679bf24e8cd4babc833e492668911f117b39508",
         "packages/core/skills/test-widgets/references/deadlines.md": "e83dd1762bcc0fab617b8f818ff9c68b7c60b315cc265b615d7db33b5dc96891",
         "packages/core/skills/test-widgets/references/jest.md": "3fafb5052c55baeab151865f2211a887131e7bb4f2211429fa5d43fb52b2c6d9",
         "packages/core/src/mock/createMockAdapter.ts": "1c8861c048356fb36eeb9181bc9eb9758f9c36fd0d5494f2c6819ff0bd404178",
@@ -144,17 +152,18 @@
         "packages/core/src/mock/types/MockPlan.ts": "7f45fbd7566a7feeac74a93ed3760668097b26024c9c609c58f1120f6c711841",
         "packages/core/src/mock/types/MockWidgetControl.ts": "69270b1007b81074733bfb374ebd5313095cfc1bcbbf312de0c776473e33186d"
       },
-      "head": "3a7a229c81886964ef61fdfa15b1f4b0e32a6308",
+      "head": "2e13516e16bc67f9a54cb8ce9700b9fe26166089",
       "outcome": "updated",
-      "reason": "Restructured every skill around rules, fenced mistakes and checks; publishing moved out of effects into handlers and entry subscriptions; layout types derived from the widget definition",
+      "reason": "The wrong examples are type-checked, and syncStreak names its yes or no question.",
       "evidence": [
-        "Changed: packages/core/skills/test-widgets/SKILL.md, packages/core/skills/test-widgets/references/deadlines.md, packages/core/skills/test-widgets/references/jest.md at 3a7a229c81886964ef61fdfa15b1f4b0e32a6308"
+        "Changed: docs/testing.md, packages/core/skills/test-widgets/SKILL.md at 2e13516e16bc67f9a54cb8ce9700b9fe26166089",
+        "node scripts/verify-snippets.mjs compiles every fence; intent maintainer validate passes"
       ]
     },
     "skill:packages/core/skills/write-adapter/SKILL.md": {
-      "fingerprint": "01a3067a0a38c34b840a821c0b712a99413017992da28e652627eb14c7c1aa0f",
+      "fingerprint": "296712d54678da8c081adb560297217b9fbb9fd194a814a56443e929f1216a78",
       "snapshot": {
-        "docs/testing.md": "dd39c147ecee9bb816a2fb6a0e3f40a3ab691e7302ed5ffbe89632756f42f268",
+        "docs/testing.md": "f8c6c931caadfb261d69861ac17ab2581a775e61e25b2713161d94a105cc2faa",
         "docs/writing-an-adapter.md": "b55211dd55cdb5d6321a49115f7fe175d9e1e6a39c0df2759f9aa3db48809e09",
         "packages/core/skills/write-adapter/SKILL.md": "8b8b39349e6b29532f5a06c5b4b2d0f26b9f2e3f8338475c3e25048ce1f25759",
         "packages/core/skills/write-adapter/references/render-before-the-call.md": "4bcd1309a2763f1d9fc29ab63290488aa4953e85400a3d3fe0491e11502e2ee9",
@@ -168,20 +177,21 @@
         "packages/core/src/types/WidgetSession.ts": "a154f06d98542855ef0795946c22628cdfe8a08ba407db242113f3611c41adef",
         "packages/core/src/utils/internal/widgets/mapSubmissionResult.ts": "a453473fcee0d645e76358874309f73eb9dd9911b904d6d479104aac13d1b0fc"
       },
-      "head": "3a7a229c81886964ef61fdfa15b1f4b0e32a6308",
-      "outcome": "updated",
-      "reason": "Restructured every skill around rules, fenced mistakes and checks; publishing moved out of effects into handlers and entry subscriptions; layout types derived from the widget definition",
+      "head": "2e13516e16bc67f9a54cb8ce9700b9fe26166089",
+      "outcome": "no-change",
+      "reason": "Only docs/testing.md changed, to add the imports its examples need to compile; the skill still matches it.",
       "evidence": [
-        "Changed: packages/core/skills/write-adapter/SKILL.md, packages/core/skills/write-adapter/references/render-before-the-call.md at 3a7a229c81886964ef61fdfa15b1f4b0e32a6308"
+        "Changed: docs/testing.md at 2e13516e16bc67f9a54cb8ce9700b9fe26166089",
+        "node scripts/verify-snippets.mjs compiles every fence; intent maintainer validate passes"
       ]
     },
     "skill:packages/react/skills/react-widgets/SKILL.md": {
-      "fingerprint": "c8b46577c8ce88210258d0ba8ad92d0bdc55294860354fd69339d4aa058cda7d",
+      "fingerprint": "4cc2bca80660d09eff17f13ac93a06eb95815c1e6c44675489cdd0a95cc0d1c1",
       "snapshot": {
-        "docs/react.md": "778792bbd0332fec3baf5a11174a76da75edfb9547cdb8befca7f70b40d49764",
-        "docs/recipes.md": "0e4f36e6af9b420a4104b8972b17f0a5c908bbefdbc624d1765f3f6acf7ffafb",
-        "docs/testing.md": "dd39c147ecee9bb816a2fb6a0e3f40a3ab691e7302ed5ffbe89632756f42f268",
-        "packages/react/skills/react-widgets/SKILL.md": "190cb8759e4ce189ed1d7f49f8b2c7903305c2892b5039307f8c7d1b567d3a1e",
+        "docs/react.md": "6198c95e5866fa7fba117aa95e84821be1d20ba51c1ed821db302fb3fa787904",
+        "docs/recipes.md": "b3ef7a7b03d208a995a9bcc3795e9153c57ce4cd8905e3016a96021eab73110c",
+        "docs/testing.md": "f8c6c931caadfb261d69861ac17ab2581a775e61e25b2713161d94a105cc2faa",
+        "packages/react/skills/react-widgets/SKILL.md": "114502637974194e2372f1d7fe2de3063fc45d3346cfa2d66c73785149022290",
         "packages/react/skills/react-widgets/references/debug-screen.md": "2034d02facd80497ab06422e25afe6e37f00ac052d9f37f439c57ec65c8bb91d",
         "packages/react/skills/react-widgets/references/testing.md": "b48a561e17df4f5c02de79c0d8273aa4ee90b400c2a00870bde129456f40c0a5",
         "packages/react/src/context/FrameProvider.tsx": "da4c921c0f38a12b9a07bb70dbdbe1097eebcb3c9668e8a3b837b038e3c9d173",
@@ -193,31 +203,32 @@
         "packages/react/src/index.ts": "07055f8aa03d11b5866988c4ab7c35b6c8c44bf9ae49e052fa37fa46770d62aa",
         "packages/react/src/types/Register.ts": "4c80c2e41a1a4560a61001b96cbc22437de7cb64fa107f035345e73d0389606f"
       },
-      "head": "3a7a229c81886964ef61fdfa15b1f4b0e32a6308",
+      "head": "2e13516e16bc67f9a54cb8ce9700b9fe26166089",
       "outcome": "updated",
-      "reason": "Restructured every skill around rules, fenced mistakes and checks; publishing moved out of effects into handlers and entry subscriptions; layout types derived from the widget definition",
+      "reason": "The widget support check is a named guard.",
       "evidence": [
-        "Changed: docs/recipes.md, packages/react/skills/react-widgets/SKILL.md, packages/react/skills/react-widgets/references/debug-screen.md, packages/react/skills/react-widgets/references/testing.md at 3a7a229c81886964ef61fdfa15b1f4b0e32a6308"
+        "Changed: docs/react.md, docs/recipes.md, docs/testing.md, packages/react/skills/react-widgets/SKILL.md at 2e13516e16bc67f9a54cb8ce9700b9fe26166089",
+        "node scripts/verify-snippets.mjs compiles every fence; intent maintainer validate passes"
       ]
     },
     "planning:_artifacts": {
-      "fingerprint": "2fb1ca3795a284ce061e7d6e539211cc7d020a0f903c5e9b751c98961bea490f",
+      "fingerprint": "e3096e5f6f4ef73beaf201fcb2bb4a85d49deb95300f4ac99becd0a3c99b86f0",
       "snapshot": {
         "_artifacts/domain_map.yaml": "e2f39bea59695e95228711cfd32b241bccf0ad43134886778f2674e6a4255450",
-        "_artifacts/skill_spec.md": "cfe66a8876c03fb8c5bcefc79dcbea9250d8607263ab12e2101a6c7dc5ddcda6",
-        "_artifacts/skill_tree.yaml": "9a92e43ccef1562be571fd78c860aa0a000b5dd8ad391c82446cfee1312270a6",
-        "docs/adapters.md": "95b97aa5f22f0fdc4db80101bd9a68fc593d9f3dcc0c48f14a6ed05da5637b87",
-        "docs/getting-started.md": "55ec61b9cf3330e4f47d9885cac5c5a9e3b32108d22c1d8c37d333d9501888db",
+        "_artifacts/skill_spec.md": "622c28be4e5b2cf011b65e1221aa7ed5f871387e8b2055866b7cdd8c2876f7c4",
+        "_artifacts/skill_tree.yaml": "56c258367175e273cab08c7bae6bc2d0a2226a61016516696ef86163d84724b8",
+        "docs/adapters.md": "d90e947f4aaf50ceeadce2ccfb457ec953fa74b1f399edb461c4ceef27f57dd9",
+        "docs/getting-started.md": "9397ca5eec1a2d421b94f310d0cd7a030ea97d4f2a41a0566ff71004e375b22b",
         "docs/limitations.md": "77e86efa13701442720062e7accd4d5d5fec3ca120ccc900651f40e609d075ae",
-        "docs/mental-model.md": "4772de067ac1488263a1e1e76019e35e4f362df721854615567d89a0556e127e",
+        "docs/mental-model.md": "a8695c6ea4b06576b2740d81fffd539c5bc93aa8d8f0f8534d42d82cbdc63b7d",
         "docs/outcomes.md": "92cb59d8d01daf50892e1d102d11f6fb798700a39b77d216366b92557c240c05",
-        "docs/react.md": "778792bbd0332fec3baf5a11174a76da75edfb9547cdb8befca7f70b40d49764",
-        "docs/recipes.md": "0e4f36e6af9b420a4104b8972b17f0a5c908bbefdbc624d1765f3f6acf7ffafb",
-        "docs/testing.md": "dd39c147ecee9bb816a2fb6a0e3f40a3ab691e7302ed5ffbe89632756f42f268",
+        "docs/react.md": "6198c95e5866fa7fba117aa95e84821be1d20ba51c1ed821db302fb3fa787904",
+        "docs/recipes.md": "b3ef7a7b03d208a995a9bcc3795e9153c57ce4cd8905e3016a96021eab73110c",
+        "docs/testing.md": "f8c6c931caadfb261d69861ac17ab2581a775e61e25b2713161d94a105cc2faa",
         "docs/timelines.md": "8dff19bab5c4774aee0776f9b52c95f8ecaee3c7d2c9f1d9fab6ab096136e02c",
         "docs/writing-an-adapter.md": "b55211dd55cdb5d6321a49115f7fe175d9e1e6a39c0df2759f9aa3db48809e09",
         "packages/adapters/android-widget/README.md": "7094e3fa1650c629bd2006d21b76e518436ab533a61d103a049df44cd83594f0",
-        "packages/adapters/android-widget/skills/android-widget-adapter/SKILL.md": "178c24417929604382bc474c0c2a76cec2babef5a009f26cf2d8a812fc9dc240",
+        "packages/adapters/android-widget/skills/android-widget-adapter/SKILL.md": "aad96ad66c227a92afd8defad6564693e794429678970a71fa48dba4ab94b014",
         "packages/adapters/android-widget/src/androidWidget.ts": "872c8ee120a574bd8d82e45139dc7b107e86bcc4515735da03e34da8b61eecd2",
         "packages/adapters/android-widget/src/types/AndroidLayout.ts": "bc922d3e622d508e86934572d398a3dd35c91c3cbed0fd282a1bd4905a3f0551",
         "packages/adapters/android-widget/src/types/AndroidWidgetOptions.ts": "2a1543dc17775fa6043048986c2d4df7d3214b13020cbf783f3e44b12a85940b",
@@ -226,7 +237,7 @@
         "packages/adapters/android-widget/src/utils/constants/unavailable.ts": "abf5b34c4028da1db40e55aa1c0f13b67c77d013a1aa3136e9ba4dc0d143eb70",
         "packages/adapters/android-widget/src/utils/publishToPlacements.ts": "c1439b62d09f95dcc35c3edc32241cb6ee9f106552497690dee184f67bcd7635",
         "packages/adapters/expo/README.md": "5e24b22d8df50323b1b58f27511991525a6df1bc5eff5a31f281149e0ac33c1d",
-        "packages/adapters/expo/skills/expo-widget-adapter/SKILL.md": "254d60a68dac8f72355f06f0a5e1014b9b8f4a2520c9ebee8d7041328cfc083d",
+        "packages/adapters/expo/skills/expo-widget-adapter/SKILL.md": "dc88ff7c89fc8c2b597e6f1daf240e28c0a59d5f9a851883ef82ffee558e0c23",
         "packages/adapters/expo/src/expoWidget.ts": "71b2ae5a04ccd3d31ac5ad481fee09ecc514e5fb6a55bf7a39abc2cf214dfb2a",
         "packages/adapters/expo/src/types/ExpoLayout.ts": "7f5763150ef179d10bcf2ba5f5bdf09deef437b6fff3be7c97d00125ea714f92",
         "packages/adapters/expo/src/types/ExpoWidgetEnvironmentLike.ts": "cce0e377d5dc662f82e5a7b11abbf2465d3327da1b7a89073ce8774693e8c3a2",
@@ -234,7 +245,7 @@
         "packages/adapters/expo/src/utils/constants/unavailable.ts": "482695abfb00bb5cb5f743c29b63a29d2256051f0f18444596f907b703cda65a",
         "packages/adapters/expo/src/utils/getNullRefusal.ts": "69d6f0f0d23f47453fbe555994b28ca70ca7d37c154b28ec34184ea7adf4ce23",
         "packages/adapters/voltra-ios/README.md": "dbfa274395a945df0ef95443816849926009fffdb3816eb7fbec5e2fe63c0173",
-        "packages/adapters/voltra-ios/skills/voltra-ios-adapter/SKILL.md": "725cb5a99e129abf628489c2959cd8f17436f18923f264f632a77a9395fcb6f9",
+        "packages/adapters/voltra-ios/skills/voltra-ios-adapter/SKILL.md": "4b6ac785549893ec2c6b58b6cf4887b661b398d781521c65b837915f10a84889",
         "packages/adapters/voltra-ios/src/types/VoltraLayout.ts": "9005e0bcb0eeb6332fa078609438d648f3a68dc02bdc8ad76e681c33d3258752",
         "packages/adapters/voltra-ios/src/types/VoltraPayloadOptions.ts": "f07eb9b72096016517fbe2274ef3bdfe627abed46e4693545f18cac26a8b90b9",
         "packages/adapters/voltra-ios/src/types/VoltraWidgetVariants.ts": "26e26e04fcb6c9177e463c551e9b2c2fbc1361a9cd8d9295a0981995c499f597",
@@ -242,10 +253,12 @@
         "packages/adapters/voltra-ios/src/utils/constants/unavailable.ts": "5ed702a3e42acae00ff3ad4afd68a13884aca29ed3801bbabab2ec7330a57699",
         "packages/adapters/voltra-ios/src/voltraPayloadWidget.ts": "5f9a5d11c7ad9ad11721c20a3d72e2a2461762da8a81b24bf37e87007a965539",
         "packages/core/skills/define-widgets/SKILL.md": "239eafa6bf1141d23a966bb8ccdeba91d2169841207cdc51e2929d4d43085cd6",
-        "packages/core/skills/frame-runtime/SKILL.md": "5efbe554f636682dd41cbbc6a1497f224b619091b3533b04b3a218def16536b9",
+        "packages/core/skills/frame-runtime/SKILL.md": "9697c7cc326e03b8f1f72bde1f47cff09f5559cfecfa1b7bb134da71364c4535",
+        "packages/core/skills/frame-runtime/references/diagnostics.md": "baa8e02b3af5582a3273b4b0393f6936fc663746db76331f4f0811cbef7d55d7",
         "packages/core/skills/frame-runtime/references/outcomes.md": "c333bd2140cc2ec9b29ab3619e34207e54196b450f5376baf38e25862a410d82",
-        "packages/core/skills/platform-adapters/SKILL.md": "9a09fe3d2a6243dc73b885dda20b08d1331a87afc1cd950e5dc0736b0c5fa5ed",
-        "packages/core/skills/test-widgets/SKILL.md": "795b332259a9e91c080dc91ccdcb71c9ac5b59c24eb546414ac87335fb57964b",
+        "packages/core/skills/frame-runtime/references/timelines.md": "b7a317f0db6f2cac79e8c704ca751eebd171c5f429bbc175294bbf5f527220fa",
+        "packages/core/skills/platform-adapters/SKILL.md": "4b9fef2010ac0e261b5735b427137675b2d596d8796bcffb64788a0859cb9b7e",
+        "packages/core/skills/test-widgets/SKILL.md": "803e579375d7fdd4ce43b8e28679bf24e8cd4babc833e492668911f117b39508",
         "packages/core/skills/test-widgets/references/deadlines.md": "e83dd1762bcc0fab617b8f818ff9c68b7c60b315cc265b615d7db33b5dc96891",
         "packages/core/skills/test-widgets/references/jest.md": "3fafb5052c55baeab151865f2211a887131e7bb4f2211429fa5d43fb52b2c6d9",
         "packages/core/skills/write-adapter/SKILL.md": "8b8b39349e6b29532f5a06c5b4b2d0f26b9f2e3f8338475c3e25048ce1f25759",
@@ -282,7 +295,7 @@
         "packages/core/src/utils/internal/widgets/getUnavailableAnswer.ts": "9b5cdf36da32e4ee897f29ff0633dae3fa23d83f6755ddaff48f73ae2fe75a14",
         "packages/core/src/utils/internal/widgets/mapSubmissionResult.ts": "a453473fcee0d645e76358874309f73eb9dd9911b904d6d479104aac13d1b0fc",
         "packages/core/src/utils/widget.ts": "6ddda64a5f2ef6212706628ed4f12a3a6744fffb4aa3ce4044d67e7d7dc41e48",
-        "packages/react/skills/react-widgets/SKILL.md": "190cb8759e4ce189ed1d7f49f8b2c7903305c2892b5039307f8c7d1b567d3a1e",
+        "packages/react/skills/react-widgets/SKILL.md": "114502637974194e2372f1d7fe2de3063fc45d3346cfa2d66c73785149022290",
         "packages/react/skills/react-widgets/references/debug-screen.md": "2034d02facd80497ab06422e25afe6e37f00ac052d9f37f439c57ec65c8bb91d",
         "packages/react/skills/react-widgets/references/testing.md": "b48a561e17df4f5c02de79c0d8273aa4ee90b400c2a00870bde129456f40c0a5",
         "packages/react/src/context/FrameProvider.tsx": "da4c921c0f38a12b9a07bb70dbdbe1097eebcb3c9668e8a3b837b038e3c9d173",
@@ -294,11 +307,12 @@
         "packages/react/src/index.ts": "07055f8aa03d11b5866988c4ab7c35b6c8c44bf9ae49e052fa37fa46770d62aa",
         "packages/react/src/types/Register.ts": "4c80c2e41a1a4560a61001b96cbc22437de7cb64fa107f035345e73d0389606f"
       },
-      "head": "3a7a229c81886964ef61fdfa15b1f4b0e32a6308",
+      "head": "2e13516e16bc67f9a54cb8ce9700b9fe26166089",
       "outcome": "updated",
-      "reason": "Restructured every skill around rules, fenced mistakes and checks; publishing moved out of effects into handlers and entry subscriptions; layout types derived from the widget definition",
+      "reason": "The skill tree and spec list the frame-runtime timelines and diagnostics references.",
       "evidence": [
-        "Changed: _artifacts/domain_map.yaml, _artifacts/skill_spec.md, _artifacts/skill_tree.yaml, docs/recipes.md, packages/adapters/android-widget/skills/android-widget-adapter/SKILL.md, packages/adapters/expo/skills/expo-widget-adapter/SKILL.md, packages/adapters/voltra-ios/skills/voltra-ios-adapter/SKILL.md, packages/core/skills/define-widgets/SKILL.md, packages/core/skills/frame-runtime/SKILL.md, packages/core/skills/frame-runtime/references/outcomes.md, packages/core/skills/platform-adapters/SKILL.md, packages/core/skills/test-widgets/SKILL.md, packages/core/skills/test-widgets/references/deadlines.md, packages/core/skills/test-widgets/references/jest.md, packages/core/skills/write-adapter/SKILL.md, packages/core/skills/write-adapter/references/render-before-the-call.md, packages/react/skills/react-widgets/SKILL.md, packages/react/skills/react-widgets/references/debug-screen.md, packages/react/skills/react-widgets/references/testing.md at 3a7a229c81886964ef61fdfa15b1f4b0e32a6308"
+        "Changed: _artifacts/skill_spec.md, _artifacts/skill_tree.yaml, docs/adapters.md, docs/getting-started.md, docs/mental-model.md, docs/react.md, docs/recipes.md, docs/testing.md, packages/adapters/android-widget/skills/android-widget-adapter/SKILL.md, packages/adapters/expo/skills/expo-widget-adapter/SKILL.md, packages/adapters/voltra-ios/skills/voltra-ios-adapter/SKILL.md, packages/core/skills/frame-runtime/SKILL.md, packages/core/skills/frame-runtime/references/diagnostics.md, packages/core/skills/frame-runtime/references/timelines.md, packages/core/skills/platform-adapters/SKILL.md, packages/core/skills/test-widgets/SKILL.md, packages/react/skills/react-widgets/SKILL.md at 2e13516e16bc67f9a54cb8ce9700b9fe26166089",
+        "node scripts/verify-snippets.mjs compiles every fence; intent maintainer validate passes"
       ]
     },
     "source:scripts/verify-release.mjs": {
@@ -323,6 +337,110 @@
       "reason": "Contributor guide and check script only; no skill teaches them",
       "evidence": [
         "Changed: CONTRIBUTING.md at bcafb987e4f26e322e7ae4bce2461df43a59026b"
+      ]
+    },
+    "source:README.md": {
+      "fingerprint": "e6ac6914bf476f1b7eedc9e1c1851f9747a5f1a27e78f0f0c1ebce6249bed89c",
+      "snapshot": {
+        "README.md": "a8906327ad76efe38342fd8eb4f1483e347153c8bd918b262adf193e51d052a8"
+      },
+      "head": "2e13516e16bc67f9a54cb8ce9700b9fe26166089",
+      "outcome": "no-change",
+      "reason": "Imports and names so the readme examples compile; the guidance is unchanged.",
+      "evidence": [
+        "Changed: README.md at 2e13516e16bc67f9a54cb8ce9700b9fe26166089",
+        "node scripts/verify-snippets.mjs compiles every fence; intent maintainer validate passes"
+      ]
+    },
+    "source:packages/core/README.md": {
+      "fingerprint": "e01f0f8567772be89664b5e7165c07d2b1ca86d07d77c6bc77706803c34b82d7",
+      "snapshot": {
+        "packages/core/README.md": "90f3e64aff267e06d3241db981b73733be154b21508c313629b0a2b45d74a374"
+      },
+      "head": "2e13516e16bc67f9a54cb8ce9700b9fe26166089",
+      "outcome": "no-change",
+      "reason": "Imports and names so the readme examples compile; the guidance is unchanged.",
+      "evidence": [
+        "Changed: packages/core/README.md at 2e13516e16bc67f9a54cb8ce9700b9fe26166089",
+        "node scripts/verify-snippets.mjs compiles every fence; intent maintainer validate passes"
+      ]
+    },
+    "source:packages/react/README.md": {
+      "fingerprint": "eafb8b10aee6301b56326841f342654cca2e3121427bfaa9bfae287c7b5ae4c0",
+      "snapshot": {
+        "packages/react/README.md": "3c4142d8580404177e4a8a480462ef5755f1110d41053fbb01029aad0e973ab9"
+      },
+      "head": "2e13516e16bc67f9a54cb8ce9700b9fe26166089",
+      "outcome": "no-change",
+      "reason": "Imports and names so the readme examples compile; the guidance is unchanged.",
+      "evidence": [
+        "Changed: packages/react/README.md at 2e13516e16bc67f9a54cb8ce9700b9fe26166089",
+        "node scripts/verify-snippets.mjs compiles every fence; intent maintainer validate passes"
+      ]
+    },
+    "source:scripts/snippets/ambient.d.ts": {
+      "fingerprint": "7d595ee9fd1dac1697b300fb77e635f84ba4ee4166e5eb5425a1420ae18c031a",
+      "snapshot": {
+        "scripts/snippets/ambient.d.ts": "556767d8e86afb915de3bd9ddcbf9d0a8dec5edcc05321395f92720c6a113555"
+      },
+      "head": "2e13516e16bc67f9a54cb8ce9700b9fe26166089",
+      "outcome": "no-change",
+      "reason": "The snippet verifier and its stand-ins compile the docs and skill examples; they carry no guidance.",
+      "evidence": [
+        "Changed: scripts/snippets/ambient.d.ts at 2e13516e16bc67f9a54cb8ce9700b9fe26166089",
+        "node scripts/verify-snippets.mjs compiles every fence; intent maintainer validate passes"
+      ]
+    },
+    "source:scripts/snippets/src/frame.ts": {
+      "fingerprint": "835e469267796a82df307c147d6bd2ecdc7fabef6a584eaa60d5d7f1344c4388",
+      "snapshot": {
+        "scripts/snippets/src/frame.ts": "4305e15f0197eb8c551e106c02358b628099bff48ae37d8af34c2e69b3e91a5e"
+      },
+      "head": "2e13516e16bc67f9a54cb8ce9700b9fe26166089",
+      "outcome": "no-change",
+      "reason": "The snippet verifier and its stand-ins compile the docs and skill examples; they carry no guidance.",
+      "evidence": [
+        "Changed: scripts/snippets/src/frame.ts at 2e13516e16bc67f9a54cb8ce9700b9fe26166089",
+        "node scripts/verify-snippets.mjs compiles every fence; intent maintainer validate passes"
+      ]
+    },
+    "source:scripts/snippets/src/habitStore.ts": {
+      "fingerprint": "539e6254b88077f310511a27e863e175b76af0c20d819b9e18740fbbd8b4f270",
+      "snapshot": {
+        "scripts/snippets/src/habitStore.ts": "572e524ceeffb8c0a06625c0dd459574e10ffb792d90dec61bf6f0b6a4e06998"
+      },
+      "head": "2e13516e16bc67f9a54cb8ce9700b9fe26166089",
+      "outcome": "no-change",
+      "reason": "The snippet verifier and its stand-ins compile the docs and skill examples; they carry no guidance.",
+      "evidence": [
+        "Changed: scripts/snippets/src/habitStore.ts at 2e13516e16bc67f9a54cb8ce9700b9fe26166089",
+        "node scripts/verify-snippets.mjs compiles every fence; intent maintainer validate passes"
+      ]
+    },
+    "source:scripts/snippets/src/widgets/streak.ts": {
+      "fingerprint": "6aa68a3882b918d3b64bba83a85f20984444e704547cb17697e681a31d842bdc",
+      "snapshot": {
+        "scripts/snippets/src/widgets/streak.ts": "85fcc213c621d637189177189201757801380d60297c468d69c0174452e08e42"
+      },
+      "head": "2e13516e16bc67f9a54cb8ce9700b9fe26166089",
+      "outcome": "no-change",
+      "reason": "The snippet verifier and its stand-ins compile the docs and skill examples; they carry no guidance.",
+      "evidence": [
+        "Changed: scripts/snippets/src/widgets/streak.ts at 2e13516e16bc67f9a54cb8ce9700b9fe26166089",
+        "node scripts/verify-snippets.mjs compiles every fence; intent maintainer validate passes"
+      ]
+    },
+    "source:scripts/verify-snippets.mjs": {
+      "fingerprint": "dd3ab7c082d3bea09ca3f06939056c87759c9faaa04d3b6b0374542e54f09d92",
+      "snapshot": {
+        "scripts/verify-snippets.mjs": "bd297d1a11c276e31df9f6c094d6a0f7fc450633dd4f76b430f6ad2706e59ce1"
+      },
+      "head": "2e13516e16bc67f9a54cb8ce9700b9fe26166089",
+      "outcome": "no-change",
+      "reason": "The snippet verifier and its stand-ins compile the docs and skill examples; they carry no guidance.",
+      "evidence": [
+        "Changed: scripts/verify-snippets.mjs at 2e13516e16bc67f9a54cb8ce9700b9fe26166089",
+        "node scripts/verify-snippets.mjs compiles every fence; intent maintainer validate passes"
       ]
     }
   }
