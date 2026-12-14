@@ -206,17 +206,7 @@ skills:
     domain: providers
     package: packages/adapters/android-widget
     path: skills/android-widget-adapter/SKILL.md
-    description:
-      "Use when hosting a Frame widget on the Android home screen through
-      react-native-android-widget with @priemskiyyy/frame-android-widget:
-      androidWidget(definition, { sdk, render, available }) over import * as
-      AndroidWidgets, the required available answer, an AndroidLayout render
-      function per placed widget with light and dark trees, matching the
-      definition name to the config plugin's widget name, skipped publications
-      before a widget is placed, drawing widgets placed later from
-      registerWidgetTaskHandler with frame.widget(key).get(), and why timeline,
-      reload and readback are unavailable. Not for choosing between platforms
-      (platform-adapters)."
+    description: "Use when hosting a Frame widget on the Android home screen through react-native-android-widget with @priemskiyyy/frame-android-widget: creating the adapter over the SDK and telling it when it runs on Android, rendering each placed widget with light and dark trees, matching the definition name to the config plugin's widget, publishes skipped before a widget is placed, drawing widgets placed later from the widget task handler, and why schedules, redraws and readback are missing. Not for choosing between platforms (platform-adapters)."
     sources:
       - src/androidWidget.ts
       - src/types/AndroidWidgetOptions.ts
