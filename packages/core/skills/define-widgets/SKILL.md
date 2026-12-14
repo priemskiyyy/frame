@@ -62,7 +62,7 @@ import { streak } from "src/widgets/streak";
 
 export const frame = new Frame({ widgets: { streak } });
 
-const handle = frame.widget("streak");
+export const readStreak = () => frame.widget("streak").get();
 ```
 
 The key (`streak`) is what `frame.widget()` and the React hooks take; the `name` (`StreakWidget`) is the native kind. Two definitions with the same `name` in one Frame throw `INVALID_CONFIGURATION`: one native widget cannot have two owners. A Frame without `adapters` is valid and answers `unavailable`; platform-adapters adds them.

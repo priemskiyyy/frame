@@ -27,6 +27,7 @@ Read frame-runtime first. A Frame takes an ordered list of adapters, and each wi
 ```tsx
 // src/frame.tsx
 import { Frame, widget } from "@priemskiyyy/frame";
+import type { WidgetData } from "@priemskiyyy/frame";
 import { androidWidget } from "@priemskiyyy/frame-android-widget";
 import type { AndroidLayout } from "@priemskiyyy/frame-android-widget";
 import { expoWidget } from "@priemskiyyy/frame-expo";
@@ -38,13 +39,13 @@ import * as AndroidWidgets from "react-native-android-widget";
 import { TextWidget } from "react-native-android-widget";
 import { z } from "zod";
 
-type StreakData = { habit: string; days: number };
-
 export const streak = widget({
   name: "StreakWidget",
   schema: z.object({ habit: z.string(), days: z.number().int().nonnegative() }),
   fallback: { habit: "Run", days: 0 },
 });
+
+type StreakData = WidgetData<typeof streak>;
 
 const StreakView: ExpoLayout<StreakData> = (props) => {
   "widget";

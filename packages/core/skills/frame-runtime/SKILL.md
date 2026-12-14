@@ -32,6 +32,7 @@ Read define-widgets first for the definitions this Frame lists. A Frame owns eac
 ```tsx
 // src/frame.tsx
 import { Frame, widget } from "@priemskiyyy/frame";
+import type { WidgetData } from "@priemskiyyy/frame";
 import { expoWidget } from "@priemskiyyy/frame-expo";
 import type { ExpoLayout } from "@priemskiyyy/frame-expo";
 import { Text } from "@expo/ui/swift-ui";
@@ -47,7 +48,7 @@ export const streak = widget({
   fallback: { habit: "Run", days: 0 },
 });
 
-const StreakView: ExpoLayout<{ habit: string; days: number }> = (props) => {
+const StreakView: ExpoLayout<WidgetData<typeof streak>> = (props) => {
   "widget";
 
   return <Text>{`${props.days} days of ${props.habit}`}</Text>;

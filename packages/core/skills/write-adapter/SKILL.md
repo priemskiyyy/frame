@@ -115,30 +115,43 @@ import type { JsonRecord, SubmissionResult } from "@priemskiyyy/frame/adapter";
 
 import type { AcmeWidgetsLike } from "src/acme/AcmeWidgetsLike";
 
-export const publishRendered = async <TData extends JsonRecord>(
-  sdk: AcmeWidgetsLike,
-  kind: string,
+type RenderAttempt =
+  | { status: "rendered"; content: JsonRecord }
+  | { status: "failed"; error: Error };
+
+const attemptRender = <TData extends JsonRecord>(
   render: (data: TData) => JsonRecord,
   data: TData,
-): Promise<SubmissionResult> => {
-  let content: JsonRecord;
-
+): RenderAttempt => {
   try {
-    content = render(data);
+    return { status: "rendered", content: render(data) };
   } catch (error) {
     return {
       status: "failed",
       error: error instanceof Error ? error : new Error(`${error}`),
     };
   }
+};
 
-  await sdk.setContent(kind, content);
+export const publishRendered = async <TData extends JsonRecord>(
+  sdk: AcmeWidgetsLike,
+  kind: string,
+  render: (data: TData) => JsonRecord,
+  data: TData,
+): Promise<SubmissionResult> => {
+  const attempt = attemptRender(render, data);
+
+  if (attempt.status === "failed") {
+    return attempt;
+  }
+
+  await sdk.setContent(kind, attempt.content);
 
   return { status: "submitted", evidence: "sdk-promise-resolved" };
 };
 ```
 
-Only code that runs before the provider call can answer `failed`. The provider call itself is left to throw.
+Only code that runs before the provider call can answer `failed`, so only the render sits inside `try`. The provider call itself is left to throw.
 
 ### Prove it with the conformance suite
 
