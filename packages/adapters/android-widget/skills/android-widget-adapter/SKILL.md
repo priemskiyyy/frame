@@ -248,36 +248,60 @@ Off Android the SDK's native module is a no-op that lists no widgets, so an alwa
 Wrong:
 
 ```ts
+import type { PublicationOutcome } from "@priemskiyyy/frame";
+
 import { frame } from "src/frame";
 
+const messages = {
+  submitted: "Sent to the widgets",
+  unchanged: "The widgets already have this value",
+  superseded: "A newer update carries the value",
+  skipped: "No widget is placed yet",
+  invalid: "Frame refused the value",
+  unavailable: "Widgets cannot be shown here",
+  failed: "Nothing changed on the widgets",
+  indeterminate: "Nothing changed on the widgets",
+  blocked: "An earlier update has not answered yet",
+  expired: "The account changed before this was sent",
+  disposed: "Widgets are shut down",
+} satisfies Record<PublicationOutcome["status"], string>;
+
 export const describePublish = async (days: number) => {
-  const outcome = await frame.widget("streak").publish({ habit: "Run", days });
+  const { status } = await frame
+    .widget("streak")
+    .publish({ habit: "Run", days });
 
-  if (outcome.status === "failed" || outcome.status === "indeterminate") {
-    return "Nothing changed on the widget";
-  }
-
-  return outcome.status;
+  return messages[status];
 };
 ```
 
 Correct:
 
 ```ts
+import type { PublicationOutcome } from "@priemskiyyy/frame";
+
 import { frame } from "src/frame";
 
+const messages = {
+  submitted: "Sent to the widgets",
+  unchanged: "The widgets already have this value",
+  superseded: "A newer update carries the value",
+  skipped: "No widget is placed yet",
+  invalid: "Frame refused the value",
+  unavailable: "Widgets cannot be shown here",
+  failed: "Nothing changed on the widgets",
+  indeterminate: "Some widgets may show the new value",
+  blocked: "An earlier update has not answered yet",
+  expired: "The account changed before this was sent",
+  disposed: "Widgets are shut down",
+} satisfies Record<PublicationOutcome["status"], string>;
+
 export const describePublish = async (days: number) => {
-  const outcome = await frame.widget("streak").publish({ habit: "Run", days });
+  const { status } = await frame
+    .widget("streak")
+    .publish({ habit: "Run", days });
 
-  if (outcome.status === "failed") {
-    return "Nothing changed on the widget";
-  }
-
-  if (outcome.status === "indeterminate") {
-    return "Some widgets may show the new value";
-  }
-
-  return outcome.status;
+  return messages[status];
 };
 ```
 
