@@ -5,7 +5,7 @@ metadata:
   purpose: "Teach how a Frame picks the first adapter that can work in the current runtime, so application code publishes through one handle on every platform and reads unavailable outcomes instead of branching on the platform or calling a provider that is not there."
   type: core
   library: "@priemskiyyy/frame"
-  library_version: "0.1.0"
+  library_version: "0.1.1"
 sources:
   - src/utils/internal/widgets/WidgetHost.ts
   - src/utils/internal/widgets/getUnavailableAnswer.ts

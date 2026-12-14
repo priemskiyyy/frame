@@ -5,7 +5,7 @@ metadata:
   purpose: "Teach tests to swap the provider for Frame's mock adapter and drive time and provider answers deterministically, so they assert exactly what Frame handed the provider and every outcome path, without sleeping or mocking a native SDK."
   type: core
   library: "@priemskiyyy/frame"
-  library_version: "0.1.0"
+  library_version: "0.1.1"
 sources:
   - src/mock/createMockAdapter.ts
   - src/mock/createTestClock.ts

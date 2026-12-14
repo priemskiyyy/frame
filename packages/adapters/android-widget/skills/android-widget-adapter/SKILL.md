@@ -5,7 +5,7 @@ metadata:
   purpose: "Teach how the Android adapter lists placed widgets, renders each one and asks the SDK to update it, what skipped, failed and indeterminate mean there, and what the application still owns: the platform answer, the widget task handler for widgets placed later, and a misspelled name that is skipped forever."
   type: core
   library: "@priemskiyyy/frame-android-widget"
-  library_version: "0.1.0"
+  library_version: "0.1.1"
 sources:
   - src/androidWidget.ts
   - src/types/AndroidWidgetOptions.ts

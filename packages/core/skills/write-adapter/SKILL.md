@@ -5,7 +5,7 @@ metadata:
   purpose: "Teach how to translate a widget provider onto Frame's small adapter contract and nothing more, so the adapter stays cold, never owns the SDK, never claims more than the provider proved, and passes the conformance suite."
   type: core
   library: "@priemskiyyy/frame"
-  library_version: "0.1.0"
+  library_version: "0.1.1"
 sources:
   - src/adapter.ts
   - src/types/WidgetAdapter.ts

@@ -5,7 +5,7 @@ metadata:
   purpose: "Teach how one module-level Frame owns every widget's writes: open it at launch, publish whenever state changes and let Frame order, coalesce and deduplicate, read each outcome for exactly what it proves, observe through subscriptions instead of copies, and end a context when the account changes."
   type: core
   library: "@priemskiyyy/frame"
-  library_version: "0.1.0"
+  library_version: "0.1.1"
 sources:
   - src/utils/Frame.ts
   - src/types/WidgetHandle.ts

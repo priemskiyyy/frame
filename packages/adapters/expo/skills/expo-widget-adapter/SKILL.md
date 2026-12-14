@@ -5,7 +5,7 @@ metadata:
   purpose: "Teach how the Expo adapter maps Frame onto expo-widgets, what its outcomes do and do not prove, and the provider constraints Frame does not hide: a self-contained layout, a layout registered only when the adapter opens, property-list storage that cannot hold null, and a widget host that never reports placement or drawing."
   type: core
   library: "@priemskiyyy/frame-expo"
-  library_version: "0.1.0"
+  library_version: "0.1.1"
 sources:
   - src/expoWidget.ts
   - src/types/ExpoLayout.ts

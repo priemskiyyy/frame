@@ -5,7 +5,7 @@ metadata:
   purpose: "Teach how to describe each widget once as a native name, a schema of its final display data and a fallback, so Frame can refuse bad data before any provider sees it instead of the application checking and reshaping values by hand."
   type: core
   library: "@priemskiyyy/frame"
-  library_version: "0.1.0"
+  library_version: "0.1.1"
 sources:
   - src/utils/widget.ts
   - src/types/WidgetOptions.ts
