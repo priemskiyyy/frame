@@ -22,24 +22,46 @@ if (widgets.streak.status === "unavailable") {
 
 ## Mirror application state to the widget
 
-Publish when your state changes and let Frame deduplicate. Equal content ends `unchanged` without a provider call, and a request still waiting when a newer one arrives ends `superseded`, so there is no throttling to write:
+Publish where your state changes, in the handler that writes it, and let Frame deduplicate. Equal content ends `unchanged` without a provider call, and a request still waiting when a newer one arrives ends `superseded`, so there is no throttling to write:
 
 ```tsx
-import { useEffect } from "react";
 import { useWidget } from "@priemskiyyy/frame-react";
 
-const StreakSync = ({ days }: { days: number }) => {
+type LogRunButtonProps = {
+  days: number;
+  onDaysChange: (days: number) => void;
+};
+
+const LogRunButton = ({ days, onDaysChange }: LogRunButtonProps) => {
   const streak = useWidget("streak");
 
-  useEffect(() => {
-    streak.publish({ habit: "Run", days });
-  }, [streak, days]);
+  const handlePress = () => {
+    onDaysChange(days + 1);
+    streak.publish({ habit: "Run", days: days + 1 });
+  };
 
-  return null;
+  return <Button label="Log a run" onPress={handlePress} />;
 };
 ```
 
-`useWidget` returns the handle of the current context, so the effect runs again with the new handle after an account change, and never publishes through an old one.
+`useWidget` returns the handle of the current context, so after an account change the handler publishes through the new handle, never an old one.
+
+When the state lives in a store that many places write, subscribe to the store once at the app entry, outside React:
+
+```ts
+const publishStreak = () => {
+  const { habit, days } = habitStore.getState();
+
+  frame.widget("streak").publish({ habit, days });
+};
+
+publishStreak();
+habitStore.subscribe(publishStreak);
+```
+
+`habitStore` is your own store; Zustand and Redux stores both have `getState` and `subscribe`. Their `subscribe` does not call back at once, so publish the current state first. Taking the handle from `frame.widget()` inside the listener follows account changes.
+
+Avoid an effect that watches the state and publishes: it publishes again on every mount, it waits for a render to act, and it stops when its component unmounts.
 
 ## Say when a widget is unsupported here
 
