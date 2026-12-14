@@ -1,6 +1,6 @@
 {
   "name": "@priemskiyyy/frame-voltra-ios",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Voltra iOS payload adapter for frame: typed publication into iOS home screen widgets over the @use-voltra/ios-client you inject, with timelines and reload.",
   "type": "module",
   "license": "MIT",

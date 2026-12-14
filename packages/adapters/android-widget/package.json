@@ -1,6 +1,6 @@
 {
   "name": "@priemskiyyy/frame-android-widget",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Android widget adapter for frame: typed publication into Android home screen widgets over the react-native-android-widget you inject, as a snapshot to every placed widget.",
   "type": "module",
   "license": "MIT",

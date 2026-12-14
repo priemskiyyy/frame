@@ -61,6 +61,8 @@ const packages = ["packages", "packages/adapters"].flatMap((group) =>
   }),
 );
 
+const [{ manifest: core }] = packages;
+
 const failures = [];
 
 const expect = (condition, message) => {
@@ -93,7 +95,10 @@ try {
     const listing = run("tar", ["-tzf", file], scratch).split("\n");
     const name = manifest.name;
 
-    expect(manifest.version === "0.1.0", `${name} is not version 0.1.0.`);
+    expect(
+      manifest.version === core.version,
+      `${name} is not version ${core.version}.`,
+    );
     expect(manifest.license === "MIT", `${name} is not MIT.`);
     expect(manifest.sideEffects === false, `${name} has side effects.`);
     expect(

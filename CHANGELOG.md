@@ -4,6 +4,16 @@ All notable changes to this project are documented here. The format follows [Kee
 
 ## [Unreleased]
 
+## [0.1.1] - 2026-12-14
+
+### Added
+
+- `@priemskiyyy/frame`: Ships the `define-widgets`, `frame-runtime`, `platform-adapters`, `test-widgets` and `write-adapter` agent skills. `npx @tanstack/intent@latest install` adds guidance to load them to an agent config file.
+- `@priemskiyyy/frame-react`: Ships the `react-widgets` agent skill. `npx @tanstack/intent@latest install` adds guidance to load it to an agent config file.
+- `@priemskiyyy/frame-expo`: Ships the `expo-widget-adapter` agent skill. `npx @tanstack/intent@latest install` adds guidance to load it to an agent config file.
+- `@priemskiyyy/frame-voltra-ios`: Ships the `voltra-ios-adapter` agent skill. `npx @tanstack/intent@latest install` adds guidance to load it to an agent config file.
+- `@priemskiyyy/frame-android-widget`: Ships the `android-widget-adapter` agent skill. `npx @tanstack/intent@latest install` adds guidance to load it to an agent config file.
+
 ## [0.1.0] - 2026-10-30
 
 Initial preview. The API may change before 1.0. See the documented native verification limits before choosing an adapter.
@@ -18,5 +28,6 @@ Initial preview. The API may change before 1.0. See the documented native verifi
 - `examples/expo`: Frame Studio, a showcase app over a real widget and over the mock.
 - Native smoke checks for all three adapters, including rendered home screen widgets on iOS 26.5 and Android API 36; the verification limits record the operations and native setup corrections.
 
-[Unreleased]: https://github.com/priemskiyyy/frame/compare/v0.1.0...HEAD
+[Unreleased]: https://github.com/priemskiyyy/frame/compare/v0.1.1...HEAD
+[0.1.1]: https://github.com/priemskiyyy/frame/compare/v0.1.0...v0.1.1
 [0.1.0]: https://github.com/priemskiyyy/frame/releases/tag/v0.1.0

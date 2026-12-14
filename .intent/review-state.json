@@ -442,6 +442,30 @@
         "Changed: scripts/verify-snippets.mjs at 2e13516e16bc67f9a54cb8ce9700b9fe26166089",
         "node scripts/verify-snippets.mjs compiles every fence; intent maintainer validate passes"
       ]
+    },
+    "source:CHANGELOG.md": {
+      "fingerprint": "cd375e14d7e42a83530d65557d96b8f1c251ad7d2feaaf670ee6feb4079c7a3f",
+      "snapshot": {
+        "CHANGELOG.md": "dc0b20f2b9f7e928cb51f1c98a1f7ce72aea891a603b89a549da0fad67ca7fc9"
+      },
+      "head": "64176f5cb71d09fa8ece460dc1dbc2fe27e5e33f",
+      "outcome": "no-change",
+      "reason": "Release preparation: versions and changelog only",
+      "evidence": [
+        "Changed: CHANGELOG.md at 64176f5cb71d09fa8ece460dc1dbc2fe27e5e33f"
+      ]
+    },
+    "source:scripts/verify-packages.mjs": {
+      "fingerprint": "49d2b94e9b6f8003c90672e8e87ca0818b9ecb9cea1e9e803af2ef423e976726",
+      "snapshot": {
+        "scripts/verify-packages.mjs": "ce36fa25cf067d47faec2eb86443330cd0e938a7234bb9adfa01363977a7ec5a"
+      },
+      "head": "52da4a78f748cfcae201b5f2d2c356c972f237f3",
+      "outcome": "no-change",
+      "reason": "Release preparation: the package check reads the shared version",
+      "evidence": [
+        "Changed: scripts/verify-packages.mjs at 52da4a78f748cfcae201b5f2d2c356c972f237f3"
+      ]
     }
   }
 }

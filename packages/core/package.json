@@ -1,6 +1,6 @@
 {
   "name": "@priemskiyyy/frame",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Typed, provider-independent widget publication for React Native: one definition, validated display data, ordered writes, outcomes that say only what is known, account boundaries, and a small adapter contract for Expo, Voltra and Android widgets.",
   "type": "module",
   "license": "MIT",

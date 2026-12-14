@@ -1,6 +1,6 @@
 {
   "name": "@priemskiyyy/frame-react",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "React hooks for Frame: observe a widget without publishing, opening an adapter or calling a provider, safe in Strict Mode and on the server.",
   "type": "module",
   "license": "MIT",
