@@ -36,23 +36,30 @@ The adapter publishes to an iOS home screen widget in Voltra's payload mode thro
 
 ## Setup
 
-```tsx
-// src/frame.ios.tsx
-import { Frame, widget } from "@priemskiyyy/frame";
-import type { WidgetData } from "@priemskiyyy/frame";
-import { voltraPayloadWidget } from "@priemskiyyy/frame-voltra-ios";
-import type { VoltraLayout } from "@priemskiyyy/frame-voltra-ios";
-import * as VoltraClient from "@use-voltra/ios-client";
-import { Platform } from "react-native";
+```ts
+// src/widgets/streak.ts
+import { widget } from "@priemskiyyy/frame";
 import { z } from "zod";
-
-const { Voltra } = VoltraClient;
 
 export const streak = widget({
   name: "streak",
   schema: z.object({ habit: z.string(), days: z.number().int().nonnegative() }),
   fallback: { habit: "Run", days: 0 },
 });
+```
+
+```tsx
+// src/frame.ios.tsx
+import { Frame } from "@priemskiyyy/frame";
+import type { WidgetData } from "@priemskiyyy/frame";
+import { voltraPayloadWidget } from "@priemskiyyy/frame-voltra-ios";
+import type { VoltraLayout } from "@priemskiyyy/frame-voltra-ios";
+import * as VoltraClient from "@use-voltra/ios-client";
+import { Platform } from "react-native";
+
+import { streak } from "src/widgets/streak";
+
+const { Voltra } = VoltraClient;
 
 const renderStreak: VoltraLayout<WidgetData<typeof streak>> = (data) => ({
   systemSmall: <Voltra.Text>{`${data.days} days`}</Voltra.Text>,
@@ -78,7 +85,7 @@ export const frame = new Frame({
 
 - The definition's `name` is the widget id Voltra knows, the `id` in the plugin configuration.
 - Creating the adapter calls nothing.
-- Keep it in an iOS platform file: Voltra has no stub, and importing `@use-voltra/ios-client` on the web is expected to throw.
+- Keep it in an iOS platform file: Voltra has no stub, and importing `@use-voltra/ios-client` on the web is expected to throw. The definition lives in its own module, so the default `frame.ts` imports the same one.
 
 | Option      | Meaning                                                                                                                                                                              |
 | ----------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
@@ -171,7 +178,7 @@ import type { WidgetData } from "@priemskiyyy/frame";
 import type { VoltraLayout } from "@priemskiyyy/frame-voltra-ios";
 import * as VoltraClient from "@use-voltra/ios-client";
 
-import type { streak } from "src/frame";
+import type { streak } from "src/widgets/streak";
 
 export const renderStreak: VoltraLayout<WidgetData<typeof streak>> = (
   data,
@@ -189,7 +196,7 @@ import type { WidgetData } from "@priemskiyyy/frame";
 import type { VoltraLayout } from "@priemskiyyy/frame-voltra-ios";
 import * as VoltraClient from "@use-voltra/ios-client";
 
-import type { streak } from "src/frame";
+import type { streak } from "src/widgets/streak";
 
 export const renderStreak: VoltraLayout<WidgetData<typeof streak>> = (
   data,
