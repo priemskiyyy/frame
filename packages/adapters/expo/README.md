@@ -2,7 +2,7 @@
 
 iOS home screen widgets for Frame, over the `expo-widgets` you inject. You write the widget's layout once as a `render` function and Frame publishes typed, validated data to it: a snapshot, a whole schedule, a reload request and a readback of what the widget stores. Frame never initializes, configures or closes `expo-widgets`.
 
-Version 0.1.0 is an initial preview. APIs may change before 1.0. See the [verification limits](https://github.com/priemskiyyy/frame/blob/main/docs/limitations.md) before adopting an adapter.
+Version 0.1.1 is a preview. APIs may change before 1.0. See the [verification limits](https://github.com/priemskiyyy/frame/blob/main/docs/limitations.md) before adopting an adapter.
 
 ## Installation
 

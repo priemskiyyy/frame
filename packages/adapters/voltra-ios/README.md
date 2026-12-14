@@ -2,7 +2,7 @@
 
 The Voltra iOS payload adapter for [frame](https://github.com/priemskiyyy/frame): it publishes typed, validated widget data to an iOS home screen widget through the `@use-voltra/ios-client` your application already set up. You write the Voltra JSX once as a `render` function from your data, and Frame calls `updateWidget`, `scheduleWidget` and `reloadWidgets` for you, in order, answering only what it knows. It covers Voltra's payload mode on iOS and nothing else: not Dynamic Widgets, not Live Activities, not Android.
 
-Version 0.1.0 is an initial preview. APIs may change before 1.0. See the [verification limits](https://github.com/priemskiyyy/frame/blob/main/docs/limitations.md) before adopting an adapter.
+Version 0.1.1 is a preview. APIs may change before 1.0. See the [verification limits](https://github.com/priemskiyyy/frame/blob/main/docs/limitations.md) before adopting an adapter.
 
 ## Installation
 

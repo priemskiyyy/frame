@@ -3,10 +3,10 @@
   "baseline": "b72970a8d8f56dae0a9a7b6531e6e748b64c9f6d",
   "items": {
     "skill:packages/adapters/android-widget/skills/android-widget-adapter/SKILL.md": {
-      "fingerprint": "e5813deff1a863f95230cc3bca09396d268face73484ea5f24adfe81eb1fc32d",
+      "fingerprint": "8578c29f7de0683ee6299941ebda72106c38a20832a208a8b567747a1b672610",
       "snapshot": {
         "docs/limitations.md": "77e86efa13701442720062e7accd4d5d5fec3ca120ccc900651f40e609d075ae",
-        "packages/adapters/android-widget/README.md": "7094e3fa1650c629bd2006d21b76e518436ab533a61d103a049df44cd83594f0",
+        "packages/adapters/android-widget/README.md": "9103cc4e38a60ad2a3e8dca65ee1b8d88584aad7e1a9f066c2f58d7ec3321b35",
         "packages/adapters/android-widget/skills/android-widget-adapter/SKILL.md": "aad96ad66c227a92afd8defad6564693e794429678970a71fa48dba4ab94b014",
         "packages/adapters/android-widget/src/androidWidget.ts": "872c8ee120a574bd8d82e45139dc7b107e86bcc4515735da03e34da8b61eecd2",
         "packages/adapters/android-widget/src/types/AndroidLayout.ts": "bc922d3e622d508e86934572d398a3dd35c91c3cbed0fd282a1bd4905a3f0551",
@@ -16,20 +16,19 @@
         "packages/adapters/android-widget/src/utils/constants/unavailable.ts": "abf5b34c4028da1db40e55aa1c0f13b67c77d013a1aa3136e9ba4dc0d143eb70",
         "packages/adapters/android-widget/src/utils/publishToPlacements.ts": "c1439b62d09f95dcc35c3edc32241cb6ee9f106552497690dee184f67bcd7635"
       },
-      "head": "2e13516e16bc67f9a54cb8ce9700b9fe26166089",
-      "outcome": "updated",
-      "reason": "The indeterminate mistake words every publication status in a satisfies Record lookup, so a status added later fails the build.",
+      "head": "a45b7dc6647550060dd5a828890093c8b6b53e0f",
+      "outcome": "no-change",
+      "reason": "README wording only: names the preview version",
       "evidence": [
-        "Changed: packages/adapters/android-widget/skills/android-widget-adapter/SKILL.md at 2e13516e16bc67f9a54cb8ce9700b9fe26166089",
-        "node scripts/verify-snippets.mjs compiles every fence; intent maintainer validate passes"
+        "Changed: packages/adapters/android-widget/README.md at a45b7dc6647550060dd5a828890093c8b6b53e0f"
       ]
     },
     "skill:packages/adapters/expo/skills/expo-widget-adapter/SKILL.md": {
-      "fingerprint": "f9c5df9e6b7cd8c99b8aab2fd6301ce12c7116acaee4272a7bed015ca3581f11",
+      "fingerprint": "fe17ee65d66e34000bbc8b17a1daf12219d9d0b0d6f4c6bd6b0130a34a8d615c",
       "snapshot": {
         "docs/getting-started.md": "9397ca5eec1a2d421b94f310d0cd7a030ea97d4f2a41a0566ff71004e375b22b",
         "docs/recipes.md": "b3ef7a7b03d208a995a9bcc3795e9153c57ce4cd8905e3016a96021eab73110c",
-        "packages/adapters/expo/README.md": "5e24b22d8df50323b1b58f27511991525a6df1bc5eff5a31f281149e0ac33c1d",
+        "packages/adapters/expo/README.md": "05cfa607b87ed4af192e1d838ed4f498abec8967f8d4ea9e3dac55fbecd718bd",
         "packages/adapters/expo/skills/expo-widget-adapter/SKILL.md": "dc88ff7c89fc8c2b597e6f1daf240e28c0a59d5f9a851883ef82ffee558e0c23",
         "packages/adapters/expo/src/expoWidget.ts": "71b2ae5a04ccd3d31ac5ad481fee09ecc514e5fb6a55bf7a39abc2cf214dfb2a",
         "packages/adapters/expo/src/types/ExpoLayout.ts": "7f5763150ef179d10bcf2ba5f5bdf09deef437b6fff3be7c97d00125ea714f92",
@@ -38,20 +37,19 @@
         "packages/adapters/expo/src/utils/constants/unavailable.ts": "482695abfb00bb5cb5f743c29b63a29d2256051f0f18444596f907b703cda65a",
         "packages/adapters/expo/src/utils/getNullRefusal.ts": "69d6f0f0d23f47453fbe555994b28ca70ca7d37c154b28ec34184ea7adf4ce23"
       },
-      "head": "2e13516e16bc67f9a54cb8ce9700b9fe26166089",
-      "outcome": "updated",
-      "reason": "A readback that is not read answers its status instead of an empty list, and the layout names its family and color scheme checks.",
+      "head": "a45b7dc6647550060dd5a828890093c8b6b53e0f",
+      "outcome": "no-change",
+      "reason": "README wording only: names the preview version",
       "evidence": [
-        "Changed: docs/getting-started.md, docs/recipes.md, packages/adapters/expo/skills/expo-widget-adapter/SKILL.md at 2e13516e16bc67f9a54cb8ce9700b9fe26166089",
-        "node scripts/verify-snippets.mjs compiles every fence; intent maintainer validate passes"
+        "Changed: packages/adapters/expo/README.md at a45b7dc6647550060dd5a828890093c8b6b53e0f"
       ]
     },
     "skill:packages/adapters/voltra-ios/skills/voltra-ios-adapter/SKILL.md": {
-      "fingerprint": "5a2257db451b85103449d91d9d77ef54257198e0328c6edf0c5dacf6c2c479f1",
+      "fingerprint": "cf7b8070acc3df5e54ed082a87f96d1fbd87a0522288450bc0a3b13aec7b0bb7",
       "snapshot": {
         "docs/adapters.md": "d90e947f4aaf50ceeadce2ccfb457ec953fa74b1f399edb461c4ceef27f57dd9",
         "docs/recipes.md": "b3ef7a7b03d208a995a9bcc3795e9153c57ce4cd8905e3016a96021eab73110c",
-        "packages/adapters/voltra-ios/README.md": "dbfa274395a945df0ef95443816849926009fffdb3816eb7fbec5e2fe63c0173",
+        "packages/adapters/voltra-ios/README.md": "76793dc1d060e941882f59550adf794a531ddca8e66957c1c43e04fa6621c7e0",
         "packages/adapters/voltra-ios/skills/voltra-ios-adapter/SKILL.md": "4b6ac785549893ec2c6b58b6cf4887b661b398d781521c65b837915f10a84889",
         "packages/adapters/voltra-ios/src/types/VoltraLayout.ts": "9005e0bcb0eeb6332fa078609438d648f3a68dc02bdc8ad76e681c33d3258752",
         "packages/adapters/voltra-ios/src/types/VoltraPayloadOptions.ts": "f07eb9b72096016517fbe2274ef3bdfe627abed46e4693545f18cac26a8b90b9",
@@ -60,12 +58,11 @@
         "packages/adapters/voltra-ios/src/utils/constants/unavailable.ts": "5ed702a3e42acae00ff3ad4afd68a13884aca29ed3801bbabab2ec7330a57699",
         "packages/adapters/voltra-ios/src/voltraPayloadWidget.ts": "5f9a5d11c7ad9ad11721c20a3d72e2a2461762da8a81b24bf37e87007a965539"
       },
-      "head": "2e13516e16bc67f9a54cb8ce9700b9fe26166089",
-      "outcome": "updated",
-      "reason": "The streak definition has its own src/widgets/streak.ts module, which the iOS Frame and the examples import.",
+      "head": "a45b7dc6647550060dd5a828890093c8b6b53e0f",
+      "outcome": "no-change",
+      "reason": "README wording only: names the preview version",
       "evidence": [
-        "Changed: docs/adapters.md, docs/recipes.md, packages/adapters/voltra-ios/skills/voltra-ios-adapter/SKILL.md at 2e13516e16bc67f9a54cb8ce9700b9fe26166089",
-        "node scripts/verify-snippets.mjs compiles every fence; intent maintainer validate passes"
+        "Changed: packages/adapters/voltra-ios/README.md at a45b7dc6647550060dd5a828890093c8b6b53e0f"
       ]
     },
     "skill:packages/core/skills/define-widgets/SKILL.md": {
@@ -212,7 +209,7 @@
       ]
     },
     "planning:_artifacts": {
-      "fingerprint": "e3096e5f6f4ef73beaf201fcb2bb4a85d49deb95300f4ac99becd0a3c99b86f0",
+      "fingerprint": "0a64549af1afc5fc956a5a32ea78afb6f962f42130d3fc35fff7999603853ad1",
       "snapshot": {
         "_artifacts/domain_map.yaml": "e2f39bea59695e95228711cfd32b241bccf0ad43134886778f2674e6a4255450",
         "_artifacts/skill_spec.md": "622c28be4e5b2cf011b65e1221aa7ed5f871387e8b2055866b7cdd8c2876f7c4",
@@ -227,7 +224,7 @@
         "docs/testing.md": "f8c6c931caadfb261d69861ac17ab2581a775e61e25b2713161d94a105cc2faa",
         "docs/timelines.md": "8dff19bab5c4774aee0776f9b52c95f8ecaee3c7d2c9f1d9fab6ab096136e02c",
         "docs/writing-an-adapter.md": "b55211dd55cdb5d6321a49115f7fe175d9e1e6a39c0df2759f9aa3db48809e09",
-        "packages/adapters/android-widget/README.md": "7094e3fa1650c629bd2006d21b76e518436ab533a61d103a049df44cd83594f0",
+        "packages/adapters/android-widget/README.md": "9103cc4e38a60ad2a3e8dca65ee1b8d88584aad7e1a9f066c2f58d7ec3321b35",
         "packages/adapters/android-widget/skills/android-widget-adapter/SKILL.md": "aad96ad66c227a92afd8defad6564693e794429678970a71fa48dba4ab94b014",
         "packages/adapters/android-widget/src/androidWidget.ts": "872c8ee120a574bd8d82e45139dc7b107e86bcc4515735da03e34da8b61eecd2",
         "packages/adapters/android-widget/src/types/AndroidLayout.ts": "bc922d3e622d508e86934572d398a3dd35c91c3cbed0fd282a1bd4905a3f0551",
@@ -236,7 +233,7 @@
         "packages/adapters/android-widget/src/utils/attemptRender.ts": "9ee66ff45702932185d9cf16ac6e8f870c1179e117042775cef7ad47a2f474cf",
         "packages/adapters/android-widget/src/utils/constants/unavailable.ts": "abf5b34c4028da1db40e55aa1c0f13b67c77d013a1aa3136e9ba4dc0d143eb70",
         "packages/adapters/android-widget/src/utils/publishToPlacements.ts": "c1439b62d09f95dcc35c3edc32241cb6ee9f106552497690dee184f67bcd7635",
-        "packages/adapters/expo/README.md": "5e24b22d8df50323b1b58f27511991525a6df1bc5eff5a31f281149e0ac33c1d",
+        "packages/adapters/expo/README.md": "05cfa607b87ed4af192e1d838ed4f498abec8967f8d4ea9e3dac55fbecd718bd",
         "packages/adapters/expo/skills/expo-widget-adapter/SKILL.md": "dc88ff7c89fc8c2b597e6f1daf240e28c0a59d5f9a851883ef82ffee558e0c23",
         "packages/adapters/expo/src/expoWidget.ts": "71b2ae5a04ccd3d31ac5ad481fee09ecc514e5fb6a55bf7a39abc2cf214dfb2a",
         "packages/adapters/expo/src/types/ExpoLayout.ts": "7f5763150ef179d10bcf2ba5f5bdf09deef437b6fff3be7c97d00125ea714f92",
@@ -244,7 +241,7 @@
         "packages/adapters/expo/src/types/ExpoWidgetsLike.ts": "58d2f205d01012b46e7b4f0d23dddcf3109772e4920cf9e0d299b1d5b4dba432",
         "packages/adapters/expo/src/utils/constants/unavailable.ts": "482695abfb00bb5cb5f743c29b63a29d2256051f0f18444596f907b703cda65a",
         "packages/adapters/expo/src/utils/getNullRefusal.ts": "69d6f0f0d23f47453fbe555994b28ca70ca7d37c154b28ec34184ea7adf4ce23",
-        "packages/adapters/voltra-ios/README.md": "dbfa274395a945df0ef95443816849926009fffdb3816eb7fbec5e2fe63c0173",
+        "packages/adapters/voltra-ios/README.md": "76793dc1d060e941882f59550adf794a531ddca8e66957c1c43e04fa6621c7e0",
         "packages/adapters/voltra-ios/skills/voltra-ios-adapter/SKILL.md": "4b6ac785549893ec2c6b58b6cf4887b661b398d781521c65b837915f10a84889",
         "packages/adapters/voltra-ios/src/types/VoltraLayout.ts": "9005e0bcb0eeb6332fa078609438d648f3a68dc02bdc8ad76e681c33d3258752",
         "packages/adapters/voltra-ios/src/types/VoltraPayloadOptions.ts": "f07eb9b72096016517fbe2274ef3bdfe627abed46e4693545f18cac26a8b90b9",
@@ -307,12 +304,11 @@
         "packages/react/src/index.ts": "07055f8aa03d11b5866988c4ab7c35b6c8c44bf9ae49e052fa37fa46770d62aa",
         "packages/react/src/types/Register.ts": "4c80c2e41a1a4560a61001b96cbc22437de7cb64fa107f035345e73d0389606f"
       },
-      "head": "2e13516e16bc67f9a54cb8ce9700b9fe26166089",
-      "outcome": "updated",
-      "reason": "The skill tree and spec list the frame-runtime timelines and diagnostics references.",
+      "head": "a45b7dc6647550060dd5a828890093c8b6b53e0f",
+      "outcome": "no-change",
+      "reason": "README wording only: names the preview version",
       "evidence": [
-        "Changed: _artifacts/skill_spec.md, _artifacts/skill_tree.yaml, docs/adapters.md, docs/getting-started.md, docs/mental-model.md, docs/react.md, docs/recipes.md, docs/testing.md, packages/adapters/android-widget/skills/android-widget-adapter/SKILL.md, packages/adapters/expo/skills/expo-widget-adapter/SKILL.md, packages/adapters/voltra-ios/skills/voltra-ios-adapter/SKILL.md, packages/core/skills/frame-runtime/SKILL.md, packages/core/skills/frame-runtime/references/diagnostics.md, packages/core/skills/frame-runtime/references/timelines.md, packages/core/skills/platform-adapters/SKILL.md, packages/core/skills/test-widgets/SKILL.md, packages/react/skills/react-widgets/SKILL.md at 2e13516e16bc67f9a54cb8ce9700b9fe26166089",
-        "node scripts/verify-snippets.mjs compiles every fence; intent maintainer validate passes"
+        "Changed: packages/adapters/android-widget/README.md, packages/adapters/expo/README.md, packages/adapters/voltra-ios/README.md at a45b7dc6647550060dd5a828890093c8b6b53e0f"
       ]
     },
     "source:scripts/verify-release.mjs": {
@@ -340,42 +336,39 @@
       ]
     },
     "source:README.md": {
-      "fingerprint": "e6ac6914bf476f1b7eedc9e1c1851f9747a5f1a27e78f0f0c1ebce6249bed89c",
+      "fingerprint": "8da699b4df02fd0d4e80b80aa05e89888070a3d253687a9a2b8b028eccdb36a4",
       "snapshot": {
-        "README.md": "a8906327ad76efe38342fd8eb4f1483e347153c8bd918b262adf193e51d052a8"
+        "README.md": "dc3f2b6a59b618747737e7499528c69329d050023644579de89aac65c04c1f64"
       },
-      "head": "2e13516e16bc67f9a54cb8ce9700b9fe26166089",
+      "head": "a45b7dc6647550060dd5a828890093c8b6b53e0f",
       "outcome": "no-change",
-      "reason": "Imports and names so the readme examples compile; the guidance is unchanged.",
+      "reason": "README wording only: names the preview version",
       "evidence": [
-        "Changed: README.md at 2e13516e16bc67f9a54cb8ce9700b9fe26166089",
-        "node scripts/verify-snippets.mjs compiles every fence; intent maintainer validate passes"
+        "Changed: README.md at a45b7dc6647550060dd5a828890093c8b6b53e0f"
       ]
     },
     "source:packages/core/README.md": {
-      "fingerprint": "e01f0f8567772be89664b5e7165c07d2b1ca86d07d77c6bc77706803c34b82d7",
+      "fingerprint": "3c6b517df37785387bae2610cec967bf218c60e181e96792cd9cee38764c4695",
       "snapshot": {
-        "packages/core/README.md": "90f3e64aff267e06d3241db981b73733be154b21508c313629b0a2b45d74a374"
+        "packages/core/README.md": "6f6dcfc4ffdac52db54771a89966f0c7ec530b18417cfa6d474651cc20daa843"
       },
-      "head": "2e13516e16bc67f9a54cb8ce9700b9fe26166089",
+      "head": "a45b7dc6647550060dd5a828890093c8b6b53e0f",
       "outcome": "no-change",
-      "reason": "Imports and names so the readme examples compile; the guidance is unchanged.",
+      "reason": "README wording only: names the preview version",
       "evidence": [
-        "Changed: packages/core/README.md at 2e13516e16bc67f9a54cb8ce9700b9fe26166089",
-        "node scripts/verify-snippets.mjs compiles every fence; intent maintainer validate passes"
+        "Changed: packages/core/README.md at a45b7dc6647550060dd5a828890093c8b6b53e0f"
       ]
     },
     "source:packages/react/README.md": {
-      "fingerprint": "eafb8b10aee6301b56326841f342654cca2e3121427bfaa9bfae287c7b5ae4c0",
+      "fingerprint": "a6f143191f4d4ca7ace717fb4f6962f322a0d4e652744a6698cec69e74b614db",
       "snapshot": {
-        "packages/react/README.md": "3c4142d8580404177e4a8a480462ef5755f1110d41053fbb01029aad0e973ab9"
+        "packages/react/README.md": "261de93ff33e211920bacb90c852680f1f928cca59ab4ebea763eefa58ef8ccb"
       },
-      "head": "2e13516e16bc67f9a54cb8ce9700b9fe26166089",
+      "head": "a45b7dc6647550060dd5a828890093c8b6b53e0f",
       "outcome": "no-change",
-      "reason": "Imports and names so the readme examples compile; the guidance is unchanged.",
+      "reason": "README wording only: names the preview version",
       "evidence": [
-        "Changed: packages/react/README.md at 2e13516e16bc67f9a54cb8ce9700b9fe26166089",
-        "node scripts/verify-snippets.mjs compiles every fence; intent maintainer validate passes"
+        "Changed: packages/react/README.md at a45b7dc6647550060dd5a828890093c8b6b53e0f"
       ]
     },
     "source:scripts/snippets/ambient.d.ts": {
