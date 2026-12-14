@@ -31,6 +31,7 @@ Set `expo-widgets` up as its documentation says: the config plugin with a widget
 ```tsx
 // src/frame.tsx
 import { Frame, widget } from "@priemskiyyy/frame";
+import type { WidgetData } from "@priemskiyyy/frame";
 import { expoWidget } from "@priemskiyyy/frame-expo";
 import type { ExpoLayout } from "@priemskiyyy/frame-expo";
 import { Text, VStack } from "@expo/ui/swift-ui";
@@ -46,7 +47,7 @@ export const streak = widget({
   fallback: { habit: "Run", days: 0 },
 });
 
-const StreakView: ExpoLayout<{ habit: string; days: number }> = (props) => {
+const StreakView: ExpoLayout<WidgetData<typeof streak>> = (props) => {
   "widget";
 
   return (
@@ -84,12 +85,16 @@ Creating the adapter calls nothing, so it may run at module scope. Opening it ca
 ### Write a layout that stands alone
 
 ```tsx
+import type { WidgetData } from "@priemskiyyy/frame";
 import type { ExpoLayout } from "@priemskiyyy/frame-expo";
 import { Text, VStack } from "@expo/ui/swift-ui";
 
-type StreakData = { habit: string; days: number };
+import type { streak } from "src/frame";
 
-export const StreakView: ExpoLayout<StreakData> = (props, environment) => {
+export const StreakView: ExpoLayout<WidgetData<typeof streak>> = (
+  props,
+  environment,
+) => {
   "widget";
 
   if (environment.widgetFamily === "accessoryInline") {
@@ -215,14 +220,15 @@ export const streak = widget({
 Wrong:
 
 ```tsx
+import type { WidgetData } from "@priemskiyyy/frame";
 import type { ExpoLayout } from "@priemskiyyy/frame-expo";
 import { Text } from "@expo/ui/swift-ui";
 
+import type { streak } from "src/frame";
+
 const formatDays = (days: number) => `${days} day streak`;
 
-export const StreakView: ExpoLayout<{ habit: string; days: number }> = (
-  props,
-) => {
+export const StreakView: ExpoLayout<WidgetData<typeof streak>> = (props) => {
   "widget";
 
   return <Text>{formatDays(props.days)}</Text>;
@@ -232,12 +238,13 @@ export const StreakView: ExpoLayout<{ habit: string; days: number }> = (
 Correct:
 
 ```tsx
+import type { WidgetData } from "@priemskiyyy/frame";
 import type { ExpoLayout } from "@priemskiyyy/frame-expo";
 import { Text } from "@expo/ui/swift-ui";
 
-export const StreakView: ExpoLayout<{ habit: string; days: number }> = (
-  props,
-) => {
+import type { streak } from "src/frame";
+
+export const StreakView: ExpoLayout<WidgetData<typeof streak>> = (props) => {
   "widget";
 
   return <Text>{`${props.days} day streak`}</Text>;
