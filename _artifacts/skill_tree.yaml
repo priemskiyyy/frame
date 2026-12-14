@@ -50,6 +50,8 @@ skills:
       - define-widgets
     references:
       - references/outcomes.md
+      - references/timelines.md
+      - references/diagnostics.md
     purpose:
       "Teach how one module-level Frame owns every widget's writes: open it at
       launch, publish whenever state changes and let Frame order, coalesce and

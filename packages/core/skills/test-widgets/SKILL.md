@@ -109,8 +109,10 @@ export const syncStreak = async (
   days: number,
 ) => {
   const outcome = await frame.widget("streak").publish({ habit: "Run", days });
+  const isSubmitted =
+    outcome.status === "submitted" || outcome.status === "unchanged";
 
-  return outcome.status === "submitted" || outcome.status === "unchanged";
+  return isSubmitted;
 };
 ```
 
@@ -132,7 +134,7 @@ test("an equal streak is not sent twice", async () => {
 });
 ```
 
-Adapters are not part of a Frame's type, so the production Frame and a mock-backed Frame are the same type. The function under test needs no test seam beyond its parameter.
+Adapters are not part of a Frame's type, so the production Frame and a mock-backed Frame are the same type. The function under test needs no test seam beyond its parameter. It answers one yes or no question: `unchanged` counts as submitted, because the same content already reached the provider.
 
 ### Script how the provider answers
 

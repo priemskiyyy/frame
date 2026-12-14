@@ -147,8 +147,9 @@ import { frame } from "src/frame";
 
 export const widgetSupportMessage = () => {
   const { lifecycle } = frame.widget("streak").status.get();
+  const isUnavailable = lifecycle.state === "unavailable";
 
-  if (lifecycle.state !== "unavailable") {
+  if (!isUnavailable) {
     return null;
   }
 
@@ -169,16 +170,29 @@ export const hostingAdapter = () =>
 Use this when you schedule, redraw or read back, and need to know which providers support it.
 
 ```ts
+import type { ReloadOutcome } from "@priemskiyyy/frame";
+
 import { frame } from "src/frame";
 
-export const redraw = async () => {
-  const outcome = await frame.widget("streak").reload();
+const redrawMessages = {
+  submitted: "Asked the home screen to redraw",
+  skipped: "No widget is placed yet",
+  unavailable: "This platform redraws on its own schedule",
+  failed: "Nothing was sent, so asking again is safe",
+  indeterminate: "The request may or may not have reached the home screen",
+  blocked: "An earlier call has not answered yet",
+  expired: "The account changed before the request was sent",
+  disposed: "Widgets are shut down",
+} satisfies Record<ReloadOutcome["status"], string>;
 
-  return outcome.status === "unavailable"
-    ? "This platform redraws on its own schedule"
-    : outcome.status;
+export const redraw = async () => {
+  const { status } = await frame.widget("streak").reload();
+
+  return redrawMessages[status];
 };
 ```
+
+Word every status in a lookup that `satisfies Record<ReloadOutcome["status"], string>`, so a status added later fails the build until it has a message.
 
 | Operation                  | Expo | Voltra iOS              | Android widget          |
 | -------------------------- | ---- | ----------------------- | ----------------------- |

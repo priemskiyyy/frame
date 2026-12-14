@@ -31,7 +31,7 @@ Read define-widgets first for the definitions this Frame lists.
 
 - Create one Frame at module scope and call `frame.prepare()` once at launch (see Setup).
 - Publish from the code that changes your state, every time it changes, and let Frame order and deduplicate (see Publish on every change and let Frame coalesce).
-- Branch on `outcome.status`: a request never rejects (see Publish and read what the outcome proves).
+- Branch on `outcome.status` and give every status its own answer, ending with `assertNever` or a `satisfies Record` lookup: a request never rejects (see Publish and read what the outcome proves).
 - Call `frame.context()` before anything else when the user signs out or switches account (see Change the context when the account changes).
 - Take the handle from `frame.widget(key)` where you use it, never from a cached constant (see Keeping a handle across a context change).
 - Outside components, read once and then subscribe, keeping the unsubscriber (see Observe a widget without copying it).
@@ -98,24 +98,39 @@ Create the Frame once, at module scope, and export it. Constructing it and its a
 - `timeout` (default 5000 ms) bounds each provider call, each adapter opening and each asynchronous schema answer.
 - The only synchronous throw anywhere is `FrameError` with `INVALID_CONFIGURATION`, for misconfiguration.
 
+Read [schedules, redraws and readback](references/timelines.md) when the widget should change at set times, the host should redraw, or you need what the provider stores. Read [diagnostics](references/diagnostics.md) when you log what Frame does or build a debug screen.
+
 ## Core Patterns
 
 ### Publish and read what the outcome proves
 
 Use this when code tells the user or the logs what a publish did.
 
-```ts
-import { frame } from "src/frame";
+<!-- snippet: check -->
 
-export const describePublish = async (days: number) => {
-  const outcome = await frame.widget("streak").publish({ habit: "Run", days });
+```ts no-check
+// src/describeOutcome.ts
+import type { PublicationOutcome } from "@priemskiyyy/frame";
 
+const assertNever = (value: never): never => {
+  throw new Error(`Unhandled: ${JSON.stringify(value)}`);
+};
+
+export const describeOutcome = (outcome: PublicationOutcome) => {
   if (outcome.status === "submitted") {
     return `Sent (revision ${outcome.revision}, ${outcome.evidence})`;
   }
 
-  if (outcome.status === "unavailable") {
-    return outcome.remediation ?? outcome.reason;
+  if (outcome.status === "unchanged") {
+    return "The widget already has this value";
+  }
+
+  if (outcome.status === "superseded") {
+    return "A newer update carries the value";
+  }
+
+  if (outcome.status === "skipped") {
+    return "No widget is placed yet";
   }
 
   if (outcome.status === "invalid") {
@@ -124,17 +139,37 @@ export const describePublish = async (days: number) => {
       .join("\n");
   }
 
+  if (outcome.status === "unavailable") {
+    return outcome.remediation ?? outcome.reason;
+  }
+
+  if (outcome.status === "failed") {
+    return "Nothing was written, so publishing again is safe";
+  }
+
   if (outcome.status === "indeterminate") {
     return "The widget may or may not have updated";
   }
 
-  return outcome.status;
+  if (outcome.status === "blocked") {
+    return "An earlier update has not answered yet";
+  }
+
+  if (outcome.status === "expired") {
+    return "The account changed before this was sent";
+  }
+
+  if (outcome.status === "disposed") {
+    return "Widgets are shut down";
+  }
+
+  return assertNever(outcome);
 };
 ```
 
-- Every request on a handle resolves with an outcome and never rejects, from `publish` to `readback`.
-- `submitted` means the adapter reached the boundary its `evidence` names, never that the host redrew.
-- The evidence is `sdk-call-returned`, `sdk-promise-resolved`, or `simulated` for the mock.
+- Pass it what `publish`, `reset` or `publishTimeline` resolves. Every request on a handle resolves with an outcome and never rejects, from `publish` to `readback`.
+- Give every status its own branch and end with `assertNever`, so a status added later fails the build until it is worded.
+- `submitted` means the adapter reached the boundary its `evidence` names, never that the host redrew. The evidence is `sdk-call-returned`, `sdk-promise-resolved`, or `simulated` for the mock.
 - Read [the outcome reference](references/outcomes.md) when you need the meaning of every status, the `invalid` reasons or the `indeterminate` reasons.
 
 ### Publish on every change and let Frame coalesce
@@ -194,12 +229,29 @@ export const logStreak = () => {
 Use this when the user signs out or switches account.
 
 ```ts
+import type { PublicationOutcome } from "@priemskiyyy/frame";
+
 import { frame } from "src/frame";
+
+const mayShowPreviousAccount = {
+  submitted: false,
+  unchanged: false,
+  superseded: false,
+  skipped: false,
+  expired: false,
+  invalid: true,
+  unavailable: true,
+  failed: true,
+  indeterminate: true,
+  blocked: true,
+  disposed: true,
+} satisfies Record<PublicationOutcome["status"], boolean>;
 
 export const signOut = async () => {
   const { widgets } = await frame.context({ reset: "fallback" });
+  const reset = widgets.streak;
 
-  if (widgets.streak?.status !== "submitted") {
+  if (reset === undefined || mayShowPreviousAccount[reset.status]) {
     console.warn("The previous account's widget may still be showing.");
   }
 
@@ -208,66 +260,9 @@ export const signOut = async () => {
 ```
 
 - Every handle of the old context ends at once, before anything is awaited. Its `get()` reads `null` and its lifecycle is `retired`. Its requests that had not reached the provider end `expired`, and it never publishes into the new context.
-- `reset` defaults to `"fallback"`, which replaces every widget with its fallback behind any call still in flight. The report carries each reset's outcome.
+- `reset` defaults to `"fallback"`, which replaces every widget with its fallback behind any call still in flight. The report carries each reset's outcome: `expired` there means a newer context overtook it, whose own reset replaces the widget. A widget is missing from the report only when the Frame was disposed.
 - Use `{ reset: "preserve" }` only for content that is the same for every account.
 - Take the handle again from `frame.widget()` after a context change.
-
-### Schedule, redraw and read back
-
-Use this when the widget should change at set times, when the host should redraw, or when you need what the provider stores.
-
-```ts
-import { frame } from "src/frame";
-
-export const scheduleTomorrow = async (days: number) => {
-  const now = Date.now();
-  const streak = frame.widget("streak");
-
-  const scheduled = await streak.publishTimeline([
-    { at: now, data: { habit: "Run", days } },
-    { at: now + 24 * 60 * 60 * 1000, data: { habit: "Run", days: days + 1 } },
-  ]);
-
-  const reloaded = await streak.reload();
-  const stored = await streak.readback();
-
-  return {
-    scheduled: scheduled.status,
-    reloaded: reloaded.status,
-    stored: stored.status === "read" ? stored.entries.length : stored.status,
-  };
-};
-```
-
-- A timeline replaces the whole schedule. Otherwise the outcome is `invalid` with `invalid-timeline`, or with `limit-exceeded` for too many entries. A valid timeline has:
-  - at least one entry and at most `limits.entries`;
-  - instants that are safe-integer epoch milliseconds, strictly increasing;
-  - a first entry that is not in the future.
-- `get()` is the entry current when you publish and does not move on later. Frame schedules nothing.
-- `reload()` ending `submitted` acknowledges the request, never a render.
-- `readback()` ends `read` with the stored entries the schema still accepts and a count of `rejected` ones. It is evidence about storage, not the screen. An adapter without an operation answers `unavailable` for it; platform-adapters lists which adapter has which.
-
-### Log what Frame is doing
-
-Use this for logs or a debug screen.
-
-```ts
-import { frame } from "src/frame";
-
-export const stopLogging = frame.diagnostics.events.subscribe((event) => {
-  if (event.type === "request-settled") {
-    console.debug(event.widget.key, event.request.id, event.outcome.status);
-  }
-});
-
-export const hostingAdapter = () =>
-  frame.diagnostics.get().widgets.streak.adapter?.name ?? null;
-```
-
-- `frame.diagnostics` is an observable snapshot plus an event stream that never replays.
-- The snapshot has the Frame's `state` and `epoch`. For each widget it has the hosting `adapter`, the lifecycle, the desired value, the work and the latest outcome.
-- Neither carries a published value, a schema message or a provider error, so both are safe to send to logs.
-- Events are built only while someone listens.
 
 ### Dispose only when the Frame's owner is done
 
@@ -334,20 +329,17 @@ export const save = async (days: number) => {
 Correct:
 
 ```ts
+import { describeOutcome } from "src/describeOutcome";
 import { frame } from "src/frame";
 
 export const save = async (days: number) => {
   const outcome = await frame.widget("streak").publish({ habit: "Run", days });
 
-  if (outcome.status === "indeterminate") {
-    return "The widget may or may not have updated";
-  }
-
-  return outcome.status === "submitted" ? "Sent to the widget" : outcome.status;
+  return describeOutcome(outcome);
 };
 ```
 
-No provider reports what the host displays, and refresh budgets decide when it redraws. `unchanged` and `superseded` are successes too: the value is already there, or a newer one carries it. Source: docs/outcomes.md.
+No provider reports what the host displays, and refresh budgets decide when it redraws. `unchanged` and `superseded` are successes too: the value is already there, or a newer one carries it. Word every status for what it proves, as `describeOutcome` in Publish and read what the outcome proves does. Source: docs/outcomes.md.
 
 ### HIGH: Wrapping publish in try and catch, or in a retry
 
