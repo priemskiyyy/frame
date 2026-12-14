@@ -27,6 +27,13 @@ A Frame lists its widgets by the name your app uses, and `frame.widget("streak")
 An adapter draws one widget through one provider. A Frame takes an ordered list of them, and each widget is hosted by the first adapter that can work in the current runtime:
 
 ```ts
+import { Frame } from "@priemskiyyy/frame";
+import { androidWidget } from "@priemskiyyy/frame-android-widget";
+import { expoWidget } from "@priemskiyyy/frame-expo";
+import * as ExpoWidgets from "expo-widgets";
+import { Platform } from "react-native";
+import * as AndroidWidgets from "react-native-android-widget";
+
 const frame = new Frame({
   widgets: { streak },
   adapters: [
@@ -34,7 +41,7 @@ const frame = new Frame({
     androidWidget(streak, {
       sdk: AndroidWidgets,
       render: StreakCard,
-      available: isAndroid,
+      available: () => Platform.OS === "android",
     }),
   ],
 });

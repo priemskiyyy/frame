@@ -69,6 +69,7 @@ Once the Frame has prepared, the lifecycle says whether this runtime can host th
 
 ```tsx
 import { useWidgetStatus } from "@priemskiyyy/frame-react";
+import { Text } from "react-native";
 
 const WidgetSupport = () => {
   const { lifecycle } = useWidgetStatus("streak");
@@ -87,6 +88,11 @@ const WidgetSupport = () => {
 A tap belongs to the layout, so a handle has no press handler. Put the destination in the widget's data, where the schema validates it, and let each layout attach it with its provider's own primitive:
 
 ```ts
+// widgets/streak.ts
+import { widget } from "@priemskiyyy/frame";
+import type { WidgetData } from "@priemskiyyy/frame";
+import { z } from "zod";
+
 export const streak = widget({
   name: "StreakWidget",
   schema: z.object({
@@ -96,13 +102,22 @@ export const streak = widget({
   }),
   fallback: { habit: "Run", days: 0, url: "myapp://streak" },
 });
+
+export type StreakData = WidgetData<typeof streak>;
 ```
 
 ```tsx
-// Expo: one widgetURL modifier for the whole widget, inside the "widget" function.
 import { Text, VStack } from "@expo/ui/swift-ui";
 import { widgetURL } from "@expo/ui/swift-ui/modifiers";
+import type { AndroidLayout } from "@priemskiyyy/frame-android-widget";
+import type { ExpoLayout } from "@priemskiyyy/frame-expo";
+import type { VoltraLayout } from "@priemskiyyy/frame-voltra-ios";
+import * as VoltraClient from "@use-voltra/ios-client";
+import { FlexWidget, TextWidget } from "react-native-android-widget";
 
+import type { StreakData } from "./widgets/streak";
+
+// Expo: one widgetURL modifier for the whole widget, inside the "widget" function.
 const StreakView: ExpoLayout<StreakData> = (props) => {
   "widget";
 
@@ -123,7 +138,7 @@ const render: VoltraLayout<StreakData> = (data) => ({
 });
 
 // Android: a click action on any element.
-const StreakView: AndroidLayout<StreakData> = (data) => (
+const StreakCard: AndroidLayout<StreakData> = (data) => (
   <FlexWidget clickAction="OPEN_URI" clickActionData={{ uri: data.url }}>
     <TextWidget text={`${data.days} days`} />
   </FlexWidget>
@@ -213,6 +228,7 @@ For a debug screen, `useFrameDiagnostics` reads the frame's snapshot. It names t
 
 ```tsx
 import { useFrameDiagnostics } from "@priemskiyyy/frame-react";
+import { Text } from "react-native";
 
 const HostingAdapter = () => {
   const { widgets } = useFrameDiagnostics();

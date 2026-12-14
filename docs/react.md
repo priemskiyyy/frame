@@ -80,6 +80,8 @@ Pick the hook for what the component shows. A button that only publishes reads `
 A handle ends with its context. Changing the account is a context change, and the hooks follow it:
 
 ```tsx
+import { useFrame } from "@priemskiyyy/frame-react";
+
 const SwitchAccount = ({ account }: { account: Account }) => {
   const frame = useFrame();
 

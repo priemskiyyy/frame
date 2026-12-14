@@ -25,6 +25,8 @@ const outcome = await frame.widget("streak").publish({ days: 12 });
 ```
 
 ```tsx
+import { useWidgetData } from "@priemskiyyy/frame-react";
+
 const data = useWidgetData("streak");
 ```
 

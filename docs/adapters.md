@@ -21,6 +21,13 @@ Each package's README lists how a call is mapped and what Frame does not normali
 List the adapters in the order you prefer. Each widget is hosted by the first of its adapters whose `open` answers a session:
 
 ```ts
+import { Frame } from "@priemskiyyy/frame";
+import { androidWidget } from "@priemskiyyy/frame-android-widget";
+import { expoWidget } from "@priemskiyyy/frame-expo";
+import * as ExpoWidgets from "expo-widgets";
+import { Platform } from "react-native";
+import * as AndroidWidgets from "react-native-android-widget";
+
 export const frame = new Frame({
   widgets: { streak },
   adapters: [
@@ -70,6 +77,10 @@ When a provider cannot be imported on a platform, give the Frame only the adapte
 
 ```ts
 // frame.ios.ts
+import { Frame } from "@priemskiyyy/frame";
+import { expoWidget } from "@priemskiyyy/frame-expo";
+import * as ExpoWidgets from "expo-widgets";
+
 export const frame = new Frame({
   widgets: { streak },
   adapters: [expoWidget(streak, { sdk: ExpoWidgets, render: StreakView })],
@@ -78,6 +89,8 @@ export const frame = new Frame({
 
 ```ts
 // frame.ts, resolved on every other platform
+import { Frame } from "@priemskiyyy/frame";
+
 export const frame = new Frame({ widgets: { streak } });
 ```
 

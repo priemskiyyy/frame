@@ -86,6 +86,7 @@ expect((await second).status).toBe("submitted");
 Frame reads every instant and timer through its `clock` option, so a test controls time:
 
 ```ts
+import { Frame } from "@priemskiyyy/frame";
 import { createTestClock, settle } from "@priemskiyyy/frame/mock";
 
 const clock = createTestClock({ now: 1_760_000_000_000 });
@@ -110,6 +111,8 @@ expect((await stuck).status).toBe("indeterminate");
 ## Unavailable runtimes
 
 ```ts
+import { createMockAdapter } from "@priemskiyyy/frame/mock";
+
 const { adapter } = createMockAdapter(streak, {
   unavailable: { reason: "No widget host.", remediation: "Run on a device." },
 });
@@ -122,6 +125,9 @@ A Frame with this adapter, or with none, publishes `unavailable` and calls nothi
 Render hooks inside a provider of a Frame built over the mock. The hooks only observe, so a test can mount them and assert that nothing was opened:
 
 ```tsx
+import { FrameProvider, useWidgetData } from "@priemskiyyy/frame-react";
+import { renderHook } from "@testing-library/react";
+
 const { result } = renderHook(() => useWidgetData("streak"), {
   wrapper: ({ children }) => (
     <FrameProvider frame={frame}>{children}</FrameProvider>
@@ -137,6 +143,7 @@ An adapter author proves an adapter with `testWidgetAdapter`, which runs the che
 
 ```ts
 import { testWidgetAdapter } from "@priemskiyyy/frame/testing";
+import { expoWidget } from "@priemskiyyy/frame-expo";
 
 let fake = createFakeExpoWidgets();
 

@@ -21,6 +21,7 @@ Any [Standard Schema](https://standardschema.dev) library works in place of `zod
 A widget is what you can show, described once. The same description serves every platform. Put it in `widgets/streak.ts`:
 
 ```ts
+// widgets/streak.ts
 import { widget } from "@priemskiyyy/frame";
 import { z } from "zod";
 
@@ -38,9 +39,10 @@ export const streak = widget({
 
 ## Say what draws it
 
-An adapter draws one widget through one provider. The `render` function is the widget's layout. Put the Frame in `frame.ts`:
+An adapter draws one widget through one provider. The `render` function is the widget's layout. Put the Frame in `frame.tsx`:
 
 ```tsx
+// frame.tsx
 import { Frame } from "@priemskiyyy/frame";
 import { expoWidget } from "@priemskiyyy/frame-expo";
 import type { ExpoLayout } from "@priemskiyyy/frame-expo";
