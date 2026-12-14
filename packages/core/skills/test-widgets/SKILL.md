@@ -253,7 +253,7 @@ A Frame with no adapters behaves the same and needs no mock.
 
 Wrong:
 
-```ts no-check
+```ts
 import { createWidget } from "expo-widgets";
 import { expect, test, vi } from "vitest";
 
@@ -360,7 +360,7 @@ Real timers make the test slow and flaky, and a `hold` plan already stops the ca
 
 Wrong:
 
-```ts no-check
+```ts
 import { Frame } from "@priemskiyyy/frame";
 import { createMockAdapter, createTestClock } from "@priemskiyyy/frame/mock";
 import { expect, test } from "vitest";
