@@ -48,7 +48,7 @@
     "react": "19.2.8",
     "react-dom": "19.2.8",
     "react-native": "0.86.3",
-    "react-native-android-widget": "0.26.1",
+    "react-native-android-widget": "0.22.1",
     "tsdown": "0.23.11",
     "typescript": "6.0.3",
     "typescript-eslint": "8.77.0",
