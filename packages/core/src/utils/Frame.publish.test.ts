@@ -444,11 +444,11 @@ test("an adapter that answers nothing at all is indeterminate and names INVALID_
     adapters: [
       {
         ...adapter,
+        // @ts-expect-error a publish that returns nothing is outside the contract
         open: () => ({
           status: "opened",
           session: {
             writeDomain: "forgetful",
-            // @ts-expect-error returning nothing is outside the contract
             publish: () => undefined,
           },
         }),

@@ -15,7 +15,7 @@ export default defineConfig([
     entry: ["src/index.ts"],
     format: ["esm"],
     platform: "neutral",
-    dts: { emitDtsOnly: true },
+    dts: { dtsOnly: true },
     clean: false,
     sourcemap: false,
   },
