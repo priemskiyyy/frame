@@ -21,7 +21,7 @@ export default defineConfig([
     entry,
     format: ["esm"],
     platform: "neutral",
-    dts: { emitDtsOnly: true },
+    dts: { dtsOnly: true },
     clean: false,
     sourcemap: false,
   },

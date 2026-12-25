@@ -3,9 +3,11 @@
 // invariant is missing or vacuous. A mutation never stays in the checkout,
 // including when a probe is interrupted or fails.
 import { execFileSync } from "node:child_process";
-import { readFileSync, writeFileSync } from "node:fs";
+import { existsSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { fileURLToPath } from "node:url";
 
 const root = new URL("../", import.meta.url);
+const report = fileURLToPath(new URL(".artifacts/mutation.json", root));
 
 const MUTANTS = [
   {
@@ -805,17 +807,9 @@ const MUTANTS = [
   },
 ];
 
-// vitest prints progress lines before the JSON report on some runs, so the
-// report starts at the first brace of its own shape rather than at byte zero.
 const countFailures = (text) => {
-  const start = text.indexOf('{"numTotalTestSuites"');
-
-  if (start === -1) {
-    return -1;
-  }
-
   try {
-    return JSON.parse(text.slice(start)).numFailedTests ?? -1;
+    return JSON.parse(text).numFailedTests ?? -1;
   } catch {
     return -1;
   }
@@ -832,23 +826,29 @@ const projectOf = (file) => {
 };
 
 const failingTests = (project) => {
+  // A report that an earlier run left behind would answer for this one.
+  rmSync(report, { force: true });
+
   try {
-    return countFailures(
-      execFileSync(
-        "node_modules/.bin/vitest",
-        ["run", "--project", project, "--reporter", "json"],
-        {
-          cwd: root,
-          encoding: "utf8",
-          stdio: ["ignore", "pipe", "ignore"],
-        },
-      ),
+    execFileSync(
+      "node_modules/.bin/vitest",
+      [
+        "run",
+        "--project",
+        project,
+        "--reporter",
+        "json",
+        "--outputFile",
+        report,
+      ],
+      { cwd: root, stdio: "ignore" },
     );
-  } catch (error) {
-    // A non-zero exit is the normal case for a caught mutant, so the report on
-    // stdout still decides. Only an unparseable report is a runner failure.
-    return countFailures(`${error.stdout ?? ""}`);
+  } catch {
+    // A non-zero exit is the normal case for a caught mutant, so the report
+    // still decides. Only a missing or unparseable report is a runner failure.
   }
+
+  return existsSync(report) ? countFailures(readFileSync(report, "utf8")) : -1;
 };
 
 for (const project of new Set(MUTANTS.map(({ file }) => projectOf(file)))) {
@@ -878,7 +878,7 @@ for (const mutant of MUTANTS) {
     process.exit(1);
   }
 
-  let failed = -1;
+  let failed;
 
   try {
     writeFileSync(path, original.replace(mutant.find, mutant.replace));
