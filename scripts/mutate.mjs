@@ -878,7 +878,7 @@ for (const mutant of MUTANTS) {
     process.exit(1);
   }
 
-  let failed = -1;
+  let failed;
 
   try {
     writeFileSync(path, original.replace(mutant.find, mutant.replace));
