@@ -32,7 +32,7 @@ const createSnapshotOnlyFrame = () => {
     clock: createTestClock({ now: NOW }),
   });
 
-  return { widget: frame.widget("streak"), written };
+  return { frame, widget: frame.widget("streak"), written };
 };
 
 test("a timeline the adapter turns out to lack gives the snapshot its place back", async () => {
@@ -104,4 +104,41 @@ test("a snapshot that a timeline replaced ends with the timeline when no adapter
 
   expect(await left).toMatchObject({ status: "expired" });
   expect(control.calls()).toEqual([]);
+});
+
+test("a snapshot that got its place back answers for the reset it had replaced", async () => {
+  const { frame, written } = createSnapshotOnlyFrame();
+  const context = frame.context();
+  const widget = frame.widget("streak");
+  const snapshot = widget.publish(ready(1));
+
+  widget.publishTimeline([{ at: NOW, data: ready(2) }]);
+
+  const { request, status } = await snapshot;
+
+  expect(status).toBe("submitted");
+  expect((await context).widgets.streak).toMatchObject({
+    status: "superseded",
+    by: { id: request.id },
+  });
+  expect(written).toEqual([ready(1)]);
+});
+
+test("every snapshot settles, also when timelines take the place of one after the other", async () => {
+  const { widget, written } = createSnapshotOnlyFrame();
+
+  const outcomes = await Promise.all([
+    widget.publish(ready(1)),
+    widget.publishTimeline([{ at: NOW, data: ready(2) }]),
+    widget.publish(ready(3)),
+    widget.publishTimeline([{ at: NOW, data: ready(4) }]),
+  ]);
+
+  expect(outcomes.map(({ status }) => status)).toEqual([
+    "superseded",
+    "superseded",
+    "submitted",
+    "unavailable",
+  ]);
+  expect(written).toEqual([ready(3)]);
 });

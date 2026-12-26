@@ -219,9 +219,9 @@ export const mutants = [
     describes:
       "a request that replaced a forced one no longer sends equal content",
     file: "packages/core/src/utils/internal/widgets/WidgetRuntime.ts",
-    find: "const forced = this.#supersedeWaiting(request) || force || handedOver;",
+    find: "this.#supersedeWaiting(request, replacement) || force || handedOver;",
     replace:
-      "const forced = force || handedOver;\n    this.#supersedeWaiting(request);",
+      "force || handedOver;\n    this.#supersedeWaiting(request, replacement);",
   },
   {
     describes: "a context ending leaves a request that never started unsettled",
@@ -328,8 +328,8 @@ export const mutants = [
     describes:
       "a forced request still being validated no longer hands its force over",
     file: "packages/core/src/utils/internal/widgets/WidgetRuntime.ts",
-    find: "this.#supersedeWaiting(request) || force || handedOver;",
-    replace: "this.#supersedeWaiting(request) || force;",
+    find: "this.#supersedeWaiting(request, replacement) || force || handedOver;",
+    replace: "this.#supersedeWaiting(request, replacement) || force;",
   },
   {
     describes: "a snapshot read inside a listener is older than the status",
@@ -490,16 +490,9 @@ export const mutants = [
     describes:
       "a request is announced accepted after the one it replaced is settled",
     file: "packages/core/src/utils/internal/widgets/WidgetRuntime.ts",
-    find: '    this.#announce(() => ({\n      type: "request-accepted",\n      widget: { key: this.#key },\n      request: { id: request.id },\n      revision,\n    }));\n\n    const forced = this.#supersedeWaiting(request) || force || handedOver;',
+    find: '    this.#announce(() => ({\n      type: "request-accepted",\n      widget: { key: this.#key },\n      request: { id: request.id },\n      revision,\n    }));\n\n    const forced =\n      this.#supersedeWaiting(request, replacement) || force || handedOver;',
     replace:
-      '    const forced = this.#supersedeWaiting(request) || force || handedOver;\n\n    this.#announce(() => ({\n      type: "request-accepted",\n      widget: { key: this.#key },\n      request: { id: request.id },\n      revision,\n    }));',
-  },
-  {
-    describes:
-      "an answer that cannot be printed throws instead of naming the contract",
-    file: "packages/core/src/utils/internal/widgets/getInvalidAnswer.ts",
-    find: "} catch {\n    // The answer is already known to be wrong; only its printing failed.\n  }",
-    replace: "} catch (error) {\n    throw error;\n  }",
+      '    const forced =\n      this.#supersedeWaiting(request, replacement) || force || handedOver;\n\n    this.#announce(() => ({\n      type: "request-accepted",\n      widget: { key: this.#key },\n      request: { id: request.id },\n      revision,\n    }));',
   },
   {
     describes:
@@ -794,5 +787,92 @@ export const mutants = [
     file: "packages/core/src/utils/internal/widgets/WidgetHost.ts",
     find: "this.#lifecycle = DISPOSED_WIDGET_LIFECYCLE;",
     replace: "this.#set(DISPOSED_WIDGET_LIFECYCLE);",
+  },
+  {
+    describes: "an adapter's answer is quoted in the error that names it",
+    file: "packages/core/src/utils/internal/widgets/getInvalidAnswer.ts",
+    find: 'return "an object without a status";',
+    replace: "return JSON.stringify(answer);",
+  },
+  {
+    describes:
+      "a value an adapter answered is quoted in the error that names it",
+    file: "packages/core/src/utils/internal/widgets/getInvalidAnswer.ts",
+    find: "return `a ${typeof answer}`;",
+    replace: "return `${answer}`;",
+  },
+  {
+    describes:
+      "the reset of a new context is forgotten when a publication takes its place",
+    file: "packages/core/src/utils/internal/widgets/WidgetRuntime.ts",
+    find: "if (reset?.request === waiting.request) {",
+    replace: "if (false) {",
+  },
+  {
+    describes:
+      "a reset is not sent although the publication in its place failed",
+    file: "packages/core/src/utils/internal/widgets/WidgetRuntime.ts",
+    find: 'if (outcome.status === "failed" || outcome.status === "unavailable") {',
+    replace: 'if (outcome.status === "unavailable") {',
+  },
+  {
+    describes:
+      "a reset is not sent although the timeline in its place is unavailable",
+    file: "packages/core/src/utils/internal/widgets/WidgetRuntime.ts",
+    find: 'if (outcome.status === "failed" || outcome.status === "unavailable") {',
+    replace: 'if (outcome.status === "failed") {',
+  },
+  {
+    describes:
+      "a reset is reported superseded although the publication in its place was blocked",
+    file: "packages/core/src/utils/internal/widgets/WidgetRuntime.ts",
+    find: 'if (outcome.status === "indeterminate" || outcome.status === "blocked") {',
+    replace: 'if (outcome.status === "indeterminate") {',
+  },
+  {
+    describes:
+      "a reset is reported superseded although the publication in its place may not have arrived",
+    file: "packages/core/src/utils/internal/widgets/WidgetRuntime.ts",
+    find: 'if (outcome.status === "indeterminate" || outcome.status === "blocked") {',
+    replace: 'if (outcome.status === "blocked") {',
+  },
+  {
+    describes: "a reset is sent while a newer publication is still on its way",
+    file: "packages/core/src/utils/internal/widgets/WidgetRuntime.ts",
+    find: "if (reset?.isHeld !== true || by !== this.#newest || this.#retired) {",
+    replace: "if (reset?.isHeld !== true || this.#retired) {",
+  },
+  {
+    describes:
+      "a snapshot is lost to a timeline before anybody knows whether the adapter has one",
+    file: "packages/core/src/utils/internal/widgets/WidgetRuntime.ts",
+    find: "this.#host.getReady() === null\n    ) {",
+    replace: "false\n    ) {",
+  },
+  {
+    describes: "a snapshot that got its place back is not the newest any more",
+    file: "packages/core/src/utils/internal/widgets/WidgetRuntime.ts",
+    find: "this.#newest = displaced.request;",
+    replace: "",
+  },
+  {
+    describes: "a snapshot whose place a timeline really took is left pending",
+    file: "packages/core/src/utils/internal/widgets/WidgetRuntime.ts",
+    find: "    this.#settleDisplaced(request);\n\n    const task",
+    replace: "    const task",
+  },
+  {
+    describes:
+      "a snapshot whose place a timeline took is left pending when no adapter opens",
+    file: "packages/core/src/utils/internal/widgets/WidgetRuntime.ts",
+    find: "      this.#settleDisplaced(request);\n\n      return;",
+    replace: "      return;",
+  },
+  {
+    describes:
+      "a snapshot that lost its place to a timeline comes back over a newer snapshot",
+    file: "packages/core/src/utils/internal/widgets/WidgetRuntime.ts",
+    find: 'if (replacement.kind === "snapshot") {\n      this.#settleDisplaced(by);\n    }\n',
+    replace: "",
   },
 ];
