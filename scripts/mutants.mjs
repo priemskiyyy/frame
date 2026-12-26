@@ -875,4 +875,38 @@ export const mutants = [
     find: 'if (replacement.kind === "snapshot") {\n      this.#settleDisplaced(by);\n    }\n',
     replace: "",
   },
+  {
+    describes:
+      "an adapter that swallows a failed timeline passes the conformance suite",
+    file: "packages/core/src/testing/testWidgetAdapter.ts",
+    find: "session.publishTimeline?.([{ at: 0, data: adapter.definition.fallback }])",
+    replace: "undefined",
+  },
+  {
+    describes:
+      "an adapter that swallows a failed reload passes the conformance suite",
+    file: "packages/core/src/testing/testWidgetAdapter.ts",
+    find: "submit: (_adapter, session) => session.reload?.()",
+    replace: "submit: () => undefined",
+  },
+  {
+    describes:
+      "a timeline without a provider call passes the conformance suite",
+    file: "packages/core/src/testing/testWidgetAdapter.ts",
+    find: "harness.calls() > before,",
+    replace: "true,",
+  },
+  {
+    describes:
+      "a timeline that is added to the one before passes the conformance suite",
+    file: "packages/core/src/testing/testWidgetAdapter.ts",
+    find: 'stored?.status !== "read" || stored.entries.length <= 1,',
+    replace: "true,",
+  },
+  {
+    describes: "a readback that finds nothing passes the conformance suite",
+    file: "packages/core/src/testing/testWidgetAdapter.ts",
+    find: 'status !== "submitted" || answer.entries.length > 0,',
+    replace: "true,",
+  },
 ];
