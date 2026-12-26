@@ -3,10 +3,10 @@
   "baseline": "246de8188d235b12fda0d4af582fe42497ccec3b",
   "items": {
     "skill:packages/adapters/android-widget/skills/android-widget-adapter/SKILL.md": {
-      "fingerprint": "4fb703ebadebd3e1db78243888a261f41158b3dab41e3fa3d5ac928d253ca721",
+      "fingerprint": "5ef45bc214912d92264e5c9a38c6c6d028fba4e2b0560cc7b730291bf6554bf9",
       "snapshot": {
         "docs/limitations.md": "77e86efa13701442720062e7accd4d5d5fec3ca120ccc900651f40e609d075ae",
-        "packages/adapters/android-widget/README.md": "b838be5957ff4f814c17b3537d6c365a17b314ee8aaba5c7acbc37247a5742e3",
+        "packages/adapters/android-widget/README.md": "6b2a72fffef3665fb6ba423561556a576cde6b8290814525bb62c64a67b8f0c1",
         "packages/adapters/android-widget/skills/android-widget-adapter/SKILL.md": "01d64e50e4557b496aba0f1eb62ac63a890694232925efd9ca3f497747523187",
         "packages/adapters/android-widget/src/androidWidget.ts": "ba39f04915c251ecd2e12b78c9f2a44ca4fb068d6a2adde8992ef4b43d41f1fa",
         "packages/adapters/android-widget/src/types/AndroidLayout.ts": "ff4346c6847adad89fbd5b70c4d2442d4c2fa249a71d8d5e0d540f32912416cd",
@@ -16,11 +16,11 @@
         "packages/adapters/android-widget/src/utils/constants/unavailable.ts": "abf5b34c4028da1db40e55aa1c0f13b67c77d013a1aa3136e9ba4dc0d143eb70",
         "packages/adapters/android-widget/src/utils/publishToPlacements.ts": "206ba2f16312bcc489bab68645c02bb79fc04ea72bf950d5b6bcb70f76d000de"
       },
-      "head": "5b11c88ea740ed41ff91cf7927fa77f9ff614b31",
+      "head": "12007f990861ea80807176b78165a98ed3f2ac11",
       "outcome": "updated",
-      "reason": "Sign-out: what the report of a reset says, how to repeat one, and what a preserving context leaves; the conformance suite asks timelines and reloads too; Jest with pnpm; where Voltra keeps the server's answer",
+      "reason": "write-adapter says when skipped is honest; the reset of a sign-out leaves alone what the new account has published",
       "evidence": [
-        "Changed: packages/adapters/android-widget/README.md, packages/adapters/android-widget/src/androidWidget.ts, packages/adapters/android-widget/src/types/AndroidLayout.ts, packages/adapters/android-widget/src/types/AndroidWidgetOptions.ts, packages/adapters/android-widget/src/utils/publishToPlacements.ts at 5b11c88ea740ed41ff91cf7927fa77f9ff614b31"
+        "Changed: packages/adapters/android-widget/README.md at 12007f990861ea80807176b78165a98ed3f2ac11"
       ]
     },
     "skill:packages/adapters/expo/skills/expo-widget-adapter/SKILL.md": {
@@ -88,7 +88,7 @@
       ]
     },
     "skill:packages/core/skills/frame-runtime/SKILL.md": {
-      "fingerprint": "810a4a10a6d9ad581556cb5e3c663b98593dcdb2ab9cb595c9d505bfc00a40dc",
+      "fingerprint": "7ce1c1728bd84bf215999b073b7cbfcfcf599d21977b40c3424d227303c9068a",
       "snapshot": {
         "docs/mental-model.md": "a8695c6ea4b06576b2740d81fffd539c5bc93aa8d8f0f8534d42d82cbdc63b7d",
         "docs/outcomes.md": "cdb76444120227d719202f4089dad6eb3d08dd825e8dd8e3e8d9f774168b5906",
@@ -105,13 +105,13 @@
         "packages/core/src/types/WidgetStatus.ts": "50fb562835166147c01ebff82fb25e8ec4bfb8ae5889c58455552f5e974f34b8",
         "packages/core/src/utils/Frame.ts": "6dc1557c38dbca3b4f5c05a83d8c1cc2767d951dacf3ef4a4dba88b4d0699745",
         "packages/core/src/utils/internal/widgets/WidgetHost.ts": "e6ce861b49e75964b65d1cc67f6a4fe0f00232cfaeff5046d7aefb32d6f152d2",
-        "packages/core/src/utils/internal/widgets/WidgetRuntime.ts": "0aba5e57458cc3b0a545a7489a2cf7c125bc8e5dfa17fb282cf5c9cab6df30c2"
+        "packages/core/src/utils/internal/widgets/WidgetRuntime.ts": "d1a5e001e6785cd6ffbd8810bd911e1b720de723fdc8d507140cef48a6e5c2be"
       },
-      "head": "5b11c88ea740ed41ff91cf7927fa77f9ff614b31",
+      "head": "12007f990861ea80807176b78165a98ed3f2ac11",
       "outcome": "updated",
-      "reason": "Sign-out: what the report of a reset says, how to repeat one, and what a preserving context leaves; the conformance suite asks timelines and reloads too; Jest with pnpm; where Voltra keeps the server's answer",
+      "reason": "write-adapter says when skipped is honest; the reset of a sign-out leaves alone what the new account has published",
       "evidence": [
-        "Changed: docs/outcomes.md, docs/recipes.md, packages/core/skills/frame-runtime/SKILL.md, packages/core/src/utils/Frame.ts, packages/core/src/utils/internal/widgets/WidgetHost.ts, packages/core/src/utils/internal/widgets/WidgetRuntime.ts at 5b11c88ea740ed41ff91cf7927fa77f9ff614b31"
+        "Changed: packages/core/src/utils/internal/widgets/WidgetRuntime.ts at 12007f990861ea80807176b78165a98ed3f2ac11"
       ]
     },
     "skill:packages/core/skills/platform-adapters/SKILL.md": {
@@ -154,11 +154,11 @@
       ]
     },
     "skill:packages/core/skills/write-adapter/SKILL.md": {
-      "fingerprint": "1191207261d9e276a18c16e5227dc6194b435cc7698726bf0ef303e8358524c0",
+      "fingerprint": "37202b810dba8f9d7ec403e499557bcc4ba7b112cad70f0b693932e61b7d0288",
       "snapshot": {
         "docs/testing.md": "fdca3a6d71e8f139bec565598b99d080202e34dd2fdd33ee9c4dcc2fd3a8cd06",
-        "docs/writing-an-adapter.md": "b55211dd55cdb5d6321a49115f7fe175d9e1e6a39c0df2759f9aa3db48809e09",
-        "packages/core/skills/write-adapter/SKILL.md": "dd27311a960802a6b119e9eb7f0602e5eb1bae18ed21bf678c4651f485fb4c9c",
+        "docs/writing-an-adapter.md": "d6da8f1da081746a2ff15a6242824e3e69efb3d34e4307a73c7e87659078ec3e",
+        "packages/core/skills/write-adapter/SKILL.md": "c9d0d90553798b19157b923313d848c556d997c8843b98e866e4f57b34a31cc9",
         "packages/core/skills/write-adapter/references/render-before-the-call.md": "4bcd1309a2763f1d9fc29ab63290488aa4953e85400a3d3fe0491e11502e2ee9",
         "packages/core/src/adapter.ts": "8f652d9c3f1c921b64d34b146a37b9f54400e55ec92b58bc459e8aae5d66b2b9",
         "packages/core/src/testing/testWidgetAdapter.ts": "260c3de376a8e541664205db2bf11398fb881b91f986fece17c425e145302d0a",
@@ -170,11 +170,11 @@
         "packages/core/src/types/WidgetSession.ts": "a154f06d98542855ef0795946c22628cdfe8a08ba407db242113f3611c41adef",
         "packages/core/src/utils/internal/widgets/mapSubmissionResult.ts": "a453473fcee0d645e76358874309f73eb9dd9911b904d6d479104aac13d1b0fc"
       },
-      "head": "5b11c88ea740ed41ff91cf7927fa77f9ff614b31",
+      "head": "12007f990861ea80807176b78165a98ed3f2ac11",
       "outcome": "updated",
-      "reason": "Sign-out: what the report of a reset says, how to repeat one, and what a preserving context leaves; the conformance suite asks timelines and reloads too; Jest with pnpm; where Voltra keeps the server's answer",
+      "reason": "write-adapter says when skipped is honest; the reset of a sign-out leaves alone what the new account has published",
       "evidence": [
-        "Changed: docs/testing.md, packages/core/skills/write-adapter/SKILL.md, packages/core/src/testing/testWidgetAdapter.ts at 5b11c88ea740ed41ff91cf7927fa77f9ff614b31"
+        "Changed: docs/writing-an-adapter.md, packages/core/skills/write-adapter/SKILL.md at 12007f990861ea80807176b78165a98ed3f2ac11"
       ]
     },
     "skill:packages/react/skills/react-widgets/SKILL.md": {
@@ -203,7 +203,7 @@
       ]
     },
     "planning:_artifacts": {
-      "fingerprint": "07b230c9c826c652db2db5fe3ed519e0f95da45f47ae0ae8a5a83d184ca4b432",
+      "fingerprint": "435c486f81e2b171b859bdb23224bd50aa64d0d3890ac09e0974526fe142e9b8",
       "snapshot": {
         "_artifacts/domain_map.yaml": "e2f39bea59695e95228711cfd32b241bccf0ad43134886778f2674e6a4255450",
         "_artifacts/skill_spec.md": "622c28be4e5b2cf011b65e1221aa7ed5f871387e8b2055866b7cdd8c2876f7c4",
@@ -217,8 +217,8 @@
         "docs/recipes.md": "b94c0e7c645d29478209a8dfadb19781c996365bd2b51956b2e2532912fe785d",
         "docs/testing.md": "fdca3a6d71e8f139bec565598b99d080202e34dd2fdd33ee9c4dcc2fd3a8cd06",
         "docs/timelines.md": "8dff19bab5c4774aee0776f9b52c95f8ecaee3c7d2c9f1d9fab6ab096136e02c",
-        "docs/writing-an-adapter.md": "b55211dd55cdb5d6321a49115f7fe175d9e1e6a39c0df2759f9aa3db48809e09",
-        "packages/adapters/android-widget/README.md": "b838be5957ff4f814c17b3537d6c365a17b314ee8aaba5c7acbc37247a5742e3",
+        "docs/writing-an-adapter.md": "d6da8f1da081746a2ff15a6242824e3e69efb3d34e4307a73c7e87659078ec3e",
+        "packages/adapters/android-widget/README.md": "6b2a72fffef3665fb6ba423561556a576cde6b8290814525bb62c64a67b8f0c1",
         "packages/adapters/android-widget/skills/android-widget-adapter/SKILL.md": "01d64e50e4557b496aba0f1eb62ac63a890694232925efd9ca3f497747523187",
         "packages/adapters/android-widget/src/androidWidget.ts": "ba39f04915c251ecd2e12b78c9f2a44ca4fb068d6a2adde8992ef4b43d41f1fa",
         "packages/adapters/android-widget/src/types/AndroidLayout.ts": "ff4346c6847adad89fbd5b70c4d2442d4c2fa249a71d8d5e0d540f32912416cd",
@@ -252,7 +252,7 @@
         "packages/core/skills/test-widgets/SKILL.md": "f6ec5f69498954f6bfe78dc51e2d94d046dea8794050d0bc5363a54c3af53523",
         "packages/core/skills/test-widgets/references/deadlines.md": "e83dd1762bcc0fab617b8f818ff9c68b7c60b315cc265b615d7db33b5dc96891",
         "packages/core/skills/test-widgets/references/jest.md": "dd789b4c32e26e6853f2de5a00667f16faa6e4cd6a612973a860d1d68b189db2",
-        "packages/core/skills/write-adapter/SKILL.md": "dd27311a960802a6b119e9eb7f0602e5eb1bae18ed21bf678c4651f485fb4c9c",
+        "packages/core/skills/write-adapter/SKILL.md": "c9d0d90553798b19157b923313d848c556d997c8843b98e866e4f57b34a31cc9",
         "packages/core/skills/write-adapter/references/render-before-the-call.md": "4bcd1309a2763f1d9fc29ab63290488aa4953e85400a3d3fe0491e11502e2ee9",
         "packages/core/src/adapter.ts": "8f652d9c3f1c921b64d34b146a37b9f54400e55ec92b58bc459e8aae5d66b2b9",
         "packages/core/src/mock/createMockAdapter.ts": "1c8861c048356fb36eeb9181bc9eb9758f9c36fd0d5494f2c6819ff0bd404178",
@@ -282,7 +282,7 @@
         "packages/core/src/utils/internal/options/resolveFallbacks.ts": "8f91443834248c05bd481426b03c13afe9c69cfbc198fd5077290a571cb0a9ec",
         "packages/core/src/utils/internal/validation/validateSnapshot.ts": "bf39b231714d89765bea005b8704352519746de3fb5c1b3f2cd3974d62dd726d",
         "packages/core/src/utils/internal/widgets/WidgetHost.ts": "e6ce861b49e75964b65d1cc67f6a4fe0f00232cfaeff5046d7aefb32d6f152d2",
-        "packages/core/src/utils/internal/widgets/WidgetRuntime.ts": "0aba5e57458cc3b0a545a7489a2cf7c125bc8e5dfa17fb282cf5c9cab6df30c2",
+        "packages/core/src/utils/internal/widgets/WidgetRuntime.ts": "d1a5e001e6785cd6ffbd8810bd911e1b720de723fdc8d507140cef48a6e5c2be",
         "packages/core/src/utils/internal/widgets/getUnavailableAnswer.ts": "9b5cdf36da32e4ee897f29ff0633dae3fa23d83f6755ddaff48f73ae2fe75a14",
         "packages/core/src/utils/internal/widgets/mapSubmissionResult.ts": "a453473fcee0d645e76358874309f73eb9dd9911b904d6d479104aac13d1b0fc",
         "packages/core/src/utils/widget.ts": "64ddd30795bdb0684083b6d956002185cc45c0282282f8c2a79d80a1ccccbd50",
@@ -298,11 +298,11 @@
         "packages/react/src/index.ts": "07055f8aa03d11b5866988c4ab7c35b6c8c44bf9ae49e052fa37fa46770d62aa",
         "packages/react/src/types/Register.ts": "4c80c2e41a1a4560a61001b96cbc22437de7cb64fa107f035345e73d0389606f"
       },
-      "head": "5b11c88ea740ed41ff91cf7927fa77f9ff614b31",
+      "head": "12007f990861ea80807176b78165a98ed3f2ac11",
       "outcome": "updated",
-      "reason": "Sign-out: what the report of a reset says, how to repeat one, and what a preserving context leaves; the conformance suite asks timelines and reloads too; Jest with pnpm; where Voltra keeps the server's answer",
+      "reason": "write-adapter says when skipped is honest; the reset of a sign-out leaves alone what the new account has published",
       "evidence": [
-        "Changed: docs/outcomes.md, docs/recipes.md, docs/testing.md, packages/adapters/android-widget/README.md, packages/adapters/android-widget/src/androidWidget.ts, packages/adapters/android-widget/src/types/AndroidLayout.ts, packages/adapters/android-widget/src/types/AndroidWidgetOptions.ts, packages/adapters/android-widget/src/utils/publishToPlacements.ts, packages/adapters/expo/README.md, packages/adapters/expo/src/expoWidget.ts, packages/adapters/expo/src/types/ExpoLayout.ts, packages/adapters/expo/src/types/ExpoWidgetsLike.ts, packages/adapters/expo/src/utils/getNullRefusal.ts, packages/adapters/voltra-ios/README.md, packages/adapters/voltra-ios/skills/voltra-ios-adapter/SKILL.md, packages/adapters/voltra-ios/src/types/VoltraLayout.ts, packages/adapters/voltra-ios/src/types/VoltraPayloadOptions.ts, packages/adapters/voltra-ios/src/types/VoltraWidgetVariants.ts, packages/adapters/voltra-ios/src/voltraPayloadWidget.ts, packages/core/skills/frame-runtime/SKILL.md, packages/core/skills/test-widgets/references/jest.md, packages/core/skills/write-adapter/SKILL.md, packages/core/src/testing/testWidgetAdapter.ts, packages/core/src/utils/Frame.ts, packages/core/src/utils/internal/options/resolveFallbacks.ts, packages/core/src/utils/internal/widgets/WidgetHost.ts, packages/core/src/utils/internal/widgets/WidgetRuntime.ts, packages/core/src/utils/widget.ts, packages/react/src/hooks/useFrame.ts, packages/react/src/hooks/useFrameDiagnostics.ts, packages/react/src/hooks/useWidget.ts, packages/react/src/hooks/useWidgetData.ts, packages/react/src/hooks/useWidgetStatus.ts at 5b11c88ea740ed41ff91cf7927fa77f9ff614b31"
+        "Changed: docs/writing-an-adapter.md, packages/adapters/android-widget/README.md, packages/core/skills/write-adapter/SKILL.md, packages/core/src/utils/internal/widgets/WidgetRuntime.ts at 12007f990861ea80807176b78165a98ed3f2ac11"
       ]
     },
     "source:scripts/verify-release.mjs": {
@@ -707,15 +707,15 @@
       ]
     },
     "source:scripts/mutants.mjs": {
-      "fingerprint": "d3e81ade982056492005f2f42220275f992f407575e1dcc9ce3153896a45f3b0",
+      "fingerprint": "dd504736b8b7f327f80bea40c1cc92068e6f72a0900caf8eb399dd9c97ac6f97",
       "snapshot": {
-        "scripts/mutants.mjs": "5dc51f2c15bde79fae19f12b5034af380fa7a7b5a2d6c386c7f386c16d0a9324"
+        "scripts/mutants.mjs": "95a5937e94fcd76e28e8484f27ce9495dde18ba1df72aee613101db96c2a07c0"
       },
-      "head": "5b11c88ea740ed41ff91cf7927fa77f9ff614b31",
+      "head": "12007f990861ea80807176b78165a98ed3f2ac11",
       "outcome": "updated",
-      "reason": "Sign-out: what the report of a reset says, how to repeat one, and what a preserving context leaves; the conformance suite asks timelines and reloads too; Jest with pnpm; where Voltra keeps the server's answer",
+      "reason": "write-adapter says when skipped is honest; the reset of a sign-out leaves alone what the new account has published",
       "evidence": [
-        "Changed: scripts/mutants.mjs at 5b11c88ea740ed41ff91cf7927fa77f9ff614b31"
+        "Changed: scripts/mutants.mjs at 12007f990861ea80807176b78165a98ed3f2ac11"
       ]
     },
     "source:scripts/mutate.config.mjs": {
@@ -1967,15 +1967,15 @@
       ]
     },
     "source:packages/core/src/utils/Frame.signout.test.ts": {
-      "fingerprint": "8ac206abf5c80cf953474627c88029a5fef5645a4186be603d23aefa42fcb795",
+      "fingerprint": "268ec4b58d1c6459c1b0728262b6eefb023a9926cd92fa0be4d1ff7661a3a0c6",
       "snapshot": {
-        "packages/core/src/utils/Frame.signout.test.ts": "f5b8dacc08f36a6a68432d9b02cf0bdd4be57f3d210e952a617478eebc9b92f7"
+        "packages/core/src/utils/Frame.signout.test.ts": "48fb6d3c6e3606728b99fdb2dee587b5a47e07fcd3dbc24275ecd6490c8e95f2"
       },
-      "head": "5b11c88ea740ed41ff91cf7927fa77f9ff614b31",
+      "head": "12007f990861ea80807176b78165a98ed3f2ac11",
       "outcome": "updated",
-      "reason": "Sign-out: what the report of a reset says, how to repeat one, and what a preserving context leaves; the conformance suite asks timelines and reloads too; Jest with pnpm; where Voltra keeps the server's answer",
+      "reason": "write-adapter says when skipped is honest; the reset of a sign-out leaves alone what the new account has published",
       "evidence": [
-        "Changed: packages/core/src/utils/Frame.signout.test.ts at 5b11c88ea740ed41ff91cf7927fa77f9ff614b31"
+        "Changed: packages/core/src/utils/Frame.signout.test.ts at 12007f990861ea80807176b78165a98ed3f2ac11"
       ]
     },
     "source:packages/core/src/utils/Frame.status.test.ts": {
