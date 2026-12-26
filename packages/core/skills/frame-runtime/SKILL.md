@@ -261,6 +261,8 @@ export const signOut = async () => {
 
 - Every handle of the old context ends at once, before anything is awaited. Its `get()` reads `null` and its lifecycle is `retired`. Its requests that had not reached the provider end `expired`, and it never publishes into the new context.
 - `reset` defaults to `"fallback"`, which replaces every widget with its fallback behind any call still in flight. The report carries each reset's outcome: `expired` there means a newer context overtook it, whose own reset replaces the widget, except when that one was started with `reset: "preserve"`: then what the old account published stays, so await the sign-out first. `superseded` means a publication of the new context arrived in its place. When that publication wrote nothing, the reset is sent after all. A widget is missing from the report only when the Frame was disposed.
+- Where the previous account may still be shown, and the new account has published nothing yet, call `frame.widget("streak").reset()` again until it ends `submitted`, `unchanged` or `skipped`: a moment later after `indeterminate` or `failed`, longer each time, and once `status.work` is no longer `blocked` after `blocked`. Frame never repeats it on its own.
+- When the app was closed before the reset resolved, the next start knows nothing of it. Call `frame.context()` at launch too when nobody is signed in.
 - Use `{ reset: "preserve" }` only for content that is the same for every account.
 - Take the handle again from `frame.widget()` after a context change.
 
