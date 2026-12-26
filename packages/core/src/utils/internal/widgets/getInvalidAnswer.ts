@@ -1,16 +1,28 @@
 import { FrameError } from "src/utils/FrameError";
 
-export const getInvalidAnswer = <TAnswer>(answer: TAnswer) => {
-  let printed = "a value that cannot be printed";
-
-  try {
-    printed = JSON.stringify(answer);
-  } catch {
-    // The answer is already known to be wrong; only its printing failed.
+const describeAnswer = <TAnswer>(answer: TAnswer) => {
+  if (answer === null || answer === undefined) {
+    return `${answer}`;
   }
 
-  return new FrameError({
-    code: "INVALID_ANSWER",
-    message: `An adapter answered ${printed}, which is not an answer of its contract.`,
-  });
+  if (Array.isArray(answer)) {
+    return "an array";
+  }
+
+  if (typeof answer !== "object") {
+    return `a ${typeof answer}`;
+  }
+
+  if (!("status" in answer)) {
+    return "an object without a status";
+  }
+
+  return "an object whose status or fields are not ones it may have";
 };
+
+// Named by its kind only: an adapter that answers what it stored would put a person's data into an error text, and those are reported elsewhere.
+export const getInvalidAnswer = <TAnswer>(answer: TAnswer) =>
+  new FrameError({
+    code: "INVALID_ANSWER",
+    message: `An adapter answered ${describeAnswer(answer)}, which is not an answer of its contract.`,
+  });
