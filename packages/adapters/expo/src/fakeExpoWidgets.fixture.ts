@@ -43,7 +43,7 @@ export const createFakeExpoWidgets = ({
       name,
       JSON.stringify(
         entries.map(({ date, props }) => ({ at: date.getTime(), props })),
-        (_key, value) => {
+        <TValue>(_key: string, value: TValue) => {
           if (value === null) {
             throw new Error(
               "Attempt to insert non-property list object NSNull.",

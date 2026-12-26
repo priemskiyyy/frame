@@ -1,6 +1,6 @@
 # Contributing
 
-Use Node 22.18 or newer and the pnpm version in `package.json`. Run `pnpm install --frozen-lockfile`, then `pnpm check` before submitting a change, and read its output. `pnpm check` builds every package, then runs TypeScript, ESLint, the lint-rule probes, Prettier and the unit tests with coverage. `pnpm check:release` adds the mutation probes, the packed consumer, the documentation and the release metadata.
+Use Node 22.18 or newer and the pnpm version in `package.json`. Run `pnpm install --frozen-lockfile`, then `pnpm check` before submitting a change, and read its output. `pnpm check` builds every package, runs the unit tests with coverage, and then runs TypeScript 6 and 7, ESLint, the lint-rule probes, the search for an inferred `any`, Prettier, the skills and the snippets side by side. It ends with one line that says whether all of them passed or names the ones that failed. `pnpm check:release` adds the mutation probes, the packed consumer, the documentation and the release metadata.
 
 ## Layout
 
@@ -9,7 +9,8 @@ Use Node 22.18 or newer and the pnpm version in `package.json`. Run `pnpm instal
 - `packages/adapters/*`: one package per provider, published as `@priemskiyyy/frame-<name>`. Packages share nothing privately.
 - `examples/expo`: the Expo showcase, a streak widget on the home screen with a lab beside it.
 - `docs/`: the guides, one page per concept.
-- `scripts/`: the repository checks. `verify-lint-rules.mjs` lints probes with the real ESLint config and proves every rule in both directions. `mutate.mjs` breaks one invariant at a time and expects a test to go red. `verify-packages.mjs` installs the packed tarballs into an empty project. `verify-docs.mjs` and `verify-release.mjs` check the pages and the release metadata.
+- `tools/typescript-7`: TypeScript 7, which checks the types beside the TypeScript 6 of the root.
+- `scripts/`: the repository checks. `check.mjs` runs what `pnpm check` runs. `verify-lint-rules.mjs` lints probes with the real ESLint config and proves every rule in both directions. `verify-no-any.mjs` fails on every name, written type and answer that TypeScript inferred as `any`, which ESLint cannot see. `mutate.mjs` plants one mistake of `mutants.mjs` at a time and expects a test to go red; it plants them in what Vitest loads, so no source file changes. `verify-packages.mjs` installs the packed tarballs into an empty project and compiles it with TypeScript 5, 6 and 7. `verify-docs.mjs` and `verify-release.mjs` check the pages and the release metadata.
 
 Runtime owners and helpers live in `src/utils/`, shared helpers in `src/utils/common/`, constants in `src/utils/constants/<topic>.ts` as UPPER_SNAKE values, and public types in `src/types/`, one type per file. Internal contracts belong in each folder's `internal/` directory, so `src/types/internal/` holds the types no consumer sees and `src/utils/internal/<topic>/` the machinery no consumer may import. The core's mock adapter and test clock live in `src/mock/` and the conformance suite in `src/testing/`. Typecheck-only expectations sit beside their sources as `*.contracts.ts`, or `.tsx` where they use JSX.
 
@@ -65,7 +66,7 @@ Its `package.json` has no `dependencies`: the core is a peer at `>=0.1.0 <0.2` p
 
 `pnpm test:unit` runs one Vitest project per package, each with a `src` alias onto its own source. Every folder under `packages/adapters` with a `package.json` is a project without being listed. Adapter and React tests import the core by its package name, so run `pnpm build` first.
 
-A new test is watched failing once before it is trusted. When the implementation came first, break it on purpose and confirm the test goes red: `pnpm test:mutation` keeps a list of those breaks for the invariants that matter, so add a mutant when you add an invariant. A bare `toHaveBeenCalled()` is not an assertion; assert the calls with their arguments. A `@ts-expect-error <reason>` suppresses only the next line, so it sits on the line where the error is reported, and a negative case counts only when the whole file compiles. A fake that does not implement the behavior under test makes that test vacuous. Device tests are separate evidence and are never replaced by a fake: the README of every adapter says what ran on a device and what did not.
+A new test is watched failing once before it is trusted. When the implementation came first, break it on purpose and confirm the test goes red: `scripts/mutants.mjs` keeps a list of those breaks for the invariants that matter, so add one when you add an invariant. `pnpm test:mutation` plants all of them, and `pnpm test:mutation expo` only those whose file or description says so. Each one has to fit exactly one place in its file. A bare `toHaveBeenCalled()` is not an assertion; assert the calls with their arguments. A `@ts-expect-error <reason>` suppresses only the next line, so it sits on the line where the error is reported, and a negative case counts only when the whole file compiles. A fake that does not implement the behavior under test makes that test vacuous. Device tests are separate evidence and are never replaced by a fake: the README of every adapter says what ran on a device and what did not.
 
 ## Documentation
 

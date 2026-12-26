@@ -221,7 +221,7 @@ export class WidgetHost {
             cancelTimer();
             resolve(opening);
           },
-          (error) => {
+          <TThrown>(error: TThrown) => {
             cancelTimer();
             reject(error);
           },

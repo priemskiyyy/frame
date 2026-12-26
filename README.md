@@ -87,7 +87,7 @@ pnpm check
 pnpm check:release
 ```
 
-`pnpm check` builds every package, then runs TypeScript, ESLint, the lint-rule probes, Prettier and the unit tests with coverage. `pnpm check:release` adds the mutation probes, the packed consumer, the documentation and the release metadata. See [CONTRIBUTING.md](CONTRIBUTING.md), [SUPPORT.md](SUPPORT.md) and [RELEASING.md](RELEASING.md).
+`pnpm check` builds every package, runs the unit tests with coverage, and then runs the type checks, the linters and the documentation checks side by side. `pnpm check:release` adds the mutation probes, the packed consumer, the documentation and the release metadata. See [CONTRIBUTING.md](CONTRIBUTING.md), [SUPPORT.md](SUPPORT.md) and [RELEASING.md](RELEASING.md).
 
 ## License
 

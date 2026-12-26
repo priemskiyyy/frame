@@ -85,7 +85,12 @@ export const createWatchedStreakFrame = () => {
   const watchedFrame = new Proxy(frame, {
     get: (target, property) => {
       if (property !== "widget") {
-        return Reflect.get(target, property);
+        const member: (typeof target)[keyof typeof target] = Reflect.get(
+          target,
+          property,
+        );
+
+        return member;
       }
 
       return (key: "streak") => watch(target.widget(key));

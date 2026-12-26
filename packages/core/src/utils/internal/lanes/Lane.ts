@@ -134,7 +134,7 @@ export class Lane {
 
     this.#call(task).then(
       () => this.#answer(running, "answered"),
-      (error) =>
+      <TThrown>(error: TThrown) =>
         this.#answer(running, { status: "threw", error: toError(error) }),
     );
   };
