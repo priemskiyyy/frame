@@ -1,6 +1,5 @@
 import type { WidgetHandle } from "@priemskiyyy/frame";
 import { useSyncExternalStore } from "react";
-
 import { useFrame } from "src/hooks/useFrame";
 import type { RegisteredData, RegisteredKey } from "src/types/Register";
 

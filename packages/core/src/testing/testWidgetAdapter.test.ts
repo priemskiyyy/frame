@@ -1,4 +1,3 @@
-import { expect, test } from "vitest";
 import { createMockAdapter } from "src/mock/createMockAdapter";
 import { testWidgetAdapter } from "src/testing/testWidgetAdapter";
 import type { WidgetAdapterHarness } from "src/testing/types/WidgetAdapterHarness";
@@ -7,6 +6,7 @@ import type { SubmissionResult } from "src/types/SubmissionResult";
 import type { WidgetAdapter } from "src/types/WidgetAdapter";
 import type { WidgetSession } from "src/types/WidgetSession";
 import { streak } from "src/utils/Frame.fixture";
+import { expect, test } from "vitest";
 
 type Sabotage = {
   callsProviderWhenCreated?: boolean;

@@ -1,4 +1,3 @@
-import { expect, test } from "vitest";
 import { createMockAdapter } from "src/mock/createMockAdapter";
 import { createTestClock } from "src/mock/createTestClock";
 import { settle } from "src/mock/settle";
@@ -15,6 +14,7 @@ import {
   streak,
 } from "src/utils/Frame.fixture";
 import { widget } from "src/utils/widget";
+import { expect, test } from "vitest";
 
 type StreakData = WidgetData<typeof streak>;
 

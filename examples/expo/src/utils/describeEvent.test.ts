@@ -1,7 +1,6 @@
 import type { FrameDiagnosticEvent } from "@priemskiyyy/frame";
-import { expect, test } from "vitest";
-
 import { describeEvent } from "src/utils/describeEvent";
+import { expect, test } from "vitest";
 
 const widget = { key: "streak" };
 

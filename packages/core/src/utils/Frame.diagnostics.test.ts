@@ -1,10 +1,10 @@
-import { expect, test } from "vitest";
 import { createMockAdapter } from "src/mock/createMockAdapter";
 import { settle } from "src/mock/settle";
 import type { FrameDiagnosticEvent } from "src/types/FrameDiagnosticEvent";
 import { captureRethrown } from "src/utils/common/captureRethrown.fixture";
 import { Frame } from "src/utils/Frame";
 import { createStreakFrame, ready, streak } from "src/utils/Frame.fixture";
+import { expect, test } from "vitest";
 
 const collect = (frame: ReturnType<typeof createStreakFrame>["frame"]) => {
   const events: FrameDiagnosticEvent[] = [];

@@ -8,7 +8,6 @@ import {
   padding,
 } from "@expo/ui/swift-ui/modifiers";
 import type { WidgetEnvironment } from "expo-widgets";
-
 import type { StreakData } from "src/types/StreakData";
 
 // The widget runtime evaluates this function alone, as source, in its own

@@ -1,8 +1,6 @@
-import { expect, test } from "vitest";
-import { settle } from "src/mock/settle";
 import { createMockAdapter } from "src/mock/createMockAdapter";
+import { settle } from "src/mock/settle";
 import type { JsonRecord } from "src/types/JsonRecord";
-import { widget } from "src/utils/widget";
 import { Frame } from "src/utils/Frame";
 import {
   createGatedFrame,
@@ -11,6 +9,8 @@ import {
   ready,
   streak,
 } from "src/utils/Frame.fixture";
+import { widget } from "src/utils/widget";
+import { expect, test } from "vitest";
 
 test("a valid publication is submitted with the revision and simulated evidence", async () => {
   const { widget, control } = createStreakFrame();

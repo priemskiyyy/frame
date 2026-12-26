@@ -1,5 +1,4 @@
 import type { JsonRecord } from "@priemskiyyy/frame/adapter";
-
 import type { WidgetInfoLike } from "src/types/WidgetInfoLike";
 import type { WidgetRepresentationLike } from "src/types/WidgetRepresentationLike";
 

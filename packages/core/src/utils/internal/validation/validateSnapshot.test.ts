@@ -1,12 +1,12 @@
-import { expect, test } from "vitest";
-import { z } from "zod";
 import type { JsonRecord } from "src/types/JsonRecord";
 import type { StandardSchemaResult } from "src/types/StandardSchemaResult";
 import { DEFAULT_LIMITS } from "src/utils/constants/limits";
-import { widget } from "src/utils/widget";
-import { createScriptedWidget } from "src/utils/scriptedWidget.fixture";
 import { captureSnapshot } from "src/utils/internal/transport/captureSnapshot";
 import { validateSnapshot } from "src/utils/internal/validation/validateSnapshot";
+import { createScriptedWidget } from "src/utils/scriptedWidget.fixture";
+import { widget } from "src/utils/widget";
+import { expect, test } from "vitest";
+import { z } from "zod";
 
 const definition = widget({
   name: "ItemsWidget",

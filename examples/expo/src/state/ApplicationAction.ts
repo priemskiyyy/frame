@@ -1,5 +1,4 @@
 import type { PublicationOutcome } from "@priemskiyyy/frame";
-
 import type { AccountId } from "src/types/AccountId";
 import type { Provider } from "src/types/Provider";
 import type { Streak } from "src/types/Streak";

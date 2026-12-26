@@ -1,5 +1,5 @@
-import { expect, test } from "vitest";
 import { getStopFailure } from "src/utils/internal/widgets/getStopFailure";
+import { expect, test } from "vitest";
 
 test("each way the lane ends a task is a failure of its own, and none is a success", () => {
   const error = new Error("native");

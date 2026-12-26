@@ -1,5 +1,4 @@
 import type { PropsWithChildren } from "react";
-
 import type { ProvidableFrame } from "src/types/ProvidableFrame";
 import type { RegisteredFrame } from "src/types/Register";
 

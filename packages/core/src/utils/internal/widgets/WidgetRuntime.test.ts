@@ -1,4 +1,3 @@
-import { expect, test } from "vitest";
 import { createMockAdapter } from "src/mock/createMockAdapter";
 import { createTestClock } from "src/mock/createTestClock";
 import { DEFAULT_LIMITS } from "src/utils/constants/limits";
@@ -6,6 +5,7 @@ import { streak } from "src/utils/Frame.fixture";
 import { Lane } from "src/utils/internal/lanes/Lane";
 import { WidgetHost } from "src/utils/internal/widgets/WidgetHost";
 import { WidgetRuntime } from "src/utils/internal/widgets/WidgetRuntime";
+import { expect, test } from "vitest";
 
 test("a runtime follows the lane of its opened adapter, and stops following it when it is retired", async () => {
   const clock = createTestClock();

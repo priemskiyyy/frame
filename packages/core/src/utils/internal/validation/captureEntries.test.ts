@@ -1,6 +1,6 @@
-import { expect, test } from "vitest";
 import { DEFAULT_LIMITS } from "src/utils/constants/limits";
 import { captureEntries } from "src/utils/internal/validation/captureEntries";
+import { expect, test } from "vitest";
 
 const entry = (at: number, data = {}) => ({ at, data });
 

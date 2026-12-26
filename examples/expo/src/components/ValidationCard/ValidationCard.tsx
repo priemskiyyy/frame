@@ -1,11 +1,10 @@
-import type React from "react";
 import type { PublicationOutcome } from "@priemskiyyy/frame";
 import { useWidget } from "@priemskiyyy/frame-react";
-import { useState } from "react";
-import { Keyboard, Pressable, Text, TextInput, View } from "react-native";
 import clsx from "clsx";
 import { ShieldCheck } from "phosphor-react-native/src/icons/ShieldCheck";
-
+import { useState } from "react";
+import type React from "react";
+import { Keyboard, Pressable, Text, TextInput, View } from "react-native";
 import { ActionButton } from "src/components/ActionButton/ActionButton";
 import { Card } from "src/components/Card/Card";
 import { RAW_PRESETS } from "src/utils/constants/rawPresets";

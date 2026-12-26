@@ -1,11 +1,10 @@
 import { settle } from "@priemskiyyy/frame/mock";
-import { expect, test } from "vitest";
-
 import { projectStreak } from "src/domain/projectStreak";
 import { createMockStreakFrame } from "src/frames/createMockStreakFrame.fixture";
 import { ACCOUNTS } from "src/utils/constants/accounts";
 import { FAULTS } from "src/utils/constants/faults";
 import { SIMULATED_TIMEOUT } from "src/utils/constants/simulated";
+import { expect, test } from "vitest";
 
 const data = projectStreak(ACCOUNTS.ada.streak, 1_760_000_000_000);
 

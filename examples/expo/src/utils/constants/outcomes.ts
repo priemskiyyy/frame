@@ -1,5 +1,4 @@
 import type { PublicationOutcome } from "@priemskiyyy/frame";
-
 import type { Tone } from "src/types/Tone";
 
 type OutcomeStatus = PublicationOutcome["status"];

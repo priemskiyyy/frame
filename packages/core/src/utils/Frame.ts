@@ -6,18 +6,19 @@ import type { FrameLimits } from "src/types/FrameLimits";
 import type { FrameOptions } from "src/types/FrameOptions";
 import type { FramePrepareReport } from "src/types/FramePrepareReport";
 import type { FrameSnapshot } from "src/types/FrameSnapshot";
-import type { PublicationOutcome } from "src/types/PublicationOutcome";
 import type { ResolvedWidget } from "src/types/internal/ResolvedWidget";
+import type { PublicationOutcome } from "src/types/PublicationOutcome";
 import type { WidgetData } from "src/types/WidgetData";
 import type { WidgetHandle } from "src/types/WidgetHandle";
 import type { WidgetKey } from "src/types/WidgetKey";
 import type { WidgetPreparation } from "src/types/WidgetPreparation";
-import type { WidgetSummary } from "src/types/WidgetSummary";
 import type { Widgets } from "src/types/Widgets";
+import type { WidgetSummary } from "src/types/WidgetSummary";
+import { deepFreeze } from "src/utils/common/deepFreeze";
+import { FrameError } from "src/utils/FrameError";
 import { createSystemClock } from "src/utils/internal/clock/createSystemClock";
 import { Diagnostics } from "src/utils/internal/diagnostics/Diagnostics";
 import { Lane } from "src/utils/internal/lanes/Lane";
-import { deepFreeze } from "src/utils/common/deepFreeze";
 import { resolveAdapters } from "src/utils/internal/options/resolveAdapters";
 import { resolveFallbacks } from "src/utils/internal/options/resolveFallbacks";
 import { resolveLimits } from "src/utils/internal/options/resolveLimits";
@@ -26,7 +27,6 @@ import { typeHandle } from "src/utils/internal/widgets/typeHandle";
 import { typeRecord } from "src/utils/internal/widgets/typeRecord";
 import { WidgetHost } from "src/utils/internal/widgets/WidgetHost";
 import { WidgetRuntime } from "src/utils/internal/widgets/WidgetRuntime";
-import { FrameError } from "src/utils/FrameError";
 
 /**
  * Owns an application's widgets: each one's definition and adapters, the order

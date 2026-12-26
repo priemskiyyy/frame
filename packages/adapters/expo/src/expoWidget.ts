@@ -3,7 +3,6 @@ import type {
   WidgetAdapter,
   WidgetDefinition,
 } from "@priemskiyyy/frame/adapter";
-
 import type { ExpoWidgetOptions } from "src/types/ExpoWidgetOptions";
 import {
   NO_APP_GROUP_REASON,

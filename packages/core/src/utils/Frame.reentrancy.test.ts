@@ -1,6 +1,6 @@
-import { expect, test } from "vitest";
 import { settle } from "src/mock/settle";
 import { createStreakFrame, ready } from "src/utils/Frame.fixture";
+import { expect, test } from "vitest";
 
 test("a data listener that publishes settles both requests, and the newer one is sent last", async () => {
   const { widget, control } = createStreakFrame();

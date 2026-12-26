@@ -1,5 +1,4 @@
 import type { FrameSnapshot } from "@priemskiyyy/frame";
-
 import { useObservableValue } from "src/hooks/internal/useObservableValue";
 import { useFrame } from "src/hooks/useFrame";
 import type { RegisteredKey } from "src/types/Register";

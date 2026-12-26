@@ -2,8 +2,6 @@ import type { WidgetStatus } from "@priemskiyyy/frame";
 import { act } from "@testing-library/react";
 import { hydrateRoot } from "react-dom/client";
 import { renderToString } from "react-dom/server";
-import { expect, test, vi } from "vitest";
-
 import { FrameProvider } from "src/context/FrameProvider";
 import {
   createStreakFrame,
@@ -11,6 +9,7 @@ import {
 } from "src/hooks/hooks.fixture";
 import { useWidgetData } from "src/hooks/useWidgetData";
 import { useWidgetStatus } from "src/hooks/useWidgetStatus";
+import { expect, test, vi } from "vitest";
 
 const View = () => {
   const data = useWidgetData("streak");

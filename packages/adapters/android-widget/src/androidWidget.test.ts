@@ -1,9 +1,6 @@
 import { Frame, widget } from "@priemskiyyy/frame";
 import { createTestClock, settle } from "@priemskiyyy/frame/mock";
 import { createElement } from "react";
-import { expect, test } from "vitest";
-import { z } from "zod";
-
 import { androidWidget } from "src/androidWidget";
 import {
   createFakeAndroidWidgets,
@@ -12,6 +9,8 @@ import {
 import type { AndroidLayout } from "src/types/AndroidLayout";
 import type { WidgetInfoLike } from "src/types/WidgetInfoLike";
 import type { WidgetRepresentationLike } from "src/types/WidgetRepresentationLike";
+import { expect, test } from "vitest";
+import { z } from "zod";
 
 type Streak = { days: number };
 

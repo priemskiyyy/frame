@@ -1,9 +1,7 @@
-import type React from "react";
 import { useFrame, useWidgetStatus } from "@priemskiyyy/frame-react";
-import { Text } from "react-native";
 import { Plugs } from "phosphor-react-native/src/icons/Plugs";
-import { match } from "ts-pattern";
-
+import type React from "react";
+import { Text } from "react-native";
 import { ActionButton } from "src/components/ActionButton/ActionButton";
 import { Card } from "src/components/Card/Card";
 import { HintStrip } from "src/components/HintStrip/HintStrip";
@@ -14,6 +12,7 @@ import {
   PROVIDER_IDS,
   PROVIDER_LABELS,
 } from "src/utils/constants/providers";
+import { match } from "ts-pattern";
 
 type ProviderCardProps = {
   provider: Provider;

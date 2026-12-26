@@ -1,5 +1,5 @@
-import { expect, test } from "vitest";
 import { findChangedPaths } from "src/utils/internal/validation/findChangedPaths";
+import { expect, test } from "vitest";
 
 test("equal values differ nowhere", () => {
   expect(

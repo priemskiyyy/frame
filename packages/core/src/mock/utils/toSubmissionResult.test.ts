@@ -1,5 +1,5 @@
-import { expect, test } from "vitest";
 import { toSubmissionResult } from "src/mock/utils/toSubmissionResult";
+import { expect, test } from "vitest";
 
 test("an outcome the plans do not have is refused, never answered", () => {
   const refuse = () =>

@@ -1,4 +1,3 @@
-import { expect, test } from "vitest";
 import { createMockAdapter } from "src/mock/createMockAdapter";
 import { createTestClock } from "src/mock/createTestClock";
 import { settle } from "src/mock/settle";
@@ -6,6 +5,7 @@ import type { JsonRecord } from "src/types/JsonRecord";
 import { Frame } from "src/utils/Frame";
 import { createStreakFrame, ready, streak } from "src/utils/Frame.fixture";
 import { widget } from "src/utils/widget";
+import { expect, test } from "vitest";
 
 const NOW = 1_000_000;
 

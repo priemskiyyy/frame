@@ -1,9 +1,9 @@
-import { expect, test } from "vitest";
-import type { FrameDiagnosticEvent } from "src/types/FrameDiagnosticEvent";
 import { createMockAdapter } from "src/mock/createMockAdapter";
 import { createTestClock } from "src/mock/createTestClock";
+import type { FrameDiagnosticEvent } from "src/types/FrameDiagnosticEvent";
 import { Frame } from "src/utils/Frame";
 import { createStreakFrame, ready, streak } from "src/utils/Frame.fixture";
+import { expect, test } from "vitest";
 
 test("an outcome is frozen", async () => {
   const { widget } = createStreakFrame();

@@ -1,9 +1,9 @@
-import { expect, test } from "vitest";
-import { z } from "zod";
 import type { JsonRecord } from "src/types/JsonRecord";
 import type { WidgetDefinition } from "src/types/WidgetDefinition";
-import { widget } from "src/utils/widget";
 import { StreakSchema } from "src/utils/Frame.fixture";
+import { widget } from "src/utils/widget";
+import { expect, test } from "vitest";
+import { z } from "zod";
 
 const expectMisconfiguration = (
   create: () => WidgetDefinition,

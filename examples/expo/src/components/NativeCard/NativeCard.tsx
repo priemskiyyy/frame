@@ -1,10 +1,9 @@
-import type React from "react";
 import type { ReadbackOutcome, ReloadOutcome } from "@priemskiyyy/frame";
 import { useWidget } from "@priemskiyyy/frame-react";
+import { Database } from "phosphor-react-native/src/icons/Database";
+import type React from "react";
 import { useState } from "react";
 import { Text, View } from "react-native";
-import { Database } from "phosphor-react-native/src/icons/Database";
-
 import { ActionButton } from "src/components/ActionButton/ActionButton";
 import { Badge } from "src/components/Badge/Badge";
 import { Card } from "src/components/Card/Card";

@@ -1,18 +1,18 @@
+import type { FrameClock } from "src/types/FrameClock";
 import type { Acquisition } from "src/types/internal/Acquisition";
 import type { DiagnosticEventInput } from "src/types/internal/DiagnosticEventInput";
 import type { Refusal } from "src/types/internal/Refusal";
-import type { FrameClock } from "src/types/FrameClock";
 import type { WidgetAdapter } from "src/types/WidgetAdapter";
 import type { WidgetLifecycle } from "src/types/WidgetLifecycle";
 import type { WidgetOpening } from "src/types/WidgetOpening";
 import type { WidgetSession } from "src/types/WidgetSession";
+import { Listeners } from "src/utils/common/Listeners";
 import {
   DISPOSED_WIDGET_LIFECYCLE,
   IDLE_WIDGET_LIFECYCLE,
   PREPARING_WIDGET_LIFECYCLE,
   READY_WIDGET_LIFECYCLE,
 } from "src/utils/constants/status";
-import { Listeners } from "src/utils/common/Listeners";
 import { toError } from "src/utils/internal/errors/toError";
 import type { Lane } from "src/utils/internal/lanes/Lane";
 import { getUnavailableAnswer } from "src/utils/internal/widgets/getUnavailableAnswer";

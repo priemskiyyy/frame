@@ -1,9 +1,9 @@
-import { expect, test } from "vitest";
-import { z } from "zod";
 import type { EntryText } from "src/types/internal/EntryText";
 import { DEFAULT_LIMITS } from "src/utils/constants/limits";
-import { widget } from "src/utils/widget";
 import { validateEntries } from "src/utils/internal/validation/validateEntries";
+import { widget } from "src/utils/widget";
+import { expect, test } from "vitest";
+import { z } from "zod";
 
 const counter = widget({
   name: "CounterWidget",

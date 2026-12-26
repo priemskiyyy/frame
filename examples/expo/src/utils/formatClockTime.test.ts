@@ -1,6 +1,5 @@
-import { expect, test } from "vitest";
-
 import { formatClockTime } from "src/utils/formatClockTime";
+import { expect, test } from "vitest";
 
 // Built from local parts, so the expectation holds in every time zone.
 test("a local time reads as hours, minutes, seconds and milliseconds, each padded", () => {

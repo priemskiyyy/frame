@@ -1,6 +1,5 @@
 import type { JsonRecord } from "@priemskiyyy/frame/adapter";
 import type { JSX } from "react";
-
 import type { ExpoWidgetEnvironmentLike } from "src/types/ExpoWidgetEnvironmentLike";
 
 /**

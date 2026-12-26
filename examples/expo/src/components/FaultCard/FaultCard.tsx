@@ -1,10 +1,9 @@
-import type React from "react";
 import type { PublicationOutcome } from "@priemskiyyy/frame";
 import { useWidget, useWidgetStatus } from "@priemskiyyy/frame-react";
+import { Bug } from "phosphor-react-native/src/icons/Bug";
+import type React from "react";
 import { useState } from "react";
 import { Text, View } from "react-native";
-import { Bug } from "phosphor-react-native/src/icons/Bug";
-
 import { ActionButton } from "src/components/ActionButton/ActionButton";
 import { Card } from "src/components/Card/Card";
 import { EmptyState } from "src/components/EmptyState/EmptyState";

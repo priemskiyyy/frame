@@ -1,5 +1,4 @@
 import type { ReactNode } from "react";
-
 import type { WidgetInfoLike } from "src/types/WidgetInfoLike";
 import type { WidgetRepresentationLike } from "src/types/WidgetRepresentationLike";
 

@@ -1,6 +1,5 @@
 import { Frame } from "@priemskiyyy/frame";
 import { createMockAdapter, createTestClock } from "@priemskiyyy/frame/mock";
-
 import type { StreakFrame } from "src/types/StreakFrame";
 import { streakWidget } from "src/widgets/streak/streakWidget";
 

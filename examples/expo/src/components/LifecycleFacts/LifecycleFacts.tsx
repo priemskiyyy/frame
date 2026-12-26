@@ -1,10 +1,9 @@
-import type React from "react";
 import { useFrameDiagnostics, useWidgetStatus } from "@priemskiyyy/frame-react";
+import type React from "react";
 import { Text, View } from "react-native";
-import { match } from "ts-pattern";
-
 import { Badge } from "src/components/Badge/Badge";
 import { Fact } from "src/components/Fact/Fact";
+import { match } from "ts-pattern";
 
 /** What Frame knows about the widget's adapter, in one place: which one hosts it, whether it opened, and what it is waiting on. */
 export const LifecycleFacts: React.FunctionComponent = () => {

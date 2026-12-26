@@ -1,12 +1,11 @@
 import { Frame, widget } from "@priemskiyyy/frame";
 import { createTestClock } from "@priemskiyyy/frame/mock";
 import { createElement } from "react";
-import { expect, test } from "vitest";
-import { z } from "zod";
-
 import { expoWidget } from "src/expoWidget";
 import { createFakeExpoWidgets } from "src/fakeExpoWidgets.fixture";
 import type { ExpoLayout } from "src/types/ExpoLayout";
+import { expect, test } from "vitest";
+import { z } from "zod";
 
 const streak = widget({
   name: "StreakWidget",

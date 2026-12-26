@@ -1,8 +1,7 @@
-import { expect, test } from "vitest";
-
 import { createMockStreakFrame } from "src/frames/createMockStreakFrame.fixture";
 import { RAW_PRESETS } from "src/utils/constants/rawPresets";
 import { parseStreakJson } from "src/utils/parseStreakJson";
+import { expect, test } from "vitest";
 
 const publishPreset = async (id: string) => {
   const { frame, control } = createMockStreakFrame();

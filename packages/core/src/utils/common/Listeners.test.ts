@@ -1,6 +1,6 @@
-import { expect, test } from "vitest";
-import { Listeners } from "src/utils/common/Listeners";
 import { captureRethrown } from "src/utils/common/captureRethrown.fixture";
+import { Listeners } from "src/utils/common/Listeners";
+import { expect, test } from "vitest";
 
 const createListeners = () => {
   const listeners = new Listeners<(label: string) => void>();

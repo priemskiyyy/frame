@@ -1,7 +1,6 @@
-import { expect, test } from "vitest";
-
 import { EVIDENCE_LABELS } from "src/utils/constants/evidence";
 import { getOutcomeEvidence } from "src/utils/getOutcomeEvidence";
+import { expect, test } from "vitest";
 
 test("a submission names the boundary it reached, in the page's words", () => {
   expect(

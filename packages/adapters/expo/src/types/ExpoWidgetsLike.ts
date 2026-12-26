@@ -1,5 +1,4 @@
 import type { JsonRecord } from "@priemskiyyy/frame/adapter";
-
 import type { ExpoLayout } from "src/types/ExpoLayout";
 import type { ExpoWidgetLike } from "src/types/ExpoWidgetLike";
 

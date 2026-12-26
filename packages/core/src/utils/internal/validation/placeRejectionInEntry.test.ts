@@ -1,5 +1,5 @@
-import { expect, test } from "vitest";
 import { placeRejectionInEntry } from "src/utils/internal/validation/placeRejectionInEntry";
+import { expect, test } from "vitest";
 
 test("an issue at the root of an entry's data is named by the entry's data", () => {
   expect(

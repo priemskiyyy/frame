@@ -1,14 +1,13 @@
 import { widget } from "@priemskiyyy/frame";
 import { testWidgetAdapter } from "@priemskiyyy/frame/testing";
 import { createElement } from "react";
-import { expect, test } from "vitest";
-import { z } from "zod";
-
 import {
   createFakeVoltraIosClient,
   Label,
 } from "src/fakeVoltraIosClient.fixture";
 import { voltraPayloadWidget } from "src/voltraPayloadWidget";
+import { expect, test } from "vitest";
+import { z } from "zod";
 
 const streak = widget({
   name: "StreakWidget",

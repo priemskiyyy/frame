@@ -1,8 +1,8 @@
-import { expect, test } from "vitest";
 import * as adapter from "src/adapter";
 import * as api from "src/index";
 import * as mock from "src/mock";
 import * as testing from "src/testing";
+import { expect, test } from "vitest";
 
 test("the public entry exports exactly these runtime names", () => {
   expect(Object.keys(api).sort()).toEqual(["Frame", "FrameError", "widget"]);

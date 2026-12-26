@@ -3,7 +3,6 @@ import type {
   WidgetAdapter,
   WidgetDefinition,
 } from "@priemskiyyy/frame/adapter";
-
 import type { VoltraPayloadOptions } from "src/types/VoltraPayloadOptions";
 import { attemptRender } from "src/utils/attemptRender";
 import {

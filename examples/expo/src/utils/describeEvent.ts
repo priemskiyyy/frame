@@ -1,7 +1,6 @@
 import type { FrameDiagnosticEvent } from "@priemskiyyy/frame";
-import { match } from "ts-pattern";
-
 import type { Tone } from "src/types/Tone";
+import { match } from "ts-pattern";
 
 type Description = { label: string; detail: string; tone: Tone };
 

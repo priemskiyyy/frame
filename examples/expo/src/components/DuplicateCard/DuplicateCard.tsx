@@ -1,9 +1,8 @@
-import type React from "react";
 import type { PublicationOutcome } from "@priemskiyyy/frame";
 import { useWidget } from "@priemskiyyy/frame-react";
-import { View } from "react-native";
 import { Equals } from "phosphor-react-native/src/icons/Equals";
-
+import type React from "react";
+import { View } from "react-native";
 import { ActionButton } from "src/components/ActionButton/ActionButton";
 import { Card } from "src/components/Card/Card";
 import { projectStreak } from "src/domain/projectStreak";

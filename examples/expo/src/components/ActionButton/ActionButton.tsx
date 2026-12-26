@@ -1,8 +1,7 @@
-import type React from "react";
-import type { Icon } from "phosphor-react-native";
-import { Pressable, Text } from "react-native";
 import { cva } from "class-variance-authority";
-
+import type { Icon } from "phosphor-react-native";
+import type React from "react";
+import { Pressable, Text } from "react-native";
 import { useScheme } from "src/hooks/useScheme";
 import { getToneColor } from "src/utils/getToneColor";
 import { haptic } from "src/utils/haptic";

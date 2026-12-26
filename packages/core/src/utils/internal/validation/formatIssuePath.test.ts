@@ -1,5 +1,5 @@
-import { expect, test } from "vitest";
 import { formatIssuePath } from "src/utils/internal/validation/formatIssuePath";
+import { expect, test } from "vitest";
 
 test("an issue without a path is the whole value", () => {
   expect(formatIssuePath(undefined)).toBe("");

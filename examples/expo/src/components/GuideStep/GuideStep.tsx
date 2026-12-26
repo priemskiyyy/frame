@@ -1,8 +1,7 @@
-import type React from "react";
-import { Text, View } from "react-native";
 import clsx from "clsx";
 import { Check } from "phosphor-react-native/src/icons/Check";
-
+import type React from "react";
+import { Text, View } from "react-native";
 import { Badge } from "src/components/Badge/Badge";
 
 type GuideStepProps = {

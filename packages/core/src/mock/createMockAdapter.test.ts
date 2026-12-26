@@ -1,8 +1,8 @@
-import { expect, test } from "vitest";
-import { z } from "zod";
 import { createMockAdapter } from "src/mock/createMockAdapter";
 import { createTestClock } from "src/mock/createTestClock";
 import { widget } from "src/utils/widget";
+import { expect, test } from "vitest";
+import { z } from "zod";
 
 const counter = widget({
   name: "CounterWidget",

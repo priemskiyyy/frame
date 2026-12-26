@@ -1,8 +1,7 @@
+import type { Icon } from "phosphor-react-native";
 import type React from "react";
 import type { PropsWithChildren } from "react";
-import type { Icon } from "phosphor-react-native";
 import { Text, View } from "react-native";
-
 import { Heading } from "src/components/Heading/Heading";
 import { useScheme } from "src/hooks/useScheme";
 import { getToneColor } from "src/utils/getToneColor";

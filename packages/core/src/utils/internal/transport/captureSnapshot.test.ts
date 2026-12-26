@@ -1,8 +1,8 @@
 import fc from "fast-check";
-import { expect, test } from "vitest";
 import type { JsonRecord } from "src/types/JsonRecord";
 import { DEFAULT_LIMITS } from "src/utils/constants/limits";
 import { captureSnapshot } from "src/utils/internal/transport/captureSnapshot";
+import { expect, test } from "vitest";
 
 const capture = (value: JsonRecord, limits = DEFAULT_LIMITS) =>
   captureSnapshot(value, limits);

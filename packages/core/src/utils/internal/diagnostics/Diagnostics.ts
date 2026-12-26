@@ -1,10 +1,10 @@
-import type { DiagnosticEventInput } from "src/types/internal/DiagnosticEventInput";
 import type { FrameClock } from "src/types/FrameClock";
 import type { FrameDiagnosticEvent } from "src/types/FrameDiagnosticEvent";
 import type { FrameDiagnostics } from "src/types/FrameDiagnostics";
 import type { FrameSnapshot } from "src/types/FrameSnapshot";
-import { Listeners } from "src/utils/common/Listeners";
+import type { DiagnosticEventInput } from "src/types/internal/DiagnosticEventInput";
 import { deepFreeze } from "src/utils/common/deepFreeze";
+import { Listeners } from "src/utils/common/Listeners";
 
 export class Diagnostics<TKey extends string> {
   #clock: FrameClock;

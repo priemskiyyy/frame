@@ -1,5 +1,4 @@
 import type { JsonRecord } from "@priemskiyyy/frame";
-
 import type { ExpoLayout } from "src/types/ExpoLayout";
 
 type FakeEntry<TProps extends JsonRecord> = { date: Date; props: TProps };

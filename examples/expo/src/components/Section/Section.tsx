@@ -1,8 +1,7 @@
+import { Lightbulb } from "phosphor-react-native/src/icons/Lightbulb";
 import type React from "react";
 import type { PropsWithChildren } from "react";
 import { Text, View } from "react-native";
-import { Lightbulb } from "phosphor-react-native/src/icons/Lightbulb";
-
 import { Heading } from "src/components/Heading/Heading";
 import { useScheme } from "src/hooks/useScheme";
 import { getToneColor } from "src/utils/getToneColor";

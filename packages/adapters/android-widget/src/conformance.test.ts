@@ -1,15 +1,14 @@
 import { widget } from "@priemskiyyy/frame";
 import { testWidgetAdapter } from "@priemskiyyy/frame/testing";
 import { createElement } from "react";
-import { expect, test } from "vitest";
-import { z } from "zod";
-
 import { androidWidget } from "src/androidWidget";
 import {
   createFakeAndroidWidgets,
   Label,
 } from "src/fakeAndroidWidgets.fixture";
 import type { AndroidLayout } from "src/types/AndroidLayout";
+import { expect, test } from "vitest";
+import { z } from "zod";
 
 const streak = widget({
   name: "StreakWidget",

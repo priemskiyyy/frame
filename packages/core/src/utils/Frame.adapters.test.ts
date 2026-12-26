@@ -1,11 +1,11 @@
-import { expect, test } from "vitest";
-import { z } from "zod";
 import { createMockAdapter } from "src/mock/createMockAdapter";
 import type { WidgetAdapter } from "src/types/WidgetAdapter";
 import type { WidgetData } from "src/types/WidgetData";
 import { Frame } from "src/utils/Frame";
 import { ready, streak } from "src/utils/Frame.fixture";
 import { widget } from "src/utils/widget";
+import { expect, test } from "vitest";
+import { z } from "zod";
 
 type StreakData = WidgetData<typeof streak>;
 

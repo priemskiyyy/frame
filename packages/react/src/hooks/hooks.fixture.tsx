@@ -2,10 +2,9 @@ import { Frame, widget } from "@priemskiyyy/frame";
 import type { WidgetData, WidgetHandle } from "@priemskiyyy/frame";
 import { createMockAdapter, createTestClock } from "@priemskiyyy/frame/mock";
 import type { PropsWithChildren } from "react";
-import { z } from "zod";
-
 import { FrameProvider } from "src/context/FrameProvider";
 import type { RegisteredFrame } from "src/types/Register";
+import { z } from "zod";
 
 export const StreakSchema = z.object({
   days: z.number().int().nonnegative(),

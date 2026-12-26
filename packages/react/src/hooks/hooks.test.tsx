@@ -1,8 +1,6 @@
 import { settle } from "@priemskiyyy/frame/mock";
 import { act, cleanup, render, renderHook } from "@testing-library/react";
 import { StrictMode } from "react";
-import { afterEach, expect, test } from "vitest";
-
 import { FrameProvider } from "src/context/FrameProvider";
 import {
   createStreakFrame,
@@ -14,6 +12,7 @@ import { useFrameDiagnostics } from "src/hooks/useFrameDiagnostics";
 import { useWidget } from "src/hooks/useWidget";
 import { useWidgetData } from "src/hooks/useWidgetData";
 import { useWidgetStatus } from "src/hooks/useWidgetStatus";
+import { afterEach, expect, test } from "vitest";
 
 afterEach(cleanup);
 

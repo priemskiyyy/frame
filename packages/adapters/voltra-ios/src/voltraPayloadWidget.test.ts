@@ -1,15 +1,14 @@
 import { Frame, widget } from "@priemskiyyy/frame";
 import { createTestClock } from "@priemskiyyy/frame/mock";
 import { createElement } from "react";
-import { expect, test } from "vitest";
-import { z } from "zod";
-
 import {
   createFakeVoltraIosClient,
   Label,
 } from "src/fakeVoltraIosClient.fixture";
 import type { VoltraWidgetVariants } from "src/types/VoltraWidgetVariants";
 import { voltraPayloadWidget } from "src/voltraPayloadWidget";
+import { expect, test } from "vitest";
+import { z } from "zod";
 
 const NOW = 1_000_000;
 

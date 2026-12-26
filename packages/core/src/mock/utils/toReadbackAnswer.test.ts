@@ -1,5 +1,5 @@
-import { expect, test } from "vitest";
 import { toReadbackAnswer } from "src/mock/utils/toReadbackAnswer";
+import { expect, test } from "vitest";
 
 test("an outcome the plans do not have is refused, never answered", () => {
   const refuse = () =>

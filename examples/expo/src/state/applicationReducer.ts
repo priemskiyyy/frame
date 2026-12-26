@@ -1,8 +1,7 @@
-import { match } from "ts-pattern";
-
 import type { ApplicationAction } from "src/state/ApplicationAction";
 import type { ApplicationState } from "src/state/ApplicationState";
 import { LEDGER_CAPACITY } from "src/utils/constants/ledger";
+import { match } from "ts-pattern";
 
 export const applicationReducer = (
   state: ApplicationState,

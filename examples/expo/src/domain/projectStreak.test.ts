@@ -1,8 +1,7 @@
-import { expect, test } from "vitest";
-
 import { projectStreak } from "src/domain/projectStreak";
 import { ACCOUNTS } from "src/utils/constants/accounts";
 import { StreakSchema } from "src/widgets/streak/StreakSchema";
+import { expect, test } from "vitest";
 
 const { streak } = ACCOUNTS.ada;
 
