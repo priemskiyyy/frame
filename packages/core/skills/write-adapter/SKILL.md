@@ -109,7 +109,7 @@ Answer only what the provider proved:
 | Answer                                           | When                                                                                                                                                   |
 | ------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------ |
 | `{ status: "submitted", evidence }`              | The call returned: `sdk-call-returned` for a synchronous call or an SDK that does not await its effect, `sdk-promise-resolved` for a resolved promise. |
-| `{ status: "skipped", reason: "no-placements" }` | The provider reported no placed widget.                                                                                                                |
+| `{ status: "skipped", reason: "no-placements" }` | The provider reported no placed widget, and holds no older value for one placed later.                                                                 |
 | `{ status: "failed", error }`                    | Nothing reached the provider, such as your render function throwing before the call.                                                                   |
 | `{ status: "indeterminate", error }`             | The provider answered that effects are unknown.                                                                                                        |
 | A throw or a rejection                           | Leave it. Frame answers `indeterminate`, because effects may have happened.                                                                            |

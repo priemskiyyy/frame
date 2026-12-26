@@ -733,14 +733,19 @@ export class WidgetRuntime {
     });
   };
 
-  // Asked when the publication that took the reset's place is over. A newer one that took its place in turn answers instead.
+  // Asked whenever a publication of this context is over. Whatever arrives has taken the account before off the widget, also when a newer one waits; otherwise only the newest can say that nothing did.
   #settleHeldReset = (
     by: WidgetRequest<PublicationOutcome>,
     outcome: PublicationOutcome,
   ) => {
     const reset = this.#contextReset;
+    const arrival = ARRIVALS[outcome.status];
 
-    if (reset?.isHeld !== true || by !== this.#newest || this.#retired) {
+    if (reset?.isHeld !== true || this.#retired) {
+      return;
+    }
+
+    if (arrival !== "arrived" && by !== this.#newest) {
       return;
     }
 
@@ -748,20 +753,20 @@ export class WidgetRuntime {
 
     this.#started(unstarted);
 
+    if (arrival === "arrived") {
+      this.#settleSuperseded(request, by);
+
+      return;
+    }
+
     // Nothing was written, so what the account before published is still there. Nothing takes the reset's place this time.
-    if (ARRIVALS[outcome.status] === "nothing-written") {
+    if (arrival === "nothing-written") {
       this.#contextReset = {
         request,
         revision,
         unstarted: this.#dispatch(request, this.#fallback, revision, false),
         isHeld: false,
       };
-
-      return;
-    }
-
-    if (ARRIVALS[outcome.status] === "arrived") {
-      this.#settleSuperseded(request, by);
 
       return;
     }

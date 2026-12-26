@@ -62,13 +62,13 @@ export const myWidget = <TName extends string, TData extends JsonRecord>(
 
 ## What a call answers
 
-| Answer                               | When                                                                                                                                                   |
-| ------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| `{ status: "submitted", evidence }`  | The call returned. `sdk-call-returned` for a synchronous one, `sdk-promise-resolved` for a resolved promise, unless the SDK does not await the effect. |
-| `{ status: "skipped", reason }`      | The provider reported nothing to draw, such as no placed widget.                                                                                       |
-| `{ status: "failed", error }`        | Nothing reached the provider, such as a layout that threw before the call.                                                                             |
-| `{ status: "indeterminate", error }` | The provider answered that effects are unknown.                                                                                                        |
-| a thrown error or a rejection        | Left to throw. Frame answers `indeterminate`, because effects may have happened.                                                                       |
+| Answer                               | When                                                                                                                                                                                                                                |
+| ------------------------------------ | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `{ status: "submitted", evidence }`  | The call returned. `sdk-call-returned` for a synchronous one, `sdk-promise-resolved` for a resolved promise, unless the SDK does not await the effect.                                                                              |
+| `{ status: "skipped", reason }`      | The provider reported nothing to draw, such as no placed widget. Frame then takes it that nothing of an earlier account can come back, so do not answer it where the provider still holds an older value for a widget placed later. |
+| `{ status: "failed", error }`        | Nothing reached the provider, such as a layout that threw before the call.                                                                                                                                                          |
+| `{ status: "indeterminate", error }` | The provider answered that effects are unknown.                                                                                                                                                                                     |
+| a thrown error or a rejection        | Left to throw. Frame answers `indeterminate`, because effects may have happened.                                                                                                                                                    |
 
 An answer that is not an object, or whose `status` is not one of these, is outside the contract: Frame answers `indeterminate` with a `FrameError` whose code is `INVALID_ANSWER`. The fields of a known status are not checked at run time, so `evidence` must be one of the three values, which the conformance suite checks.
 

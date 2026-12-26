@@ -839,8 +839,15 @@ export const mutants = [
   {
     describes: "a reset is sent while a newer publication is still on its way",
     file: "packages/core/src/utils/internal/widgets/WidgetRuntime.ts",
-    find: "if (reset?.isHeld !== true || by !== this.#newest || this.#retired) {",
-    replace: "if (reset?.isHeld !== true || this.#retired) {",
+    find: 'if (arrival !== "arrived" && by !== this.#newest) {',
+    replace: "if (false) {",
+  },
+  {
+    describes:
+      "a reset wipes a value of the new account that arrived before their next one failed",
+    file: "packages/core/src/utils/internal/widgets/WidgetRuntime.ts",
+    find: 'if (arrival !== "arrived" && by !== this.#newest) {',
+    replace: "if (by !== this.#newest) {",
   },
   {
     describes:

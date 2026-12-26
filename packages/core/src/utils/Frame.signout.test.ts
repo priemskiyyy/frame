@@ -279,3 +279,34 @@ test("where no widget is placed, the publication that says so answers for the re
   });
   expect(control.calls()).toHaveLength(2);
 });
+
+test("the reset never wipes a value of the new account that has arrived, also when their next one fails", async () => {
+  const { frame, control } = await createAnnsFrame();
+
+  control.script(
+    { outcome: "hold" },
+    { outcome: "fail", error: new Error("The layout threw.") },
+  );
+
+  const context = frame.context();
+  const widget = frame.widget("streak");
+  const first = widget.publish(BOB);
+
+  await settle();
+
+  const second = widget.publish(ready(2, "bob"));
+
+  control.held()[0]?.release();
+
+  const { status, request } = await first;
+
+  expect(status).toBe("submitted");
+  expect(await second).toMatchObject({ status: "failed" });
+  expect((await context).widgets.streak).toMatchObject({
+    status: "superseded",
+    by: { id: request.id },
+  });
+  await settle();
+  expect(control.stored()).toEqual([{ at: 0, data: BOB }]);
+  expect(control.calls()).toHaveLength(3);
+});
