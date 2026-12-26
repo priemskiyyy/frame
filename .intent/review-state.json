@@ -3,98 +3,98 @@
   "baseline": "246de8188d235b12fda0d4af582fe42497ccec3b",
   "items": {
     "skill:packages/adapters/android-widget/skills/android-widget-adapter/SKILL.md": {
-      "fingerprint": "b8f93bd3d4d8055881e12df82bb6c40a21363f0c8fb8bc80a4f2a8e04a82b5b3",
+      "fingerprint": "4fb703ebadebd3e1db78243888a261f41158b3dab41e3fa3d5ac928d253ca721",
       "snapshot": {
         "docs/limitations.md": "77e86efa13701442720062e7accd4d5d5fec3ca120ccc900651f40e609d075ae",
-        "packages/adapters/android-widget/README.md": "9103cc4e38a60ad2a3e8dca65ee1b8d88584aad7e1a9f066c2f58d7ec3321b35",
+        "packages/adapters/android-widget/README.md": "b838be5957ff4f814c17b3537d6c365a17b314ee8aaba5c7acbc37247a5742e3",
         "packages/adapters/android-widget/skills/android-widget-adapter/SKILL.md": "01d64e50e4557b496aba0f1eb62ac63a890694232925efd9ca3f497747523187",
-        "packages/adapters/android-widget/src/androidWidget.ts": "872c8ee120a574bd8d82e45139dc7b107e86bcc4515735da03e34da8b61eecd2",
-        "packages/adapters/android-widget/src/types/AndroidLayout.ts": "bc922d3e622d508e86934572d398a3dd35c91c3cbed0fd282a1bd4905a3f0551",
-        "packages/adapters/android-widget/src/types/AndroidWidgetOptions.ts": "2a1543dc17775fa6043048986c2d4df7d3214b13020cbf783f3e44b12a85940b",
+        "packages/adapters/android-widget/src/androidWidget.ts": "ba39f04915c251ecd2e12b78c9f2a44ca4fb068d6a2adde8992ef4b43d41f1fa",
+        "packages/adapters/android-widget/src/types/AndroidLayout.ts": "ff4346c6847adad89fbd5b70c4d2442d4c2fa249a71d8d5e0d540f32912416cd",
+        "packages/adapters/android-widget/src/types/AndroidWidgetOptions.ts": "088e3f748a13d5f52e156a652526b9447a3bb511ebdfe821aa86ebea4949b955",
         "packages/adapters/android-widget/src/types/WidgetRepresentationLike.ts": "4da1766ecd26833dc5ff3c261236f24d60c274d5afed3cd0e2ffb5d80a92656a",
         "packages/adapters/android-widget/src/utils/attemptRender.ts": "9ee66ff45702932185d9cf16ac6e8f870c1179e117042775cef7ad47a2f474cf",
         "packages/adapters/android-widget/src/utils/constants/unavailable.ts": "abf5b34c4028da1db40e55aa1c0f13b67c77d013a1aa3136e9ba4dc0d143eb70",
-        "packages/adapters/android-widget/src/utils/publishToPlacements.ts": "c1439b62d09f95dcc35c3edc32241cb6ee9f106552497690dee184f67bcd7635"
+        "packages/adapters/android-widget/src/utils/publishToPlacements.ts": "206ba2f16312bcc489bab68645c02bb79fc04ea72bf950d5b6bcb70f76d000de"
       },
-      "head": "f37fb031c3ebc74cfaa7a80b837cab6f20853976",
-      "outcome": "no-change",
-      "reason": "Frontmatter only: library_version now names the version the skill ships in",
+      "head": "5b11c88ea740ed41ff91cf7927fa77f9ff614b31",
+      "outcome": "updated",
+      "reason": "Sign-out: what the report of a reset says, how to repeat one, and what a preserving context leaves; the conformance suite asks timelines and reloads too; Jest with pnpm; where Voltra keeps the server's answer",
       "evidence": [
-        "Changed: packages/adapters/android-widget/skills/android-widget-adapter/SKILL.md at 27780ddd6ced04ef927f49f8121c7d9bb984a4dc"
+        "Changed: packages/adapters/android-widget/README.md, packages/adapters/android-widget/src/androidWidget.ts, packages/adapters/android-widget/src/types/AndroidLayout.ts, packages/adapters/android-widget/src/types/AndroidWidgetOptions.ts, packages/adapters/android-widget/src/utils/publishToPlacements.ts at 5b11c88ea740ed41ff91cf7927fa77f9ff614b31"
       ]
     },
     "skill:packages/adapters/expo/skills/expo-widget-adapter/SKILL.md": {
-      "fingerprint": "b5a481152c2242236f3605ba898cf434302cbe3d4ad2c12abe71d06c439d240b",
+      "fingerprint": "e0f1c6ce3bf5fbc6e8685e56652a7f12581cc603158ad3cc18d6089c1ce2cc71",
       "snapshot": {
         "docs/getting-started.md": "9397ca5eec1a2d421b94f310d0cd7a030ea97d4f2a41a0566ff71004e375b22b",
-        "docs/recipes.md": "b3ef7a7b03d208a995a9bcc3795e9153c57ce4cd8905e3016a96021eab73110c",
-        "packages/adapters/expo/README.md": "05cfa607b87ed4af192e1d838ed4f498abec8967f8d4ea9e3dac55fbecd718bd",
+        "docs/recipes.md": "b94c0e7c645d29478209a8dfadb19781c996365bd2b51956b2e2532912fe785d",
+        "packages/adapters/expo/README.md": "5ac90d765051130bd79c9c84c6b86b43e6a863d6d5c03aba34b9eb2e425058a8",
         "packages/adapters/expo/skills/expo-widget-adapter/SKILL.md": "b6333433f0d789d5194fb2d8ab8370b819676006705b7c0bbbd2df719faed90c",
-        "packages/adapters/expo/src/expoWidget.ts": "71b2ae5a04ccd3d31ac5ad481fee09ecc514e5fb6a55bf7a39abc2cf214dfb2a",
-        "packages/adapters/expo/src/types/ExpoLayout.ts": "7f5763150ef179d10bcf2ba5f5bdf09deef437b6fff3be7c97d00125ea714f92",
+        "packages/adapters/expo/src/expoWidget.ts": "eedf248aab87b7d5ffc34137489b05bf688eb7ebffdc23214fe635c953070267",
+        "packages/adapters/expo/src/types/ExpoLayout.ts": "e0ef71c7dbaf7f48e5f6fe1355ecf7305a6fe53940e4e08aeed4d165015cd4f7",
         "packages/adapters/expo/src/types/ExpoWidgetEnvironmentLike.ts": "cce0e377d5dc662f82e5a7b11abbf2465d3327da1b7a89073ce8774693e8c3a2",
-        "packages/adapters/expo/src/types/ExpoWidgetsLike.ts": "58d2f205d01012b46e7b4f0d23dddcf3109772e4920cf9e0d299b1d5b4dba432",
+        "packages/adapters/expo/src/types/ExpoWidgetsLike.ts": "e9ff7b0cb7fa816776b11bac0e32d86e815e2fbe25da1773f35a957742051961",
         "packages/adapters/expo/src/utils/constants/unavailable.ts": "482695abfb00bb5cb5f743c29b63a29d2256051f0f18444596f907b703cda65a",
-        "packages/adapters/expo/src/utils/getNullRefusal.ts": "69d6f0f0d23f47453fbe555994b28ca70ca7d37c154b28ec34184ea7adf4ce23"
+        "packages/adapters/expo/src/utils/getNullRefusal.ts": "af4e8fc8597b020af08430bc95f82c2ba1a23baa785e2b18820bdae55a9c3550"
       },
-      "head": "f37fb031c3ebc74cfaa7a80b837cab6f20853976",
-      "outcome": "no-change",
-      "reason": "Frontmatter only: library_version now names the version the skill ships in",
+      "head": "5b11c88ea740ed41ff91cf7927fa77f9ff614b31",
+      "outcome": "updated",
+      "reason": "Sign-out: what the report of a reset says, how to repeat one, and what a preserving context leaves; the conformance suite asks timelines and reloads too; Jest with pnpm; where Voltra keeps the server's answer",
       "evidence": [
-        "Changed: packages/adapters/expo/skills/expo-widget-adapter/SKILL.md at 27780ddd6ced04ef927f49f8121c7d9bb984a4dc"
+        "Changed: docs/recipes.md, packages/adapters/expo/README.md, packages/adapters/expo/src/expoWidget.ts, packages/adapters/expo/src/types/ExpoLayout.ts, packages/adapters/expo/src/types/ExpoWidgetsLike.ts, packages/adapters/expo/src/utils/getNullRefusal.ts at 5b11c88ea740ed41ff91cf7927fa77f9ff614b31"
       ]
     },
     "skill:packages/adapters/voltra-ios/skills/voltra-ios-adapter/SKILL.md": {
-      "fingerprint": "d88c006b96cb2975596364a6e35b572457fb4ed5759cbcc25a72a53efda8cc31",
+      "fingerprint": "fa17f2dc6f7efabad2871d6ff320b8fbd11562a8ab9f9036460298fc632e0c55",
       "snapshot": {
         "docs/adapters.md": "d90e947f4aaf50ceeadce2ccfb457ec953fa74b1f399edb461c4ceef27f57dd9",
-        "docs/recipes.md": "b3ef7a7b03d208a995a9bcc3795e9153c57ce4cd8905e3016a96021eab73110c",
-        "packages/adapters/voltra-ios/README.md": "76793dc1d060e941882f59550adf794a531ddca8e66957c1c43e04fa6621c7e0",
-        "packages/adapters/voltra-ios/skills/voltra-ios-adapter/SKILL.md": "33d39f65de7abca60eb9eaa1a0575b6be53d54013b12e2f6452a2a855997d745",
-        "packages/adapters/voltra-ios/src/types/VoltraLayout.ts": "9005e0bcb0eeb6332fa078609438d648f3a68dc02bdc8ad76e681c33d3258752",
-        "packages/adapters/voltra-ios/src/types/VoltraPayloadOptions.ts": "f07eb9b72096016517fbe2274ef3bdfe627abed46e4693545f18cac26a8b90b9",
-        "packages/adapters/voltra-ios/src/types/VoltraWidgetVariants.ts": "26e26e04fcb6c9177e463c551e9b2c2fbc1361a9cd8d9295a0981995c499f597",
+        "docs/recipes.md": "b94c0e7c645d29478209a8dfadb19781c996365bd2b51956b2e2532912fe785d",
+        "packages/adapters/voltra-ios/README.md": "2fc4ac9891061283abfaaf3d3778cfacdebf4b925e3faa5d7f31e14b267afe79",
+        "packages/adapters/voltra-ios/skills/voltra-ios-adapter/SKILL.md": "0bb9e385b42f5c9ed3412c5e459c9c334e6f54bb28937c15d842215ff3a9babf",
+        "packages/adapters/voltra-ios/src/types/VoltraLayout.ts": "ffdd744db6b199e3b99d8e3f8ac61ca5d7750059cc7a003c1939dc38c1b0d99e",
+        "packages/adapters/voltra-ios/src/types/VoltraPayloadOptions.ts": "90d4ac4065556a50c338fcdb5bc28d449e0100af7d346f0f737e5dc6652106be",
+        "packages/adapters/voltra-ios/src/types/VoltraWidgetVariants.ts": "35572a49196d1e15e14863b05c4d868ed882b12ac1cdd139ea8f4ec6779c18b5",
         "packages/adapters/voltra-ios/src/utils/attemptRender.ts": "3d1a68057043051a50cb858b74bed40a0ce67959e1bcdced82f8183636db6251",
         "packages/adapters/voltra-ios/src/utils/constants/unavailable.ts": "5ed702a3e42acae00ff3ad4afd68a13884aca29ed3801bbabab2ec7330a57699",
-        "packages/adapters/voltra-ios/src/voltraPayloadWidget.ts": "5f9a5d11c7ad9ad11721c20a3d72e2a2461762da8a81b24bf37e87007a965539"
+        "packages/adapters/voltra-ios/src/voltraPayloadWidget.ts": "240aaf9866db1cd62e9f923ce484a698d3e625015a6463b4c23523542b77d712"
       },
-      "head": "f37fb031c3ebc74cfaa7a80b837cab6f20853976",
-      "outcome": "no-change",
-      "reason": "Frontmatter only: library_version now names the version the skill ships in",
+      "head": "5b11c88ea740ed41ff91cf7927fa77f9ff614b31",
+      "outcome": "updated",
+      "reason": "Sign-out: what the report of a reset says, how to repeat one, and what a preserving context leaves; the conformance suite asks timelines and reloads too; Jest with pnpm; where Voltra keeps the server's answer",
       "evidence": [
-        "Changed: packages/adapters/voltra-ios/skills/voltra-ios-adapter/SKILL.md at 27780ddd6ced04ef927f49f8121c7d9bb984a4dc"
+        "Changed: docs/recipes.md, packages/adapters/voltra-ios/README.md, packages/adapters/voltra-ios/skills/voltra-ios-adapter/SKILL.md, packages/adapters/voltra-ios/src/types/VoltraLayout.ts, packages/adapters/voltra-ios/src/types/VoltraPayloadOptions.ts, packages/adapters/voltra-ios/src/types/VoltraWidgetVariants.ts, packages/adapters/voltra-ios/src/voltraPayloadWidget.ts at 5b11c88ea740ed41ff91cf7927fa77f9ff614b31"
       ]
     },
     "skill:packages/core/skills/define-widgets/SKILL.md": {
-      "fingerprint": "41f253a0ae26d37dbaa530d56fa2219f4dcaedb8a0a8dd3613652d92685c154a",
+      "fingerprint": "2543384b47601fe81a45afed319141c8ad7cfadd0fedf049a8edc769ed5e0633",
       "snapshot": {
         "docs/getting-started.md": "9397ca5eec1a2d421b94f310d0cd7a030ea97d4f2a41a0566ff71004e375b22b",
         "docs/mental-model.md": "a8695c6ea4b06576b2740d81fffd539c5bc93aa8d8f0f8534d42d82cbdc63b7d",
-        "docs/outcomes.md": "92cb59d8d01daf50892e1d102d11f6fb798700a39b77d216366b92557c240c05",
+        "docs/outcomes.md": "cdb76444120227d719202f4089dad6eb3d08dd825e8dd8e3e8d9f774168b5906",
         "packages/core/skills/define-widgets/SKILL.md": "9cbc6b26c67599339ba944dfde6b4008cc5148d73c248d1a689f5157685551f6",
         "packages/core/src/types/FrameLimits.ts": "164eab04d48e9ada17318471b70e6e817517eb8019d4854905f93515c1169ba4",
         "packages/core/src/types/JsonRecord.ts": "d2be0cf26786117e7d979ed302de10901e8d6eb711d07d06d6484ed36b8d99af",
         "packages/core/src/types/UnchangedSchema.ts": "ab5f2d7ce904f29467da879607492347b47ef687fb848ee0b0869638caabe571",
         "packages/core/src/types/WidgetOptions.ts": "7ddf94774dfc0c6b2ecefb736cef73d57383ba836d6d05c43241c55e6edd598c",
-        "packages/core/src/utils/internal/options/resolveFallbacks.ts": "db286f7e94feb1eff396eeb908ccec6f1e950a6a206b4b5911aa977d73879d1d",
+        "packages/core/src/utils/internal/options/resolveFallbacks.ts": "8f91443834248c05bd481426b03c13afe9c69cfbc198fd5077290a571cb0a9ec",
         "packages/core/src/utils/internal/validation/validateSnapshot.ts": "bf39b231714d89765bea005b8704352519746de3fb5c1b3f2cd3974d62dd726d",
-        "packages/core/src/utils/widget.ts": "6ddda64a5f2ef6212706628ed4f12a3a6744fffb4aa3ce4044d67e7d7dc41e48"
+        "packages/core/src/utils/widget.ts": "64ddd30795bdb0684083b6d956002185cc45c0282282f8c2a79d80a1ccccbd50"
       },
-      "head": "f37fb031c3ebc74cfaa7a80b837cab6f20853976",
-      "outcome": "no-change",
-      "reason": "Frontmatter only: library_version now names the version the skill ships in",
+      "head": "5b11c88ea740ed41ff91cf7927fa77f9ff614b31",
+      "outcome": "updated",
+      "reason": "Sign-out: what the report of a reset says, how to repeat one, and what a preserving context leaves; the conformance suite asks timelines and reloads too; Jest with pnpm; where Voltra keeps the server's answer",
       "evidence": [
-        "Changed: packages/core/skills/define-widgets/SKILL.md at 27780ddd6ced04ef927f49f8121c7d9bb984a4dc"
+        "Changed: docs/outcomes.md, packages/core/src/utils/internal/options/resolveFallbacks.ts, packages/core/src/utils/widget.ts at 5b11c88ea740ed41ff91cf7927fa77f9ff614b31"
       ]
     },
     "skill:packages/core/skills/frame-runtime/SKILL.md": {
-      "fingerprint": "d455eb099f1836c755b6bec52bacd03587669952597258390086723f46d47a8a",
+      "fingerprint": "810a4a10a6d9ad581556cb5e3c663b98593dcdb2ab9cb595c9d505bfc00a40dc",
       "snapshot": {
         "docs/mental-model.md": "a8695c6ea4b06576b2740d81fffd539c5bc93aa8d8f0f8534d42d82cbdc63b7d",
-        "docs/outcomes.md": "92cb59d8d01daf50892e1d102d11f6fb798700a39b77d216366b92557c240c05",
-        "docs/recipes.md": "b3ef7a7b03d208a995a9bcc3795e9153c57ce4cd8905e3016a96021eab73110c",
+        "docs/outcomes.md": "cdb76444120227d719202f4089dad6eb3d08dd825e8dd8e3e8d9f774168b5906",
+        "docs/recipes.md": "b94c0e7c645d29478209a8dfadb19781c996365bd2b51956b2e2532912fe785d",
         "docs/timelines.md": "8dff19bab5c4774aee0776f9b52c95f8ecaee3c7d2c9f1d9fab6ab096136e02c",
-        "packages/core/skills/frame-runtime/SKILL.md": "2c63e18b66f277ae03884a59aaaf5c6dbc27a9df2ec8acb28005f4614d3825f5",
+        "packages/core/skills/frame-runtime/SKILL.md": "ff7ef9947152452841e5726da76d86694c7ce08a9b5a095a1ade0f631af42506",
         "packages/core/skills/frame-runtime/references/diagnostics.md": "baa8e02b3af5582a3273b4b0393f6936fc663746db76331f4f0811cbef7d55d7",
         "packages/core/skills/frame-runtime/references/outcomes.md": "c333bd2140cc2ec9b29ab3619e34207e54196b450f5376baf38e25862a410d82",
         "packages/core/skills/frame-runtime/references/timelines.md": "b7a317f0db6f2cac79e8c704ca751eebd171c5f429bbc175294bbf5f527220fa",
@@ -103,19 +103,19 @@
         "packages/core/src/types/PublicationOutcome.ts": "d2461986c365e2598168391cd7e915dcd245eef3aa125971b54a62c1eead2310",
         "packages/core/src/types/WidgetHandle.ts": "ab0f2581afeef5dd79e2180ac1554ecc5957a8cb3ea57e90873202ddd3199bf0",
         "packages/core/src/types/WidgetStatus.ts": "50fb562835166147c01ebff82fb25e8ec4bfb8ae5889c58455552f5e974f34b8",
-        "packages/core/src/utils/Frame.ts": "801f0f5eb265252f473c4db9a9b30c4d500fe940fba62b252abb5116ea6a05d3",
-        "packages/core/src/utils/internal/widgets/WidgetHost.ts": "8789bdb9017afcee58cc080809e5236a77b37fa0f5798ee77e2a900943686145",
-        "packages/core/src/utils/internal/widgets/WidgetRuntime.ts": "47e2972a3c29f992ed74a258334e10c3e5b31cbd28bbce9117363e6ec2bbe4d3"
+        "packages/core/src/utils/Frame.ts": "6dc1557c38dbca3b4f5c05a83d8c1cc2767d951dacf3ef4a4dba88b4d0699745",
+        "packages/core/src/utils/internal/widgets/WidgetHost.ts": "e6ce861b49e75964b65d1cc67f6a4fe0f00232cfaeff5046d7aefb32d6f152d2",
+        "packages/core/src/utils/internal/widgets/WidgetRuntime.ts": "0aba5e57458cc3b0a545a7489a2cf7c125bc8e5dfa17fb282cf5c9cab6df30c2"
       },
-      "head": "6a5c4cf70ff30f42bb343e549db188a2a7d94e6b",
-      "outcome": "no-change",
-      "reason": "Only the checks of this repository and types that TypeScript had inferred as any changed; the packed code, types and docs are the same",
+      "head": "5b11c88ea740ed41ff91cf7927fa77f9ff614b31",
+      "outcome": "updated",
+      "reason": "Sign-out: what the report of a reset says, how to repeat one, and what a preserving context leaves; the conformance suite asks timelines and reloads too; Jest with pnpm; where Voltra keeps the server's answer",
       "evidence": [
-        "Changed: packages/core/src/utils/internal/widgets/WidgetHost.ts at 6a5c4cf70ff30f42bb343e549db188a2a7d94e6b"
+        "Changed: docs/outcomes.md, docs/recipes.md, packages/core/skills/frame-runtime/SKILL.md, packages/core/src/utils/Frame.ts, packages/core/src/utils/internal/widgets/WidgetHost.ts, packages/core/src/utils/internal/widgets/WidgetRuntime.ts at 5b11c88ea740ed41ff91cf7927fa77f9ff614b31"
       ]
     },
     "skill:packages/core/skills/platform-adapters/SKILL.md": {
-      "fingerprint": "4ebfa3961d4afb919b2626392c9c888e2e549a72c483bbd4f579e65014134680",
+      "fingerprint": "3fe1034aae51a2c7898b29a493de864c0cf59c52ce784865235cba2714da4e20",
       "snapshot": {
         "docs/adapters.md": "d90e947f4aaf50ceeadce2ccfb457ec953fa74b1f399edb461c4ceef27f57dd9",
         "docs/limitations.md": "77e86efa13701442720062e7accd4d5d5fec3ca120ccc900651f40e609d075ae",
@@ -123,45 +123,45 @@
         "packages/core/skills/platform-adapters/SKILL.md": "5c211e5a09e4a526d8d5ad83c70ac4e8821692f5f91cc8253646bcfcd5b65959",
         "packages/core/src/types/FrameOptions.ts": "19ea5c391a90e8b17d4b579846af6bce8acedbe92f4689d9b8d149d65e92679d",
         "packages/core/src/utils/internal/options/resolveAdapters.ts": "f57d982d5b555421abfd6c412213d2ec6b7e3347086eea573f5aad4c8c00917d",
-        "packages/core/src/utils/internal/widgets/WidgetHost.ts": "8789bdb9017afcee58cc080809e5236a77b37fa0f5798ee77e2a900943686145",
+        "packages/core/src/utils/internal/widgets/WidgetHost.ts": "e6ce861b49e75964b65d1cc67f6a4fe0f00232cfaeff5046d7aefb32d6f152d2",
         "packages/core/src/utils/internal/widgets/getUnavailableAnswer.ts": "9b5cdf36da32e4ee897f29ff0633dae3fa23d83f6755ddaff48f73ae2fe75a14"
       },
-      "head": "6a5c4cf70ff30f42bb343e549db188a2a7d94e6b",
-      "outcome": "no-change",
-      "reason": "Only the checks of this repository and types that TypeScript had inferred as any changed; the packed code, types and docs are the same",
+      "head": "5b11c88ea740ed41ff91cf7927fa77f9ff614b31",
+      "outcome": "updated",
+      "reason": "Sign-out: what the report of a reset says, how to repeat one, and what a preserving context leaves; the conformance suite asks timelines and reloads too; Jest with pnpm; where Voltra keeps the server's answer",
       "evidence": [
-        "Changed: packages/core/src/utils/internal/widgets/WidgetHost.ts at 6a5c4cf70ff30f42bb343e549db188a2a7d94e6b"
+        "Changed: packages/core/src/utils/internal/widgets/WidgetHost.ts at 5b11c88ea740ed41ff91cf7927fa77f9ff614b31"
       ]
     },
     "skill:packages/core/skills/test-widgets/SKILL.md": {
-      "fingerprint": "9360b3fecdf3dcab29cf9fbbf85f8a78f61b498c245d461182e783fe8684fa51",
+      "fingerprint": "84ba5f50cff863466739003c49e78fd9bd0113e088bf8d940d889faf88e0051f",
       "snapshot": {
-        "docs/testing.md": "f8c6c931caadfb261d69861ac17ab2581a775e61e25b2713161d94a105cc2faa",
+        "docs/testing.md": "fdca3a6d71e8f139bec565598b99d080202e34dd2fdd33ee9c4dcc2fd3a8cd06",
         "packages/core/skills/test-widgets/SKILL.md": "f6ec5f69498954f6bfe78dc51e2d94d046dea8794050d0bc5363a54c3af53523",
         "packages/core/skills/test-widgets/references/deadlines.md": "e83dd1762bcc0fab617b8f818ff9c68b7c60b315cc265b615d7db33b5dc96891",
-        "packages/core/skills/test-widgets/references/jest.md": "3fafb5052c55baeab151865f2211a887131e7bb4f2211429fa5d43fb52b2c6d9",
+        "packages/core/skills/test-widgets/references/jest.md": "dd789b4c32e26e6853f2de5a00667f16faa6e4cd6a612973a860d1d68b189db2",
         "packages/core/src/mock/createMockAdapter.ts": "1c8861c048356fb36eeb9181bc9eb9758f9c36fd0d5494f2c6819ff0bd404178",
         "packages/core/src/mock/createTestClock.ts": "3fc815840301de9c88706de67ed81a07a61b8638116c364bcf5abf5c7bc1bcdc",
         "packages/core/src/mock/settle.ts": "58a24919396181e7c083fba54d9da4056a093dcf6b9d03cca75fd0089016cb30",
         "packages/core/src/mock/types/MockPlan.ts": "7f45fbd7566a7feeac74a93ed3760668097b26024c9c609c58f1120f6c711841",
         "packages/core/src/mock/types/MockWidgetControl.ts": "69270b1007b81074733bfb374ebd5313095cfc1bcbbf312de0c776473e33186d"
       },
-      "head": "f37fb031c3ebc74cfaa7a80b837cab6f20853976",
-      "outcome": "no-change",
-      "reason": "Frontmatter only: library_version now names the version the skill ships in",
+      "head": "5b11c88ea740ed41ff91cf7927fa77f9ff614b31",
+      "outcome": "updated",
+      "reason": "Sign-out: what the report of a reset says, how to repeat one, and what a preserving context leaves; the conformance suite asks timelines and reloads too; Jest with pnpm; where Voltra keeps the server's answer",
       "evidence": [
-        "Changed: packages/core/skills/test-widgets/SKILL.md at 27780ddd6ced04ef927f49f8121c7d9bb984a4dc"
+        "Changed: docs/testing.md, packages/core/skills/test-widgets/references/jest.md at 5b11c88ea740ed41ff91cf7927fa77f9ff614b31"
       ]
     },
     "skill:packages/core/skills/write-adapter/SKILL.md": {
-      "fingerprint": "7ab17cb3f1568ee0ea96199714208467cbe9ae7c9868a185c57340c7b0a1c20d",
+      "fingerprint": "1191207261d9e276a18c16e5227dc6194b435cc7698726bf0ef303e8358524c0",
       "snapshot": {
-        "docs/testing.md": "f8c6c931caadfb261d69861ac17ab2581a775e61e25b2713161d94a105cc2faa",
+        "docs/testing.md": "fdca3a6d71e8f139bec565598b99d080202e34dd2fdd33ee9c4dcc2fd3a8cd06",
         "docs/writing-an-adapter.md": "b55211dd55cdb5d6321a49115f7fe175d9e1e6a39c0df2759f9aa3db48809e09",
-        "packages/core/skills/write-adapter/SKILL.md": "2855c738b1f8b3955d58a403902c0153b91866d8e1d2075549e830190c9f7458",
+        "packages/core/skills/write-adapter/SKILL.md": "dd27311a960802a6b119e9eb7f0602e5eb1bae18ed21bf678c4651f485fb4c9c",
         "packages/core/skills/write-adapter/references/render-before-the-call.md": "4bcd1309a2763f1d9fc29ab63290488aa4953e85400a3d3fe0491e11502e2ee9",
         "packages/core/src/adapter.ts": "8f652d9c3f1c921b64d34b146a37b9f54400e55ec92b58bc459e8aae5d66b2b9",
-        "packages/core/src/testing/testWidgetAdapter.ts": "a845167f41e9029d8f5e11a080cc9984041db581e7dab1b6d072339f0329429a",
+        "packages/core/src/testing/testWidgetAdapter.ts": "260c3de376a8e541664205db2bf11398fb881b91f986fece17c425e145302d0a",
         "packages/core/src/testing/types/WidgetAdapterHarness.ts": "fd8981236b13e3fa503aadfe089b9a2769c1bc445add513e587e2f814a1fb9c3",
         "packages/core/src/types/SubmissionEvidence.ts": "005ed643d5b27883838aa87d42e972ed369b8210e9147d0c1aa09090c3059887",
         "packages/core/src/types/SubmissionResult.ts": "8cd5f9500bb0f11ff60d9ae02f22bc11ae8bfe0225ee7f21db6314ab143b4900",
@@ -170,40 +170,40 @@
         "packages/core/src/types/WidgetSession.ts": "a154f06d98542855ef0795946c22628cdfe8a08ba407db242113f3611c41adef",
         "packages/core/src/utils/internal/widgets/mapSubmissionResult.ts": "a453473fcee0d645e76358874309f73eb9dd9911b904d6d479104aac13d1b0fc"
       },
-      "head": "f37fb031c3ebc74cfaa7a80b837cab6f20853976",
-      "outcome": "no-change",
-      "reason": "Frontmatter only: library_version now names the version the skill ships in",
+      "head": "5b11c88ea740ed41ff91cf7927fa77f9ff614b31",
+      "outcome": "updated",
+      "reason": "Sign-out: what the report of a reset says, how to repeat one, and what a preserving context leaves; the conformance suite asks timelines and reloads too; Jest with pnpm; where Voltra keeps the server's answer",
       "evidence": [
-        "Changed: packages/core/skills/write-adapter/SKILL.md at 27780ddd6ced04ef927f49f8121c7d9bb984a4dc"
+        "Changed: docs/testing.md, packages/core/skills/write-adapter/SKILL.md, packages/core/src/testing/testWidgetAdapter.ts at 5b11c88ea740ed41ff91cf7927fa77f9ff614b31"
       ]
     },
     "skill:packages/react/skills/react-widgets/SKILL.md": {
-      "fingerprint": "1b6949f2dddac34be738346681ac708b7d95811cb7b14f4c1fca461bb490f9ce",
+      "fingerprint": "c235e3a48b9e105e9221107937e9854cf2b1baabc8ec91a144dab3663ee86b21",
       "snapshot": {
         "docs/react.md": "6198c95e5866fa7fba117aa95e84821be1d20ba51c1ed821db302fb3fa787904",
-        "docs/recipes.md": "b3ef7a7b03d208a995a9bcc3795e9153c57ce4cd8905e3016a96021eab73110c",
-        "docs/testing.md": "f8c6c931caadfb261d69861ac17ab2581a775e61e25b2713161d94a105cc2faa",
+        "docs/recipes.md": "b94c0e7c645d29478209a8dfadb19781c996365bd2b51956b2e2532912fe785d",
+        "docs/testing.md": "fdca3a6d71e8f139bec565598b99d080202e34dd2fdd33ee9c4dcc2fd3a8cd06",
         "packages/react/skills/react-widgets/SKILL.md": "5c96186488348982ae6adf80662efa558069385032c8fc3fe688269d21ea95b2",
         "packages/react/skills/react-widgets/references/debug-screen.md": "2034d02facd80497ab06422e25afe6e37f00ac052d9f37f439c57ec65c8bb91d",
         "packages/react/skills/react-widgets/references/testing.md": "b48a561e17df4f5c02de79c0d8273aa4ee90b400c2a00870bde129456f40c0a5",
         "packages/react/src/context/FrameProvider.tsx": "da4c921c0f38a12b9a07bb70dbdbe1097eebcb3c9668e8a3b837b038e3c9d173",
-        "packages/react/src/hooks/useFrame.ts": "8dcb09b111ef6cb4bd889b0aead550805d38984c5f1ab9cfc8f54be9d4cf2176",
-        "packages/react/src/hooks/useFrameDiagnostics.ts": "172a7d30507188b6e6d1b6e2aa765dc891e965862a7342b39037e755ce7ac7aa",
-        "packages/react/src/hooks/useWidget.ts": "941ed9367bebf4d739813ecf32c7dff6bb6dcc013623cb96e9b57312ee27413a",
-        "packages/react/src/hooks/useWidgetData.ts": "ff1ae07d5e9df6054779d6ae4a3c150d5fa58b26a0f8c5fba9fce39121508de9",
-        "packages/react/src/hooks/useWidgetStatus.ts": "0c576c7c134d3842aa756922bf4cdfc15e093d1c7f8bf5d0596e2516b8c621c4",
+        "packages/react/src/hooks/useFrame.ts": "a2e33359d81b61affa196f6dcb1caf704547b94cc2e564465756cdca13ea59bc",
+        "packages/react/src/hooks/useFrameDiagnostics.ts": "4a0b3d177e46f235cb1f3f19fc048017a4b456e44622c056300afd2090fc5ef2",
+        "packages/react/src/hooks/useWidget.ts": "4bf2bf5e112fb0f84f88ab453b7dc99a1ebed109b6b72f12952f2785f68622fb",
+        "packages/react/src/hooks/useWidgetData.ts": "baa65974903265318b473f207c515d2cb80f5453a97bd8bcdab1d8c1c374ebe9",
+        "packages/react/src/hooks/useWidgetStatus.ts": "9bad073a406e1c84e37153659f034a114c8b9a14fe271a9998b51d828720905a",
         "packages/react/src/index.ts": "07055f8aa03d11b5866988c4ab7c35b6c8c44bf9ae49e052fa37fa46770d62aa",
         "packages/react/src/types/Register.ts": "4c80c2e41a1a4560a61001b96cbc22437de7cb64fa107f035345e73d0389606f"
       },
-      "head": "f37fb031c3ebc74cfaa7a80b837cab6f20853976",
-      "outcome": "no-change",
-      "reason": "Frontmatter only: library_version now names the version the skill ships in",
+      "head": "5b11c88ea740ed41ff91cf7927fa77f9ff614b31",
+      "outcome": "updated",
+      "reason": "Sign-out: what the report of a reset says, how to repeat one, and what a preserving context leaves; the conformance suite asks timelines and reloads too; Jest with pnpm; where Voltra keeps the server's answer",
       "evidence": [
-        "Changed: packages/react/skills/react-widgets/SKILL.md at 27780ddd6ced04ef927f49f8121c7d9bb984a4dc"
+        "Changed: docs/recipes.md, docs/testing.md, packages/react/src/hooks/useFrame.ts, packages/react/src/hooks/useFrameDiagnostics.ts, packages/react/src/hooks/useWidget.ts, packages/react/src/hooks/useWidgetData.ts, packages/react/src/hooks/useWidgetStatus.ts at 5b11c88ea740ed41ff91cf7927fa77f9ff614b31"
       ]
     },
     "planning:_artifacts": {
-      "fingerprint": "dedef15efdc3da1d6db113e8eaa2da5ecb06726346f63cfe6a3a98666b4d0472",
+      "fingerprint": "07b230c9c826c652db2db5fe3ed519e0f95da45f47ae0ae8a5a83d184ca4b432",
       "snapshot": {
         "_artifacts/domain_map.yaml": "e2f39bea59695e95228711cfd32b241bccf0ad43134886778f2674e6a4255450",
         "_artifacts/skill_spec.md": "622c28be4e5b2cf011b65e1221aa7ed5f871387e8b2055866b7cdd8c2876f7c4",
@@ -212,47 +212,47 @@
         "docs/getting-started.md": "9397ca5eec1a2d421b94f310d0cd7a030ea97d4f2a41a0566ff71004e375b22b",
         "docs/limitations.md": "77e86efa13701442720062e7accd4d5d5fec3ca120ccc900651f40e609d075ae",
         "docs/mental-model.md": "a8695c6ea4b06576b2740d81fffd539c5bc93aa8d8f0f8534d42d82cbdc63b7d",
-        "docs/outcomes.md": "92cb59d8d01daf50892e1d102d11f6fb798700a39b77d216366b92557c240c05",
+        "docs/outcomes.md": "cdb76444120227d719202f4089dad6eb3d08dd825e8dd8e3e8d9f774168b5906",
         "docs/react.md": "6198c95e5866fa7fba117aa95e84821be1d20ba51c1ed821db302fb3fa787904",
-        "docs/recipes.md": "b3ef7a7b03d208a995a9bcc3795e9153c57ce4cd8905e3016a96021eab73110c",
-        "docs/testing.md": "f8c6c931caadfb261d69861ac17ab2581a775e61e25b2713161d94a105cc2faa",
+        "docs/recipes.md": "b94c0e7c645d29478209a8dfadb19781c996365bd2b51956b2e2532912fe785d",
+        "docs/testing.md": "fdca3a6d71e8f139bec565598b99d080202e34dd2fdd33ee9c4dcc2fd3a8cd06",
         "docs/timelines.md": "8dff19bab5c4774aee0776f9b52c95f8ecaee3c7d2c9f1d9fab6ab096136e02c",
         "docs/writing-an-adapter.md": "b55211dd55cdb5d6321a49115f7fe175d9e1e6a39c0df2759f9aa3db48809e09",
-        "packages/adapters/android-widget/README.md": "9103cc4e38a60ad2a3e8dca65ee1b8d88584aad7e1a9f066c2f58d7ec3321b35",
+        "packages/adapters/android-widget/README.md": "b838be5957ff4f814c17b3537d6c365a17b314ee8aaba5c7acbc37247a5742e3",
         "packages/adapters/android-widget/skills/android-widget-adapter/SKILL.md": "01d64e50e4557b496aba0f1eb62ac63a890694232925efd9ca3f497747523187",
-        "packages/adapters/android-widget/src/androidWidget.ts": "872c8ee120a574bd8d82e45139dc7b107e86bcc4515735da03e34da8b61eecd2",
-        "packages/adapters/android-widget/src/types/AndroidLayout.ts": "bc922d3e622d508e86934572d398a3dd35c91c3cbed0fd282a1bd4905a3f0551",
-        "packages/adapters/android-widget/src/types/AndroidWidgetOptions.ts": "2a1543dc17775fa6043048986c2d4df7d3214b13020cbf783f3e44b12a85940b",
+        "packages/adapters/android-widget/src/androidWidget.ts": "ba39f04915c251ecd2e12b78c9f2a44ca4fb068d6a2adde8992ef4b43d41f1fa",
+        "packages/adapters/android-widget/src/types/AndroidLayout.ts": "ff4346c6847adad89fbd5b70c4d2442d4c2fa249a71d8d5e0d540f32912416cd",
+        "packages/adapters/android-widget/src/types/AndroidWidgetOptions.ts": "088e3f748a13d5f52e156a652526b9447a3bb511ebdfe821aa86ebea4949b955",
         "packages/adapters/android-widget/src/types/WidgetRepresentationLike.ts": "4da1766ecd26833dc5ff3c261236f24d60c274d5afed3cd0e2ffb5d80a92656a",
         "packages/adapters/android-widget/src/utils/attemptRender.ts": "9ee66ff45702932185d9cf16ac6e8f870c1179e117042775cef7ad47a2f474cf",
         "packages/adapters/android-widget/src/utils/constants/unavailable.ts": "abf5b34c4028da1db40e55aa1c0f13b67c77d013a1aa3136e9ba4dc0d143eb70",
-        "packages/adapters/android-widget/src/utils/publishToPlacements.ts": "c1439b62d09f95dcc35c3edc32241cb6ee9f106552497690dee184f67bcd7635",
-        "packages/adapters/expo/README.md": "05cfa607b87ed4af192e1d838ed4f498abec8967f8d4ea9e3dac55fbecd718bd",
+        "packages/adapters/android-widget/src/utils/publishToPlacements.ts": "206ba2f16312bcc489bab68645c02bb79fc04ea72bf950d5b6bcb70f76d000de",
+        "packages/adapters/expo/README.md": "5ac90d765051130bd79c9c84c6b86b43e6a863d6d5c03aba34b9eb2e425058a8",
         "packages/adapters/expo/skills/expo-widget-adapter/SKILL.md": "b6333433f0d789d5194fb2d8ab8370b819676006705b7c0bbbd2df719faed90c",
-        "packages/adapters/expo/src/expoWidget.ts": "71b2ae5a04ccd3d31ac5ad481fee09ecc514e5fb6a55bf7a39abc2cf214dfb2a",
-        "packages/adapters/expo/src/types/ExpoLayout.ts": "7f5763150ef179d10bcf2ba5f5bdf09deef437b6fff3be7c97d00125ea714f92",
+        "packages/adapters/expo/src/expoWidget.ts": "eedf248aab87b7d5ffc34137489b05bf688eb7ebffdc23214fe635c953070267",
+        "packages/adapters/expo/src/types/ExpoLayout.ts": "e0ef71c7dbaf7f48e5f6fe1355ecf7305a6fe53940e4e08aeed4d165015cd4f7",
         "packages/adapters/expo/src/types/ExpoWidgetEnvironmentLike.ts": "cce0e377d5dc662f82e5a7b11abbf2465d3327da1b7a89073ce8774693e8c3a2",
-        "packages/adapters/expo/src/types/ExpoWidgetsLike.ts": "58d2f205d01012b46e7b4f0d23dddcf3109772e4920cf9e0d299b1d5b4dba432",
+        "packages/adapters/expo/src/types/ExpoWidgetsLike.ts": "e9ff7b0cb7fa816776b11bac0e32d86e815e2fbe25da1773f35a957742051961",
         "packages/adapters/expo/src/utils/constants/unavailable.ts": "482695abfb00bb5cb5f743c29b63a29d2256051f0f18444596f907b703cda65a",
-        "packages/adapters/expo/src/utils/getNullRefusal.ts": "69d6f0f0d23f47453fbe555994b28ca70ca7d37c154b28ec34184ea7adf4ce23",
-        "packages/adapters/voltra-ios/README.md": "76793dc1d060e941882f59550adf794a531ddca8e66957c1c43e04fa6621c7e0",
-        "packages/adapters/voltra-ios/skills/voltra-ios-adapter/SKILL.md": "33d39f65de7abca60eb9eaa1a0575b6be53d54013b12e2f6452a2a855997d745",
-        "packages/adapters/voltra-ios/src/types/VoltraLayout.ts": "9005e0bcb0eeb6332fa078609438d648f3a68dc02bdc8ad76e681c33d3258752",
-        "packages/adapters/voltra-ios/src/types/VoltraPayloadOptions.ts": "f07eb9b72096016517fbe2274ef3bdfe627abed46e4693545f18cac26a8b90b9",
-        "packages/adapters/voltra-ios/src/types/VoltraWidgetVariants.ts": "26e26e04fcb6c9177e463c551e9b2c2fbc1361a9cd8d9295a0981995c499f597",
+        "packages/adapters/expo/src/utils/getNullRefusal.ts": "af4e8fc8597b020af08430bc95f82c2ba1a23baa785e2b18820bdae55a9c3550",
+        "packages/adapters/voltra-ios/README.md": "2fc4ac9891061283abfaaf3d3778cfacdebf4b925e3faa5d7f31e14b267afe79",
+        "packages/adapters/voltra-ios/skills/voltra-ios-adapter/SKILL.md": "0bb9e385b42f5c9ed3412c5e459c9c334e6f54bb28937c15d842215ff3a9babf",
+        "packages/adapters/voltra-ios/src/types/VoltraLayout.ts": "ffdd744db6b199e3b99d8e3f8ac61ca5d7750059cc7a003c1939dc38c1b0d99e",
+        "packages/adapters/voltra-ios/src/types/VoltraPayloadOptions.ts": "90d4ac4065556a50c338fcdb5bc28d449e0100af7d346f0f737e5dc6652106be",
+        "packages/adapters/voltra-ios/src/types/VoltraWidgetVariants.ts": "35572a49196d1e15e14863b05c4d868ed882b12ac1cdd139ea8f4ec6779c18b5",
         "packages/adapters/voltra-ios/src/utils/attemptRender.ts": "3d1a68057043051a50cb858b74bed40a0ce67959e1bcdced82f8183636db6251",
         "packages/adapters/voltra-ios/src/utils/constants/unavailable.ts": "5ed702a3e42acae00ff3ad4afd68a13884aca29ed3801bbabab2ec7330a57699",
-        "packages/adapters/voltra-ios/src/voltraPayloadWidget.ts": "5f9a5d11c7ad9ad11721c20a3d72e2a2461762da8a81b24bf37e87007a965539",
+        "packages/adapters/voltra-ios/src/voltraPayloadWidget.ts": "240aaf9866db1cd62e9f923ce484a698d3e625015a6463b4c23523542b77d712",
         "packages/core/skills/define-widgets/SKILL.md": "9cbc6b26c67599339ba944dfde6b4008cc5148d73c248d1a689f5157685551f6",
-        "packages/core/skills/frame-runtime/SKILL.md": "2c63e18b66f277ae03884a59aaaf5c6dbc27a9df2ec8acb28005f4614d3825f5",
+        "packages/core/skills/frame-runtime/SKILL.md": "ff7ef9947152452841e5726da76d86694c7ce08a9b5a095a1ade0f631af42506",
         "packages/core/skills/frame-runtime/references/diagnostics.md": "baa8e02b3af5582a3273b4b0393f6936fc663746db76331f4f0811cbef7d55d7",
         "packages/core/skills/frame-runtime/references/outcomes.md": "c333bd2140cc2ec9b29ab3619e34207e54196b450f5376baf38e25862a410d82",
         "packages/core/skills/frame-runtime/references/timelines.md": "b7a317f0db6f2cac79e8c704ca751eebd171c5f429bbc175294bbf5f527220fa",
         "packages/core/skills/platform-adapters/SKILL.md": "5c211e5a09e4a526d8d5ad83c70ac4e8821692f5f91cc8253646bcfcd5b65959",
         "packages/core/skills/test-widgets/SKILL.md": "f6ec5f69498954f6bfe78dc51e2d94d046dea8794050d0bc5363a54c3af53523",
         "packages/core/skills/test-widgets/references/deadlines.md": "e83dd1762bcc0fab617b8f818ff9c68b7c60b315cc265b615d7db33b5dc96891",
-        "packages/core/skills/test-widgets/references/jest.md": "3fafb5052c55baeab151865f2211a887131e7bb4f2211429fa5d43fb52b2c6d9",
-        "packages/core/skills/write-adapter/SKILL.md": "2855c738b1f8b3955d58a403902c0153b91866d8e1d2075549e830190c9f7458",
+        "packages/core/skills/test-widgets/references/jest.md": "dd789b4c32e26e6853f2de5a00667f16faa6e4cd6a612973a860d1d68b189db2",
+        "packages/core/skills/write-adapter/SKILL.md": "dd27311a960802a6b119e9eb7f0602e5eb1bae18ed21bf678c4651f485fb4c9c",
         "packages/core/skills/write-adapter/references/render-before-the-call.md": "4bcd1309a2763f1d9fc29ab63290488aa4953e85400a3d3fe0491e11502e2ee9",
         "packages/core/src/adapter.ts": "8f652d9c3f1c921b64d34b146a37b9f54400e55ec92b58bc459e8aae5d66b2b9",
         "packages/core/src/mock/createMockAdapter.ts": "1c8861c048356fb36eeb9181bc9eb9758f9c36fd0d5494f2c6819ff0bd404178",
@@ -260,7 +260,7 @@
         "packages/core/src/mock/settle.ts": "58a24919396181e7c083fba54d9da4056a093dcf6b9d03cca75fd0089016cb30",
         "packages/core/src/mock/types/MockPlan.ts": "7f45fbd7566a7feeac74a93ed3760668097b26024c9c609c58f1120f6c711841",
         "packages/core/src/mock/types/MockWidgetControl.ts": "69270b1007b81074733bfb374ebd5313095cfc1bcbbf312de0c776473e33186d",
-        "packages/core/src/testing/testWidgetAdapter.ts": "a845167f41e9029d8f5e11a080cc9984041db581e7dab1b6d072339f0329429a",
+        "packages/core/src/testing/testWidgetAdapter.ts": "260c3de376a8e541664205db2bf11398fb881b91f986fece17c425e145302d0a",
         "packages/core/src/testing/types/WidgetAdapterHarness.ts": "fd8981236b13e3fa503aadfe089b9a2769c1bc445add513e587e2f814a1fb9c3",
         "packages/core/src/types/FrameDiagnostics.ts": "99ee9271b9fd568627a2a9610d49a1adbd05dd9a44f983381df79ec39c110e9b",
         "packages/core/src/types/FrameLimits.ts": "164eab04d48e9ada17318471b70e6e817517eb8019d4854905f93515c1169ba4",
@@ -277,32 +277,32 @@
         "packages/core/src/types/WidgetOptions.ts": "7ddf94774dfc0c6b2ecefb736cef73d57383ba836d6d05c43241c55e6edd598c",
         "packages/core/src/types/WidgetSession.ts": "a154f06d98542855ef0795946c22628cdfe8a08ba407db242113f3611c41adef",
         "packages/core/src/types/WidgetStatus.ts": "50fb562835166147c01ebff82fb25e8ec4bfb8ae5889c58455552f5e974f34b8",
-        "packages/core/src/utils/Frame.ts": "801f0f5eb265252f473c4db9a9b30c4d500fe940fba62b252abb5116ea6a05d3",
+        "packages/core/src/utils/Frame.ts": "6dc1557c38dbca3b4f5c05a83d8c1cc2767d951dacf3ef4a4dba88b4d0699745",
         "packages/core/src/utils/internal/options/resolveAdapters.ts": "f57d982d5b555421abfd6c412213d2ec6b7e3347086eea573f5aad4c8c00917d",
-        "packages/core/src/utils/internal/options/resolveFallbacks.ts": "db286f7e94feb1eff396eeb908ccec6f1e950a6a206b4b5911aa977d73879d1d",
+        "packages/core/src/utils/internal/options/resolveFallbacks.ts": "8f91443834248c05bd481426b03c13afe9c69cfbc198fd5077290a571cb0a9ec",
         "packages/core/src/utils/internal/validation/validateSnapshot.ts": "bf39b231714d89765bea005b8704352519746de3fb5c1b3f2cd3974d62dd726d",
-        "packages/core/src/utils/internal/widgets/WidgetHost.ts": "8789bdb9017afcee58cc080809e5236a77b37fa0f5798ee77e2a900943686145",
-        "packages/core/src/utils/internal/widgets/WidgetRuntime.ts": "47e2972a3c29f992ed74a258334e10c3e5b31cbd28bbce9117363e6ec2bbe4d3",
+        "packages/core/src/utils/internal/widgets/WidgetHost.ts": "e6ce861b49e75964b65d1cc67f6a4fe0f00232cfaeff5046d7aefb32d6f152d2",
+        "packages/core/src/utils/internal/widgets/WidgetRuntime.ts": "0aba5e57458cc3b0a545a7489a2cf7c125bc8e5dfa17fb282cf5c9cab6df30c2",
         "packages/core/src/utils/internal/widgets/getUnavailableAnswer.ts": "9b5cdf36da32e4ee897f29ff0633dae3fa23d83f6755ddaff48f73ae2fe75a14",
         "packages/core/src/utils/internal/widgets/mapSubmissionResult.ts": "a453473fcee0d645e76358874309f73eb9dd9911b904d6d479104aac13d1b0fc",
-        "packages/core/src/utils/widget.ts": "6ddda64a5f2ef6212706628ed4f12a3a6744fffb4aa3ce4044d67e7d7dc41e48",
+        "packages/core/src/utils/widget.ts": "64ddd30795bdb0684083b6d956002185cc45c0282282f8c2a79d80a1ccccbd50",
         "packages/react/skills/react-widgets/SKILL.md": "5c96186488348982ae6adf80662efa558069385032c8fc3fe688269d21ea95b2",
         "packages/react/skills/react-widgets/references/debug-screen.md": "2034d02facd80497ab06422e25afe6e37f00ac052d9f37f439c57ec65c8bb91d",
         "packages/react/skills/react-widgets/references/testing.md": "b48a561e17df4f5c02de79c0d8273aa4ee90b400c2a00870bde129456f40c0a5",
         "packages/react/src/context/FrameProvider.tsx": "da4c921c0f38a12b9a07bb70dbdbe1097eebcb3c9668e8a3b837b038e3c9d173",
-        "packages/react/src/hooks/useFrame.ts": "8dcb09b111ef6cb4bd889b0aead550805d38984c5f1ab9cfc8f54be9d4cf2176",
-        "packages/react/src/hooks/useFrameDiagnostics.ts": "172a7d30507188b6e6d1b6e2aa765dc891e965862a7342b39037e755ce7ac7aa",
-        "packages/react/src/hooks/useWidget.ts": "941ed9367bebf4d739813ecf32c7dff6bb6dcc013623cb96e9b57312ee27413a",
-        "packages/react/src/hooks/useWidgetData.ts": "ff1ae07d5e9df6054779d6ae4a3c150d5fa58b26a0f8c5fba9fce39121508de9",
-        "packages/react/src/hooks/useWidgetStatus.ts": "0c576c7c134d3842aa756922bf4cdfc15e093d1c7f8bf5d0596e2516b8c621c4",
+        "packages/react/src/hooks/useFrame.ts": "a2e33359d81b61affa196f6dcb1caf704547b94cc2e564465756cdca13ea59bc",
+        "packages/react/src/hooks/useFrameDiagnostics.ts": "4a0b3d177e46f235cb1f3f19fc048017a4b456e44622c056300afd2090fc5ef2",
+        "packages/react/src/hooks/useWidget.ts": "4bf2bf5e112fb0f84f88ab453b7dc99a1ebed109b6b72f12952f2785f68622fb",
+        "packages/react/src/hooks/useWidgetData.ts": "baa65974903265318b473f207c515d2cb80f5453a97bd8bcdab1d8c1c374ebe9",
+        "packages/react/src/hooks/useWidgetStatus.ts": "9bad073a406e1c84e37153659f034a114c8b9a14fe271a9998b51d828720905a",
         "packages/react/src/index.ts": "07055f8aa03d11b5866988c4ab7c35b6c8c44bf9ae49e052fa37fa46770d62aa",
         "packages/react/src/types/Register.ts": "4c80c2e41a1a4560a61001b96cbc22437de7cb64fa107f035345e73d0389606f"
       },
-      "head": "6a5c4cf70ff30f42bb343e549db188a2a7d94e6b",
-      "outcome": "no-change",
-      "reason": "Only the checks of this repository and types that TypeScript had inferred as any changed; the packed code, types and docs are the same",
+      "head": "5b11c88ea740ed41ff91cf7927fa77f9ff614b31",
+      "outcome": "updated",
+      "reason": "Sign-out: what the report of a reset says, how to repeat one, and what a preserving context leaves; the conformance suite asks timelines and reloads too; Jest with pnpm; where Voltra keeps the server's answer",
       "evidence": [
-        "Changed: packages/core/src/utils/internal/widgets/WidgetHost.ts at 6a5c4cf70ff30f42bb343e549db188a2a7d94e6b"
+        "Changed: docs/outcomes.md, docs/recipes.md, docs/testing.md, packages/adapters/android-widget/README.md, packages/adapters/android-widget/src/androidWidget.ts, packages/adapters/android-widget/src/types/AndroidLayout.ts, packages/adapters/android-widget/src/types/AndroidWidgetOptions.ts, packages/adapters/android-widget/src/utils/publishToPlacements.ts, packages/adapters/expo/README.md, packages/adapters/expo/src/expoWidget.ts, packages/adapters/expo/src/types/ExpoLayout.ts, packages/adapters/expo/src/types/ExpoWidgetsLike.ts, packages/adapters/expo/src/utils/getNullRefusal.ts, packages/adapters/voltra-ios/README.md, packages/adapters/voltra-ios/skills/voltra-ios-adapter/SKILL.md, packages/adapters/voltra-ios/src/types/VoltraLayout.ts, packages/adapters/voltra-ios/src/types/VoltraPayloadOptions.ts, packages/adapters/voltra-ios/src/types/VoltraWidgetVariants.ts, packages/adapters/voltra-ios/src/voltraPayloadWidget.ts, packages/core/skills/frame-runtime/SKILL.md, packages/core/skills/test-widgets/references/jest.md, packages/core/skills/write-adapter/SKILL.md, packages/core/src/testing/testWidgetAdapter.ts, packages/core/src/utils/Frame.ts, packages/core/src/utils/internal/options/resolveFallbacks.ts, packages/core/src/utils/internal/widgets/WidgetHost.ts, packages/core/src/utils/internal/widgets/WidgetRuntime.ts, packages/core/src/utils/widget.ts, packages/react/src/hooks/useFrame.ts, packages/react/src/hooks/useFrameDiagnostics.ts, packages/react/src/hooks/useWidget.ts, packages/react/src/hooks/useWidgetData.ts, packages/react/src/hooks/useWidgetStatus.ts at 5b11c88ea740ed41ff91cf7927fa77f9ff614b31"
       ]
     },
     "source:scripts/verify-release.mjs": {
@@ -318,15 +318,15 @@
       ]
     },
     "source:CONTRIBUTING.md": {
-      "fingerprint": "6c49f0a186af4e331541846aa4d0222ea7372a30b7e550c0f019c808bcef2733",
+      "fingerprint": "ccb7ab0f6fd31fe0e88718efd82d9d1d87ae431bbdb2851f2fc38a3f783e66e2",
       "snapshot": {
-        "CONTRIBUTING.md": "d2b96f65333afb16d572e909fb736d2b9ba3aec6d999be2b3a02b9365c9d219d"
+        "CONTRIBUTING.md": "f62fe261c613686e02fb4677c248d3ec440a1cb312ea3cf2e8f14ae8f4d7b6e3"
       },
-      "head": "6a5c4cf70ff30f42bb343e549db188a2a7d94e6b",
-      "outcome": "no-change",
-      "reason": "Only the checks of this repository and types that TypeScript had inferred as any changed; the packed code, types and docs are the same",
+      "head": "5b11c88ea740ed41ff91cf7927fa77f9ff614b31",
+      "outcome": "updated",
+      "reason": "Sign-out: what the report of a reset says, how to repeat one, and what a preserving context leaves; the conformance suite asks timelines and reloads too; Jest with pnpm; where Voltra keeps the server's answer",
       "evidence": [
-        "Changed: CONTRIBUTING.md at 6a5c4cf70ff30f42bb343e549db188a2a7d94e6b"
+        "Changed: CONTRIBUTING.md at 5b11c88ea740ed41ff91cf7927fa77f9ff614b31"
       ]
     },
     "source:README.md": {
@@ -431,15 +431,15 @@
       ]
     },
     "source:CHANGELOG.md": {
-      "fingerprint": "cd375e14d7e42a83530d65557d96b8f1c251ad7d2feaaf670ee6feb4079c7a3f",
+      "fingerprint": "d159c783f88ea5ba91fc309306ad54d83c94b68229b0cdad523035eab73cc074",
       "snapshot": {
-        "CHANGELOG.md": "dc0b20f2b9f7e928cb51f1c98a1f7ce72aea891a603b89a549da0fad67ca7fc9"
+        "CHANGELOG.md": "8d1302fc4f7fcfa503e52331656970bd0e1937357d871ed4e2f2278d4ef4f78b"
       },
-      "head": "1a3e39a9e0c9189e0c962300abf858d1948ea5ef",
-      "outcome": "no-change",
-      "reason": "Release preparation: versions and changelog only",
+      "head": "5b11c88ea740ed41ff91cf7927fa77f9ff614b31",
+      "outcome": "updated",
+      "reason": "Sign-out: what the report of a reset says, how to repeat one, and what a preserving context leaves; the conformance suite asks timelines and reloads too; Jest with pnpm; where Voltra keeps the server's answer",
       "evidence": [
-        "Changed: CHANGELOG.md at 64176f5cb71d09fa8ece460dc1dbc2fe27e5e33f"
+        "Changed: CHANGELOG.md at 5b11c88ea740ed41ff91cf7927fa77f9ff614b31"
       ]
     },
     "source:scripts/verify-packages.mjs": {
@@ -527,15 +527,15 @@
       ]
     },
     "source:packages/adapters/expo/src/fakeExpoWidgets.fixture.ts": {
-      "fingerprint": "deef5dbac4f5159e30beedd28df1145ed8739123ac0ced8d54f3c67858de0945",
+      "fingerprint": "7df6a2186061cc3c0ccd9292414fd291f7404b98167d70a74c5ecb82b7a7ae36",
       "snapshot": {
-        "packages/adapters/expo/src/fakeExpoWidgets.fixture.ts": "8d4c74c456b477063639d84fc158340912c2ff8ffb6728dbac2f2e58bcb2cec0"
+        "packages/adapters/expo/src/fakeExpoWidgets.fixture.ts": "af592ac51774469d7093fffdce5015b77cb24ba7f89f902a50f2ab921318b8ed"
       },
-      "head": "6a5c4cf70ff30f42bb343e549db188a2a7d94e6b",
-      "outcome": "no-change",
-      "reason": "Only the checks of this repository and types that TypeScript had inferred as any changed; the packed code, types and docs are the same",
+      "head": "5b11c88ea740ed41ff91cf7927fa77f9ff614b31",
+      "outcome": "updated",
+      "reason": "Sign-out: what the report of a reset says, how to repeat one, and what a preserving context leaves; the conformance suite asks timelines and reloads too; Jest with pnpm; where Voltra keeps the server's answer",
       "evidence": [
-        "Changed: packages/adapters/expo/src/fakeExpoWidgets.fixture.ts at 6a5c4cf70ff30f42bb343e549db188a2a7d94e6b"
+        "Changed: packages/adapters/expo/src/fakeExpoWidgets.fixture.ts at 5b11c88ea740ed41ff91cf7927fa77f9ff614b31"
       ]
     },
     "source:packages/adapters/expo/tsconfig.json": {
@@ -587,39 +587,39 @@
       ]
     },
     "source:packages/core/src/utils/Frame.publish.test.ts": {
-      "fingerprint": "6b981d9a11294c82dc815c4d9c7f9d80a3cb70ed0f5c3a33975cf440d7c70661",
+      "fingerprint": "ceb35ece283413aa638bdb77177568bd511e02893f6cc201202ae3b2639ad4d7",
       "snapshot": {
-        "packages/core/src/utils/Frame.publish.test.ts": "7d14c05d9e4ee0c5300dc25cf9dffd9fd6d1aad20c16e858035dc0d54a8a6550"
+        "packages/core/src/utils/Frame.publish.test.ts": "76ad4c86efd47af41682b8fd409b92ae9bf1bc3044d4563c87fb8bc8f711cd0e"
       },
-      "head": "6a5c4cf70ff30f42bb343e549db188a2a7d94e6b",
-      "outcome": "no-change",
-      "reason": "Only the checks of this repository and types that TypeScript had inferred as any changed; the packed code, types and docs are the same",
+      "head": "5b11c88ea740ed41ff91cf7927fa77f9ff614b31",
+      "outcome": "updated",
+      "reason": "Sign-out: what the report of a reset says, how to repeat one, and what a preserving context leaves; the conformance suite asks timelines and reloads too; Jest with pnpm; where Voltra keeps the server's answer",
       "evidence": [
-        "Changed: packages/core/src/utils/Frame.publish.test.ts at 6a5c4cf70ff30f42bb343e549db188a2a7d94e6b"
+        "Changed: packages/core/src/utils/Frame.publish.test.ts at 5b11c88ea740ed41ff91cf7927fa77f9ff614b31"
       ]
     },
     "source:packages/core/src/utils/internal/lanes/Lane.ts": {
-      "fingerprint": "f25ac07c4b5e3e61599bae2e7f95a83f98c43d1790261f1729e289abf3920513",
+      "fingerprint": "fa8ca0bd16cbbb3cc2314ebaa1efbd1c8cea8201a07611b17ceb07b1af944022",
       "snapshot": {
-        "packages/core/src/utils/internal/lanes/Lane.ts": "d80dad7c7584f3b57e0958a57496052ca9b64fcc42627ba22ee73086a60abd91"
+        "packages/core/src/utils/internal/lanes/Lane.ts": "ce68338d12288b1f41546bd42b3d9ff243bdae9dbafed3ceb352e1bf8d6ff14a"
       },
-      "head": "6a5c4cf70ff30f42bb343e549db188a2a7d94e6b",
-      "outcome": "no-change",
-      "reason": "Only the checks of this repository and types that TypeScript had inferred as any changed; the packed code, types and docs are the same",
+      "head": "5b11c88ea740ed41ff91cf7927fa77f9ff614b31",
+      "outcome": "updated",
+      "reason": "Sign-out: what the report of a reset says, how to repeat one, and what a preserving context leaves; the conformance suite asks timelines and reloads too; Jest with pnpm; where Voltra keeps the server's answer",
       "evidence": [
-        "Changed: packages/core/src/utils/internal/lanes/Lane.ts at 6a5c4cf70ff30f42bb343e549db188a2a7d94e6b"
+        "Changed: packages/core/src/utils/internal/lanes/Lane.ts at 5b11c88ea740ed41ff91cf7927fa77f9ff614b31"
       ]
     },
     "source:packages/core/src/utils/internal/transport/SnapshotWalker.ts": {
-      "fingerprint": "12cd981a62d010ebb96faf8bd638b601426b57c559c4be0a11c54d648a99c8c0",
+      "fingerprint": "38f3e0b2d62c75e7584a1b8e8fad8b20346e57f0ca874ae8c785e8b26301d808",
       "snapshot": {
-        "packages/core/src/utils/internal/transport/SnapshotWalker.ts": "e70f5d6338dd89a4ae3936769c30744d7ed9b8eacb7d0d3dce78905af3dd5e7a"
+        "packages/core/src/utils/internal/transport/SnapshotWalker.ts": "3c29526ff9f9ef7810ca71b690437db89b01314f38b15ae6d93b0a12bd6379c7"
       },
-      "head": "6a5c4cf70ff30f42bb343e549db188a2a7d94e6b",
-      "outcome": "no-change",
-      "reason": "Only the checks of this repository and types that TypeScript had inferred as any changed; the packed code, types and docs are the same",
+      "head": "5b11c88ea740ed41ff91cf7927fa77f9ff614b31",
+      "outcome": "updated",
+      "reason": "Sign-out: what the report of a reset says, how to repeat one, and what a preserving context leaves; the conformance suite asks timelines and reloads too; Jest with pnpm; where Voltra keeps the server's answer",
       "evidence": [
-        "Changed: packages/core/src/utils/internal/transport/SnapshotWalker.ts at 6a5c4cf70ff30f42bb343e549db188a2a7d94e6b"
+        "Changed: packages/core/src/utils/internal/transport/SnapshotWalker.ts at 5b11c88ea740ed41ff91cf7927fa77f9ff614b31"
       ]
     },
     "source:packages/core/tsconfig.json": {
@@ -647,15 +647,15 @@
       ]
     },
     "source:packages/react/src/hooks/hooks.fixture.tsx": {
-      "fingerprint": "1fceaf6e70b93e4ad0558a2b7c683959e1be6f6507508e5713cca346bf8c18af",
+      "fingerprint": "4a7e3202c12f30ad10adeff4eb7fde060b043e570fed79ea9eeba8f64ab4796f",
       "snapshot": {
-        "packages/react/src/hooks/hooks.fixture.tsx": "e47255345f0d1851e8319d1afd4fae91e7994551af13b42f3c08d25db3129e50"
+        "packages/react/src/hooks/hooks.fixture.tsx": "4079f6340634d7230c4032e2021aa4772cab23d8569272107ce580fc0bf6a93f"
       },
-      "head": "6a5c4cf70ff30f42bb343e549db188a2a7d94e6b",
-      "outcome": "no-change",
-      "reason": "Only the checks of this repository and types that TypeScript had inferred as any changed; the packed code, types and docs are the same",
+      "head": "5b11c88ea740ed41ff91cf7927fa77f9ff614b31",
+      "outcome": "updated",
+      "reason": "Sign-out: what the report of a reset says, how to repeat one, and what a preserving context leaves; the conformance suite asks timelines and reloads too; Jest with pnpm; where Voltra keeps the server's answer",
       "evidence": [
-        "Changed: packages/react/src/hooks/hooks.fixture.tsx at 6a5c4cf70ff30f42bb343e549db188a2a7d94e6b"
+        "Changed: packages/react/src/hooks/hooks.fixture.tsx at 5b11c88ea740ed41ff91cf7927fa77f9ff614b31"
       ]
     },
     "source:packages/react/tsconfig.json": {
@@ -707,15 +707,15 @@
       ]
     },
     "source:scripts/mutants.mjs": {
-      "fingerprint": "f6a2ba153b31d69d2c04e0a57667e36cabca8301e8765869f7f78fd0e31a2797",
+      "fingerprint": "d3e81ade982056492005f2f42220275f992f407575e1dcc9ce3153896a45f3b0",
       "snapshot": {
-        "scripts/mutants.mjs": "583961207649c9494ca807894c7db38f2fc76b8758ab429241a73d3a0b9f3f90"
+        "scripts/mutants.mjs": "5dc51f2c15bde79fae19f12b5034af380fa7a7b5a2d6c386c7f386c16d0a9324"
       },
-      "head": "6a5c4cf70ff30f42bb343e549db188a2a7d94e6b",
-      "outcome": "no-change",
-      "reason": "Only the checks of this repository and types that TypeScript had inferred as any changed; the packed code, types and docs are the same",
+      "head": "5b11c88ea740ed41ff91cf7927fa77f9ff614b31",
+      "outcome": "updated",
+      "reason": "Sign-out: what the report of a reset says, how to repeat one, and what a preserving context leaves; the conformance suite asks timelines and reloads too; Jest with pnpm; where Voltra keeps the server's answer",
       "evidence": [
-        "Changed: scripts/mutants.mjs at 6a5c4cf70ff30f42bb343e549db188a2a7d94e6b"
+        "Changed: scripts/mutants.mjs at 5b11c88ea740ed41ff91cf7927fa77f9ff614b31"
       ]
     },
     "source:scripts/mutate.config.mjs": {
@@ -764,6 +764,1722 @@
       "reason": "Only the checks of this repository and types that TypeScript had inferred as any changed; the packed code, types and docs are the same",
       "evidence": [
         "Changed: scripts/verify-no-any.mjs at 6a5c4cf70ff30f42bb343e549db188a2a7d94e6b"
+      ]
+    },
+    "source:examples/expo/src/Application.tsx": {
+      "fingerprint": "576771ba6b3463685c29a5d398aab4cd113817381d58a88f0191f9908dd8ef52",
+      "snapshot": {
+        "examples/expo/src/Application.tsx": "83e284482b049c2f673b70d6a61c017d857eb99d66197b31cda0fa63cf741a3d"
+      },
+      "head": "5b11c88ea740ed41ff91cf7927fa77f9ff614b31",
+      "outcome": "updated",
+      "reason": "Sign-out: what the report of a reset says, how to repeat one, and what a preserving context leaves; the conformance suite asks timelines and reloads too; Jest with pnpm; where Voltra keeps the server's answer",
+      "evidence": [
+        "Changed: examples/expo/src/Application.tsx at 5b11c88ea740ed41ff91cf7927fa77f9ff614b31"
+      ]
+    },
+    "source:examples/expo/src/appConfig.test.ts": {
+      "fingerprint": "0425a32ee0263a6caa6e49aa39b7027d0ecf6a2c09dd075c1b812f16e7544e3b",
+      "snapshot": {
+        "examples/expo/src/appConfig.test.ts": "b590b8bd4eff37929781db5621a25c5e1b81a0cfa085367b7eaff6ab3e43959e"
+      },
+      "head": "5b11c88ea740ed41ff91cf7927fa77f9ff614b31",
+      "outcome": "updated",
+      "reason": "Sign-out: what the report of a reset says, how to repeat one, and what a preserving context leaves; the conformance suite asks timelines and reloads too; Jest with pnpm; where Voltra keeps the server's answer",
+      "evidence": [
+        "Changed: examples/expo/src/appConfig.test.ts at 5b11c88ea740ed41ff91cf7927fa77f9ff614b31"
+      ]
+    },
+    "source:examples/expo/src/components/AccountCard/AccountCard.tsx": {
+      "fingerprint": "f499cf9ee0473f5357b2a83d64ceb32b9a956249e3fcd3acc5a91b82f19bb469",
+      "snapshot": {
+        "examples/expo/src/components/AccountCard/AccountCard.tsx": "e81190dda6e6abf3506809169487f9d9214d0c17dfe66fe61f9bf82fbe48a621"
+      },
+      "head": "5b11c88ea740ed41ff91cf7927fa77f9ff614b31",
+      "outcome": "updated",
+      "reason": "Sign-out: what the report of a reset says, how to repeat one, and what a preserving context leaves; the conformance suite asks timelines and reloads too; Jest with pnpm; where Voltra keeps the server's answer",
+      "evidence": [
+        "Changed: examples/expo/src/components/AccountCard/AccountCard.tsx at 5b11c88ea740ed41ff91cf7927fa77f9ff614b31"
+      ]
+    },
+    "source:examples/expo/src/components/ActionButton/ActionButton.tsx": {
+      "fingerprint": "56ca1a33e240eb7f4b406d3a687e66edf3d458ff9a9f0e0595c9aeec0e730389",
+      "snapshot": {
+        "examples/expo/src/components/ActionButton/ActionButton.tsx": "5ba8163a32fb93aa5afcf4c80c1ef75f7f26fe5ffa0382d78946e68ea1f54d25"
+      },
+      "head": "5b11c88ea740ed41ff91cf7927fa77f9ff614b31",
+      "outcome": "updated",
+      "reason": "Sign-out: what the report of a reset says, how to repeat one, and what a preserving context leaves; the conformance suite asks timelines and reloads too; Jest with pnpm; where Voltra keeps the server's answer",
+      "evidence": [
+        "Changed: examples/expo/src/components/ActionButton/ActionButton.tsx at 5b11c88ea740ed41ff91cf7927fa77f9ff614b31"
+      ]
+    },
+    "source:examples/expo/src/components/Badge/Badge.tsx": {
+      "fingerprint": "93f768ba10bac6e94f443beebd4f7fad4ece7092958e65bb379012a1507e73cb",
+      "snapshot": {
+        "examples/expo/src/components/Badge/Badge.tsx": "5a7e4591d773cc6b2e436e20e78270d19717e844b17a8b5fe8385e835e3d8840"
+      },
+      "head": "5b11c88ea740ed41ff91cf7927fa77f9ff614b31",
+      "outcome": "updated",
+      "reason": "Sign-out: what the report of a reset says, how to repeat one, and what a preserving context leaves; the conformance suite asks timelines and reloads too; Jest with pnpm; where Voltra keeps the server's answer",
+      "evidence": [
+        "Changed: examples/expo/src/components/Badge/Badge.tsx at 5b11c88ea740ed41ff91cf7927fa77f9ff614b31"
+      ]
+    },
+    "source:examples/expo/src/components/BurstCard/BurstCard.tsx": {
+      "fingerprint": "43e9dba66d6a5849c319af5689327fb0d4d11df4fccf74e6ac858e14f8e66335",
+      "snapshot": {
+        "examples/expo/src/components/BurstCard/BurstCard.tsx": "6cb946915a1ebd86cd6b4c9b5d78811d86172422aae23d45a025388239e4e925"
+      },
+      "head": "5b11c88ea740ed41ff91cf7927fa77f9ff614b31",
+      "outcome": "updated",
+      "reason": "Sign-out: what the report of a reset says, how to repeat one, and what a preserving context leaves; the conformance suite asks timelines and reloads too; Jest with pnpm; where Voltra keeps the server's answer",
+      "evidence": [
+        "Changed: examples/expo/src/components/BurstCard/BurstCard.tsx at 5b11c88ea740ed41ff91cf7927fa77f9ff614b31"
+      ]
+    },
+    "source:examples/expo/src/components/Card/Card.tsx": {
+      "fingerprint": "a0226b4ce2963199056b2c4a60eaf1a52dfb4f3ddd7889afbc4e85d02990f978",
+      "snapshot": {
+        "examples/expo/src/components/Card/Card.tsx": "d797605ecafc803fa9d94d47abb7b6a1eb5d5890c38ee95e8ae273727f3c9b3b"
+      },
+      "head": "5b11c88ea740ed41ff91cf7927fa77f9ff614b31",
+      "outcome": "updated",
+      "reason": "Sign-out: what the report of a reset says, how to repeat one, and what a preserving context leaves; the conformance suite asks timelines and reloads too; Jest with pnpm; where Voltra keeps the server's answer",
+      "evidence": [
+        "Changed: examples/expo/src/components/Card/Card.tsx at 5b11c88ea740ed41ff91cf7927fa77f9ff614b31"
+      ]
+    },
+    "source:examples/expo/src/components/DuplicateCard/DuplicateCard.tsx": {
+      "fingerprint": "b07e267193fc0f6b25addcc9988b82208a9cbc6e0ec4e08fca8c21770156aae4",
+      "snapshot": {
+        "examples/expo/src/components/DuplicateCard/DuplicateCard.tsx": "1c58941c458e9ab3c720fa7d08cbed70ccd2051034d88444b97b71b823fb5e9d"
+      },
+      "head": "5b11c88ea740ed41ff91cf7927fa77f9ff614b31",
+      "outcome": "updated",
+      "reason": "Sign-out: what the report of a reset says, how to repeat one, and what a preserving context leaves; the conformance suite asks timelines and reloads too; Jest with pnpm; where Voltra keeps the server's answer",
+      "evidence": [
+        "Changed: examples/expo/src/components/DuplicateCard/DuplicateCard.tsx at 5b11c88ea740ed41ff91cf7927fa77f9ff614b31"
+      ]
+    },
+    "source:examples/expo/src/components/EventLogCard/EventLogCard.tsx": {
+      "fingerprint": "8fac80acea177c7617bcc6bb038669695ee094ac78701c0cc8212b36ad2f73f8",
+      "snapshot": {
+        "examples/expo/src/components/EventLogCard/EventLogCard.tsx": "b57b02ff5aa448a9127dcf202ce56afc53d72b3b6f7bb72538497914bedd8ac6"
+      },
+      "head": "5b11c88ea740ed41ff91cf7927fa77f9ff614b31",
+      "outcome": "updated",
+      "reason": "Sign-out: what the report of a reset says, how to repeat one, and what a preserving context leaves; the conformance suite asks timelines and reloads too; Jest with pnpm; where Voltra keeps the server's answer",
+      "evidence": [
+        "Changed: examples/expo/src/components/EventLogCard/EventLogCard.tsx at 5b11c88ea740ed41ff91cf7927fa77f9ff614b31"
+      ]
+    },
+    "source:examples/expo/src/components/FaultCard/FaultCard.tsx": {
+      "fingerprint": "ea9ed27ace5db38356e572b550a696e8ea5cd7be14005e55dec3fd6b0b674a3c",
+      "snapshot": {
+        "examples/expo/src/components/FaultCard/FaultCard.tsx": "3a76dee05e2b52f5eeb14a623b049e7db4d39e842a15876b3270361f24cb5cfd"
+      },
+      "head": "5b11c88ea740ed41ff91cf7927fa77f9ff614b31",
+      "outcome": "updated",
+      "reason": "Sign-out: what the report of a reset says, how to repeat one, and what a preserving context leaves; the conformance suite asks timelines and reloads too; Jest with pnpm; where Voltra keeps the server's answer",
+      "evidence": [
+        "Changed: examples/expo/src/components/FaultCard/FaultCard.tsx at 5b11c88ea740ed41ff91cf7927fa77f9ff614b31"
+      ]
+    },
+    "source:examples/expo/src/components/GuideStep/GuideStep.tsx": {
+      "fingerprint": "55de426e615d225d679526115ea7c51ae7251793c6379b7fb8e90c5c394a94b8",
+      "snapshot": {
+        "examples/expo/src/components/GuideStep/GuideStep.tsx": "11de70a5aba9a5dfd1672a137e46cc849e9c8c9a47dde4675ba2f0a8a7e90cf8"
+      },
+      "head": "5b11c88ea740ed41ff91cf7927fa77f9ff614b31",
+      "outcome": "updated",
+      "reason": "Sign-out: what the report of a reset says, how to repeat one, and what a preserving context leaves; the conformance suite asks timelines and reloads too; Jest with pnpm; where Voltra keeps the server's answer",
+      "evidence": [
+        "Changed: examples/expo/src/components/GuideStep/GuideStep.tsx at 5b11c88ea740ed41ff91cf7927fa77f9ff614b31"
+      ]
+    },
+    "source:examples/expo/src/components/Header/Header.tsx": {
+      "fingerprint": "5b00a1d2357832844fba60a25f8bd8b5a5341395ffbd23192baad0a4ec71cd52",
+      "snapshot": {
+        "examples/expo/src/components/Header/Header.tsx": "554fd3e923504f39846e0e6f93354f149906bd534260cbd7b0dd509104461084"
+      },
+      "head": "5b11c88ea740ed41ff91cf7927fa77f9ff614b31",
+      "outcome": "updated",
+      "reason": "Sign-out: what the report of a reset says, how to repeat one, and what a preserving context leaves; the conformance suite asks timelines and reloads too; Jest with pnpm; where Voltra keeps the server's answer",
+      "evidence": [
+        "Changed: examples/expo/src/components/Header/Header.tsx at 5b11c88ea740ed41ff91cf7927fa77f9ff614b31"
+      ]
+    },
+    "source:examples/expo/src/components/Hero/Hero.tsx": {
+      "fingerprint": "40f4b0ac684b33f0370c6431f3040d052969b20af277324b9bf51dceb2c8fcb0",
+      "snapshot": {
+        "examples/expo/src/components/Hero/Hero.tsx": "07b65de8317d83fd6b87908aee23df72652ce88e8ca4129ab3f76757efabf475"
+      },
+      "head": "5b11c88ea740ed41ff91cf7927fa77f9ff614b31",
+      "outcome": "updated",
+      "reason": "Sign-out: what the report of a reset says, how to repeat one, and what a preserving context leaves; the conformance suite asks timelines and reloads too; Jest with pnpm; where Voltra keeps the server's answer",
+      "evidence": [
+        "Changed: examples/expo/src/components/Hero/Hero.tsx at 5b11c88ea740ed41ff91cf7927fa77f9ff614b31"
+      ]
+    },
+    "source:examples/expo/src/components/HintStrip/HintStrip.tsx": {
+      "fingerprint": "68f84f0298548d4428df5d040dba8be33d4f34c2fc06cf41532d1de674c1ed60",
+      "snapshot": {
+        "examples/expo/src/components/HintStrip/HintStrip.tsx": "3575e421eef4912d94dd7c13808c8ff35849bc31760107de92c83591eaf196a9"
+      },
+      "head": "5b11c88ea740ed41ff91cf7927fa77f9ff614b31",
+      "outcome": "updated",
+      "reason": "Sign-out: what the report of a reset says, how to repeat one, and what a preserving context leaves; the conformance suite asks timelines and reloads too; Jest with pnpm; where Voltra keeps the server's answer",
+      "evidence": [
+        "Changed: examples/expo/src/components/HintStrip/HintStrip.tsx at 5b11c88ea740ed41ff91cf7927fa77f9ff614b31"
+      ]
+    },
+    "source:examples/expo/src/components/LatestOutcomeBar/LatestOutcomeBar.tsx": {
+      "fingerprint": "b11e07572963c43fd70e5f48d0c2ba897c00c0040f77d30164c260b198b6a03c",
+      "snapshot": {
+        "examples/expo/src/components/LatestOutcomeBar/LatestOutcomeBar.tsx": "6b446c19ba538846403efc2a5d1436293b0c8cbb26fedf5122ff0696c61a3d8c"
+      },
+      "head": "5b11c88ea740ed41ff91cf7927fa77f9ff614b31",
+      "outcome": "updated",
+      "reason": "Sign-out: what the report of a reset says, how to repeat one, and what a preserving context leaves; the conformance suite asks timelines and reloads too; Jest with pnpm; where Voltra keeps the server's answer",
+      "evidence": [
+        "Changed: examples/expo/src/components/LatestOutcomeBar/LatestOutcomeBar.tsx at 5b11c88ea740ed41ff91cf7927fa77f9ff614b31"
+      ]
+    },
+    "source:examples/expo/src/components/LedgerCard/LedgerCard.tsx": {
+      "fingerprint": "ac3d99ac0d26716353bd12cbc68cdab1c21e7338e5b02f5ebb16d63c04d3b9db",
+      "snapshot": {
+        "examples/expo/src/components/LedgerCard/LedgerCard.tsx": "f7420b5b57852290685a856dd2bf0602089f36179a50971f1d3e3027a6ba359b"
+      },
+      "head": "5b11c88ea740ed41ff91cf7927fa77f9ff614b31",
+      "outcome": "updated",
+      "reason": "Sign-out: what the report of a reset says, how to repeat one, and what a preserving context leaves; the conformance suite asks timelines and reloads too; Jest with pnpm; where Voltra keeps the server's answer",
+      "evidence": [
+        "Changed: examples/expo/src/components/LedgerCard/LedgerCard.tsx at 5b11c88ea740ed41ff91cf7927fa77f9ff614b31"
+      ]
+    },
+    "source:examples/expo/src/components/LifecycleFacts/LifecycleFacts.tsx": {
+      "fingerprint": "54dfdd89eedf5cfaf272ee39410cc077ef60597377d524aaf52ac1f163a554ed",
+      "snapshot": {
+        "examples/expo/src/components/LifecycleFacts/LifecycleFacts.tsx": "40382ea2372f3ffadbfd064a135f0d0d5d8c31322e6df2c850acb2b115198274"
+      },
+      "head": "5b11c88ea740ed41ff91cf7927fa77f9ff614b31",
+      "outcome": "updated",
+      "reason": "Sign-out: what the report of a reset says, how to repeat one, and what a preserving context leaves; the conformance suite asks timelines and reloads too; Jest with pnpm; where Voltra keeps the server's answer",
+      "evidence": [
+        "Changed: examples/expo/src/components/LifecycleFacts/LifecycleFacts.tsx at 5b11c88ea740ed41ff91cf7927fa77f9ff614b31"
+      ]
+    },
+    "source:examples/expo/src/components/NativeCard/NativeCard.tsx": {
+      "fingerprint": "5e2e1d5f012ec5293725fb1853ad20ffb9452ef2cf0d74773c0775a9d4a0b894",
+      "snapshot": {
+        "examples/expo/src/components/NativeCard/NativeCard.tsx": "a15fd3c7896ae4d9e5e249f876ba543422383d6d451597421b41478ff828366a"
+      },
+      "head": "5b11c88ea740ed41ff91cf7927fa77f9ff614b31",
+      "outcome": "updated",
+      "reason": "Sign-out: what the report of a reset says, how to repeat one, and what a preserving context leaves; the conformance suite asks timelines and reloads too; Jest with pnpm; where Voltra keeps the server's answer",
+      "evidence": [
+        "Changed: examples/expo/src/components/NativeCard/NativeCard.tsx at 5b11c88ea740ed41ff91cf7927fa77f9ff614b31"
+      ]
+    },
+    "source:examples/expo/src/components/OutcomeBadge/OutcomeBadge.tsx": {
+      "fingerprint": "1e798d7c03e9cd5695e9cf220e52f4382800c356c0c4274bcda0c7f0cec082e1",
+      "snapshot": {
+        "examples/expo/src/components/OutcomeBadge/OutcomeBadge.tsx": "40ce13888cd0ef72a00aaff2db3594a61e402bfb66d552cfad21e9984bab7e3e"
+      },
+      "head": "5b11c88ea740ed41ff91cf7927fa77f9ff614b31",
+      "outcome": "updated",
+      "reason": "Sign-out: what the report of a reset says, how to repeat one, and what a preserving context leaves; the conformance suite asks timelines and reloads too; Jest with pnpm; where Voltra keeps the server's answer",
+      "evidence": [
+        "Changed: examples/expo/src/components/OutcomeBadge/OutcomeBadge.tsx at 5b11c88ea740ed41ff91cf7927fa77f9ff614b31"
+      ]
+    },
+    "source:examples/expo/src/components/OutcomeLegend/OutcomeLegend.tsx": {
+      "fingerprint": "77197920ca8eeb255faf7f81af35b27d517ef7d9d63b879615f1bcad5e85bb2e",
+      "snapshot": {
+        "examples/expo/src/components/OutcomeLegend/OutcomeLegend.tsx": "67f6e99f5df588dae5ae160b0cf3a37b6d6895ed69b716cc462e2f8c11cbeb63"
+      },
+      "head": "5b11c88ea740ed41ff91cf7927fa77f9ff614b31",
+      "outcome": "updated",
+      "reason": "Sign-out: what the report of a reset says, how to repeat one, and what a preserving context leaves; the conformance suite asks timelines and reloads too; Jest with pnpm; where Voltra keeps the server's answer",
+      "evidence": [
+        "Changed: examples/expo/src/components/OutcomeLegend/OutcomeLegend.tsx at 5b11c88ea740ed41ff91cf7927fa77f9ff614b31"
+      ]
+    },
+    "source:examples/expo/src/components/OutcomeRow/OutcomeRow.tsx": {
+      "fingerprint": "c0df198fcad5009ca24b05bc22da38640a4d1f7ba86f36f3526213fd28e07b29",
+      "snapshot": {
+        "examples/expo/src/components/OutcomeRow/OutcomeRow.tsx": "dbd46a30bf54dc3ed600a48f98b4b238b53488e954e3cc71123bd186be417e3a"
+      },
+      "head": "5b11c88ea740ed41ff91cf7927fa77f9ff614b31",
+      "outcome": "updated",
+      "reason": "Sign-out: what the report of a reset says, how to repeat one, and what a preserving context leaves; the conformance suite asks timelines and reloads too; Jest with pnpm; where Voltra keeps the server's answer",
+      "evidence": [
+        "Changed: examples/expo/src/components/OutcomeRow/OutcomeRow.tsx at 5b11c88ea740ed41ff91cf7927fa77f9ff614b31"
+      ]
+    },
+    "source:examples/expo/src/components/PreviewEmpty/PreviewEmpty.tsx": {
+      "fingerprint": "61315607dc6201feb9295d776eee026f088cd09b1d049e2c0b0991ec3824a2ba",
+      "snapshot": {
+        "examples/expo/src/components/PreviewEmpty/PreviewEmpty.tsx": "a5673274e34da9f12b0146912cbc149981c81571ee2c52c2b3609d12d5ad52c1"
+      },
+      "head": "5b11c88ea740ed41ff91cf7927fa77f9ff614b31",
+      "outcome": "updated",
+      "reason": "Sign-out: what the report of a reset says, how to repeat one, and what a preserving context leaves; the conformance suite asks timelines and reloads too; Jest with pnpm; where Voltra keeps the server's answer",
+      "evidence": [
+        "Changed: examples/expo/src/components/PreviewEmpty/PreviewEmpty.tsx at 5b11c88ea740ed41ff91cf7927fa77f9ff614b31"
+      ]
+    },
+    "source:examples/expo/src/components/PreviewReady/PreviewReady.tsx": {
+      "fingerprint": "ff504f18e0fdc55e61c8000944c7552121ca6a9e76d50c9df49d88eb81366594",
+      "snapshot": {
+        "examples/expo/src/components/PreviewReady/PreviewReady.tsx": "2a3ee36133623e3ddf286eac7046d7267da7d895fe11f452b767dec90bd56b3c"
+      },
+      "head": "5b11c88ea740ed41ff91cf7927fa77f9ff614b31",
+      "outcome": "updated",
+      "reason": "Sign-out: what the report of a reset says, how to repeat one, and what a preserving context leaves; the conformance suite asks timelines and reloads too; Jest with pnpm; where Voltra keeps the server's answer",
+      "evidence": [
+        "Changed: examples/expo/src/components/PreviewReady/PreviewReady.tsx at 5b11c88ea740ed41ff91cf7927fa77f9ff614b31"
+      ]
+    },
+    "source:examples/expo/src/components/ProviderCard/ProviderCard.tsx": {
+      "fingerprint": "f87a2344e5bddaee4a9f8aaf122facb6b3fbdb13153b761908397dfa582e1086",
+      "snapshot": {
+        "examples/expo/src/components/ProviderCard/ProviderCard.tsx": "f645e18e64aebb6dd48543e15a93942b3061f7e61557b0c6aacb3bf6df0efcdc"
+      },
+      "head": "5b11c88ea740ed41ff91cf7927fa77f9ff614b31",
+      "outcome": "updated",
+      "reason": "Sign-out: what the report of a reset says, how to repeat one, and what a preserving context leaves; the conformance suite asks timelines and reloads too; Jest with pnpm; where Voltra keeps the server's answer",
+      "evidence": [
+        "Changed: examples/expo/src/components/ProviderCard/ProviderCard.tsx at 5b11c88ea740ed41ff91cf7927fa77f9ff614b31"
+      ]
+    },
+    "source:examples/expo/src/components/PublishCard/PublishCard.tsx": {
+      "fingerprint": "7bd96d566f44a3d562117e04a2274fbc8d2184c9c1f3553b6f60d60a37a48d9a",
+      "snapshot": {
+        "examples/expo/src/components/PublishCard/PublishCard.tsx": "b5f611eb3eaa7f40603b8206c6be49af4f1097a701709bdc8bd84518c71f95ee"
+      },
+      "head": "5b11c88ea740ed41ff91cf7927fa77f9ff614b31",
+      "outcome": "updated",
+      "reason": "Sign-out: what the report of a reset says, how to repeat one, and what a preserving context leaves; the conformance suite asks timelines and reloads too; Jest with pnpm; where Voltra keeps the server's answer",
+      "evidence": [
+        "Changed: examples/expo/src/components/PublishCard/PublishCard.tsx at 5b11c88ea740ed41ff91cf7927fa77f9ff614b31"
+      ]
+    },
+    "source:examples/expo/src/components/Section/Section.tsx": {
+      "fingerprint": "1fd80e44fe8fea0dbdcbc3a491659f6bbaba2bcdaf0d709527e66b626849c8f2",
+      "snapshot": {
+        "examples/expo/src/components/Section/Section.tsx": "52515905042739a748f368beccbd017e82cc887f74dab2e218fe0757d225e2ce"
+      },
+      "head": "5b11c88ea740ed41ff91cf7927fa77f9ff614b31",
+      "outcome": "updated",
+      "reason": "Sign-out: what the report of a reset says, how to repeat one, and what a preserving context leaves; the conformance suite asks timelines and reloads too; Jest with pnpm; where Voltra keeps the server's answer",
+      "evidence": [
+        "Changed: examples/expo/src/components/Section/Section.tsx at 5b11c88ea740ed41ff91cf7927fa77f9ff614b31"
+      ]
+    },
+    "source:examples/expo/src/components/SegmentedControl/SegmentedControl.tsx": {
+      "fingerprint": "2707d783bcc1f23963a8db721a30c7f2997870fa9e2defb81c7c0941bc754fd1",
+      "snapshot": {
+        "examples/expo/src/components/SegmentedControl/SegmentedControl.tsx": "93b106f609093ffb4927b44db30d68212fb29601e7476066dd194d621ea114df"
+      },
+      "head": "5b11c88ea740ed41ff91cf7927fa77f9ff614b31",
+      "outcome": "updated",
+      "reason": "Sign-out: what the report of a reset says, how to repeat one, and what a preserving context leaves; the conformance suite asks timelines and reloads too; Jest with pnpm; where Voltra keeps the server's answer",
+      "evidence": [
+        "Changed: examples/expo/src/components/SegmentedControl/SegmentedControl.tsx at 5b11c88ea740ed41ff91cf7927fa77f9ff614b31"
+      ]
+    },
+    "source:examples/expo/src/components/StreakEditor/StreakEditor.tsx": {
+      "fingerprint": "a90ab9232cf28f7734abe188e707ddd23565c1cbeed8656b396368222476e514",
+      "snapshot": {
+        "examples/expo/src/components/StreakEditor/StreakEditor.tsx": "a4fc6a527e2710de866e338e6d68fea71c2667539587bb5754c525e4a3dc61fd"
+      },
+      "head": "5b11c88ea740ed41ff91cf7927fa77f9ff614b31",
+      "outcome": "updated",
+      "reason": "Sign-out: what the report of a reset says, how to repeat one, and what a preserving context leaves; the conformance suite asks timelines and reloads too; Jest with pnpm; where Voltra keeps the server's answer",
+      "evidence": [
+        "Changed: examples/expo/src/components/StreakEditor/StreakEditor.tsx at 5b11c88ea740ed41ff91cf7927fa77f9ff614b31"
+      ]
+    },
+    "source:examples/expo/src/components/Studio/Studio.tsx": {
+      "fingerprint": "1871117de3de2a673cb49bafba909e4144ee331857adf41c8319f1868621a012",
+      "snapshot": {
+        "examples/expo/src/components/Studio/Studio.tsx": "6e7c6b1fa04dd9133cfa66a1959b262e14cefeb4e34e0124257da7631d873f81"
+      },
+      "head": "5b11c88ea740ed41ff91cf7927fa77f9ff614b31",
+      "outcome": "updated",
+      "reason": "Sign-out: what the report of a reset says, how to repeat one, and what a preserving context leaves; the conformance suite asks timelines and reloads too; Jest with pnpm; where Voltra keeps the server's answer",
+      "evidence": [
+        "Changed: examples/expo/src/components/Studio/Studio.tsx at 5b11c88ea740ed41ff91cf7927fa77f9ff614b31"
+      ]
+    },
+    "source:examples/expo/src/components/TimelineCard/TimelineCard.tsx": {
+      "fingerprint": "e7e83bd0c754b759d1abc905738f9e9954362cd0624d86513fcb93b899478fd0",
+      "snapshot": {
+        "examples/expo/src/components/TimelineCard/TimelineCard.tsx": "355416ad1cb1d174a18b258c1a7fe8e3c56a44fc121d93820153dda61bfba687"
+      },
+      "head": "5b11c88ea740ed41ff91cf7927fa77f9ff614b31",
+      "outcome": "updated",
+      "reason": "Sign-out: what the report of a reset says, how to repeat one, and what a preserving context leaves; the conformance suite asks timelines and reloads too; Jest with pnpm; where Voltra keeps the server's answer",
+      "evidence": [
+        "Changed: examples/expo/src/components/TimelineCard/TimelineCard.tsx at 5b11c88ea740ed41ff91cf7927fa77f9ff614b31"
+      ]
+    },
+    "source:examples/expo/src/components/ToneDot/ToneDot.tsx": {
+      "fingerprint": "6426fbc5fc4d82cb7473feacd5e328d66d375abae769919fe7df0f47dfba88fc",
+      "snapshot": {
+        "examples/expo/src/components/ToneDot/ToneDot.tsx": "ae27e91579551035de1bf6c1b4a946188db5a2c988ed3f4b0228714b9b22a24b"
+      },
+      "head": "5b11c88ea740ed41ff91cf7927fa77f9ff614b31",
+      "outcome": "updated",
+      "reason": "Sign-out: what the report of a reset says, how to repeat one, and what a preserving context leaves; the conformance suite asks timelines and reloads too; Jest with pnpm; where Voltra keeps the server's answer",
+      "evidence": [
+        "Changed: examples/expo/src/components/ToneDot/ToneDot.tsx at 5b11c88ea740ed41ff91cf7927fa77f9ff614b31"
+      ]
+    },
+    "source:examples/expo/src/components/ValidationCard/ValidationCard.tsx": {
+      "fingerprint": "d42b63017cf52f70ba02e98c2f95969336b18e9f20409fe38fe1577400f2a54e",
+      "snapshot": {
+        "examples/expo/src/components/ValidationCard/ValidationCard.tsx": "8ba6cceaf11a1817a0c7a702cfe5a01327a8bc7056bcbc8962df38977d6bc042"
+      },
+      "head": "5b11c88ea740ed41ff91cf7927fa77f9ff614b31",
+      "outcome": "updated",
+      "reason": "Sign-out: what the report of a reset says, how to repeat one, and what a preserving context leaves; the conformance suite asks timelines and reloads too; Jest with pnpm; where Voltra keeps the server's answer",
+      "evidence": [
+        "Changed: examples/expo/src/components/ValidationCard/ValidationCard.tsx at 5b11c88ea740ed41ff91cf7927fa77f9ff614b31"
+      ]
+    },
+    "source:examples/expo/src/components/WeekDots/WeekDots.tsx": {
+      "fingerprint": "0c6a1afb54d42941174ac571d06813aac1e37d833051f3421c23f188160bd1c7",
+      "snapshot": {
+        "examples/expo/src/components/WeekDots/WeekDots.tsx": "9d4f833128d5acdbd0c876ff8e0f6505185a4d76549878b830a19a5c252e89b8"
+      },
+      "head": "5b11c88ea740ed41ff91cf7927fa77f9ff614b31",
+      "outcome": "updated",
+      "reason": "Sign-out: what the report of a reset says, how to repeat one, and what a preserving context leaves; the conformance suite asks timelines and reloads too; Jest with pnpm; where Voltra keeps the server's answer",
+      "evidence": [
+        "Changed: examples/expo/src/components/WeekDots/WeekDots.tsx at 5b11c88ea740ed41ff91cf7927fa77f9ff614b31"
+      ]
+    },
+    "source:examples/expo/src/components/WidgetPreview/WidgetPreview.tsx": {
+      "fingerprint": "274f50d81ea52014eae6cd0dbb9884a6aa7c7f69ed7f7cb3deed94f8166b8c31",
+      "snapshot": {
+        "examples/expo/src/components/WidgetPreview/WidgetPreview.tsx": "15fff5bc0f321cfd5cb2b74d976dd4827847ed0306f3a750b1f34139be527719"
+      },
+      "head": "5b11c88ea740ed41ff91cf7927fa77f9ff614b31",
+      "outcome": "updated",
+      "reason": "Sign-out: what the report of a reset says, how to repeat one, and what a preserving context leaves; the conformance suite asks timelines and reloads too; Jest with pnpm; where Voltra keeps the server's answer",
+      "evidence": [
+        "Changed: examples/expo/src/components/WidgetPreview/WidgetPreview.tsx at 5b11c88ea740ed41ff91cf7927fa77f9ff614b31"
+      ]
+    },
+    "source:examples/expo/src/domain/projectStreak.test.ts": {
+      "fingerprint": "f3d2aa77dfd4ab82b07409dbe31ad6f148983e7834d5659c191cbaec02a179d1",
+      "snapshot": {
+        "examples/expo/src/domain/projectStreak.test.ts": "39e52bc02486f03d81c50a5a38d575361ad89a6330855da5e29b08b1e2a4a6db"
+      },
+      "head": "5b11c88ea740ed41ff91cf7927fa77f9ff614b31",
+      "outcome": "updated",
+      "reason": "Sign-out: what the report of a reset says, how to repeat one, and what a preserving context leaves; the conformance suite asks timelines and reloads too; Jest with pnpm; where Voltra keeps the server's answer",
+      "evidence": [
+        "Changed: examples/expo/src/domain/projectStreak.test.ts at 5b11c88ea740ed41ff91cf7927fa77f9ff614b31"
+      ]
+    },
+    "source:examples/expo/src/frames/createMockStreakFrame.fixture.ts": {
+      "fingerprint": "61fa775e52f5c1fb62a33744ee1d0beee3cf9503a563f5a7ad31e05843d3a58c",
+      "snapshot": {
+        "examples/expo/src/frames/createMockStreakFrame.fixture.ts": "8cc5aa07c16e40d677178a514f189ca6040c44df4455e20255b928e09c5da6b7"
+      },
+      "head": "5b11c88ea740ed41ff91cf7927fa77f9ff614b31",
+      "outcome": "updated",
+      "reason": "Sign-out: what the report of a reset says, how to repeat one, and what a preserving context leaves; the conformance suite asks timelines and reloads too; Jest with pnpm; where Voltra keeps the server's answer",
+      "evidence": [
+        "Changed: examples/expo/src/frames/createMockStreakFrame.fixture.ts at 5b11c88ea740ed41ff91cf7927fa77f9ff614b31"
+      ]
+    },
+    "source:examples/expo/src/frames/deviceFrame.ios.ts": {
+      "fingerprint": "c4874e7b1aaec474196de78532ff3ec6b1c3641a97eadd614b63f16bd902d31c",
+      "snapshot": {
+        "examples/expo/src/frames/deviceFrame.ios.ts": "bf41cb899896baac4bf329d52f7af6b3c032d727e9da9c2a5c33f77d7e2929a2"
+      },
+      "head": "5b11c88ea740ed41ff91cf7927fa77f9ff614b31",
+      "outcome": "updated",
+      "reason": "Sign-out: what the report of a reset says, how to repeat one, and what a preserving context leaves; the conformance suite asks timelines and reloads too; Jest with pnpm; where Voltra keeps the server's answer",
+      "evidence": [
+        "Changed: examples/expo/src/frames/deviceFrame.ios.ts at 5b11c88ea740ed41ff91cf7927fa77f9ff614b31"
+      ]
+    },
+    "source:examples/expo/src/frames/deviceFrame.ts": {
+      "fingerprint": "f957d6307cab7808176dcfd1f5134eff7dd3bd1796e5b71f1a1891541ae57fcb",
+      "snapshot": {
+        "examples/expo/src/frames/deviceFrame.ts": "1d27131f4338f18b87ebab8a3fceed0b8fbaff40457422820abd7dcbd9a25c18"
+      },
+      "head": "5b11c88ea740ed41ff91cf7927fa77f9ff614b31",
+      "outcome": "updated",
+      "reason": "Sign-out: what the report of a reset says, how to repeat one, and what a preserving context leaves; the conformance suite asks timelines and reloads too; Jest with pnpm; where Voltra keeps the server's answer",
+      "evidence": [
+        "Changed: examples/expo/src/frames/deviceFrame.ts at 5b11c88ea740ed41ff91cf7927fa77f9ff614b31"
+      ]
+    },
+    "source:examples/expo/src/frames/simulatedProvider.ts": {
+      "fingerprint": "f216f7a806029b9bad3986aeab5e4aa296b7c2d4bed9bb9cb3e192aa318e6a68",
+      "snapshot": {
+        "examples/expo/src/frames/simulatedProvider.ts": "d1d12033c085f1114e69aacb5f52c695525dc9aed53c5625fcc7d87fbf65f418"
+      },
+      "head": "5b11c88ea740ed41ff91cf7927fa77f9ff614b31",
+      "outcome": "updated",
+      "reason": "Sign-out: what the report of a reset says, how to repeat one, and what a preserving context leaves; the conformance suite asks timelines and reloads too; Jest with pnpm; where Voltra keeps the server's answer",
+      "evidence": [
+        "Changed: examples/expo/src/frames/simulatedProvider.ts at 5b11c88ea740ed41ff91cf7927fa77f9ff614b31"
+      ]
+    },
+    "source:examples/expo/src/frames/unhostedFrame.ts": {
+      "fingerprint": "367345d4140f53b38b3c4dd030831beaa34cb0eefe38d0634f31f26cd2011ef5",
+      "snapshot": {
+        "examples/expo/src/frames/unhostedFrame.ts": "67fe9aafcb45f08d1b7902942507ac489caa9836b647913d2f5e53948eec42e2"
+      },
+      "head": "5b11c88ea740ed41ff91cf7927fa77f9ff614b31",
+      "outcome": "updated",
+      "reason": "Sign-out: what the report of a reset says, how to repeat one, and what a preserving context leaves; the conformance suite asks timelines and reloads too; Jest with pnpm; where Voltra keeps the server's answer",
+      "evidence": [
+        "Changed: examples/expo/src/frames/unhostedFrame.ts at 5b11c88ea740ed41ff91cf7927fa77f9ff614b31"
+      ]
+    },
+    "source:examples/expo/src/state/ApplicationAction.ts": {
+      "fingerprint": "959d04614cb1c4f58b745eb710dab1db6ee5646ed8f8efa03c404aeebbb181f5",
+      "snapshot": {
+        "examples/expo/src/state/ApplicationAction.ts": "b7f3934a7732f4f6f9f2189670d18bbe3808bcd3f1002ecc5ad0fec88ec1e6dd"
+      },
+      "head": "5b11c88ea740ed41ff91cf7927fa77f9ff614b31",
+      "outcome": "updated",
+      "reason": "Sign-out: what the report of a reset says, how to repeat one, and what a preserving context leaves; the conformance suite asks timelines and reloads too; Jest with pnpm; where Voltra keeps the server's answer",
+      "evidence": [
+        "Changed: examples/expo/src/state/ApplicationAction.ts at 5b11c88ea740ed41ff91cf7927fa77f9ff614b31"
+      ]
+    },
+    "source:examples/expo/src/state/applicationReducer.test.ts": {
+      "fingerprint": "e4534fdacd61c288f3020a75b18eb29c605294f087a2fc5e743fee1566a22550",
+      "snapshot": {
+        "examples/expo/src/state/applicationReducer.test.ts": "af660e96f720eb557125a8083cd1e3c58b411bd65e00ca89e8754364770ae9ae"
+      },
+      "head": "5b11c88ea740ed41ff91cf7927fa77f9ff614b31",
+      "outcome": "updated",
+      "reason": "Sign-out: what the report of a reset says, how to repeat one, and what a preserving context leaves; the conformance suite asks timelines and reloads too; Jest with pnpm; where Voltra keeps the server's answer",
+      "evidence": [
+        "Changed: examples/expo/src/state/applicationReducer.test.ts at 5b11c88ea740ed41ff91cf7927fa77f9ff614b31"
+      ]
+    },
+    "source:examples/expo/src/state/applicationReducer.ts": {
+      "fingerprint": "343041cd1db88d5d6a70afc7490e485c912f70a48db1b77f7753222345854302",
+      "snapshot": {
+        "examples/expo/src/state/applicationReducer.ts": "ffe10b997b926c019d8c727f6db46ec25865f9fe708c4e0ef39f96459dfb0cd0"
+      },
+      "head": "5b11c88ea740ed41ff91cf7927fa77f9ff614b31",
+      "outcome": "updated",
+      "reason": "Sign-out: what the report of a reset says, how to repeat one, and what a preserving context leaves; the conformance suite asks timelines and reloads too; Jest with pnpm; where Voltra keeps the server's answer",
+      "evidence": [
+        "Changed: examples/expo/src/state/applicationReducer.ts at 5b11c88ea740ed41ff91cf7927fa77f9ff614b31"
+      ]
+    },
+    "source:examples/expo/src/types/LedgerEntry.ts": {
+      "fingerprint": "056fab29c8510bd655e26789cf61d5bf94c4ae901d71811bce392e9cee16eefb",
+      "snapshot": {
+        "examples/expo/src/types/LedgerEntry.ts": "bbea5a582481276d37e86e778779e60ac9c14598b78ea0aef03855aca90fe5eb"
+      },
+      "head": "5b11c88ea740ed41ff91cf7927fa77f9ff614b31",
+      "outcome": "updated",
+      "reason": "Sign-out: what the report of a reset says, how to repeat one, and what a preserving context leaves; the conformance suite asks timelines and reloads too; Jest with pnpm; where Voltra keeps the server's answer",
+      "evidence": [
+        "Changed: examples/expo/src/types/LedgerEntry.ts at 5b11c88ea740ed41ff91cf7927fa77f9ff614b31"
+      ]
+    },
+    "source:examples/expo/src/types/StreakData.ts": {
+      "fingerprint": "29392d6510fc39fd0175fc66c1450f221dc0b9b2940df12ec4a923268f642427",
+      "snapshot": {
+        "examples/expo/src/types/StreakData.ts": "4bb4baacca1168e7779b8cb0473446358ced28c196063eb7dffd4c8af9b6f6c2"
+      },
+      "head": "5b11c88ea740ed41ff91cf7927fa77f9ff614b31",
+      "outcome": "updated",
+      "reason": "Sign-out: what the report of a reset says, how to repeat one, and what a preserving context leaves; the conformance suite asks timelines and reloads too; Jest with pnpm; where Voltra keeps the server's answer",
+      "evidence": [
+        "Changed: examples/expo/src/types/StreakData.ts at 5b11c88ea740ed41ff91cf7927fa77f9ff614b31"
+      ]
+    },
+    "source:examples/expo/src/types/StreakFrame.ts": {
+      "fingerprint": "b35067bf26f1cf78602690c4da39c4d727aa5417a7171cfd164dc465994eff4c",
+      "snapshot": {
+        "examples/expo/src/types/StreakFrame.ts": "6a499661a871adfee05537b63f7929d3817facc00f3c8caac5ea83bc520e8a27"
+      },
+      "head": "5b11c88ea740ed41ff91cf7927fa77f9ff614b31",
+      "outcome": "updated",
+      "reason": "Sign-out: what the report of a reset says, how to repeat one, and what a preserving context leaves; the conformance suite asks timelines and reloads too; Jest with pnpm; where Voltra keeps the server's answer",
+      "evidence": [
+        "Changed: examples/expo/src/types/StreakFrame.ts at 5b11c88ea740ed41ff91cf7927fa77f9ff614b31"
+      ]
+    },
+    "source:examples/expo/src/types/StreakHandle.ts": {
+      "fingerprint": "27fc26da5356bdc22583a45271c0b7a896dd01ab3ebed00c6dd29eba628a021d",
+      "snapshot": {
+        "examples/expo/src/types/StreakHandle.ts": "c2595afc4189bbf86acee4db929709129ad96079dcc07c504ed570689d2207e2"
+      },
+      "head": "5b11c88ea740ed41ff91cf7927fa77f9ff614b31",
+      "outcome": "updated",
+      "reason": "Sign-out: what the report of a reset says, how to repeat one, and what a preserving context leaves; the conformance suite asks timelines and reloads too; Jest with pnpm; where Voltra keeps the server's answer",
+      "evidence": [
+        "Changed: examples/expo/src/types/StreakHandle.ts at 5b11c88ea740ed41ff91cf7927fa77f9ff614b31"
+      ]
+    },
+    "source:examples/expo/src/utils/constants/faults.test.ts": {
+      "fingerprint": "84edee404cc4573030c070e950d6e086b883670c4a0829f9829fa5b68182614f",
+      "snapshot": {
+        "examples/expo/src/utils/constants/faults.test.ts": "807257731ceaf30ba6aaf7ecdb025821f5d84c067b432ccf5faa841bb8651c6c"
+      },
+      "head": "5b11c88ea740ed41ff91cf7927fa77f9ff614b31",
+      "outcome": "updated",
+      "reason": "Sign-out: what the report of a reset says, how to repeat one, and what a preserving context leaves; the conformance suite asks timelines and reloads too; Jest with pnpm; where Voltra keeps the server's answer",
+      "evidence": [
+        "Changed: examples/expo/src/utils/constants/faults.test.ts at 5b11c88ea740ed41ff91cf7927fa77f9ff614b31"
+      ]
+    },
+    "source:examples/expo/src/utils/constants/outcomes.test.ts": {
+      "fingerprint": "623e1d4765ac0fccf514ff79b5cebdd0b0894c389d4552603f19b5ab2ebc3ad5",
+      "snapshot": {
+        "examples/expo/src/utils/constants/outcomes.test.ts": "c47c70d99610e510a7f77730d816f4d55109541e2b9eded3c989deb361057aa6"
+      },
+      "head": "5b11c88ea740ed41ff91cf7927fa77f9ff614b31",
+      "outcome": "updated",
+      "reason": "Sign-out: what the report of a reset says, how to repeat one, and what a preserving context leaves; the conformance suite asks timelines and reloads too; Jest with pnpm; where Voltra keeps the server's answer",
+      "evidence": [
+        "Changed: examples/expo/src/utils/constants/outcomes.test.ts at 5b11c88ea740ed41ff91cf7927fa77f9ff614b31"
+      ]
+    },
+    "source:examples/expo/src/utils/constants/outcomes.ts": {
+      "fingerprint": "b26c0e434135828d04a1f3e3889053ca018041592a2137ec25f6098ceb3e470b",
+      "snapshot": {
+        "examples/expo/src/utils/constants/outcomes.ts": "9cac114a1fcaea786be9d0ce7c691c31f7149e48a230393ad0219de3a02c05c0"
+      },
+      "head": "5b11c88ea740ed41ff91cf7927fa77f9ff614b31",
+      "outcome": "updated",
+      "reason": "Sign-out: what the report of a reset says, how to repeat one, and what a preserving context leaves; the conformance suite asks timelines and reloads too; Jest with pnpm; where Voltra keeps the server's answer",
+      "evidence": [
+        "Changed: examples/expo/src/utils/constants/outcomes.ts at 5b11c88ea740ed41ff91cf7927fa77f9ff614b31"
+      ]
+    },
+    "source:examples/expo/src/utils/constants/rawPresets.test.ts": {
+      "fingerprint": "d92d091628cf3712543f5d37cfcb75f216d0fa6c81ed69eac0d324966ed1bcca",
+      "snapshot": {
+        "examples/expo/src/utils/constants/rawPresets.test.ts": "9e2f238b33e8a9ed17631417efa454202282ba75fc0eeb8173ed12ac0b8ec614"
+      },
+      "head": "5b11c88ea740ed41ff91cf7927fa77f9ff614b31",
+      "outcome": "updated",
+      "reason": "Sign-out: what the report of a reset says, how to repeat one, and what a preserving context leaves; the conformance suite asks timelines and reloads too; Jest with pnpm; where Voltra keeps the server's answer",
+      "evidence": [
+        "Changed: examples/expo/src/utils/constants/rawPresets.test.ts at 5b11c88ea740ed41ff91cf7927fa77f9ff614b31"
+      ]
+    },
+    "source:examples/expo/src/utils/createEventLog.test.ts": {
+      "fingerprint": "6572e8a71dadda45fc0c5332c4ca9c37402975eab58eeb98341e23b609f30e6e",
+      "snapshot": {
+        "examples/expo/src/utils/createEventLog.test.ts": "20a5c97d2b1020af176b5f340747bf460652e7812442b653af31f68c74b47f6b"
+      },
+      "head": "5b11c88ea740ed41ff91cf7927fa77f9ff614b31",
+      "outcome": "updated",
+      "reason": "Sign-out: what the report of a reset says, how to repeat one, and what a preserving context leaves; the conformance suite asks timelines and reloads too; Jest with pnpm; where Voltra keeps the server's answer",
+      "evidence": [
+        "Changed: examples/expo/src/utils/createEventLog.test.ts at 5b11c88ea740ed41ff91cf7927fa77f9ff614b31"
+      ]
+    },
+    "source:examples/expo/src/utils/createEventLog.ts": {
+      "fingerprint": "c613aedb614e34a27ea5b8f96795255230e6c6989e5dd7394ae06a205e6e7c72",
+      "snapshot": {
+        "examples/expo/src/utils/createEventLog.ts": "3bfa88d3a076f77e047cf190333cb2259c1adb9a39ddb6a77a0097dd1266525a"
+      },
+      "head": "5b11c88ea740ed41ff91cf7927fa77f9ff614b31",
+      "outcome": "updated",
+      "reason": "Sign-out: what the report of a reset says, how to repeat one, and what a preserving context leaves; the conformance suite asks timelines and reloads too; Jest with pnpm; where Voltra keeps the server's answer",
+      "evidence": [
+        "Changed: examples/expo/src/utils/createEventLog.ts at 5b11c88ea740ed41ff91cf7927fa77f9ff614b31"
+      ]
+    },
+    "source:examples/expo/src/utils/describeEvent.test.ts": {
+      "fingerprint": "9e5c11541d301688219fbae1f795a067b59e47252bff3c1495353a1cb220b579",
+      "snapshot": {
+        "examples/expo/src/utils/describeEvent.test.ts": "da2cdfe7bb2c359bbb4345ea7764ebeaffb800d87f3456921d81db36694b7301"
+      },
+      "head": "5b11c88ea740ed41ff91cf7927fa77f9ff614b31",
+      "outcome": "updated",
+      "reason": "Sign-out: what the report of a reset says, how to repeat one, and what a preserving context leaves; the conformance suite asks timelines and reloads too; Jest with pnpm; where Voltra keeps the server's answer",
+      "evidence": [
+        "Changed: examples/expo/src/utils/describeEvent.test.ts at 5b11c88ea740ed41ff91cf7927fa77f9ff614b31"
+      ]
+    },
+    "source:examples/expo/src/utils/describeEvent.ts": {
+      "fingerprint": "cbff40e291595eb6ebab6707415e01dd525b9fb2dbc863c15d80ff9506ff2ab7",
+      "snapshot": {
+        "examples/expo/src/utils/describeEvent.ts": "dfb1261524392188cdc5653adddca5b8990a4c5980d59341b1705a27462b0572"
+      },
+      "head": "5b11c88ea740ed41ff91cf7927fa77f9ff614b31",
+      "outcome": "updated",
+      "reason": "Sign-out: what the report of a reset says, how to repeat one, and what a preserving context leaves; the conformance suite asks timelines and reloads too; Jest with pnpm; where Voltra keeps the server's answer",
+      "evidence": [
+        "Changed: examples/expo/src/utils/describeEvent.ts at 5b11c88ea740ed41ff91cf7927fa77f9ff614b31"
+      ]
+    },
+    "source:examples/expo/src/utils/explainOutcome.test.ts": {
+      "fingerprint": "d2229552a3a94b5b4ffd805dd48f7d5a12ebdc07a4e86ef704fbce562e737ba5",
+      "snapshot": {
+        "examples/expo/src/utils/explainOutcome.test.ts": "2c99b37762fe2488ebfe7c62e4ff9444b43a306e584b7396142dfc481645572c"
+      },
+      "head": "5b11c88ea740ed41ff91cf7927fa77f9ff614b31",
+      "outcome": "updated",
+      "reason": "Sign-out: what the report of a reset says, how to repeat one, and what a preserving context leaves; the conformance suite asks timelines and reloads too; Jest with pnpm; where Voltra keeps the server's answer",
+      "evidence": [
+        "Changed: examples/expo/src/utils/explainOutcome.test.ts at 5b11c88ea740ed41ff91cf7927fa77f9ff614b31"
+      ]
+    },
+    "source:examples/expo/src/utils/formatClockTime.test.ts": {
+      "fingerprint": "d35ab46057d13206051c2fd60481f3b2fd63375256e3dd94754cdfdb2d269fa3",
+      "snapshot": {
+        "examples/expo/src/utils/formatClockTime.test.ts": "f0e1c16f62e4ccef387b77198c16c46fd6ecdd3ba5718be7b3fdc184ccd02f4d"
+      },
+      "head": "5b11c88ea740ed41ff91cf7927fa77f9ff614b31",
+      "outcome": "updated",
+      "reason": "Sign-out: what the report of a reset says, how to repeat one, and what a preserving context leaves; the conformance suite asks timelines and reloads too; Jest with pnpm; where Voltra keeps the server's answer",
+      "evidence": [
+        "Changed: examples/expo/src/utils/formatClockTime.test.ts at 5b11c88ea740ed41ff91cf7927fa77f9ff614b31"
+      ]
+    },
+    "source:examples/expo/src/utils/getOutcomeDetail.test.ts": {
+      "fingerprint": "8c863168b193b01b78f5f3201f40e2b12d8dd358afc570893591e5ea73cd989b",
+      "snapshot": {
+        "examples/expo/src/utils/getOutcomeDetail.test.ts": "064d9c25f21e3ff7a338acf4c696c8b67b936db8a2a186b408e9d8d7d399dba0"
+      },
+      "head": "5b11c88ea740ed41ff91cf7927fa77f9ff614b31",
+      "outcome": "updated",
+      "reason": "Sign-out: what the report of a reset says, how to repeat one, and what a preserving context leaves; the conformance suite asks timelines and reloads too; Jest with pnpm; where Voltra keeps the server's answer",
+      "evidence": [
+        "Changed: examples/expo/src/utils/getOutcomeDetail.test.ts at 5b11c88ea740ed41ff91cf7927fa77f9ff614b31"
+      ]
+    },
+    "source:examples/expo/src/utils/getOutcomeEvidence.test.ts": {
+      "fingerprint": "3765396a8c3491c35b48a0f9d287215cf2d79e47611f2f5a428580984a0bff8b",
+      "snapshot": {
+        "examples/expo/src/utils/getOutcomeEvidence.test.ts": "5bca6606b2c2d5445fa8be29f3fcb6c2ca4d3132e0eebcaacdbe75f158691519"
+      },
+      "head": "5b11c88ea740ed41ff91cf7927fa77f9ff614b31",
+      "outcome": "updated",
+      "reason": "Sign-out: what the report of a reset says, how to repeat one, and what a preserving context leaves; the conformance suite asks timelines and reloads too; Jest with pnpm; where Voltra keeps the server's answer",
+      "evidence": [
+        "Changed: examples/expo/src/utils/getOutcomeEvidence.test.ts at 5b11c88ea740ed41ff91cf7927fa77f9ff614b31"
+      ]
+    },
+    "source:examples/expo/src/utils/getOutcomeEvidence.ts": {
+      "fingerprint": "8e6ac34391c36ff5db9e9d57623f39f06942d28e459cbbd4c8bd91f99105b7b1",
+      "snapshot": {
+        "examples/expo/src/utils/getOutcomeEvidence.ts": "e60ec82730295aa396a2a488e40d74f142483f18a4413934aaf1c5cdd91d7306"
+      },
+      "head": "5b11c88ea740ed41ff91cf7927fa77f9ff614b31",
+      "outcome": "updated",
+      "reason": "Sign-out: what the report of a reset says, how to repeat one, and what a preserving context leaves; the conformance suite asks timelines and reloads too; Jest with pnpm; where Voltra keeps the server's answer",
+      "evidence": [
+        "Changed: examples/expo/src/utils/getOutcomeEvidence.ts at 5b11c88ea740ed41ff91cf7927fa77f9ff614b31"
+      ]
+    },
+    "source:examples/expo/src/utils/notifyOutcome.ts": {
+      "fingerprint": "c1b26a2e7ab529449d342b54307334dcc1a942c185363a4f5869602784613766",
+      "snapshot": {
+        "examples/expo/src/utils/notifyOutcome.ts": "7ef6b01d9ee9e6c5ec12b62b39740cecb0d244ee1b7cc7001e1d3e9aa2a79a5f"
+      },
+      "head": "5b11c88ea740ed41ff91cf7927fa77f9ff614b31",
+      "outcome": "updated",
+      "reason": "Sign-out: what the report of a reset says, how to repeat one, and what a preserving context leaves; the conformance suite asks timelines and reloads too; Jest with pnpm; where Voltra keeps the server's answer",
+      "evidence": [
+        "Changed: examples/expo/src/utils/notifyOutcome.ts at 5b11c88ea740ed41ff91cf7927fa77f9ff614b31"
+      ]
+    },
+    "source:examples/expo/src/utils/parseStreakJson.test.ts": {
+      "fingerprint": "345538464301337d560e3912a89be4e2b53c8d53cf6d31415ac103bc70b232b5",
+      "snapshot": {
+        "examples/expo/src/utils/parseStreakJson.test.ts": "3e7d3c1e930dd579470bf1b7aede50804cc5d65ade5ffedc41f23dc2821fca35"
+      },
+      "head": "5b11c88ea740ed41ff91cf7927fa77f9ff614b31",
+      "outcome": "updated",
+      "reason": "Sign-out: what the report of a reset says, how to repeat one, and what a preserving context leaves; the conformance suite asks timelines and reloads too; Jest with pnpm; where Voltra keeps the server's answer",
+      "evidence": [
+        "Changed: examples/expo/src/utils/parseStreakJson.test.ts at 5b11c88ea740ed41ff91cf7927fa77f9ff614b31"
+      ]
+    },
+    "source:examples/expo/src/utils/toneContainerStyles.ts": {
+      "fingerprint": "7ff0622d84b43478215f37c4da09c1db32f1a0424bac1071dbf632fe90b26cb9",
+      "snapshot": {
+        "examples/expo/src/utils/toneContainerStyles.ts": "57072b990039421b2fe393e25edc07e56be185bd6367f0e1814b8c4c6e91ddda"
+      },
+      "head": "5b11c88ea740ed41ff91cf7927fa77f9ff614b31",
+      "outcome": "updated",
+      "reason": "Sign-out: what the report of a reset says, how to repeat one, and what a preserving context leaves; the conformance suite asks timelines and reloads too; Jest with pnpm; where Voltra keeps the server's answer",
+      "evidence": [
+        "Changed: examples/expo/src/utils/toneContainerStyles.ts at 5b11c88ea740ed41ff91cf7927fa77f9ff614b31"
+      ]
+    },
+    "source:examples/expo/src/widgets/streak/streakView.tsx": {
+      "fingerprint": "6f154c50ef21989eb169fd0416c44be953130667c66560a66eb65265d21250be",
+      "snapshot": {
+        "examples/expo/src/widgets/streak/streakView.tsx": "cfcd6e9d4f660e7349b8493d302826a91a66d4c4e8ebb044e09cb8ed0b87b2fb"
+      },
+      "head": "5b11c88ea740ed41ff91cf7927fa77f9ff614b31",
+      "outcome": "updated",
+      "reason": "Sign-out: what the report of a reset says, how to repeat one, and what a preserving context leaves; the conformance suite asks timelines and reloads too; Jest with pnpm; where Voltra keeps the server's answer",
+      "evidence": [
+        "Changed: examples/expo/src/widgets/streak/streakView.tsx at 5b11c88ea740ed41ff91cf7927fa77f9ff614b31"
+      ]
+    },
+    "source:examples/expo/src/widgets/streak/streakWidget.ts": {
+      "fingerprint": "f73113fa551b8ac15034d5548880fbb5df8ba2c6c9671c149ded27bbf3db0a48",
+      "snapshot": {
+        "examples/expo/src/widgets/streak/streakWidget.ts": "0dfb9b2a853a628221987c7606bb62a95a6feffe5a701fb082f801bccb808544"
+      },
+      "head": "5b11c88ea740ed41ff91cf7927fa77f9ff614b31",
+      "outcome": "updated",
+      "reason": "Sign-out: what the report of a reset says, how to repeat one, and what a preserving context leaves; the conformance suite asks timelines and reloads too; Jest with pnpm; where Voltra keeps the server's answer",
+      "evidence": [
+        "Changed: examples/expo/src/widgets/streak/streakWidget.ts at 5b11c88ea740ed41ff91cf7927fa77f9ff614b31"
+      ]
+    },
+    "source:packages/adapters/android-widget/src/androidWidget.test.ts": {
+      "fingerprint": "60802d611fa28ec65d36258961b696c811d78e531996f528487b9892da66420e",
+      "snapshot": {
+        "packages/adapters/android-widget/src/androidWidget.test.ts": "446a978c99d1e3f84b342e5140e33ed0de7b33d230aacabb707b68dc40e760a0"
+      },
+      "head": "5b11c88ea740ed41ff91cf7927fa77f9ff614b31",
+      "outcome": "updated",
+      "reason": "Sign-out: what the report of a reset says, how to repeat one, and what a preserving context leaves; the conformance suite asks timelines and reloads too; Jest with pnpm; where Voltra keeps the server's answer",
+      "evidence": [
+        "Changed: packages/adapters/android-widget/src/androidWidget.test.ts at 5b11c88ea740ed41ff91cf7927fa77f9ff614b31"
+      ]
+    },
+    "source:packages/adapters/android-widget/src/conformance.test.ts": {
+      "fingerprint": "dd0761d55eba83b129a51e147f19911a3b2c1951d59d1936b0b70a0dddff9710",
+      "snapshot": {
+        "packages/adapters/android-widget/src/conformance.test.ts": "b9bb33bd1e0cecf34b748f218568265d2cd1443e63f6f35fb6684b9b5fc8ca9e"
+      },
+      "head": "5b11c88ea740ed41ff91cf7927fa77f9ff614b31",
+      "outcome": "updated",
+      "reason": "Sign-out: what the report of a reset says, how to repeat one, and what a preserving context leaves; the conformance suite asks timelines and reloads too; Jest with pnpm; where Voltra keeps the server's answer",
+      "evidence": [
+        "Changed: packages/adapters/android-widget/src/conformance.test.ts at 5b11c88ea740ed41ff91cf7927fa77f9ff614b31"
+      ]
+    },
+    "source:packages/adapters/android-widget/src/fakeAndroidWidgets.fixture.ts": {
+      "fingerprint": "b90498dbca32b3f329df42723a86d7b7571bd2976b4d787431464c47e067099e",
+      "snapshot": {
+        "packages/adapters/android-widget/src/fakeAndroidWidgets.fixture.ts": "50f577a790fefb304dcba7354334e346d0f1a041f12c3b696ebd429779711f1b"
+      },
+      "head": "5b11c88ea740ed41ff91cf7927fa77f9ff614b31",
+      "outcome": "updated",
+      "reason": "Sign-out: what the report of a reset says, how to repeat one, and what a preserving context leaves; the conformance suite asks timelines and reloads too; Jest with pnpm; where Voltra keeps the server's answer",
+      "evidence": [
+        "Changed: packages/adapters/android-widget/src/fakeAndroidWidgets.fixture.ts at 5b11c88ea740ed41ff91cf7927fa77f9ff614b31"
+      ]
+    },
+    "source:packages/adapters/android-widget/src/index.test.ts": {
+      "fingerprint": "de664c55cb4dc4f2828ded1f2fb5733a2fcc3ff8aa985ff89cba8575a43c7175",
+      "snapshot": {
+        "packages/adapters/android-widget/src/index.test.ts": "f2a98f27fccfc362629919eccaaad60957c69c3bd4e4614faeb281373b729ab4"
+      },
+      "head": "5b11c88ea740ed41ff91cf7927fa77f9ff614b31",
+      "outcome": "updated",
+      "reason": "Sign-out: what the report of a reset says, how to repeat one, and what a preserving context leaves; the conformance suite asks timelines and reloads too; Jest with pnpm; where Voltra keeps the server's answer",
+      "evidence": [
+        "Changed: packages/adapters/android-widget/src/index.test.ts at 5b11c88ea740ed41ff91cf7927fa77f9ff614b31"
+      ]
+    },
+    "source:packages/adapters/expo/src/conformance.test.ts": {
+      "fingerprint": "7b67be4b99594094bac3361b21a032d2407736e40fb2ae94e861009e6c555554",
+      "snapshot": {
+        "packages/adapters/expo/src/conformance.test.ts": "547ffa3e433b928475fcba8bdb85bbfd816d4332356db1e7ae2d423114b155dd"
+      },
+      "head": "5b11c88ea740ed41ff91cf7927fa77f9ff614b31",
+      "outcome": "updated",
+      "reason": "Sign-out: what the report of a reset says, how to repeat one, and what a preserving context leaves; the conformance suite asks timelines and reloads too; Jest with pnpm; where Voltra keeps the server's answer",
+      "evidence": [
+        "Changed: packages/adapters/expo/src/conformance.test.ts at 5b11c88ea740ed41ff91cf7927fa77f9ff614b31"
+      ]
+    },
+    "source:packages/adapters/expo/src/expoWidget.test.ts": {
+      "fingerprint": "43c98e182feecffb33bed314d9ebe391933d4632e6a3ed42ff947e6a7484563c",
+      "snapshot": {
+        "packages/adapters/expo/src/expoWidget.test.ts": "288651eb382dd45e3dd5ec1aecf5908ed39f6df76cfa6d034bcc0e13f179a3e2"
+      },
+      "head": "5b11c88ea740ed41ff91cf7927fa77f9ff614b31",
+      "outcome": "updated",
+      "reason": "Sign-out: what the report of a reset says, how to repeat one, and what a preserving context leaves; the conformance suite asks timelines and reloads too; Jest with pnpm; where Voltra keeps the server's answer",
+      "evidence": [
+        "Changed: packages/adapters/expo/src/expoWidget.test.ts at 5b11c88ea740ed41ff91cf7927fa77f9ff614b31"
+      ]
+    },
+    "source:packages/adapters/expo/src/index.test.ts": {
+      "fingerprint": "50dc3a7ea06020ad41b03948bf57cce1081c0dfcb88ebf98fe9a0a75ba6267e9",
+      "snapshot": {
+        "packages/adapters/expo/src/index.test.ts": "e0f03881e6f71e355234a7186fefe2536835626b0910ddb031c1b27547390813"
+      },
+      "head": "5b11c88ea740ed41ff91cf7927fa77f9ff614b31",
+      "outcome": "updated",
+      "reason": "Sign-out: what the report of a reset says, how to repeat one, and what a preserving context leaves; the conformance suite asks timelines and reloads too; Jest with pnpm; where Voltra keeps the server's answer",
+      "evidence": [
+        "Changed: packages/adapters/expo/src/index.test.ts at 5b11c88ea740ed41ff91cf7927fa77f9ff614b31"
+      ]
+    },
+    "source:packages/adapters/expo/src/types/ExpoWidgetOptions.ts": {
+      "fingerprint": "ad5be777daff84b54d19d5aca034344cb531f2720a34ac503682e521b550b0ef",
+      "snapshot": {
+        "packages/adapters/expo/src/types/ExpoWidgetOptions.ts": "c386d1e7b759c1a45e73ef22e8d054d8e261bd962f1dca479bc49f9b5f8a1408"
+      },
+      "head": "5b11c88ea740ed41ff91cf7927fa77f9ff614b31",
+      "outcome": "updated",
+      "reason": "Sign-out: what the report of a reset says, how to repeat one, and what a preserving context leaves; the conformance suite asks timelines and reloads too; Jest with pnpm; where Voltra keeps the server's answer",
+      "evidence": [
+        "Changed: packages/adapters/expo/src/types/ExpoWidgetOptions.ts at 5b11c88ea740ed41ff91cf7927fa77f9ff614b31"
+      ]
+    },
+    "source:packages/adapters/voltra-ios/src/conformance.test.ts": {
+      "fingerprint": "6042fe03ceec1746d9d5a3c52f1bb606dded5c7c441561297f3ced7817e05f0d",
+      "snapshot": {
+        "packages/adapters/voltra-ios/src/conformance.test.ts": "3117f650132a9d48e86fc6ada273383147291f7aa493385e66ff4de0ee518b2b"
+      },
+      "head": "5b11c88ea740ed41ff91cf7927fa77f9ff614b31",
+      "outcome": "updated",
+      "reason": "Sign-out: what the report of a reset says, how to repeat one, and what a preserving context leaves; the conformance suite asks timelines and reloads too; Jest with pnpm; where Voltra keeps the server's answer",
+      "evidence": [
+        "Changed: packages/adapters/voltra-ios/src/conformance.test.ts at 5b11c88ea740ed41ff91cf7927fa77f9ff614b31"
+      ]
+    },
+    "source:packages/adapters/voltra-ios/src/fakeVoltraIosClient.fixture.ts": {
+      "fingerprint": "40425582278491fef592c0cfffc283eddd9ca539de1feef90fa048b14cd7406b",
+      "snapshot": {
+        "packages/adapters/voltra-ios/src/fakeVoltraIosClient.fixture.ts": "f5d50d0b7f54bfab380b7a637540d8b68cf629b9561de0268d56cbd69461a18d"
+      },
+      "head": "5b11c88ea740ed41ff91cf7927fa77f9ff614b31",
+      "outcome": "updated",
+      "reason": "Sign-out: what the report of a reset says, how to repeat one, and what a preserving context leaves; the conformance suite asks timelines and reloads too; Jest with pnpm; where Voltra keeps the server's answer",
+      "evidence": [
+        "Changed: packages/adapters/voltra-ios/src/fakeVoltraIosClient.fixture.ts at 5b11c88ea740ed41ff91cf7927fa77f9ff614b31"
+      ]
+    },
+    "source:packages/adapters/voltra-ios/src/index.test.ts": {
+      "fingerprint": "7c566af33db68a0ea8227e152101a4e36a6ae44d67894cb27230ba47762d7c77",
+      "snapshot": {
+        "packages/adapters/voltra-ios/src/index.test.ts": "09fe6a4b0e1bc2609a5f8abf42ecf724a5ec17aeb371e8c617efa294cac86ef4"
+      },
+      "head": "5b11c88ea740ed41ff91cf7927fa77f9ff614b31",
+      "outcome": "updated",
+      "reason": "Sign-out: what the report of a reset says, how to repeat one, and what a preserving context leaves; the conformance suite asks timelines and reloads too; Jest with pnpm; where Voltra keeps the server's answer",
+      "evidence": [
+        "Changed: packages/adapters/voltra-ios/src/index.test.ts at 5b11c88ea740ed41ff91cf7927fa77f9ff614b31"
+      ]
+    },
+    "source:packages/adapters/voltra-ios/src/voltraPayloadWidget.test.ts": {
+      "fingerprint": "fc29a127f2d9e7ccd795290379c010c7220f82ff9409620dc25bc22a221167b2",
+      "snapshot": {
+        "packages/adapters/voltra-ios/src/voltraPayloadWidget.test.ts": "646ed8d2e0815ffab2558754ae809efebc9ac9dcb3c1e6dbed2926f09c12a804"
+      },
+      "head": "5b11c88ea740ed41ff91cf7927fa77f9ff614b31",
+      "outcome": "updated",
+      "reason": "Sign-out: what the report of a reset says, how to repeat one, and what a preserving context leaves; the conformance suite asks timelines and reloads too; Jest with pnpm; where Voltra keeps the server's answer",
+      "evidence": [
+        "Changed: packages/adapters/voltra-ios/src/voltraPayloadWidget.test.ts at 5b11c88ea740ed41ff91cf7927fa77f9ff614b31"
+      ]
+    },
+    "source:packages/core/src/index.test.ts": {
+      "fingerprint": "e02df924b8e3693c1040ca25d727ead3e459f009f8b1745f7df77c3834a2e26f",
+      "snapshot": {
+        "packages/core/src/index.test.ts": "3d07e9c6dad93eb8382e56a9a109450b136da2de9fb42ae4451875cb109d73a3"
+      },
+      "head": "5b11c88ea740ed41ff91cf7927fa77f9ff614b31",
+      "outcome": "updated",
+      "reason": "Sign-out: what the report of a reset says, how to repeat one, and what a preserving context leaves; the conformance suite asks timelines and reloads too; Jest with pnpm; where Voltra keeps the server's answer",
+      "evidence": [
+        "Changed: packages/core/src/index.test.ts at 5b11c88ea740ed41ff91cf7927fa77f9ff614b31"
+      ]
+    },
+    "source:packages/core/src/mock/createMockAdapter.test.ts": {
+      "fingerprint": "5e5287fa5b6191d3f4b9f7ba5417bd9689911f587a1ccefff0df2a792dbff2c3",
+      "snapshot": {
+        "packages/core/src/mock/createMockAdapter.test.ts": "7f632f9c182e473398a6f0f687aebd65f63db0df3e96bfecdd64e1f001e4a37f"
+      },
+      "head": "5b11c88ea740ed41ff91cf7927fa77f9ff614b31",
+      "outcome": "updated",
+      "reason": "Sign-out: what the report of a reset says, how to repeat one, and what a preserving context leaves; the conformance suite asks timelines and reloads too; Jest with pnpm; where Voltra keeps the server's answer",
+      "evidence": [
+        "Changed: packages/core/src/mock/createMockAdapter.test.ts at 5b11c88ea740ed41ff91cf7927fa77f9ff614b31"
+      ]
+    },
+    "source:packages/core/src/mock/createTestClock.test.ts": {
+      "fingerprint": "740ce8fbe3025c0b57091e99c6fe551583c0ecb98e4d17eab421103e12487f4d",
+      "snapshot": {
+        "packages/core/src/mock/createTestClock.test.ts": "9fb8459a316b4cf797d23a7ae21427b6097526f6d7bf8a5b34ef9025401e07a9"
+      },
+      "head": "5b11c88ea740ed41ff91cf7927fa77f9ff614b31",
+      "outcome": "updated",
+      "reason": "Sign-out: what the report of a reset says, how to repeat one, and what a preserving context leaves; the conformance suite asks timelines and reloads too; Jest with pnpm; where Voltra keeps the server's answer",
+      "evidence": [
+        "Changed: packages/core/src/mock/createTestClock.test.ts at 5b11c88ea740ed41ff91cf7927fa77f9ff614b31"
+      ]
+    },
+    "source:packages/core/src/mock/settle.test.ts": {
+      "fingerprint": "e0313bdd8b13d70530a4db6b9b5ae36e764bfa5edad6e7d33a1009a1a280b711",
+      "snapshot": {
+        "packages/core/src/mock/settle.test.ts": "6dd50d01b206bd012a89639d99cad72b8a29ce5cec870844de63be5d4f343da7"
+      },
+      "head": "5b11c88ea740ed41ff91cf7927fa77f9ff614b31",
+      "outcome": "updated",
+      "reason": "Sign-out: what the report of a reset says, how to repeat one, and what a preserving context leaves; the conformance suite asks timelines and reloads too; Jest with pnpm; where Voltra keeps the server's answer",
+      "evidence": [
+        "Changed: packages/core/src/mock/settle.test.ts at 5b11c88ea740ed41ff91cf7927fa77f9ff614b31"
+      ]
+    },
+    "source:packages/core/src/mock/testingGuide.test.ts": {
+      "fingerprint": "4b45763a6b8f418ca843d9d3c32f3bfa8a5c0391a26bb5ca475ac1bf532fea81",
+      "snapshot": {
+        "packages/core/src/mock/testingGuide.test.ts": "68e8f02eb01d5490d2320b6dd1c10be7acf058bd67d214dfc4a9e553278ebb0d"
+      },
+      "head": "5b11c88ea740ed41ff91cf7927fa77f9ff614b31",
+      "outcome": "updated",
+      "reason": "Sign-out: what the report of a reset says, how to repeat one, and what a preserving context leaves; the conformance suite asks timelines and reloads too; Jest with pnpm; where Voltra keeps the server's answer",
+      "evidence": [
+        "Changed: packages/core/src/mock/testingGuide.test.ts at 5b11c88ea740ed41ff91cf7927fa77f9ff614b31"
+      ]
+    },
+    "source:packages/core/src/mock/utils/toReadbackAnswer.test.ts": {
+      "fingerprint": "ad891feeac96370155636cf9e4466b34efcdb0671cdfcb20da3dd637455691df",
+      "snapshot": {
+        "packages/core/src/mock/utils/toReadbackAnswer.test.ts": "865f7579b5495591cd7ed47a55262da6a1c6728b491e6d29b66ed0c7d17ba625"
+      },
+      "head": "5b11c88ea740ed41ff91cf7927fa77f9ff614b31",
+      "outcome": "updated",
+      "reason": "Sign-out: what the report of a reset says, how to repeat one, and what a preserving context leaves; the conformance suite asks timelines and reloads too; Jest with pnpm; where Voltra keeps the server's answer",
+      "evidence": [
+        "Changed: packages/core/src/mock/utils/toReadbackAnswer.test.ts at 5b11c88ea740ed41ff91cf7927fa77f9ff614b31"
+      ]
+    },
+    "source:packages/core/src/mock/utils/toSubmissionResult.test.ts": {
+      "fingerprint": "69e99a06cf48a0d812307e41be7d9407f90426ecd3c8550402622eacb73818f3",
+      "snapshot": {
+        "packages/core/src/mock/utils/toSubmissionResult.test.ts": "6a2fc9db96ab0a43355d5d7d31f5e2d4de8cc566c1c6fdcdad9bd6630774cbfa"
+      },
+      "head": "5b11c88ea740ed41ff91cf7927fa77f9ff614b31",
+      "outcome": "updated",
+      "reason": "Sign-out: what the report of a reset says, how to repeat one, and what a preserving context leaves; the conformance suite asks timelines and reloads too; Jest with pnpm; where Voltra keeps the server's answer",
+      "evidence": [
+        "Changed: packages/core/src/mock/utils/toSubmissionResult.test.ts at 5b11c88ea740ed41ff91cf7927fa77f9ff614b31"
+      ]
+    },
+    "source:packages/core/src/testing/testWidgetAdapter.test.ts": {
+      "fingerprint": "9dc409e43275b3b6197e1a417abb1ce80500e05d075f9815b34b140b265d817b",
+      "snapshot": {
+        "packages/core/src/testing/testWidgetAdapter.test.ts": "97c215da1eadbc060f7f1a171bb6c166e402bb4037c65828c0a26741d656d42b"
+      },
+      "head": "5b11c88ea740ed41ff91cf7927fa77f9ff614b31",
+      "outcome": "updated",
+      "reason": "Sign-out: what the report of a reset says, how to repeat one, and what a preserving context leaves; the conformance suite asks timelines and reloads too; Jest with pnpm; where Voltra keeps the server's answer",
+      "evidence": [
+        "Changed: packages/core/src/testing/testWidgetAdapter.test.ts at 5b11c88ea740ed41ff91cf7927fa77f9ff614b31"
+      ]
+    },
+    "source:packages/core/src/utils/Frame.adapters.test.ts": {
+      "fingerprint": "ebf5898e76a3cdd1ebf1b48c5dc874197b1df9c0c9f9055f62a03a29ccb10143",
+      "snapshot": {
+        "packages/core/src/utils/Frame.adapters.test.ts": "7816f84d5433f6bf22fa97ab15be6a087e9b382ad7aef9f64ce3dbd7c7a610b2"
+      },
+      "head": "5b11c88ea740ed41ff91cf7927fa77f9ff614b31",
+      "outcome": "updated",
+      "reason": "Sign-out: what the report of a reset says, how to repeat one, and what a preserving context leaves; the conformance suite asks timelines and reloads too; Jest with pnpm; where Voltra keeps the server's answer",
+      "evidence": [
+        "Changed: packages/core/src/utils/Frame.adapters.test.ts at 5b11c88ea740ed41ff91cf7927fa77f9ff614b31"
+      ]
+    },
+    "source:packages/core/src/utils/Frame.config.test.ts": {
+      "fingerprint": "a1dad4fb189d03056610de1ad3c962ec1c8a22d5c90e82ee1c10a43708e1daf4",
+      "snapshot": {
+        "packages/core/src/utils/Frame.config.test.ts": "ab9021128325f3220935f9585068f851e994a461a1c39249ad06a88ca0efbdeb"
+      },
+      "head": "5b11c88ea740ed41ff91cf7927fa77f9ff614b31",
+      "outcome": "updated",
+      "reason": "Sign-out: what the report of a reset says, how to repeat one, and what a preserving context leaves; the conformance suite asks timelines and reloads too; Jest with pnpm; where Voltra keeps the server's answer",
+      "evidence": [
+        "Changed: packages/core/src/utils/Frame.config.test.ts at 5b11c88ea740ed41ff91cf7927fa77f9ff614b31"
+      ]
+    },
+    "source:packages/core/src/utils/Frame.context.test.ts": {
+      "fingerprint": "1fb534535d1c29129ee0c828aab0a6cb0d27ba5cb8d173e05e2e8d56fe297de7",
+      "snapshot": {
+        "packages/core/src/utils/Frame.context.test.ts": "080e623698b0fc47450e7aa2fa6151b51ae6eb0c339a368a4cdd7f248a0896bc"
+      },
+      "head": "5b11c88ea740ed41ff91cf7927fa77f9ff614b31",
+      "outcome": "updated",
+      "reason": "Sign-out: what the report of a reset says, how to repeat one, and what a preserving context leaves; the conformance suite asks timelines and reloads too; Jest with pnpm; where Voltra keeps the server's answer",
+      "evidence": [
+        "Changed: packages/core/src/utils/Frame.context.test.ts at 5b11c88ea740ed41ff91cf7927fa77f9ff614b31"
+      ]
+    },
+    "source:packages/core/src/utils/Frame.diagnostics.test.ts": {
+      "fingerprint": "3a2b0be964887cd75a070e70861956d188c14f6cf2680991707b79528b3be6c8",
+      "snapshot": {
+        "packages/core/src/utils/Frame.diagnostics.test.ts": "6f52e4bbabac32d91c6ddadab56d50b706936c90153f1e5a9e984f2a72730fb1"
+      },
+      "head": "5b11c88ea740ed41ff91cf7927fa77f9ff614b31",
+      "outcome": "updated",
+      "reason": "Sign-out: what the report of a reset says, how to repeat one, and what a preserving context leaves; the conformance suite asks timelines and reloads too; Jest with pnpm; where Voltra keeps the server's answer",
+      "evidence": [
+        "Changed: packages/core/src/utils/Frame.diagnostics.test.ts at 5b11c88ea740ed41ff91cf7927fa77f9ff614b31"
+      ]
+    },
+    "source:packages/core/src/utils/Frame.displaced.test.ts": {
+      "fingerprint": "f7f746ae7f1f5bbe91f93105d69f2f9b472022465238f27634cf9ddf76ecd15b",
+      "snapshot": {
+        "packages/core/src/utils/Frame.displaced.test.ts": "39ed46c3feb9c83df05ce872ca1486746ec3a7439dcf5a8f947285b0d65d0f84"
+      },
+      "head": "5b11c88ea740ed41ff91cf7927fa77f9ff614b31",
+      "outcome": "updated",
+      "reason": "Sign-out: what the report of a reset says, how to repeat one, and what a preserving context leaves; the conformance suite asks timelines and reloads too; Jest with pnpm; where Voltra keeps the server's answer",
+      "evidence": [
+        "Changed: packages/core/src/utils/Frame.displaced.test.ts at 5b11c88ea740ed41ff91cf7927fa77f9ff614b31"
+      ]
+    },
+    "source:packages/core/src/utils/Frame.fixture.ts": {
+      "fingerprint": "8ca73833cc6b26a2f38bb7f6ccfd3e7a5a09a81ae3652108b1f299371c481cbf",
+      "snapshot": {
+        "packages/core/src/utils/Frame.fixture.ts": "90ddd3a3fb1dfc183c17f56f56075ad8c34c889325b5e2ea95f429965a2ac15f"
+      },
+      "head": "5b11c88ea740ed41ff91cf7927fa77f9ff614b31",
+      "outcome": "updated",
+      "reason": "Sign-out: what the report of a reset says, how to repeat one, and what a preserving context leaves; the conformance suite asks timelines and reloads too; Jest with pnpm; where Voltra keeps the server's answer",
+      "evidence": [
+        "Changed: packages/core/src/utils/Frame.fixture.ts at 5b11c88ea740ed41ff91cf7927fa77f9ff614b31"
+      ]
+    },
+    "source:packages/core/src/utils/Frame.freezing.test.ts": {
+      "fingerprint": "7f8c26623cbbcad6ca888c86ce1064fc3e1037b2778e3a0ce829b0d1e1dda30f",
+      "snapshot": {
+        "packages/core/src/utils/Frame.freezing.test.ts": "6f92b1c613f45e24e0348a7dae9e0e43c69fece9886249785255e9b7059873d1"
+      },
+      "head": "5b11c88ea740ed41ff91cf7927fa77f9ff614b31",
+      "outcome": "updated",
+      "reason": "Sign-out: what the report of a reset says, how to repeat one, and what a preserving context leaves; the conformance suite asks timelines and reloads too; Jest with pnpm; where Voltra keeps the server's answer",
+      "evidence": [
+        "Changed: packages/core/src/utils/Frame.freezing.test.ts at 5b11c88ea740ed41ff91cf7927fa77f9ff614b31"
+      ]
+    },
+    "source:packages/core/src/utils/Frame.hostile.test.ts": {
+      "fingerprint": "275fbae85eaafd086a8b4fa2418792e52f28323e49a2ee1169d0eb858322ef97",
+      "snapshot": {
+        "packages/core/src/utils/Frame.hostile.test.ts": "985f01b827994e3342edf0f8654a67dff24f07b31381df561c079061cf384e89"
+      },
+      "head": "5b11c88ea740ed41ff91cf7927fa77f9ff614b31",
+      "outcome": "updated",
+      "reason": "Sign-out: what the report of a reset says, how to repeat one, and what a preserving context leaves; the conformance suite asks timelines and reloads too; Jest with pnpm; where Voltra keeps the server's answer",
+      "evidence": [
+        "Changed: packages/core/src/utils/Frame.hostile.test.ts at 5b11c88ea740ed41ff91cf7927fa77f9ff614b31"
+      ]
+    },
+    "source:packages/core/src/utils/Frame.lifecycle.test.ts": {
+      "fingerprint": "29b6bc45d0ab07ecfab9fd61ca34fdbecf166dcc04744e640bb7bcc224ab7c08",
+      "snapshot": {
+        "packages/core/src/utils/Frame.lifecycle.test.ts": "7ad7818e4f5cbb1279bfbbef2333bc726f6c60165738d6050a780215830fccc5"
+      },
+      "head": "5b11c88ea740ed41ff91cf7927fa77f9ff614b31",
+      "outcome": "updated",
+      "reason": "Sign-out: what the report of a reset says, how to repeat one, and what a preserving context leaves; the conformance suite asks timelines and reloads too; Jest with pnpm; where Voltra keeps the server's answer",
+      "evidence": [
+        "Changed: packages/core/src/utils/Frame.lifecycle.test.ts at 5b11c88ea740ed41ff91cf7927fa77f9ff614b31"
+      ]
+    },
+    "source:packages/core/src/utils/Frame.operations.test.ts": {
+      "fingerprint": "fc2f324ab6ddc3736d04ad6426723c363c7ef84cff1c7af7647dadad40e2404a",
+      "snapshot": {
+        "packages/core/src/utils/Frame.operations.test.ts": "cbc6a78458402fe6e0ae0098f48eb6d70c5c33491224c8141a99b74746cffa61"
+      },
+      "head": "5b11c88ea740ed41ff91cf7927fa77f9ff614b31",
+      "outcome": "updated",
+      "reason": "Sign-out: what the report of a reset says, how to repeat one, and what a preserving context leaves; the conformance suite asks timelines and reloads too; Jest with pnpm; where Voltra keeps the server's answer",
+      "evidence": [
+        "Changed: packages/core/src/utils/Frame.operations.test.ts at 5b11c88ea740ed41ff91cf7927fa77f9ff614b31"
+      ]
+    },
+    "source:packages/core/src/utils/Frame.ordering.test.ts": {
+      "fingerprint": "9a637e20bcbfc8ff11a2d7fe04650e19e8d88200d7dc8cca1691f6986cd2f441",
+      "snapshot": {
+        "packages/core/src/utils/Frame.ordering.test.ts": "e9836fbe32be273e131f1e671ca433476f54f2cfa60a95861cbb6aa221c62c29"
+      },
+      "head": "5b11c88ea740ed41ff91cf7927fa77f9ff614b31",
+      "outcome": "updated",
+      "reason": "Sign-out: what the report of a reset says, how to repeat one, and what a preserving context leaves; the conformance suite asks timelines and reloads too; Jest with pnpm; where Voltra keeps the server's answer",
+      "evidence": [
+        "Changed: packages/core/src/utils/Frame.ordering.test.ts at 5b11c88ea740ed41ff91cf7927fa77f9ff614b31"
+      ]
+    },
+    "source:packages/core/src/utils/Frame.races.test.ts": {
+      "fingerprint": "dd4c3c3a535db37b42a429db5f05691e2f3cbf1c383531ac184e6dc2e3916c6c",
+      "snapshot": {
+        "packages/core/src/utils/Frame.races.test.ts": "5afd1b3b68c11ff9bac3da674d0d7cf92c3f9974a55fbf8d236f4c3396d588a8"
+      },
+      "head": "5b11c88ea740ed41ff91cf7927fa77f9ff614b31",
+      "outcome": "updated",
+      "reason": "Sign-out: what the report of a reset says, how to repeat one, and what a preserving context leaves; the conformance suite asks timelines and reloads too; Jest with pnpm; where Voltra keeps the server's answer",
+      "evidence": [
+        "Changed: packages/core/src/utils/Frame.races.test.ts at 5b11c88ea740ed41ff91cf7927fa77f9ff614b31"
+      ]
+    },
+    "source:packages/core/src/utils/Frame.reentrancy.test.ts": {
+      "fingerprint": "a84928063b756ead1b5f4f21fc4ae67985ac75131fe0fb805c04b39c4f0eca47",
+      "snapshot": {
+        "packages/core/src/utils/Frame.reentrancy.test.ts": "d03a7aa2213e8c58b090248d0ad6008f5721c8df4a4f821c14711f9f35763eb5"
+      },
+      "head": "5b11c88ea740ed41ff91cf7927fa77f9ff614b31",
+      "outcome": "updated",
+      "reason": "Sign-out: what the report of a reset says, how to repeat one, and what a preserving context leaves; the conformance suite asks timelines and reloads too; Jest with pnpm; where Voltra keeps the server's answer",
+      "evidence": [
+        "Changed: packages/core/src/utils/Frame.reentrancy.test.ts at 5b11c88ea740ed41ff91cf7927fa77f9ff614b31"
+      ]
+    },
+    "source:packages/core/src/utils/Frame.robustness.test.ts": {
+      "fingerprint": "f38ce0089bbc73ced9bc5b4db02523c80896cde3d8de252937a3287b3e832d6f",
+      "snapshot": {
+        "packages/core/src/utils/Frame.robustness.test.ts": "8ed2693671798288e77354e0876be2bbc400aa908e2a1a0ebc1967c01b478eff"
+      },
+      "head": "5b11c88ea740ed41ff91cf7927fa77f9ff614b31",
+      "outcome": "updated",
+      "reason": "Sign-out: what the report of a reset says, how to repeat one, and what a preserving context leaves; the conformance suite asks timelines and reloads too; Jest with pnpm; where Voltra keeps the server's answer",
+      "evidence": [
+        "Changed: packages/core/src/utils/Frame.robustness.test.ts at 5b11c88ea740ed41ff91cf7927fa77f9ff614b31"
+      ]
+    },
+    "source:packages/core/src/utils/Frame.sessions.test.ts": {
+      "fingerprint": "e8eedc053c9d3370c22a6e33c685afd7d73c96b2081ca21417a45ee2f0f1c1ef",
+      "snapshot": {
+        "packages/core/src/utils/Frame.sessions.test.ts": "f0dee07510df2479e14259a7c41dda96a846adfa2432668dca1de35164f8dc3e"
+      },
+      "head": "5b11c88ea740ed41ff91cf7927fa77f9ff614b31",
+      "outcome": "updated",
+      "reason": "Sign-out: what the report of a reset says, how to repeat one, and what a preserving context leaves; the conformance suite asks timelines and reloads too; Jest with pnpm; where Voltra keeps the server's answer",
+      "evidence": [
+        "Changed: packages/core/src/utils/Frame.sessions.test.ts at 5b11c88ea740ed41ff91cf7927fa77f9ff614b31"
+      ]
+    },
+    "source:packages/core/src/utils/Frame.signout.test.ts": {
+      "fingerprint": "8ac206abf5c80cf953474627c88029a5fef5645a4186be603d23aefa42fcb795",
+      "snapshot": {
+        "packages/core/src/utils/Frame.signout.test.ts": "f5b8dacc08f36a6a68432d9b02cf0bdd4be57f3d210e952a617478eebc9b92f7"
+      },
+      "head": "5b11c88ea740ed41ff91cf7927fa77f9ff614b31",
+      "outcome": "updated",
+      "reason": "Sign-out: what the report of a reset says, how to repeat one, and what a preserving context leaves; the conformance suite asks timelines and reloads too; Jest with pnpm; where Voltra keeps the server's answer",
+      "evidence": [
+        "Changed: packages/core/src/utils/Frame.signout.test.ts at 5b11c88ea740ed41ff91cf7927fa77f9ff614b31"
+      ]
+    },
+    "source:packages/core/src/utils/Frame.status.test.ts": {
+      "fingerprint": "9f08a0ed1e46a6e8343274875cf7d6d0986aa8e02b189c7d30eb4cc78f49cd00",
+      "snapshot": {
+        "packages/core/src/utils/Frame.status.test.ts": "7163843b7e0b104c14714931b821b685be3012e836e043697664ec9c6e180775"
+      },
+      "head": "5b11c88ea740ed41ff91cf7927fa77f9ff614b31",
+      "outcome": "updated",
+      "reason": "Sign-out: what the report of a reset says, how to repeat one, and what a preserving context leaves; the conformance suite asks timelines and reloads too; Jest with pnpm; where Voltra keeps the server's answer",
+      "evidence": [
+        "Changed: packages/core/src/utils/Frame.status.test.ts at 5b11c88ea740ed41ff91cf7927fa77f9ff614b31"
+      ]
+    },
+    "source:packages/core/src/utils/Frame.supersession.test.ts": {
+      "fingerprint": "5d21fa15f6195cf3a4ac651898e95a07e588b9ea6e3a93093da1585f2cbf32b0",
+      "snapshot": {
+        "packages/core/src/utils/Frame.supersession.test.ts": "cd754b0d8c2e122085fd8937c61a2c2daa7b762a4a16928a4a2f043192d087ba"
+      },
+      "head": "5b11c88ea740ed41ff91cf7927fa77f9ff614b31",
+      "outcome": "updated",
+      "reason": "Sign-out: what the report of a reset says, how to repeat one, and what a preserving context leaves; the conformance suite asks timelines and reloads too; Jest with pnpm; where Voltra keeps the server's answer",
+      "evidence": [
+        "Changed: packages/core/src/utils/Frame.supersession.test.ts at 5b11c88ea740ed41ff91cf7927fa77f9ff614b31"
+      ]
+    },
+    "source:packages/core/src/utils/common/Listeners.test.ts": {
+      "fingerprint": "ff8bc91ccefb1a9e562a086e4797fb4156cd6d88fc8acc793cf73208fdc4535a",
+      "snapshot": {
+        "packages/core/src/utils/common/Listeners.test.ts": "a82f0bd82d61c828fdb02e0ca921dd98c304c39b8989d507a7d3e3220817605d"
+      },
+      "head": "5b11c88ea740ed41ff91cf7927fa77f9ff614b31",
+      "outcome": "updated",
+      "reason": "Sign-out: what the report of a reset says, how to repeat one, and what a preserving context leaves; the conformance suite asks timelines and reloads too; Jest with pnpm; where Voltra keeps the server's answer",
+      "evidence": [
+        "Changed: packages/core/src/utils/common/Listeners.test.ts at 5b11c88ea740ed41ff91cf7927fa77f9ff614b31"
+      ]
+    },
+    "source:packages/core/src/utils/common/ValueStore.test.ts": {
+      "fingerprint": "ca1afaa4569662d39d773f3d3d19038167af12945a29c4e838a3026fbff53400",
+      "snapshot": {
+        "packages/core/src/utils/common/ValueStore.test.ts": "8fddd1b5497aafb2f0cc26994d2d2f15afe0c14dbca7b7c30a77b1512f4b8f9c"
+      },
+      "head": "5b11c88ea740ed41ff91cf7927fa77f9ff614b31",
+      "outcome": "updated",
+      "reason": "Sign-out: what the report of a reset says, how to repeat one, and what a preserving context leaves; the conformance suite asks timelines and reloads too; Jest with pnpm; where Voltra keeps the server's answer",
+      "evidence": [
+        "Changed: packages/core/src/utils/common/ValueStore.test.ts at 5b11c88ea740ed41ff91cf7927fa77f9ff614b31"
+      ]
+    },
+    "source:packages/core/src/utils/common/assertUnreachable.test.ts": {
+      "fingerprint": "ac39e765f2f9c83dcaad4a9cb8390ee376ef18a6124a8764b01fc1eda071e0ef",
+      "snapshot": {
+        "packages/core/src/utils/common/assertUnreachable.test.ts": "d9ce4540d5de0db251bbbce55ac74af67d918db74b6a4b16583014191fb135a5"
+      },
+      "head": "5b11c88ea740ed41ff91cf7927fa77f9ff614b31",
+      "outcome": "updated",
+      "reason": "Sign-out: what the report of a reset says, how to repeat one, and what a preserving context leaves; the conformance suite asks timelines and reloads too; Jest with pnpm; where Voltra keeps the server's answer",
+      "evidence": [
+        "Changed: packages/core/src/utils/common/assertUnreachable.test.ts at 5b11c88ea740ed41ff91cf7927fa77f9ff614b31"
+      ]
+    },
+    "source:packages/core/src/utils/common/captureRethrown.fixture.ts": {
+      "fingerprint": "a6aa9e0278f71d3fb1da6804a969ca4ec51e93d8347e86b5396398b6e67301b7",
+      "snapshot": {
+        "packages/core/src/utils/common/captureRethrown.fixture.ts": "dd45956f7ec45606106ff366ad01182c6403c1706670988552fad089dab258da"
+      },
+      "head": "5b11c88ea740ed41ff91cf7927fa77f9ff614b31",
+      "outcome": "updated",
+      "reason": "Sign-out: what the report of a reset says, how to repeat one, and what a preserving context leaves; the conformance suite asks timelines and reloads too; Jest with pnpm; where Voltra keeps the server's answer",
+      "evidence": [
+        "Changed: packages/core/src/utils/common/captureRethrown.fixture.ts at 5b11c88ea740ed41ff91cf7927fa77f9ff614b31"
+      ]
+    },
+    "source:packages/core/src/utils/common/isolate.test.ts": {
+      "fingerprint": "400a7c1e64ffa3e08e12233e8b9a4862f6e3cb188d4924fcb3a101fad27b9c72",
+      "snapshot": {
+        "packages/core/src/utils/common/isolate.test.ts": "e8c73309eaf1dbdb520a744f5bf281c7a783507021455b4aac0e9067361591f9"
+      },
+      "head": "5b11c88ea740ed41ff91cf7927fa77f9ff614b31",
+      "outcome": "updated",
+      "reason": "Sign-out: what the report of a reset says, how to repeat one, and what a preserving context leaves; the conformance suite asks timelines and reloads too; Jest with pnpm; where Voltra keeps the server's answer",
+      "evidence": [
+        "Changed: packages/core/src/utils/common/isolate.test.ts at 5b11c88ea740ed41ff91cf7927fa77f9ff614b31"
+      ]
+    },
+    "source:packages/core/src/utils/constants/arrival.ts": {
+      "fingerprint": "087986eabdc08ae365b0446c79c68a592830b722317d2338e81395afbc2373f2",
+      "snapshot": {
+        "packages/core/src/utils/constants/arrival.ts": "cabeb8c5834307013bf5741ea79eeb2c58b41371b6677c9457e534f28da837e0"
+      },
+      "head": "5b11c88ea740ed41ff91cf7927fa77f9ff614b31",
+      "outcome": "updated",
+      "reason": "Sign-out: what the report of a reset says, how to repeat one, and what a preserving context leaves; the conformance suite asks timelines and reloads too; Jest with pnpm; where Voltra keeps the server's answer",
+      "evidence": [
+        "Changed: packages/core/src/utils/constants/arrival.ts at 5b11c88ea740ed41ff91cf7927fa77f9ff614b31"
+      ]
+    },
+    "source:packages/core/src/utils/internal/clock/createSystemClock.test.ts": {
+      "fingerprint": "69ea03e35ecc5bf8c7fbdd74f6a6a42bc05a0cdad356fd8514eec22d697c5f67",
+      "snapshot": {
+        "packages/core/src/utils/internal/clock/createSystemClock.test.ts": "3628cee8f8ebb704fce767f4ca52ea1e4c71abbe95616cf837841852ddaa1271"
+      },
+      "head": "5b11c88ea740ed41ff91cf7927fa77f9ff614b31",
+      "outcome": "updated",
+      "reason": "Sign-out: what the report of a reset says, how to repeat one, and what a preserving context leaves; the conformance suite asks timelines and reloads too; Jest with pnpm; where Voltra keeps the server's answer",
+      "evidence": [
+        "Changed: packages/core/src/utils/internal/clock/createSystemClock.test.ts at 5b11c88ea740ed41ff91cf7927fa77f9ff614b31"
+      ]
+    },
+    "source:packages/core/src/utils/internal/diagnostics/Diagnostics.test.ts": {
+      "fingerprint": "f914cb55fb95585c0ce2d68c658ec1822072aec0755111547b069bf54d84ee8f",
+      "snapshot": {
+        "packages/core/src/utils/internal/diagnostics/Diagnostics.test.ts": "1aba05ed69603203e02cc6f8a2a06fe401c9828429bdf8a731abad614c0f4a91"
+      },
+      "head": "5b11c88ea740ed41ff91cf7927fa77f9ff614b31",
+      "outcome": "updated",
+      "reason": "Sign-out: what the report of a reset says, how to repeat one, and what a preserving context leaves; the conformance suite asks timelines and reloads too; Jest with pnpm; where Voltra keeps the server's answer",
+      "evidence": [
+        "Changed: packages/core/src/utils/internal/diagnostics/Diagnostics.test.ts at 5b11c88ea740ed41ff91cf7927fa77f9ff614b31"
+      ]
+    },
+    "source:packages/core/src/utils/internal/diagnostics/Diagnostics.ts": {
+      "fingerprint": "234cbd21889f71f7b7fba18d030fdb24788a99855992a6fcc1f14e91d3caa089",
+      "snapshot": {
+        "packages/core/src/utils/internal/diagnostics/Diagnostics.ts": "509693486d6ab20de4ba4d3d12d9386fcbcd6c8a21fdd7745c5d6a7162b3daf3"
+      },
+      "head": "5b11c88ea740ed41ff91cf7927fa77f9ff614b31",
+      "outcome": "updated",
+      "reason": "Sign-out: what the report of a reset says, how to repeat one, and what a preserving context leaves; the conformance suite asks timelines and reloads too; Jest with pnpm; where Voltra keeps the server's answer",
+      "evidence": [
+        "Changed: packages/core/src/utils/internal/diagnostics/Diagnostics.ts at 5b11c88ea740ed41ff91cf7927fa77f9ff614b31"
+      ]
+    },
+    "source:packages/core/src/utils/internal/errors/toError.test.ts": {
+      "fingerprint": "058b4f4179e365ae282818f408e40f05437925d33f018c90740216a5afd3c706",
+      "snapshot": {
+        "packages/core/src/utils/internal/errors/toError.test.ts": "773f3f1ede9bf0513dd34b8e2bb8fcb9f130f418101b603d3cab299ad64e2396"
+      },
+      "head": "5b11c88ea740ed41ff91cf7927fa77f9ff614b31",
+      "outcome": "updated",
+      "reason": "Sign-out: what the report of a reset says, how to repeat one, and what a preserving context leaves; the conformance suite asks timelines and reloads too; Jest with pnpm; where Voltra keeps the server's answer",
+      "evidence": [
+        "Changed: packages/core/src/utils/internal/errors/toError.test.ts at 5b11c88ea740ed41ff91cf7927fa77f9ff614b31"
+      ]
+    },
+    "source:packages/core/src/utils/internal/errors/toError.ts": {
+      "fingerprint": "6ec11c4b33993f62a2826202cbeaf3edfa7846f711948b4ffbb47218a3822337",
+      "snapshot": {
+        "packages/core/src/utils/internal/errors/toError.ts": "cab4fdf31beb02e00db065a45314a900fd7b16838d0469f5b7e8f61f8554fd62"
+      },
+      "head": "5b11c88ea740ed41ff91cf7927fa77f9ff614b31",
+      "outcome": "updated",
+      "reason": "Sign-out: what the report of a reset says, how to repeat one, and what a preserving context leaves; the conformance suite asks timelines and reloads too; Jest with pnpm; where Voltra keeps the server's answer",
+      "evidence": [
+        "Changed: packages/core/src/utils/internal/errors/toError.ts at 5b11c88ea740ed41ff91cf7927fa77f9ff614b31"
+      ]
+    },
+    "source:packages/core/src/utils/internal/lanes/Lane.test.ts": {
+      "fingerprint": "cc0943576342c99448e89aff61c491f7ea0ec05b64054087dc1d3a6eb851eda7",
+      "snapshot": {
+        "packages/core/src/utils/internal/lanes/Lane.test.ts": "b096def613cc0fe3a76a52d79de7a338bffac5384656726f6f6a82dcb0e87642"
+      },
+      "head": "5b11c88ea740ed41ff91cf7927fa77f9ff614b31",
+      "outcome": "updated",
+      "reason": "Sign-out: what the report of a reset says, how to repeat one, and what a preserving context leaves; the conformance suite asks timelines and reloads too; Jest with pnpm; where Voltra keeps the server's answer",
+      "evidence": [
+        "Changed: packages/core/src/utils/internal/lanes/Lane.test.ts at 5b11c88ea740ed41ff91cf7927fa77f9ff614b31"
+      ]
+    },
+    "source:packages/core/src/utils/internal/options/resolveFallbacks.test.ts": {
+      "fingerprint": "debdd58bf93292dfb835607b3fe23dab2652f6b9edb031deddf32ed7676ff017",
+      "snapshot": {
+        "packages/core/src/utils/internal/options/resolveFallbacks.test.ts": "e520f5a794fba1ff0cefef93616cdb34e4e2c7586c13b0a322942c3c4d4e40ea"
+      },
+      "head": "5b11c88ea740ed41ff91cf7927fa77f9ff614b31",
+      "outcome": "updated",
+      "reason": "Sign-out: what the report of a reset says, how to repeat one, and what a preserving context leaves; the conformance suite asks timelines and reloads too; Jest with pnpm; where Voltra keeps the server's answer",
+      "evidence": [
+        "Changed: packages/core/src/utils/internal/options/resolveFallbacks.test.ts at 5b11c88ea740ed41ff91cf7927fa77f9ff614b31"
+      ]
+    },
+    "source:packages/core/src/utils/internal/options/resolveLimits.test.ts": {
+      "fingerprint": "38b029cb37c8280ca98b65eef5d3b9bb8d1f1da18f48e54dabe833dc4257c4c6",
+      "snapshot": {
+        "packages/core/src/utils/internal/options/resolveLimits.test.ts": "4bb8d6ba6fc126d7a1f05b1ec58dd7548956dc1bfe13bd638db63165baebb813"
+      },
+      "head": "5b11c88ea740ed41ff91cf7927fa77f9ff614b31",
+      "outcome": "updated",
+      "reason": "Sign-out: what the report of a reset says, how to repeat one, and what a preserving context leaves; the conformance suite asks timelines and reloads too; Jest with pnpm; where Voltra keeps the server's answer",
+      "evidence": [
+        "Changed: packages/core/src/utils/internal/options/resolveLimits.test.ts at 5b11c88ea740ed41ff91cf7927fa77f9ff614b31"
+      ]
+    },
+    "source:packages/core/src/utils/internal/options/resolveTimeout.test.ts": {
+      "fingerprint": "2c1439cef35bd4827eb3ca6503a17a4ea311f2c195590d0b81aafec3282a8ff0",
+      "snapshot": {
+        "packages/core/src/utils/internal/options/resolveTimeout.test.ts": "84d3b327f57e20e0ca5ed9abd5c30708197ddb365e01c4f22676e98ce81f42a7"
+      },
+      "head": "5b11c88ea740ed41ff91cf7927fa77f9ff614b31",
+      "outcome": "updated",
+      "reason": "Sign-out: what the report of a reset says, how to repeat one, and what a preserving context leaves; the conformance suite asks timelines and reloads too; Jest with pnpm; where Voltra keeps the server's answer",
+      "evidence": [
+        "Changed: packages/core/src/utils/internal/options/resolveTimeout.test.ts at 5b11c88ea740ed41ff91cf7927fa77f9ff614b31"
+      ]
+    },
+    "source:packages/core/src/utils/internal/transport/captureSnapshot.test.ts": {
+      "fingerprint": "729c94d404f32cd1acb4dd6320e742a7b13691446129ae592569e3170425d9f2",
+      "snapshot": {
+        "packages/core/src/utils/internal/transport/captureSnapshot.test.ts": "2550085f27709c9e319919225fc5aa62ed7cd4116cbd9cfb3d2c4bf97b489b43"
+      },
+      "head": "5b11c88ea740ed41ff91cf7927fa77f9ff614b31",
+      "outcome": "updated",
+      "reason": "Sign-out: what the report of a reset says, how to repeat one, and what a preserving context leaves; the conformance suite asks timelines and reloads too; Jest with pnpm; where Voltra keeps the server's answer",
+      "evidence": [
+        "Changed: packages/core/src/utils/internal/transport/captureSnapshot.test.ts at 5b11c88ea740ed41ff91cf7927fa77f9ff614b31"
+      ]
+    },
+    "source:packages/core/src/utils/internal/transport/captureSnapshot.ts": {
+      "fingerprint": "f37641267ade98f15e56c3f29061ca921094dad620abe662936c3cdc9d96f59e",
+      "snapshot": {
+        "packages/core/src/utils/internal/transport/captureSnapshot.ts": "f0ebba3e122e74358773ed39ff401ae411a4b4600f40a69a6b74485ff9100d62"
+      },
+      "head": "5b11c88ea740ed41ff91cf7927fa77f9ff614b31",
+      "outcome": "updated",
+      "reason": "Sign-out: what the report of a reset says, how to repeat one, and what a preserving context leaves; the conformance suite asks timelines and reloads too; Jest with pnpm; where Voltra keeps the server's answer",
+      "evidence": [
+        "Changed: packages/core/src/utils/internal/transport/captureSnapshot.ts at 5b11c88ea740ed41ff91cf7927fa77f9ff614b31"
+      ]
+    },
+    "source:packages/core/src/utils/internal/transport/getUtf8Length.test.ts": {
+      "fingerprint": "3593ff974f2e06743330afc7b264f56e058d7b6fe83fe01b81308151bf3adfc0",
+      "snapshot": {
+        "packages/core/src/utils/internal/transport/getUtf8Length.test.ts": "01313a4248a20793226750a218e0267b009accd7ec844cafd9690c43ff99467d"
+      },
+      "head": "5b11c88ea740ed41ff91cf7927fa77f9ff614b31",
+      "outcome": "updated",
+      "reason": "Sign-out: what the report of a reset says, how to repeat one, and what a preserving context leaves; the conformance suite asks timelines and reloads too; Jest with pnpm; where Voltra keeps the server's answer",
+      "evidence": [
+        "Changed: packages/core/src/utils/internal/transport/getUtf8Length.test.ts at 5b11c88ea740ed41ff91cf7927fa77f9ff614b31"
+      ]
+    },
+    "source:packages/core/src/utils/internal/validation/captureEntries.test.ts": {
+      "fingerprint": "a713581e179428766855739435a39f4c123913b992e7d49324b08c9e00b248f3",
+      "snapshot": {
+        "packages/core/src/utils/internal/validation/captureEntries.test.ts": "fc45b70f7ae9564b86010cc4cb2ef9f34b8495ebf5048f018fc0775cc4fe547c"
+      },
+      "head": "5b11c88ea740ed41ff91cf7927fa77f9ff614b31",
+      "outcome": "updated",
+      "reason": "Sign-out: what the report of a reset says, how to repeat one, and what a preserving context leaves; the conformance suite asks timelines and reloads too; Jest with pnpm; where Voltra keeps the server's answer",
+      "evidence": [
+        "Changed: packages/core/src/utils/internal/validation/captureEntries.test.ts at 5b11c88ea740ed41ff91cf7927fa77f9ff614b31"
+      ]
+    },
+    "source:packages/core/src/utils/internal/validation/captureEntries.ts": {
+      "fingerprint": "c18a87a7bc188bd62fcfa66e5c6fc4206a0404e1385487981ae20763f84f300e",
+      "snapshot": {
+        "packages/core/src/utils/internal/validation/captureEntries.ts": "6f22025239c7bd918551bbda73da94b395d4585185abf7b3d08ca272a46ce936"
+      },
+      "head": "5b11c88ea740ed41ff91cf7927fa77f9ff614b31",
+      "outcome": "updated",
+      "reason": "Sign-out: what the report of a reset says, how to repeat one, and what a preserving context leaves; the conformance suite asks timelines and reloads too; Jest with pnpm; where Voltra keeps the server's answer",
+      "evidence": [
+        "Changed: packages/core/src/utils/internal/validation/captureEntries.ts at 5b11c88ea740ed41ff91cf7927fa77f9ff614b31"
+      ]
+    },
+    "source:packages/core/src/utils/internal/validation/findChangedPaths.test.ts": {
+      "fingerprint": "4aabc4de9fe4dd7fbde5d5820ad78c76cad9b756eeb65f3ccf5a8ad6fe26bf3e",
+      "snapshot": {
+        "packages/core/src/utils/internal/validation/findChangedPaths.test.ts": "3a403e268cc6c3d136d3dd36b8baa6af4558aaf74532cff73db3eda4c7213175"
+      },
+      "head": "5b11c88ea740ed41ff91cf7927fa77f9ff614b31",
+      "outcome": "updated",
+      "reason": "Sign-out: what the report of a reset says, how to repeat one, and what a preserving context leaves; the conformance suite asks timelines and reloads too; Jest with pnpm; where Voltra keeps the server's answer",
+      "evidence": [
+        "Changed: packages/core/src/utils/internal/validation/findChangedPaths.test.ts at 5b11c88ea740ed41ff91cf7927fa77f9ff614b31"
+      ]
+    },
+    "source:packages/core/src/utils/internal/validation/formatIssuePath.test.ts": {
+      "fingerprint": "9e1cbbc5bb7124931a015f39a21c23105bb094f99c789c67f27246e97c70b97d",
+      "snapshot": {
+        "packages/core/src/utils/internal/validation/formatIssuePath.test.ts": "8a2d9161893568932a1d343850f59262efda536d081b69d386c4beda7122ac82"
+      },
+      "head": "5b11c88ea740ed41ff91cf7927fa77f9ff614b31",
+      "outcome": "updated",
+      "reason": "Sign-out: what the report of a reset says, how to repeat one, and what a preserving context leaves; the conformance suite asks timelines and reloads too; Jest with pnpm; where Voltra keeps the server's answer",
+      "evidence": [
+        "Changed: packages/core/src/utils/internal/validation/formatIssuePath.test.ts at 5b11c88ea740ed41ff91cf7927fa77f9ff614b31"
+      ]
+    },
+    "source:packages/core/src/utils/internal/validation/placeRejectionInEntry.test.ts": {
+      "fingerprint": "3527b595116a149f05e12bbb132057e1100fced226dea446f6edeb779332c2d5",
+      "snapshot": {
+        "packages/core/src/utils/internal/validation/placeRejectionInEntry.test.ts": "c913cd1b6194cc7ee7cdfdc4875116f9b1aac1093ad2fa3708152bd3780dce20"
+      },
+      "head": "5b11c88ea740ed41ff91cf7927fa77f9ff614b31",
+      "outcome": "updated",
+      "reason": "Sign-out: what the report of a reset says, how to repeat one, and what a preserving context leaves; the conformance suite asks timelines and reloads too; Jest with pnpm; where Voltra keeps the server's answer",
+      "evidence": [
+        "Changed: packages/core/src/utils/internal/validation/placeRejectionInEntry.test.ts at 5b11c88ea740ed41ff91cf7927fa77f9ff614b31"
+      ]
+    },
+    "source:packages/core/src/utils/internal/validation/validateEntries.test.ts": {
+      "fingerprint": "538b1e10a2e69640874e246958febb155f5c306819d16686b537b0e9e793fe10",
+      "snapshot": {
+        "packages/core/src/utils/internal/validation/validateEntries.test.ts": "51e5297e5c032bf92cdf8e7e23e3c8631ba7803d6bfabb3ccecc61a6601eefae"
+      },
+      "head": "5b11c88ea740ed41ff91cf7927fa77f9ff614b31",
+      "outcome": "updated",
+      "reason": "Sign-out: what the report of a reset says, how to repeat one, and what a preserving context leaves; the conformance suite asks timelines and reloads too; Jest with pnpm; where Voltra keeps the server's answer",
+      "evidence": [
+        "Changed: packages/core/src/utils/internal/validation/validateEntries.test.ts at 5b11c88ea740ed41ff91cf7927fa77f9ff614b31"
+      ]
+    },
+    "source:packages/core/src/utils/internal/validation/validateEntries.ts": {
+      "fingerprint": "cec06cabc76e56a19e8ed17467c6ee00f4c40df081c634a60f73b6a3f28d5dd2",
+      "snapshot": {
+        "packages/core/src/utils/internal/validation/validateEntries.ts": "6b2cdc585db9f46353cce64f43da56f3943f4205f4121efbdd57c30a922a4e3b"
+      },
+      "head": "5b11c88ea740ed41ff91cf7927fa77f9ff614b31",
+      "outcome": "updated",
+      "reason": "Sign-out: what the report of a reset says, how to repeat one, and what a preserving context leaves; the conformance suite asks timelines and reloads too; Jest with pnpm; where Voltra keeps the server's answer",
+      "evidence": [
+        "Changed: packages/core/src/utils/internal/validation/validateEntries.ts at 5b11c88ea740ed41ff91cf7927fa77f9ff614b31"
+      ]
+    },
+    "source:packages/core/src/utils/internal/validation/validateSnapshot.test.ts": {
+      "fingerprint": "85ebddaa5d388b1c85a7a2be57df012087a985e183a23264b0514a8e7c9f2aa9",
+      "snapshot": {
+        "packages/core/src/utils/internal/validation/validateSnapshot.test.ts": "68d5264fe757c4893de43f4c3911d3730b6cd151622dd2530a0a4b1399042764"
+      },
+      "head": "5b11c88ea740ed41ff91cf7927fa77f9ff614b31",
+      "outcome": "updated",
+      "reason": "Sign-out: what the report of a reset says, how to repeat one, and what a preserving context leaves; the conformance suite asks timelines and reloads too; Jest with pnpm; where Voltra keeps the server's answer",
+      "evidence": [
+        "Changed: packages/core/src/utils/internal/validation/validateSnapshot.test.ts at 5b11c88ea740ed41ff91cf7927fa77f9ff614b31"
+      ]
+    },
+    "source:packages/core/src/utils/internal/validation/validateTimeline.test.ts": {
+      "fingerprint": "c7cc861cda8117d43a7d88d3c9b88f9a0644d97abc81064da25bbb01ccfe6e64",
+      "snapshot": {
+        "packages/core/src/utils/internal/validation/validateTimeline.test.ts": "0486bfc6b8de1a85dbaa1d4ff1b0612b68faedf35307c483f6eca00946214fea"
+      },
+      "head": "5b11c88ea740ed41ff91cf7927fa77f9ff614b31",
+      "outcome": "updated",
+      "reason": "Sign-out: what the report of a reset says, how to repeat one, and what a preserving context leaves; the conformance suite asks timelines and reloads too; Jest with pnpm; where Voltra keeps the server's answer",
+      "evidence": [
+        "Changed: packages/core/src/utils/internal/validation/validateTimeline.test.ts at 5b11c88ea740ed41ff91cf7927fa77f9ff614b31"
+      ]
+    },
+    "source:packages/core/src/utils/internal/widgets/WidgetRuntime.test.ts": {
+      "fingerprint": "9b75b641f8d2417dede9502b2c76139a74ab525b1b7cfb8b61663dfb54f783a6",
+      "snapshot": {
+        "packages/core/src/utils/internal/widgets/WidgetRuntime.test.ts": "b734082505313ad7543cae3be0c7bc38902ea090d9913335b9860a10cb41f649"
+      },
+      "head": "5b11c88ea740ed41ff91cf7927fa77f9ff614b31",
+      "outcome": "updated",
+      "reason": "Sign-out: what the report of a reset says, how to repeat one, and what a preserving context leaves; the conformance suite asks timelines and reloads too; Jest with pnpm; where Voltra keeps the server's answer",
+      "evidence": [
+        "Changed: packages/core/src/utils/internal/widgets/WidgetRuntime.test.ts at 5b11c88ea740ed41ff91cf7927fa77f9ff614b31"
+      ]
+    },
+    "source:packages/core/src/utils/internal/widgets/getInvalidAnswer.test.ts": {
+      "fingerprint": "22f629ac70ec991bd14a793251e63d13a6a06c1c54bd8f2ada11edeff0e942be",
+      "snapshot": {
+        "packages/core/src/utils/internal/widgets/getInvalidAnswer.test.ts": "c83823638d5ced73183ff06d01fcc8daba67e6daf7b4dc03d3c587cdf16d1ad6"
+      },
+      "head": "5b11c88ea740ed41ff91cf7927fa77f9ff614b31",
+      "outcome": "updated",
+      "reason": "Sign-out: what the report of a reset says, how to repeat one, and what a preserving context leaves; the conformance suite asks timelines and reloads too; Jest with pnpm; where Voltra keeps the server's answer",
+      "evidence": [
+        "Changed: packages/core/src/utils/internal/widgets/getInvalidAnswer.test.ts at 5b11c88ea740ed41ff91cf7927fa77f9ff614b31"
+      ]
+    },
+    "source:packages/core/src/utils/internal/widgets/getInvalidAnswer.ts": {
+      "fingerprint": "4182e81d7ccef6957aa939ae633a81fdb90b09f99cd25845a6251584feff5b2f",
+      "snapshot": {
+        "packages/core/src/utils/internal/widgets/getInvalidAnswer.ts": "da12c90ef2de9b435b9c8e440ef9daaf137b1e5f12fb70ebc7747c0fc362c456"
+      },
+      "head": "5b11c88ea740ed41ff91cf7927fa77f9ff614b31",
+      "outcome": "updated",
+      "reason": "Sign-out: what the report of a reset says, how to repeat one, and what a preserving context leaves; the conformance suite asks timelines and reloads too; Jest with pnpm; where Voltra keeps the server's answer",
+      "evidence": [
+        "Changed: packages/core/src/utils/internal/widgets/getInvalidAnswer.ts at 5b11c88ea740ed41ff91cf7927fa77f9ff614b31"
+      ]
+    },
+    "source:packages/core/src/utils/internal/widgets/getStopFailure.test.ts": {
+      "fingerprint": "42fee451e9664b6c5493bd228fe575f4b2bd97f155f0b39928b14a138f7ea6dd",
+      "snapshot": {
+        "packages/core/src/utils/internal/widgets/getStopFailure.test.ts": "98734beb9072770198b08bb29a8e560e6f827c8c3abcdf85a6c2770d5d894e88"
+      },
+      "head": "5b11c88ea740ed41ff91cf7927fa77f9ff614b31",
+      "outcome": "updated",
+      "reason": "Sign-out: what the report of a reset says, how to repeat one, and what a preserving context leaves; the conformance suite asks timelines and reloads too; Jest with pnpm; where Voltra keeps the server's answer",
+      "evidence": [
+        "Changed: packages/core/src/utils/internal/widgets/getStopFailure.test.ts at 5b11c88ea740ed41ff91cf7927fa77f9ff614b31"
+      ]
+    },
+    "source:packages/core/src/utils/widget.test.ts": {
+      "fingerprint": "e351738a7f14feadd95aaa62d73c21ea0495b27cb955c96606005c175b643794",
+      "snapshot": {
+        "packages/core/src/utils/widget.test.ts": "fc75fef8aa66c028518f43909e05bc39b7527758605ee28e818e6ff505ef7c5e"
+      },
+      "head": "5b11c88ea740ed41ff91cf7927fa77f9ff614b31",
+      "outcome": "updated",
+      "reason": "Sign-out: what the report of a reset says, how to repeat one, and what a preserving context leaves; the conformance suite asks timelines and reloads too; Jest with pnpm; where Voltra keeps the server's answer",
+      "evidence": [
+        "Changed: packages/core/src/utils/widget.test.ts at 5b11c88ea740ed41ff91cf7927fa77f9ff614b31"
+      ]
+    },
+    "source:packages/react/src/context/FrameContext.ts": {
+      "fingerprint": "ab304e812e0963669cfc79ac722d2af2307cc7a761ade43cb3a2c1c5fe940da9",
+      "snapshot": {
+        "packages/react/src/context/FrameContext.ts": "e066e36dae4fd3717b0714221377bb8dc3b2f476ebfeb316ab2ef605f215275b"
+      },
+      "head": "5b11c88ea740ed41ff91cf7927fa77f9ff614b31",
+      "outcome": "updated",
+      "reason": "Sign-out: what the report of a reset says, how to repeat one, and what a preserving context leaves; the conformance suite asks timelines and reloads too; Jest with pnpm; where Voltra keeps the server's answer",
+      "evidence": [
+        "Changed: packages/react/src/context/FrameContext.ts at 5b11c88ea740ed41ff91cf7927fa77f9ff614b31"
+      ]
+    },
+    "source:packages/react/src/hooks/hooks.test.tsx": {
+      "fingerprint": "0e9c241ebfe1a4e8bb69955252753ab322715f339b81f6a091eaaf3a5cb54dc9",
+      "snapshot": {
+        "packages/react/src/hooks/hooks.test.tsx": "42daf3c1d0284cec9503020efdac69a9aa64fcb78f8e9bc025073afce288db68"
+      },
+      "head": "5b11c88ea740ed41ff91cf7927fa77f9ff614b31",
+      "outcome": "updated",
+      "reason": "Sign-out: what the report of a reset says, how to repeat one, and what a preserving context leaves; the conformance suite asks timelines and reloads too; Jest with pnpm; where Voltra keeps the server's answer",
+      "evidence": [
+        "Changed: packages/react/src/hooks/hooks.test.tsx at 5b11c88ea740ed41ff91cf7927fa77f9ff614b31"
+      ]
+    },
+    "source:packages/react/src/hooks/ssr.node.test.tsx": {
+      "fingerprint": "d46c8e72a7fcf7900b57183d36ab68c4cdf3ef967a1fdfa9a7958ac69726536f",
+      "snapshot": {
+        "packages/react/src/hooks/ssr.node.test.tsx": "796784e4c250feb9d1ae2c6b2223675d2768960057bf912c740d13ef666533c5"
+      },
+      "head": "5b11c88ea740ed41ff91cf7927fa77f9ff614b31",
+      "outcome": "updated",
+      "reason": "Sign-out: what the report of a reset says, how to repeat one, and what a preserving context leaves; the conformance suite asks timelines and reloads too; Jest with pnpm; where Voltra keeps the server's answer",
+      "evidence": [
+        "Changed: packages/react/src/hooks/ssr.node.test.tsx at 5b11c88ea740ed41ff91cf7927fa77f9ff614b31"
+      ]
+    },
+    "source:packages/react/src/hooks/ssr.test.tsx": {
+      "fingerprint": "4ed6ee4ad60b5a09eb01d99932b85403e5d41a507afdb004e4a61cb5337e6b02",
+      "snapshot": {
+        "packages/react/src/hooks/ssr.test.tsx": "98bab313d3261850be0f382d52a849703f38e58224f0ff35d8c030f2804270a5"
+      },
+      "head": "5b11c88ea740ed41ff91cf7927fa77f9ff614b31",
+      "outcome": "updated",
+      "reason": "Sign-out: what the report of a reset says, how to repeat one, and what a preserving context leaves; the conformance suite asks timelines and reloads too; Jest with pnpm; where Voltra keeps the server's answer",
+      "evidence": [
+        "Changed: packages/react/src/hooks/ssr.test.tsx at 5b11c88ea740ed41ff91cf7927fa77f9ff614b31"
+      ]
+    },
+    "source:packages/react/src/index.test.ts": {
+      "fingerprint": "2db010df38bb8723e343205ca7b987572328b5bc6be1164672e5ec663e1b9816",
+      "snapshot": {
+        "packages/react/src/index.test.ts": "78d42415db16c414f64bab3249b9afb6cccf6ca6a9c4fb291cb752527cb952ff"
+      },
+      "head": "5b11c88ea740ed41ff91cf7927fa77f9ff614b31",
+      "outcome": "updated",
+      "reason": "Sign-out: what the report of a reset says, how to repeat one, and what a preserving context leaves; the conformance suite asks timelines and reloads too; Jest with pnpm; where Voltra keeps the server's answer",
+      "evidence": [
+        "Changed: packages/react/src/index.test.ts at 5b11c88ea740ed41ff91cf7927fa77f9ff614b31"
+      ]
+    },
+    "source:packages/react/src/types/FrameProviderProps.ts": {
+      "fingerprint": "368d51439e36e64f49e6390eeac38118d6894748c613a4ad2a3b4b1a4265a604",
+      "snapshot": {
+        "packages/react/src/types/FrameProviderProps.ts": "2f87be6aed339a6db6ea0d2d6c8a331753a517095404874073cb59e7377165f8"
+      },
+      "head": "5b11c88ea740ed41ff91cf7927fa77f9ff614b31",
+      "outcome": "updated",
+      "reason": "Sign-out: what the report of a reset says, how to repeat one, and what a preserving context leaves; the conformance suite asks timelines and reloads too; Jest with pnpm; where Voltra keeps the server's answer",
+      "evidence": [
+        "Changed: packages/react/src/types/FrameProviderProps.ts at 5b11c88ea740ed41ff91cf7927fa77f9ff614b31"
+      ]
+    },
+    "source:packages/react/src/types/ProvidableFrame.ts": {
+      "fingerprint": "85b5294327f7e1fe05a15dee6e36e000f8761a94ff987694fadfd14f3ed9e54c",
+      "snapshot": {
+        "packages/react/src/types/ProvidableFrame.ts": "f65b2073b982e286bcb3f2737fa77f9dba6c952ecc4c231ae12491dedcb8cc57"
+      },
+      "head": "5b11c88ea740ed41ff91cf7927fa77f9ff614b31",
+      "outcome": "updated",
+      "reason": "Sign-out: what the report of a reset says, how to repeat one, and what a preserving context leaves; the conformance suite asks timelines and reloads too; Jest with pnpm; where Voltra keeps the server's answer",
+      "evidence": [
+        "Changed: packages/react/src/types/ProvidableFrame.ts at 5b11c88ea740ed41ff91cf7927fa77f9ff614b31"
+      ]
+    },
+    "source:scripts/lint-canon.mjs": {
+      "fingerprint": "b6a1d3ac05156bab3fc71db792f5e89b34c9f0511124daf5e52518e9919aeaa6",
+      "snapshot": {
+        "scripts/lint-canon.mjs": "34168283500ce13c780b24a79d508487d1c1559ef40c373ea92f7ac98706a84a"
+      },
+      "head": "5b11c88ea740ed41ff91cf7927fa77f9ff614b31",
+      "outcome": "updated",
+      "reason": "Sign-out: what the report of a reset says, how to repeat one, and what a preserving context leaves; the conformance suite asks timelines and reloads too; Jest with pnpm; where Voltra keeps the server's answer",
+      "evidence": [
+        "Changed: scripts/lint-canon.mjs at 5b11c88ea740ed41ff91cf7927fa77f9ff614b31"
       ]
     }
   }
