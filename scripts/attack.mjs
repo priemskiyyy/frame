@@ -15,7 +15,7 @@ const ATTACKS = [
     says: "3,000 long random stories of late answers, while people come and go",
     script: "test:tear",
     // Other stories each time. A run that fails prints its seed.
-    env: { FRAME_RUNS: "3000", FRAME_SEED: String(Date.now()) },
+    env: { FRAME_RUNS: "3000", FRAME_SEED: `${Date.now()}` },
   },
   {
     name: "mistakes",

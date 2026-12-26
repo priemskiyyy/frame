@@ -960,4 +960,40 @@ export const mutants = [
     find: "    this.#submitting.delete(request.id);\n    this.#announce(",
     replace: "    this.#announce(",
   },
+  {
+    describes: "a Voltra layout that threw is answered as an uncertain call",
+    file: "packages/adapters/voltra-ios/src/utils/attemptRender.ts",
+    find: 'return { status: "failed", error: thrown };',
+    replace: "throw thrown;",
+  },
+  {
+    describes: "Voltra is answered before its promise resolved",
+    file: "packages/adapters/voltra-ios/src/voltraPayloadWidget.ts",
+    find: "await sdk.updateWidget(definition.name, attempt.rendered);",
+    replace: "sdk.updateWidget(definition.name, attempt.rendered);",
+  },
+  {
+    describes: "a Voltra schedule is answered before its promise resolved",
+    file: "packages/adapters/voltra-ios/src/voltraPayloadWidget.ts",
+    find: "await sdk.scheduleWidget(definition.name, attempt.rendered);",
+    replace: "sdk.scheduleWidget(definition.name, attempt.rendered);",
+  },
+  {
+    describes: "a Voltra reload redraws every widget of the application",
+    file: "packages/adapters/voltra-ios/src/voltraPayloadWidget.ts",
+    find: "await sdk.reloadWidgets([definition.name]);",
+    replace: "await sdk.reloadWidgets();",
+  },
+  {
+    describes: "an expo timeline names a null in the wrong entry",
+    file: "packages/adapters/expo/src/expoWidget.ts",
+    find: "`entries[${index}].data`",
+    replace: "`entries[0].data`",
+  },
+  {
+    describes: "Android draws the first placement in every size",
+    file: "packages/adapters/android-widget/src/utils/publishToPlacements.ts",
+    find: "representation: render(data, placement),",
+    replace: "representation: render(data, placements[0]!),",
+  },
 ];
