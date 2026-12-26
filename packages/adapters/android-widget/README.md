@@ -79,7 +79,7 @@ registerWidgetTaskHandler(async (props) => {
 });
 ```
 
-Frame persists nothing. When Android starts the app's JavaScript in the background for a task, `get()` holds a value only if that process published one, and is `null` otherwise, so the fallback is drawn. Restore and publish the last value at start if the widget should show it.
+Frame persists nothing. When Android starts the app's JavaScript in the background for a task, `get()` holds a value only if that process published one in the current context, and is `null` otherwise, so the fallback is drawn. That includes the time after `frame.context({ reset: "preserve" })`, until you publish again. Restore and publish the last value at start if the widget should show it.
 
 ## Options
 

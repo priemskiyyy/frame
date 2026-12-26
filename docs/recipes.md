@@ -184,7 +184,7 @@ if (reset === undefined || mayShowOldAccount[reset.status]) {
 }
 ```
 
-A reset that ended `expired` was overtaken by a newer context, whose own reset replaces the widget. A widget is missing from the report only when the Frame was disposed.
+A reset that ended `expired` was overtaken by a newer context, whose own reset replaces the widget. A newer context started with `reset: "preserve"` has none: then what the old account published stays, so never start one before a sign-out has resolved. A publication of the new account may take the place of a reset that waits. The report then names what came of it: `superseded` when that publication arrived, and the reset is sent after all when it wrote nothing. A widget is missing from the report only when the Frame was disposed.
 
 ## Tell the user what is known
 

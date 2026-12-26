@@ -75,7 +75,7 @@ No evidence says the host redrew.
 
 ## Why a throw is not a failure
 
-`failed` means nothing reached the provider. A call that threw or rejected reached it, and a provider can store a payload and then throw while asking the host to reload. So Frame answers `indeterminate`, keeps the error and refuses to assume anything was undone. The next publish after an `indeterminate` or `skipped` outcome is always sent, because content is only `unchanged` against a submission that is known to have happened. After a `failed` one, equal content is still compared with the last submission that is known, because nothing reached the provider to change it.
+`failed` means nothing reached the provider. A call that threw or rejected reached it, and a provider can store a payload and then throw while asking the host to reload. So Frame answers `indeterminate`, keeps the error and refuses to assume anything was undone. The next publish after an `indeterminate` or `skipped` publication is always sent, because content is only `unchanged` against a submission that is known to have happened. After a `failed` one, equal content is still compared with the last submission that is known, because nothing reached the provider to change it.
 
 ## Reading the status instead
 
