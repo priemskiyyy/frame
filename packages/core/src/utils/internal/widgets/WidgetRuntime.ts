@@ -54,6 +54,14 @@ type Waiting = {
   unstarted: Unstarted;
 };
 
+type ContextReset = {
+  request: WidgetRequest<PublicationOutcome>;
+  revision: number;
+  unstarted: Unstarted;
+  /** Whether a newer publication took its place, so it waits to see whether that one writes. */
+  isHeld: boolean;
+};
+
 type Session = WidgetSession;
 
 export class WidgetRuntime {
@@ -79,6 +87,8 @@ export class WidgetRuntime {
   #submitting = new Set<string>();
   #unstarted = new Set<Unstarted>();
   #waiting: Waiting | null = null;
+  // The fallback a context promised, until it reaches the provider or a newer publication did in its place.
+  #contextReset: ContextReset | null = null;
   // Equal content is `unchanged` only against what was submitted for sure, never against what is merely wanted.
   #lastSubmitted: string | null = null;
   #latest: PublicationOutcome | null = null;
@@ -196,6 +206,35 @@ export class WidgetRuntime {
         origin: "fallback",
         force: options.force === true,
       });
+
+      return request.promise;
+    });
+
+  /** Resets the widget because its context began. Nothing may forget this one: it is what takes the account before off the widget. */
+  startWithFallback = (): Promise<PublicationOutcome> =>
+    this.#step(() => {
+      const request = new WidgetRequest<PublicationOutcome>(
+        this.#nextRequest(),
+      );
+
+      const revision = this.#revision + 1;
+
+      this.#accept(request, {
+        replacement: this.#fallback,
+        origin: "fallback",
+        force: false,
+      });
+
+      const waiting = this.#waiting;
+
+      if (waiting?.request === request) {
+        this.#contextReset = {
+          request,
+          revision,
+          unstarted: waiting.unstarted,
+          isHeld: false,
+        };
+      }
 
       return request.promise;
     });
@@ -584,15 +623,7 @@ export class WidgetRuntime {
       return;
     }
 
-    const unstarted: Unstarted = {
-      settle: (failure) =>
-        this.#settlePublication(
-          request,
-          { request: { id: request.id }, ...failure },
-          null,
-        ),
-      cancel: () => {},
-    };
+    const unstarted = this.#createUnstarted(request);
 
     this.#validating.set(request.id, { sequence: request.sequence, force });
     this.#unstarted.add(unstarted);
@@ -686,6 +717,7 @@ export class WidgetRuntime {
       }
 
       this.#learn(outcome, canonical);
+      this.#settleHeldReset(request, outcome);
 
       if (outcome.status !== "superseded" && !this.#retired) {
         this.#latest = outcome;
@@ -693,6 +725,54 @@ export class WidgetRuntime {
 
       this.#refresh();
     });
+  };
+
+  // Asked when the publication that took the reset's place is over. A newer one that took its place in turn answers instead.
+  #settleHeldReset = (
+    by: WidgetRequest<PublicationOutcome>,
+    outcome: PublicationOutcome,
+  ) => {
+    const reset = this.#contextReset;
+
+    if (reset?.isHeld !== true || by !== this.#newest || this.#retired) {
+      return;
+    }
+
+    const { request, revision, unstarted } = reset;
+
+    this.#started(unstarted);
+
+    // Nothing was written, so what the account before published is still there. Nothing takes the reset's place this time.
+    if (outcome.status === "failed" || outcome.status === "unavailable") {
+      this.#contextReset = {
+        request,
+        revision,
+        unstarted: this.#dispatch(request, this.#fallback, revision, false),
+        isHeld: false,
+      };
+
+      return;
+    }
+
+    if (outcome.status === "indeterminate" || outcome.status === "blocked") {
+      this.#settlePublication(
+        request,
+        { ...outcome, request: { id: request.id } },
+        null,
+      );
+
+      return;
+    }
+
+    this.#settlePublication(
+      request,
+      {
+        request: { id: request.id },
+        status: "superseded",
+        by: { id: by.id },
+      },
+      null,
+    );
   };
 
   #learn = (outcome: PublicationOutcome, canonical: string | null) => {
@@ -835,7 +915,11 @@ export class WidgetRuntime {
     this.#show(replacement);
     this.#validating.delete(request.id);
     this.#submitting.add(request.id);
-    this.#dispatch(request, replacement, revision, forced);
+    this.#waiting = {
+      request,
+      force: forced,
+      unstarted: this.#dispatch(request, replacement, revision, forced),
+    };
     this.#refresh();
   };
 
@@ -863,6 +947,18 @@ export class WidgetRuntime {
     this.#waiting = null;
     this.#unstarted.delete(waiting.unstarted);
     waiting.unstarted.cancel();
+
+    const reset = this.#contextReset;
+
+    if (reset?.request === waiting.request) {
+      const unstarted = this.#createUnstarted(waiting.request);
+
+      this.#unstarted.add(unstarted);
+      this.#contextReset = { ...reset, unstarted, isHeld: true };
+
+      return waiting.force;
+    }
+
     this.#settlePublication(
       waiting.request,
       {
@@ -876,23 +972,26 @@ export class WidgetRuntime {
     return waiting.force;
   };
 
+  #createUnstarted = (
+    request: WidgetRequest<PublicationOutcome>,
+  ): Unstarted => ({
+    settle: (failure) =>
+      this.#settlePublication(
+        request,
+        { request: { id: request.id }, ...failure },
+        null,
+      ),
+    cancel: () => {},
+  });
+
   #dispatch = (
     request: WidgetRequest<PublicationOutcome>,
     replacement: Replacement,
     revision: number,
     force: boolean,
   ) => {
-    const unstarted: Unstarted = {
-      settle: (failure) =>
-        this.#settlePublication(
-          request,
-          { request: { id: request.id }, ...failure },
-          null,
-        ),
-      cancel: () => {},
-    };
+    const unstarted = this.#createUnstarted(request);
 
-    this.#waiting = { request, force, unstarted };
     this.#unstarted.add(unstarted);
 
     // Asked once what listeners were told is out, so a request is heard of before its adapter opens.
@@ -907,10 +1006,16 @@ export class WidgetRuntime {
         ),
       );
     });
+
+    return unstarted;
   };
 
   #started = (unstarted: Unstarted) => {
     this.#unstarted.delete(unstarted);
+
+    if (this.#contextReset?.unstarted === unstarted) {
+      this.#contextReset = null;
+    }
 
     if (this.#waiting?.unstarted !== unstarted) {
       return;
