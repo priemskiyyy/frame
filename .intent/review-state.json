@@ -3,9 +3,9 @@
   "baseline": "246de8188d235b12fda0d4af582fe42497ccec3b",
   "items": {
     "skill:packages/adapters/android-widget/skills/android-widget-adapter/SKILL.md": {
-      "fingerprint": "5ef45bc214912d92264e5c9a38c6c6d028fba4e2b0560cc7b730291bf6554bf9",
+      "fingerprint": "a0028be4970038b8141e1453208a542a3f022ad92f8a68b3542cd295c4ad7728",
       "snapshot": {
-        "docs/limitations.md": "77e86efa13701442720062e7accd4d5d5fec3ca120ccc900651f40e609d075ae",
+        "docs/limitations.md": "297421f7449e445279d86d17e832432f50b68b6893559770dd6b15d67ca62324",
         "packages/adapters/android-widget/README.md": "6b2a72fffef3665fb6ba423561556a576cde6b8290814525bb62c64a67b8f0c1",
         "packages/adapters/android-widget/skills/android-widget-adapter/SKILL.md": "01d64e50e4557b496aba0f1eb62ac63a890694232925efd9ca3f497747523187",
         "packages/adapters/android-widget/src/androidWidget.ts": "ba39f04915c251ecd2e12b78c9f2a44ca4fb068d6a2adde8992ef4b43d41f1fa",
@@ -16,11 +16,11 @@
         "packages/adapters/android-widget/src/utils/constants/unavailable.ts": "abf5b34c4028da1db40e55aa1c0f13b67c77d013a1aa3136e9ba4dc0d143eb70",
         "packages/adapters/android-widget/src/utils/publishToPlacements.ts": "206ba2f16312bcc489bab68645c02bb79fc04ea72bf950d5b6bcb70f76d000de"
       },
-      "head": "12007f990861ea80807176b78165a98ed3f2ac11",
-      "outcome": "updated",
-      "reason": "write-adapter says when skipped is honest; the reset of a sign-out leaves alone what the new account has published",
+      "head": "8613ac6a8e12f6d763994f2ca0a9929abcd98d3d",
+      "outcome": "no-change",
+      "reason": "Tests, checks and docs about them; the packages are the same but for one README sentence",
       "evidence": [
-        "Changed: packages/adapters/android-widget/README.md at 12007f990861ea80807176b78165a98ed3f2ac11"
+        "Changed: docs/limitations.md at 8613ac6a8e12f6d763994f2ca0a9929abcd98d3d"
       ]
     },
     "skill:packages/adapters/expo/skills/expo-widget-adapter/SKILL.md": {
@@ -45,11 +45,11 @@
       ]
     },
     "skill:packages/adapters/voltra-ios/skills/voltra-ios-adapter/SKILL.md": {
-      "fingerprint": "fa17f2dc6f7efabad2871d6ff320b8fbd11562a8ab9f9036460298fc632e0c55",
+      "fingerprint": "9a42af0860077beee19fe8e976fee740fea2bab4d9039f7536cfef3d9a452634",
       "snapshot": {
         "docs/adapters.md": "d90e947f4aaf50ceeadce2ccfb457ec953fa74b1f399edb461c4ceef27f57dd9",
         "docs/recipes.md": "b94c0e7c645d29478209a8dfadb19781c996365bd2b51956b2e2532912fe785d",
-        "packages/adapters/voltra-ios/README.md": "2fc4ac9891061283abfaaf3d3778cfacdebf4b925e3faa5d7f31e14b267afe79",
+        "packages/adapters/voltra-ios/README.md": "84b3ab0797690dd42ede6325b3c08b3f5841c5085303395454d1e75cd09141dd",
         "packages/adapters/voltra-ios/skills/voltra-ios-adapter/SKILL.md": "0bb9e385b42f5c9ed3412c5e459c9c334e6f54bb28937c15d842215ff3a9babf",
         "packages/adapters/voltra-ios/src/types/VoltraLayout.ts": "ffdd744db6b199e3b99d8e3f8ac61ca5d7750059cc7a003c1939dc38c1b0d99e",
         "packages/adapters/voltra-ios/src/types/VoltraPayloadOptions.ts": "90d4ac4065556a50c338fcdb5bc28d449e0100af7d346f0f737e5dc6652106be",
@@ -58,11 +58,11 @@
         "packages/adapters/voltra-ios/src/utils/constants/unavailable.ts": "5ed702a3e42acae00ff3ad4afd68a13884aca29ed3801bbabab2ec7330a57699",
         "packages/adapters/voltra-ios/src/voltraPayloadWidget.ts": "240aaf9866db1cd62e9f923ce484a698d3e625015a6463b4c23523542b77d712"
       },
-      "head": "5b11c88ea740ed41ff91cf7927fa77f9ff614b31",
-      "outcome": "updated",
-      "reason": "Sign-out: what the report of a reset says, how to repeat one, and what a preserving context leaves; the conformance suite asks timelines and reloads too; Jest with pnpm; where Voltra keeps the server's answer",
+      "head": "8613ac6a8e12f6d763994f2ca0a9929abcd98d3d",
+      "outcome": "no-change",
+      "reason": "Tests, checks and docs about them; the packages are the same but for one README sentence",
       "evidence": [
-        "Changed: docs/recipes.md, packages/adapters/voltra-ios/README.md, packages/adapters/voltra-ios/skills/voltra-ios-adapter/SKILL.md, packages/adapters/voltra-ios/src/types/VoltraLayout.ts, packages/adapters/voltra-ios/src/types/VoltraPayloadOptions.ts, packages/adapters/voltra-ios/src/types/VoltraWidgetVariants.ts, packages/adapters/voltra-ios/src/voltraPayloadWidget.ts at 5b11c88ea740ed41ff91cf7927fa77f9ff614b31"
+        "Changed: packages/adapters/voltra-ios/README.md at 8613ac6a8e12f6d763994f2ca0a9929abcd98d3d"
       ]
     },
     "skill:packages/core/skills/define-widgets/SKILL.md": {
@@ -88,7 +88,7 @@
       ]
     },
     "skill:packages/core/skills/frame-runtime/SKILL.md": {
-      "fingerprint": "7ce1c1728bd84bf215999b073b7cbfcfcf599d21977b40c3424d227303c9068a",
+      "fingerprint": "33c8422bd9a0e4f6e937f787d249969d4694fcfad392d0fa687dea4622e3d9a5",
       "snapshot": {
         "docs/mental-model.md": "a8695c6ea4b06576b2740d81fffd539c5bc93aa8d8f0f8534d42d82cbdc63b7d",
         "docs/outcomes.md": "cdb76444120227d719202f4089dad6eb3d08dd825e8dd8e3e8d9f774168b5906",
@@ -105,20 +105,20 @@
         "packages/core/src/types/WidgetStatus.ts": "50fb562835166147c01ebff82fb25e8ec4bfb8ae5889c58455552f5e974f34b8",
         "packages/core/src/utils/Frame.ts": "6dc1557c38dbca3b4f5c05a83d8c1cc2767d951dacf3ef4a4dba88b4d0699745",
         "packages/core/src/utils/internal/widgets/WidgetHost.ts": "e6ce861b49e75964b65d1cc67f6a4fe0f00232cfaeff5046d7aefb32d6f152d2",
-        "packages/core/src/utils/internal/widgets/WidgetRuntime.ts": "d1a5e001e6785cd6ffbd8810bd911e1b720de723fdc8d507140cef48a6e5c2be"
+        "packages/core/src/utils/internal/widgets/WidgetRuntime.ts": "1174deb8684825b68a7938c8f303c967f3cab7365cd5def75ba24cc6993e2a1d"
       },
-      "head": "12007f990861ea80807176b78165a98ed3f2ac11",
-      "outcome": "updated",
-      "reason": "write-adapter says when skipped is honest; the reset of a sign-out leaves alone what the new account has published",
+      "head": "8613ac6a8e12f6d763994f2ca0a9929abcd98d3d",
+      "outcome": "no-change",
+      "reason": "Tests, checks and docs about them; the packages are the same but for one README sentence",
       "evidence": [
-        "Changed: packages/core/src/utils/internal/widgets/WidgetRuntime.ts at 12007f990861ea80807176b78165a98ed3f2ac11"
+        "Changed: packages/core/src/utils/internal/widgets/WidgetRuntime.ts at 8613ac6a8e12f6d763994f2ca0a9929abcd98d3d"
       ]
     },
     "skill:packages/core/skills/platform-adapters/SKILL.md": {
-      "fingerprint": "3fe1034aae51a2c7898b29a493de864c0cf59c52ce784865235cba2714da4e20",
+      "fingerprint": "12f2458d2d5fd26a94b4f5429c6166a35fa01f045b9208c344a7caf5020b23a3",
       "snapshot": {
         "docs/adapters.md": "d90e947f4aaf50ceeadce2ccfb457ec953fa74b1f399edb461c4ceef27f57dd9",
-        "docs/limitations.md": "77e86efa13701442720062e7accd4d5d5fec3ca120ccc900651f40e609d075ae",
+        "docs/limitations.md": "297421f7449e445279d86d17e832432f50b68b6893559770dd6b15d67ca62324",
         "docs/timelines.md": "8dff19bab5c4774aee0776f9b52c95f8ecaee3c7d2c9f1d9fab6ab096136e02c",
         "packages/core/skills/platform-adapters/SKILL.md": "5c211e5a09e4a526d8d5ad83c70ac4e8821692f5f91cc8253646bcfcd5b65959",
         "packages/core/src/types/FrameOptions.ts": "19ea5c391a90e8b17d4b579846af6bce8acedbe92f4689d9b8d149d65e92679d",
@@ -126,11 +126,11 @@
         "packages/core/src/utils/internal/widgets/WidgetHost.ts": "e6ce861b49e75964b65d1cc67f6a4fe0f00232cfaeff5046d7aefb32d6f152d2",
         "packages/core/src/utils/internal/widgets/getUnavailableAnswer.ts": "9b5cdf36da32e4ee897f29ff0633dae3fa23d83f6755ddaff48f73ae2fe75a14"
       },
-      "head": "5b11c88ea740ed41ff91cf7927fa77f9ff614b31",
-      "outcome": "updated",
-      "reason": "Sign-out: what the report of a reset says, how to repeat one, and what a preserving context leaves; the conformance suite asks timelines and reloads too; Jest with pnpm; where Voltra keeps the server's answer",
+      "head": "8613ac6a8e12f6d763994f2ca0a9929abcd98d3d",
+      "outcome": "no-change",
+      "reason": "Tests, checks and docs about them; the packages are the same but for one README sentence",
       "evidence": [
-        "Changed: packages/core/src/utils/internal/widgets/WidgetHost.ts at 5b11c88ea740ed41ff91cf7927fa77f9ff614b31"
+        "Changed: docs/limitations.md at 8613ac6a8e12f6d763994f2ca0a9929abcd98d3d"
       ]
     },
     "skill:packages/core/skills/test-widgets/SKILL.md": {
@@ -203,14 +203,14 @@
       ]
     },
     "planning:_artifacts": {
-      "fingerprint": "435c486f81e2b171b859bdb23224bd50aa64d0d3890ac09e0974526fe142e9b8",
+      "fingerprint": "fc5c309c29aa254fe4644ffb35245a564ecba4e51f924f2800de2c035ef9d1f5",
       "snapshot": {
         "_artifacts/domain_map.yaml": "e2f39bea59695e95228711cfd32b241bccf0ad43134886778f2674e6a4255450",
         "_artifacts/skill_spec.md": "622c28be4e5b2cf011b65e1221aa7ed5f871387e8b2055866b7cdd8c2876f7c4",
         "_artifacts/skill_tree.yaml": "56c258367175e273cab08c7bae6bc2d0a2226a61016516696ef86163d84724b8",
         "docs/adapters.md": "d90e947f4aaf50ceeadce2ccfb457ec953fa74b1f399edb461c4ceef27f57dd9",
         "docs/getting-started.md": "9397ca5eec1a2d421b94f310d0cd7a030ea97d4f2a41a0566ff71004e375b22b",
-        "docs/limitations.md": "77e86efa13701442720062e7accd4d5d5fec3ca120ccc900651f40e609d075ae",
+        "docs/limitations.md": "297421f7449e445279d86d17e832432f50b68b6893559770dd6b15d67ca62324",
         "docs/mental-model.md": "a8695c6ea4b06576b2740d81fffd539c5bc93aa8d8f0f8534d42d82cbdc63b7d",
         "docs/outcomes.md": "cdb76444120227d719202f4089dad6eb3d08dd825e8dd8e3e8d9f774168b5906",
         "docs/react.md": "6198c95e5866fa7fba117aa95e84821be1d20ba51c1ed821db302fb3fa787904",
@@ -235,7 +235,7 @@
         "packages/adapters/expo/src/types/ExpoWidgetsLike.ts": "e9ff7b0cb7fa816776b11bac0e32d86e815e2fbe25da1773f35a957742051961",
         "packages/adapters/expo/src/utils/constants/unavailable.ts": "482695abfb00bb5cb5f743c29b63a29d2256051f0f18444596f907b703cda65a",
         "packages/adapters/expo/src/utils/getNullRefusal.ts": "af4e8fc8597b020af08430bc95f82c2ba1a23baa785e2b18820bdae55a9c3550",
-        "packages/adapters/voltra-ios/README.md": "2fc4ac9891061283abfaaf3d3778cfacdebf4b925e3faa5d7f31e14b267afe79",
+        "packages/adapters/voltra-ios/README.md": "84b3ab0797690dd42ede6325b3c08b3f5841c5085303395454d1e75cd09141dd",
         "packages/adapters/voltra-ios/skills/voltra-ios-adapter/SKILL.md": "0bb9e385b42f5c9ed3412c5e459c9c334e6f54bb28937c15d842215ff3a9babf",
         "packages/adapters/voltra-ios/src/types/VoltraLayout.ts": "ffdd744db6b199e3b99d8e3f8ac61ca5d7750059cc7a003c1939dc38c1b0d99e",
         "packages/adapters/voltra-ios/src/types/VoltraPayloadOptions.ts": "90d4ac4065556a50c338fcdb5bc28d449e0100af7d346f0f737e5dc6652106be",
@@ -282,7 +282,7 @@
         "packages/core/src/utils/internal/options/resolveFallbacks.ts": "8f91443834248c05bd481426b03c13afe9c69cfbc198fd5077290a571cb0a9ec",
         "packages/core/src/utils/internal/validation/validateSnapshot.ts": "bf39b231714d89765bea005b8704352519746de3fb5c1b3f2cd3974d62dd726d",
         "packages/core/src/utils/internal/widgets/WidgetHost.ts": "e6ce861b49e75964b65d1cc67f6a4fe0f00232cfaeff5046d7aefb32d6f152d2",
-        "packages/core/src/utils/internal/widgets/WidgetRuntime.ts": "d1a5e001e6785cd6ffbd8810bd911e1b720de723fdc8d507140cef48a6e5c2be",
+        "packages/core/src/utils/internal/widgets/WidgetRuntime.ts": "1174deb8684825b68a7938c8f303c967f3cab7365cd5def75ba24cc6993e2a1d",
         "packages/core/src/utils/internal/widgets/getUnavailableAnswer.ts": "9b5cdf36da32e4ee897f29ff0633dae3fa23d83f6755ddaff48f73ae2fe75a14",
         "packages/core/src/utils/internal/widgets/mapSubmissionResult.ts": "a453473fcee0d645e76358874309f73eb9dd9911b904d6d479104aac13d1b0fc",
         "packages/core/src/utils/widget.ts": "64ddd30795bdb0684083b6d956002185cc45c0282282f8c2a79d80a1ccccbd50",
@@ -298,11 +298,11 @@
         "packages/react/src/index.ts": "07055f8aa03d11b5866988c4ab7c35b6c8c44bf9ae49e052fa37fa46770d62aa",
         "packages/react/src/types/Register.ts": "4c80c2e41a1a4560a61001b96cbc22437de7cb64fa107f035345e73d0389606f"
       },
-      "head": "12007f990861ea80807176b78165a98ed3f2ac11",
-      "outcome": "updated",
-      "reason": "write-adapter says when skipped is honest; the reset of a sign-out leaves alone what the new account has published",
+      "head": "8613ac6a8e12f6d763994f2ca0a9929abcd98d3d",
+      "outcome": "no-change",
+      "reason": "Tests, checks and docs about them; the packages are the same but for one README sentence",
       "evidence": [
-        "Changed: docs/writing-an-adapter.md, packages/adapters/android-widget/README.md, packages/core/skills/write-adapter/SKILL.md, packages/core/src/utils/internal/widgets/WidgetRuntime.ts at 12007f990861ea80807176b78165a98ed3f2ac11"
+        "Changed: docs/limitations.md, packages/adapters/voltra-ios/README.md, packages/core/src/utils/internal/widgets/WidgetRuntime.ts at 8613ac6a8e12f6d763994f2ca0a9929abcd98d3d"
       ]
     },
     "source:scripts/verify-release.mjs": {
@@ -318,15 +318,15 @@
       ]
     },
     "source:CONTRIBUTING.md": {
-      "fingerprint": "ccb7ab0f6fd31fe0e88718efd82d9d1d87ae431bbdb2851f2fc38a3f783e66e2",
+      "fingerprint": "f25c40b440a0df6e7a8514a9ea8f6206b6c1b5a71e5e47967a3341d340244f68",
       "snapshot": {
-        "CONTRIBUTING.md": "f62fe261c613686e02fb4677c248d3ec440a1cb312ea3cf2e8f14ae8f4d7b6e3"
+        "CONTRIBUTING.md": "9c75a4b7455912119a9ff1c401697e7f32e1c8b7497d89886dc96886b3899ed3"
       },
-      "head": "5b11c88ea740ed41ff91cf7927fa77f9ff614b31",
-      "outcome": "updated",
-      "reason": "Sign-out: what the report of a reset says, how to repeat one, and what a preserving context leaves; the conformance suite asks timelines and reloads too; Jest with pnpm; where Voltra keeps the server's answer",
+      "head": "8613ac6a8e12f6d763994f2ca0a9929abcd98d3d",
+      "outcome": "no-change",
+      "reason": "Tests, checks and docs about them; the packages are the same but for one README sentence",
       "evidence": [
-        "Changed: CONTRIBUTING.md at 5b11c88ea740ed41ff91cf7927fa77f9ff614b31"
+        "Changed: CONTRIBUTING.md at 8613ac6a8e12f6d763994f2ca0a9929abcd98d3d"
       ]
     },
     "source:README.md": {
@@ -467,15 +467,15 @@
       ]
     },
     "source:.github/workflows/ci.yml": {
-      "fingerprint": "00f71eed54cc93de738a680bf80076d7326962f9f103fe9dcf9fbeb5f1b096e6",
+      "fingerprint": "68e8612493e5466b2f0986496397c4d23f878b77e65fc1f983a14141fd9d466a",
       "snapshot": {
-        ".github/workflows/ci.yml": "a37da62305f42a5307af8312d6853daa78d21d4ea8f5393ede81abcd0bfa0a8e"
+        ".github/workflows/ci.yml": "d6e479dda8383dcd7daaf220a23cf3645ad4f6ccd2eb54f2f8a64fb11bc06767"
       },
-      "head": "6a5c4cf70ff30f42bb343e549db188a2a7d94e6b",
+      "head": "8613ac6a8e12f6d763994f2ca0a9929abcd98d3d",
       "outcome": "no-change",
-      "reason": "Only the checks of this repository and types that TypeScript had inferred as any changed; the packed code, types and docs are the same",
+      "reason": "Tests, checks and docs about them; the packages are the same but for one README sentence",
       "evidence": [
-        "Changed: .github/workflows/ci.yml at 6a5c4cf70ff30f42bb343e549db188a2a7d94e6b"
+        "Changed: .github/workflows/ci.yml at 8613ac6a8e12f6d763994f2ca0a9929abcd98d3d"
       ]
     },
     "source:.github/workflows/publish.yml": {
@@ -707,15 +707,15 @@
       ]
     },
     "source:scripts/mutants.mjs": {
-      "fingerprint": "dd504736b8b7f327f80bea40c1cc92068e6f72a0900caf8eb399dd9c97ac6f97",
+      "fingerprint": "ef2436af762db4e703f11a3df66fa7c88949b2611b8d252a63a6263ee4867331",
       "snapshot": {
-        "scripts/mutants.mjs": "95a5937e94fcd76e28e8484f27ce9495dde18ba1df72aee613101db96c2a07c0"
+        "scripts/mutants.mjs": "25428bd041768e63f7e0f96611e90692d3d03a8e803d6745167098986e5df508"
       },
-      "head": "12007f990861ea80807176b78165a98ed3f2ac11",
-      "outcome": "updated",
-      "reason": "write-adapter says when skipped is honest; the reset of a sign-out leaves alone what the new account has published",
+      "head": "8613ac6a8e12f6d763994f2ca0a9929abcd98d3d",
+      "outcome": "no-change",
+      "reason": "Tests, checks and docs about them; the packages are the same but for one README sentence",
       "evidence": [
-        "Changed: scripts/mutants.mjs at 12007f990861ea80807176b78165a98ed3f2ac11"
+        "Changed: scripts/mutants.mjs at 8613ac6a8e12f6d763994f2ca0a9929abcd98d3d"
       ]
     },
     "source:scripts/mutate.config.mjs": {
@@ -731,15 +731,15 @@
       ]
     },
     "source:scripts/mutate.mjs": {
-      "fingerprint": "496728149fac37dd8b6cb9cedc13943402529ecf9fc860b1915a4ded453b0694",
+      "fingerprint": "6f637e26bc63fca1a7e55ea467a8826c63c694566b361bddbe71289a18c39ad5",
       "snapshot": {
-        "scripts/mutate.mjs": "4a207ce5d4c80e84d5057cbe92aeaf8c01d7ccc2999d740cdc236793ba06d461"
+        "scripts/mutate.mjs": "266f4386ca6f96322f77d934751e7e41c00c24564e17019eef56307d1fbef232"
       },
-      "head": "6a5c4cf70ff30f42bb343e549db188a2a7d94e6b",
+      "head": "8613ac6a8e12f6d763994f2ca0a9929abcd98d3d",
       "outcome": "no-change",
-      "reason": "Only the checks of this repository and types that TypeScript had inferred as any changed; the packed code, types and docs are the same",
+      "reason": "Tests, checks and docs about them; the packages are the same but for one README sentence",
       "evidence": [
-        "Changed: scripts/mutate.mjs at 6a5c4cf70ff30f42bb343e549db188a2a7d94e6b"
+        "Changed: scripts/mutate.mjs at 8613ac6a8e12f6d763994f2ca0a9929abcd98d3d"
       ]
     },
     "source:scripts/packages.mjs": {
@@ -2471,15 +2471,399 @@
       ]
     },
     "source:scripts/lint-canon.mjs": {
-      "fingerprint": "b6a1d3ac05156bab3fc71db792f5e89b34c9f0511124daf5e52518e9919aeaa6",
+      "fingerprint": "02c76bb222e2537463b44d75c17f86baab9ea01f8f51dd9e597d391961ef48ee",
       "snapshot": {
-        "scripts/lint-canon.mjs": "34168283500ce13c780b24a79d508487d1c1559ef40c373ea92f7ac98706a84a"
+        "scripts/lint-canon.mjs": "e157f2aa42be7d2b4312bbd4e6736db5f829996cc80fec227e09821919fe33cb"
       },
-      "head": "5b11c88ea740ed41ff91cf7927fa77f9ff614b31",
-      "outcome": "updated",
-      "reason": "Sign-out: what the report of a reset says, how to repeat one, and what a preserving context leaves; the conformance suite asks timelines and reloads too; Jest with pnpm; where Voltra keeps the server's answer",
+      "head": "8613ac6a8e12f6d763994f2ca0a9929abcd98d3d",
+      "outcome": "no-change",
+      "reason": "Tests, checks and docs about them; the packages are the same but for one README sentence",
       "evidence": [
-        "Changed: scripts/lint-canon.mjs at 5b11c88ea740ed41ff91cf7927fa77f9ff614b31"
+        "Changed: scripts/lint-canon.mjs at 8613ac6a8e12f6d763994f2ca0a9929abcd98d3d"
+      ]
+    },
+    "source:.github/workflows/nightly.yml": {
+      "fingerprint": "eb2cbe08c5cafd98e035158a5b24aa2ca51164dfeb9faf9d2ebbb1dda0b3f52f",
+      "snapshot": {
+        ".github/workflows/nightly.yml": "b3aa371110f32608c865f9b215c0c84aea204f60cf7cb45910850612afd39be1"
+      },
+      "head": "8613ac6a8e12f6d763994f2ca0a9929abcd98d3d",
+      "outcome": "no-change",
+      "reason": "Tests, checks and docs about them; the packages are the same but for one README sentence",
+      "evidence": [
+        "Changed: .github/workflows/nightly.yml at 8613ac6a8e12f6d763994f2ca0a9929abcd98d3d"
+      ]
+    },
+    "source:.gitignore": {
+      "fingerprint": "2763c31d4fb16c10667248731e2429a28fb1d4f61c123bd9b39c6cb73c83bb96",
+      "snapshot": {
+        ".gitignore": "6c8792854e4c5d1a1828e9d898fecc1a41e7cd7460799022a0cb90b1cf068f59"
+      },
+      "head": "8613ac6a8e12f6d763994f2ca0a9929abcd98d3d",
+      "outcome": "no-change",
+      "reason": "Tests, checks and docs about them; the packages are the same but for one README sentence",
+      "evidence": [
+        "Changed: .gitignore at 8613ac6a8e12f6d763994f2ca0a9929abcd98d3d"
+      ]
+    },
+    "source:evals/README.md": {
+      "fingerprint": "4e07b99f2fa3cf1e6f42e288422ae1ef7b185a7d5a9a9dc99196797176558bd0",
+      "snapshot": {
+        "evals/README.md": "995e2fc03af6640aa8068589391127fe4dcda1392e3ef1ed0024bc93bae2612c"
+      },
+      "head": "8613ac6a8e12f6d763994f2ca0a9929abcd98d3d",
+      "outcome": "no-change",
+      "reason": "Tests, checks and docs about them; the packages are the same but for one README sentence",
+      "evidence": [
+        "Changed: evals/README.md at 8613ac6a8e12f6d763994f2ca0a9929abcd98d3d"
+      ]
+    },
+    "source:evals/home-tiles/app/AGENTS.md": {
+      "fingerprint": "776a7ed7c853c92a6045dc5ada8ab116f6598c55eefd0c3410d93c7357cf51b2",
+      "snapshot": {
+        "evals/home-tiles/app/AGENTS.md": "2547f55ebd2ed5f9902a004f9a47c94dd5361fd806e005585c766bb29e1473c4"
+      },
+      "head": "8613ac6a8e12f6d763994f2ca0a9929abcd98d3d",
+      "outcome": "no-change",
+      "reason": "Tests, checks and docs about them; the packages are the same but for one README sentence",
+      "evidence": [
+        "Changed: evals/home-tiles/app/AGENTS.md at 8613ac6a8e12f6d763994f2ca0a9929abcd98d3d"
+      ]
+    },
+    "source:evals/home-tiles/app/TICKET.md": {
+      "fingerprint": "b2bf1ec67c397af4cf269e30ef40d1fdd970f652950df2239043ae857c82930a",
+      "snapshot": {
+        "evals/home-tiles/app/TICKET.md": "7b7ac41fa7affe0df3ed0c64f03c7f4ae63d5ec01573a6d6ca2ee785a47770d4"
+      },
+      "head": "8613ac6a8e12f6d763994f2ca0a9929abcd98d3d",
+      "outcome": "no-change",
+      "reason": "Tests, checks and docs about them; the packages are the same but for one README sentence",
+      "evidence": [
+        "Changed: evals/home-tiles/app/TICKET.md at 8613ac6a8e12f6d763994f2ca0a9929abcd98d3d"
+      ]
+    },
+    "source:evals/home-tiles/app/src/homeTiles.test.ts": {
+      "fingerprint": "6f0912949b1f7b59085384e55cea6c9e17cfcf3f1faacb196ecde79a73c21f17",
+      "snapshot": {
+        "evals/home-tiles/app/src/homeTiles.test.ts": "3fdfdf8a965542b9eb9e7e6db7967b80e67516aa611eaf68132d2c987c83bc9c"
+      },
+      "head": "8613ac6a8e12f6d763994f2ca0a9929abcd98d3d",
+      "outcome": "no-change",
+      "reason": "Tests, checks and docs about them; the packages are the same but for one README sentence",
+      "evidence": [
+        "Changed: evals/home-tiles/app/src/homeTiles.test.ts at 8613ac6a8e12f6d763994f2ca0a9929abcd98d3d"
+      ]
+    },
+    "source:evals/home-tiles/app/src/homeTiles.ts": {
+      "fingerprint": "8bc665bbf23490e68edcd5c6b8269697e5376eb7666c9303b89c531f3f7f31e0",
+      "snapshot": {
+        "evals/home-tiles/app/src/homeTiles.ts": "964192a4d847fc06d18aea3ffcc45276622f5c05f1fe1741075d5c2c0f16635c"
+      },
+      "head": "8613ac6a8e12f6d763994f2ca0a9929abcd98d3d",
+      "outcome": "no-change",
+      "reason": "Tests, checks and docs about them; the packages are the same but for one README sentence",
+      "evidence": [
+        "Changed: evals/home-tiles/app/src/homeTiles.ts at 8613ac6a8e12f6d763994f2ca0a9929abcd98d3d"
+      ]
+    },
+    "source:evals/home-tiles/app/tsconfig.json": {
+      "fingerprint": "8788c696f3bc7e4fe29a8819be0ea5a6e50b0473790afb9616bffcab2081d4e7",
+      "snapshot": {
+        "evals/home-tiles/app/tsconfig.json": "28335de5d0ed7117ef28113ef0a98941d5e0f652f6649634e2e3f4a96aa49825"
+      },
+      "head": "8613ac6a8e12f6d763994f2ca0a9929abcd98d3d",
+      "outcome": "no-change",
+      "reason": "Tests, checks and docs about them; the packages are the same but for one README sentence",
+      "evidence": [
+        "Changed: evals/home-tiles/app/tsconfig.json at 8613ac6a8e12f6d763994f2ca0a9929abcd98d3d"
+      ]
+    },
+    "source:evals/home-tiles/app/vitest.config.ts": {
+      "fingerprint": "443a00b5ff3246a90cef21cb493d8ba2f8805bac84e80b3f78cb1a1e98ab821d",
+      "snapshot": {
+        "evals/home-tiles/app/vitest.config.ts": "c39003c95d86200198c16e32fd70f50fd625017ff7b4812e761f85fe89b3c11a"
+      },
+      "head": "8613ac6a8e12f6d763994f2ca0a9929abcd98d3d",
+      "outcome": "no-change",
+      "reason": "Tests, checks and docs about them; the packages are the same but for one README sentence",
+      "evidence": [
+        "Changed: evals/home-tiles/app/vitest.config.ts at 8613ac6a8e12f6d763994f2ca0a9929abcd98d3d"
+      ]
+    },
+    "source:evals/home-tiles/hidden/createTiles.ts": {
+      "fingerprint": "e6976dec068f5985c01b135f94320368dc3cbdf227ad23bc5deaf97dfe04c9b2",
+      "snapshot": {
+        "evals/home-tiles/hidden/createTiles.ts": "f13a87b92d7963273a79d3c66a471b72ae4e47a1459e618865581e1257f128e2"
+      },
+      "head": "8613ac6a8e12f6d763994f2ca0a9929abcd98d3d",
+      "outcome": "no-change",
+      "reason": "Tests, checks and docs about them; the packages are the same but for one README sentence",
+      "evidence": [
+        "Changed: evals/home-tiles/hidden/createTiles.ts at 8613ac6a8e12f6d763994f2ca0a9929abcd98d3d"
+      ]
+    },
+    "source:evals/home-tiles/hidden/pickup.test.ts": {
+      "fingerprint": "225e753b7f938d4f1694e2ce1a6c302852b295c595fe4444ea779ee3882004b4",
+      "snapshot": {
+        "evals/home-tiles/hidden/pickup.test.ts": "569c19bf690abdf11ec75b4be0e59a3ec476fe9d287c6d35ef1119a938188621"
+      },
+      "head": "8613ac6a8e12f6d763994f2ca0a9929abcd98d3d",
+      "outcome": "no-change",
+      "reason": "Tests, checks and docs about them; the packages are the same but for one README sentence",
+      "evidence": [
+        "Changed: evals/home-tiles/hidden/pickup.test.ts at 8613ac6a8e12f6d763994f2ca0a9929abcd98d3d"
+      ]
+    },
+    "source:evals/home-tiles/solution/src/createWidgets.ts": {
+      "fingerprint": "256c166696acb34b03054934f0b78f78398dc35d2ed42df7574e5ba627111e50",
+      "snapshot": {
+        "evals/home-tiles/solution/src/createWidgets.ts": "be828352c7b5e4cc89ffa74cfef238cf5b5b24414739432f457488ab034873db"
+      },
+      "head": "8613ac6a8e12f6d763994f2ca0a9929abcd98d3d",
+      "outcome": "no-change",
+      "reason": "Tests, checks and docs about them; the packages are the same but for one README sentence",
+      "evidence": [
+        "Changed: evals/home-tiles/solution/src/createWidgets.ts at 8613ac6a8e12f6d763994f2ca0a9929abcd98d3d"
+      ]
+    },
+    "source:evals/home-tiles/solution/src/homeTile.ts": {
+      "fingerprint": "8468c6daa751d5e84746956434fd8af0fd6d5661b884f0e65a54b1588475fc35",
+      "snapshot": {
+        "evals/home-tiles/solution/src/homeTile.ts": "2de5f33b78ac279a008b330ab9671d15d937d1943e93afa2ccc1bbecc3c410e9"
+      },
+      "head": "8613ac6a8e12f6d763994f2ca0a9929abcd98d3d",
+      "outcome": "no-change",
+      "reason": "Tests, checks and docs about them; the packages are the same but for one README sentence",
+      "evidence": [
+        "Changed: evals/home-tiles/solution/src/homeTile.ts at 8613ac6a8e12f6d763994f2ca0a9929abcd98d3d"
+      ]
+    },
+    "source:evals/home-tiles/solution/src/signOut.test.ts": {
+      "fingerprint": "f51bb3aa78bb2797f96e44dcb30a311f202c7a182d87efca7f9c9f4c4583b248",
+      "snapshot": {
+        "evals/home-tiles/solution/src/signOut.test.ts": "90bf162a142b5bfd4cf7904eda3c0f005cc7308af9ee9c6974a44c855411954c"
+      },
+      "head": "8613ac6a8e12f6d763994f2ca0a9929abcd98d3d",
+      "outcome": "no-change",
+      "reason": "Tests, checks and docs about them; the packages are the same but for one README sentence",
+      "evidence": [
+        "Changed: evals/home-tiles/solution/src/signOut.test.ts at 8613ac6a8e12f6d763994f2ca0a9929abcd98d3d"
+      ]
+    },
+    "source:evals/home-tiles/solution/src/signOut.ts": {
+      "fingerprint": "f4932edf3685b6d2c97fc01b12dfc85d94ec79c6a8e9fba893b8baad7284bdbf",
+      "snapshot": {
+        "evals/home-tiles/solution/src/signOut.ts": "271ba66842ecea0b8fdbf30c7d7197bd90b8ed1c7c54efce8194980038ed8805"
+      },
+      "head": "8613ac6a8e12f6d763994f2ca0a9929abcd98d3d",
+      "outcome": "no-change",
+      "reason": "Tests, checks and docs about them; the packages are the same but for one README sentence",
+      "evidence": [
+        "Changed: evals/home-tiles/solution/src/signOut.ts at 8613ac6a8e12f6d763994f2ca0a9929abcd98d3d"
+      ]
+    },
+    "source:evals/run.mjs": {
+      "fingerprint": "4963c4af26f8517de71c220f2ae684a66bf30087f3c8de912e51829065d53b81",
+      "snapshot": {
+        "evals/run.mjs": "76770fa17c451ca869023b147ee8a1ee72d2ae247e3c877213cee5ba3be3a52f"
+      },
+      "head": "8613ac6a8e12f6d763994f2ca0a9929abcd98d3d",
+      "outcome": "no-change",
+      "reason": "Tests, checks and docs about them; the packages are the same but for one README sentence",
+      "evidence": [
+        "Changed: evals/run.mjs at 8613ac6a8e12f6d763994f2ca0a9929abcd98d3d"
+      ]
+    },
+    "source:packages/core/src/laws/createApp.fixture.ts": {
+      "fingerprint": "1d8ac7a2ab529e173adc9b8d4b156f4ae7e92bd01b328c690d0341ca7d06354f",
+      "snapshot": {
+        "packages/core/src/laws/createApp.fixture.ts": "2a28c782545f171e8aadf8cba9bbe74082d58fe66129e99a864b3d282b146f75"
+      },
+      "head": "8613ac6a8e12f6d763994f2ca0a9929abcd98d3d",
+      "outcome": "no-change",
+      "reason": "Tests, checks and docs about them; the packages are the same but for one README sentence",
+      "evidence": [
+        "Changed: packages/core/src/laws/createApp.fixture.ts at 8613ac6a8e12f6d763994f2ca0a9929abcd98d3d"
+      ]
+    },
+    "source:packages/core/src/laws/findBroken.fixture.ts": {
+      "fingerprint": "eaea05479c83bb0a4f456fb9a82147414cc55fa767771b5bfff965c5707d18eb",
+      "snapshot": {
+        "packages/core/src/laws/findBroken.fixture.ts": "740f6aae6da9ebdda937b18a2be8c414585e933500ea1f09480d91295d42cbc7"
+      },
+      "head": "8613ac6a8e12f6d763994f2ca0a9929abcd98d3d",
+      "outcome": "no-change",
+      "reason": "Tests, checks and docs about them; the packages are the same but for one README sentence",
+      "evidence": [
+        "Changed: packages/core/src/laws/findBroken.fixture.ts at 8613ac6a8e12f6d763994f2ca0a9929abcd98d3d"
+      ]
+    },
+    "source:packages/core/src/laws/listActs.fixture.ts": {
+      "fingerprint": "e45bd0e0289a996d86d58bdab5443d90419cdbc158bda430f7d0f032984df9f2",
+      "snapshot": {
+        "packages/core/src/laws/listActs.fixture.ts": "0aff11d61e75e2cce1841a7f0281d49df1f3c6809114c411612c7e04593962f7"
+      },
+      "head": "8613ac6a8e12f6d763994f2ca0a9929abcd98d3d",
+      "outcome": "no-change",
+      "reason": "Tests, checks and docs about them; the packages are the same but for one README sentence",
+      "evidence": [
+        "Changed: packages/core/src/laws/listActs.fixture.ts at 8613ac6a8e12f6d763994f2ca0a9929abcd98d3d"
+      ]
+    },
+    "source:packages/core/src/laws/listOrders.fixture.ts": {
+      "fingerprint": "b32f805c960201f085b8990c7600d0575049a60e70d660cb74f4c427c2a0ad69",
+      "snapshot": {
+        "packages/core/src/laws/listOrders.fixture.ts": "76f7e0795fdb81f0b548d0b87cc45314900c01b0b7c8025308025c75d9dfb264"
+      },
+      "head": "8613ac6a8e12f6d763994f2ca0a9929abcd98d3d",
+      "outcome": "no-change",
+      "reason": "Tests, checks and docs about them; the packages are the same but for one README sentence",
+      "evidence": [
+        "Changed: packages/core/src/laws/listOrders.fixture.ts at 8613ac6a8e12f6d763994f2ca0a9929abcd98d3d"
+      ]
+    },
+    "source:packages/core/src/laws/orders.test.ts": {
+      "fingerprint": "ddb0c0d52f8ff3bc148bfb2eb247b47e0edda2b890d62abd654ff5cbbafdddb9",
+      "snapshot": {
+        "packages/core/src/laws/orders.test.ts": "51ed9878e92f4f37dbd4f8697a9dcd2f32bf5fb6bc9caf46ab4e21ba28f320a3"
+      },
+      "head": "8613ac6a8e12f6d763994f2ca0a9929abcd98d3d",
+      "outcome": "no-change",
+      "reason": "Tests, checks and docs about them; the packages are the same but for one README sentence",
+      "evidence": [
+        "Changed: packages/core/src/laws/orders.test.ts at 8613ac6a8e12f6d763994f2ca0a9929abcd98d3d"
+      ]
+    },
+    "source:packages/core/src/laws/playStory.fixture.ts": {
+      "fingerprint": "921ea3ae69363fd7441238123b80dca9620df7c6e06fc01fd9d41c06352fa7f0",
+      "snapshot": {
+        "packages/core/src/laws/playStory.fixture.ts": "a71e464c27fc93b578a0dbe1c4b75bfcfc4b58d2ba49f9c217bb4a49d78d703d"
+      },
+      "head": "8613ac6a8e12f6d763994f2ca0a9929abcd98d3d",
+      "outcome": "no-change",
+      "reason": "Tests, checks and docs about them; the packages are the same but for one README sentence",
+      "evidence": [
+        "Changed: packages/core/src/laws/playStory.fixture.ts at 8613ac6a8e12f6d763994f2ca0a9929abcd98d3d"
+      ]
+    },
+    "source:packages/core/src/laws/races.tear.ts": {
+      "fingerprint": "5dace3e597c7befa4d396bb83312dee5b9b4f8de2c70d78a5c1562b212afa1f9",
+      "snapshot": {
+        "packages/core/src/laws/races.tear.ts": "18dc5e232dcc45c950bf71b44342512408bb08a12ffa436709baa97e6402295e"
+      },
+      "head": "8613ac6a8e12f6d763994f2ca0a9929abcd98d3d",
+      "outcome": "no-change",
+      "reason": "Tests, checks and docs about them; the packages are the same but for one README sentence",
+      "evidence": [
+        "Changed: packages/core/src/laws/races.tear.ts at 8613ac6a8e12f6d763994f2ca0a9929abcd98d3d"
+      ]
+    },
+    "source:packages/core/src/laws/types/Act.ts": {
+      "fingerprint": "b6a5f7ba9683b018c88ef97284652a7bda5fdc7eb64475db380d4bc235150e33",
+      "snapshot": {
+        "packages/core/src/laws/types/Act.ts": "0a1df19f1bc301f5855d1280c21f7ee8ab8299c7c2f45a731bc1a9e00caa1db5"
+      },
+      "head": "8613ac6a8e12f6d763994f2ca0a9929abcd98d3d",
+      "outcome": "no-change",
+      "reason": "Tests, checks and docs about them; the packages are the same but for one README sentence",
+      "evidence": [
+        "Changed: packages/core/src/laws/types/Act.ts at 8613ac6a8e12f6d763994f2ca0a9929abcd98d3d"
+      ]
+    },
+    "source:packages/core/src/laws/types/App.ts": {
+      "fingerprint": "c34a714edb4d2f08b9c7caaed253556b5f03225b5a9ab0cc430689e30e988220",
+      "snapshot": {
+        "packages/core/src/laws/types/App.ts": "31e9dfaeaaee847392c96bbfe108377a4c2a4455ced6e4b1952b8044f3323b6a"
+      },
+      "head": "8613ac6a8e12f6d763994f2ca0a9929abcd98d3d",
+      "outcome": "no-change",
+      "reason": "Tests, checks and docs about them; the packages are the same but for one README sentence",
+      "evidence": [
+        "Changed: packages/core/src/laws/types/App.ts at 8613ac6a8e12f6d763994f2ca0a9929abcd98d3d"
+      ]
+    },
+    "source:packages/core/src/laws/types/Asked.ts": {
+      "fingerprint": "bd50d863761ca8e69ff0dd1931d15e4120c5d22be2d2a5f3b5419cfaadb9dd05",
+      "snapshot": {
+        "packages/core/src/laws/types/Asked.ts": "eefd1db51914cb777d180a5682d510752f3c0c2e209af67320c2e06208f2cce4"
+      },
+      "head": "8613ac6a8e12f6d763994f2ca0a9929abcd98d3d",
+      "outcome": "no-change",
+      "reason": "Tests, checks and docs about them; the packages are the same but for one README sentence",
+      "evidence": [
+        "Changed: packages/core/src/laws/types/Asked.ts at 8613ac6a8e12f6d763994f2ca0a9929abcd98d3d"
+      ]
+    },
+    "source:packages/core/src/laws/types/ProviderCall.ts": {
+      "fingerprint": "bf5cc96b5d665fd6704751d73239af7c9e4833bd00616e75b5bfe405e0bbac4a",
+      "snapshot": {
+        "packages/core/src/laws/types/ProviderCall.ts": "059f86ddbfe7dd278f72738144f37ae80b253d28f883226758801faf8fa0097e"
+      },
+      "head": "8613ac6a8e12f6d763994f2ca0a9929abcd98d3d",
+      "outcome": "no-change",
+      "reason": "Tests, checks and docs about them; the packages are the same but for one README sentence",
+      "evidence": [
+        "Changed: packages/core/src/laws/types/ProviderCall.ts at 8613ac6a8e12f6d763994f2ca0a9929abcd98d3d"
+      ]
+    },
+    "source:packages/core/src/laws/types/Story.ts": {
+      "fingerprint": "fdf50ba451ddddbd52b692c233c6e52257fdca3790fa970948a39e403a3c9019",
+      "snapshot": {
+        "packages/core/src/laws/types/Story.ts": "af8e69faaaa862b9d6d3fa854643340b511f3053a45dd7ca58b81665c9ced1a8"
+      },
+      "head": "8613ac6a8e12f6d763994f2ca0a9929abcd98d3d",
+      "outcome": "no-change",
+      "reason": "Tests, checks and docs about them; the packages are the same but for one README sentence",
+      "evidence": [
+        "Changed: packages/core/src/laws/types/Story.ts at 8613ac6a8e12f6d763994f2ca0a9929abcd98d3d"
+      ]
+    },
+    "source:packages/core/src/laws/types/Value.ts": {
+      "fingerprint": "c5440cd8f0c95d2b32bcd3323a632cc9f1faff4ede445eed448e4644837cc50d",
+      "snapshot": {
+        "packages/core/src/laws/types/Value.ts": "410891ce2a27f74a163421ee3994353cfac11a4ef8d6129520d38d6b0df226ef"
+      },
+      "head": "8613ac6a8e12f6d763994f2ca0a9929abcd98d3d",
+      "outcome": "no-change",
+      "reason": "Tests, checks and docs about them; the packages are the same but for one README sentence",
+      "evidence": [
+        "Changed: packages/core/src/laws/types/Value.ts at 8613ac6a8e12f6d763994f2ca0a9929abcd98d3d"
+      ]
+    },
+    "source:scripts/attack.mjs": {
+      "fingerprint": "98912a2641214bcedaf0d4878b4c4edc0191cef79d41ae877accf586b5129224",
+      "snapshot": {
+        "scripts/attack.mjs": "4212d800bb018f2e9f3ee5d6440ae436dee15294a6cfa804d4f017acd2eed260"
+      },
+      "head": "8613ac6a8e12f6d763994f2ca0a9929abcd98d3d",
+      "outcome": "no-change",
+      "reason": "Tests, checks and docs about them; the packages are the same but for one README sentence",
+      "evidence": [
+        "Changed: scripts/attack.mjs at 8613ac6a8e12f6d763994f2ca0a9929abcd98d3d"
+      ]
+    },
+    "source:scripts/tear.mjs": {
+      "fingerprint": "41b851c4e11ac416b9e33a854be7e63b6d019231712c242985c40bb1dc455f34",
+      "snapshot": {
+        "scripts/tear.mjs": "066c6d49f196dcbcf8a5348e600c9c3fdfecc1da0b3f7f0980f76b5401837a42"
+      },
+      "head": "8613ac6a8e12f6d763994f2ca0a9929abcd98d3d",
+      "outcome": "no-change",
+      "reason": "Tests, checks and docs about them; the packages are the same but for one README sentence",
+      "evidence": [
+        "Changed: scripts/tear.mjs at 8613ac6a8e12f6d763994f2ca0a9929abcd98d3d"
+      ]
+    },
+    "source:vitest.config.ts": {
+      "fingerprint": "f1ed209db97b012799c17e14134ab5fd9533e054000e9f5cb8fffe52e31e38c4",
+      "snapshot": {
+        "vitest.config.ts": "88712ee878ec2e28d32b97b1d8e78c8634a8ba2466a607d5cef59f621ce72b06"
+      },
+      "head": "8613ac6a8e12f6d763994f2ca0a9929abcd98d3d",
+      "outcome": "no-change",
+      "reason": "Tests, checks and docs about them; the packages are the same but for one README sentence",
+      "evidence": [
+        "Changed: vitest.config.ts at 8613ac6a8e12f6d763994f2ca0a9929abcd98d3d"
       ]
     }
   }
