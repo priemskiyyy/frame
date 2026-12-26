@@ -20,6 +20,7 @@
     "test:coverage": "vitest run --coverage",
     "test:unit:watch": "vitest",
     "check": "node scripts/check.mjs",
+    "test:evals": "node evals/run.mjs prove",
     "test:package": "node scripts/verify-packages.mjs",
     "test:mutation": "node scripts/mutate.mjs",
     "test:orders": "vitest run --project core laws/orders",

@@ -105,7 +105,7 @@ These are Voltra's own limits, and Frame does not hide them.
 
 ## Tests
 
-What ran: unit tests with an in-process fake of `@use-voltra/ios-client` 2.3.2 (its behavior off Apple, its persist then reload order, and its async functions are modelled on the 2.3.2 source), the shared conformance suite from `@priemskiyyy/frame/testing`, and type contracts compiled against the real installed `@use-voltra/ios-client` and `@use-voltra/ios` 2.3.2 types.
+What ran: unit tests with an in-process fake of `@use-voltra/ios-client` 2.3.2 (its behavior off Apple, its persist then reload order, and its async functions are modelled on the 2.3.2 source), the shared conformance suite from `@priemskiyyy/frame/testing`, and type contracts compiled against the real installed `@use-voltra/ios-client` and `@use-voltra/ios` 2.8.1 types. On 2026-12-26 the contracts also compiled once against 2.3.2, the oldest supported version, and 2.9.1.
 
 Native smoke check, 2026-10-30: the packed 0.1.0 candidate ran against the real 2.3.2 native module and App Group in an iOS 26.5 simulator development build. Snapshots, replacements, reload and a three-entry timeline returned `submitted`; duplicates answered `unchanged`, and invalid data answered `invalid`. The placed widget displayed the first and final timeline values while the application stayed in the background. Readback answered `unavailable`, as this adapter provides none. See the [native setup notes](https://github.com/priemskiyyy/frame/blob/main/docs/limitations.md#native-project-setup) for the combined test application.
 
