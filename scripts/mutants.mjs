@@ -929,4 +929,71 @@ export const mutants = [
     find: 'skipped: "arrived"',
     replace: 'skipped: "nothing-written"',
   },
+  {
+    describes: "an event carries the value that was published",
+    file: "packages/core/src/utils/internal/widgets/WidgetRuntime.ts",
+    find: '      type: "request-accepted",\n      widget: { key: this.#key },',
+    replace:
+      '      type: "request-accepted",\n      widget: { key: JSON.stringify(replacement) },',
+  },
+  {
+    describes: "two calls run at once in one write domain",
+    file: "packages/core/src/utils/internal/lanes/Lane.ts",
+    find: "const task = this.#running === null ? this.#queue.shift() : undefined;",
+    replace: "const task = this.#queue.shift();",
+  },
+  {
+    describes: "a call that wrote nothing is answered submitted",
+    file: "packages/core/src/utils/internal/widgets/mapSubmissionResult.ts",
+    find: 'return { status: "failed", error: answer.error };',
+    replace: 'return { status: "submitted", evidence: "simulated" };',
+  },
+  {
+    describes: "a listener is not told about a new value",
+    file: "packages/core/src/utils/internal/widgets/WidgetRuntime.ts",
+    find: "this.#later(this.#data.assign(current.snapshot));",
+    replace: "this.#data.assign(current.snapshot);",
+  },
+  {
+    describes: "a request that ended is still counted as work",
+    file: "packages/core/src/utils/internal/widgets/WidgetRuntime.ts",
+    find: "    this.#submitting.delete(request.id);\n    this.#announce(",
+    replace: "    this.#announce(",
+  },
+  {
+    describes: "a Voltra layout that threw is answered as an uncertain call",
+    file: "packages/adapters/voltra-ios/src/utils/attemptRender.ts",
+    find: 'return { status: "failed", error: thrown };',
+    replace: "throw thrown;",
+  },
+  {
+    describes: "Voltra is answered before its promise resolved",
+    file: "packages/adapters/voltra-ios/src/voltraPayloadWidget.ts",
+    find: "await sdk.updateWidget(definition.name, attempt.rendered);",
+    replace: "sdk.updateWidget(definition.name, attempt.rendered);",
+  },
+  {
+    describes: "a Voltra schedule is answered before its promise resolved",
+    file: "packages/adapters/voltra-ios/src/voltraPayloadWidget.ts",
+    find: "await sdk.scheduleWidget(definition.name, attempt.rendered);",
+    replace: "sdk.scheduleWidget(definition.name, attempt.rendered);",
+  },
+  {
+    describes: "a Voltra reload redraws every widget of the application",
+    file: "packages/adapters/voltra-ios/src/voltraPayloadWidget.ts",
+    find: "await sdk.reloadWidgets([definition.name]);",
+    replace: "await sdk.reloadWidgets();",
+  },
+  {
+    describes: "an expo timeline names a null in the wrong entry",
+    file: "packages/adapters/expo/src/expoWidget.ts",
+    find: "`entries[${index}].data`",
+    replace: "`entries[0].data`",
+  },
+  {
+    describes: "Android draws the first placement in every size",
+    file: "packages/adapters/android-widget/src/utils/publishToPlacements.ts",
+    find: "representation: render(data, placement),",
+    replace: "representation: render(data, placements[0]!),",
+  },
 ];

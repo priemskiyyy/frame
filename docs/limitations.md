@@ -43,6 +43,20 @@ On 2026-10-30, the packed 0.1.0 candidates ran in an isolated native application
 
 These are manual native smoke checks, separate from the automated test suite. They do not establish physical-device behavior, long-term refresh budgets, every widget family or every launcher. A provider call returning still does not prove that a later host redraw happened.
 
+## What a phone could tell in ten minutes
+
+None of this has run on a phone. The example app has a card for each step, over `expo-widgets` on iOS:
+
+1. `pnpm --filter example-expo ios --device`, and place the **Habit streak** widget.
+2. Publish, lock the phone, unlock it. Does the home screen show the value, and after how long?
+3. Publish five times quickly. Is the last one there?
+4. Publish, switch the account, and go to the home screen at once. Does it show the fallback, and is the old value never seen again after another minute?
+5. Schedule three days, one a minute, close the app, and watch it move. Then schedule again, and switch the account before the second entry. Does the old schedule stay away?
+6. Force quit the app right after a publication, open it again, and switch the account.
+7. Read back, and compare with the home screen.
+
+Steps 4 and 5 matter most. For Voltra and Android there is no example app: repeat steps 2 to 5 in an application that has them, and on Android also remove the widget, publish, and place it again.
+
 ## Native project setup
 
 The smoke application combined the three SDKs. Two upstream project-generation details needed app-level corrections:

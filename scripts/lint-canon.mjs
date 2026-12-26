@@ -61,11 +61,11 @@ const eslint = new ESLint({
         "packages/core/src/{adapter,mock,testing}.ts",
       ],
     }),
-    ...node({ files: ["scripts/**/*.mjs", "*.config.js"] }),
+    ...node({ files: ["{scripts,evals}/**/*.mjs", "*.config.js"] }),
     formatting,
     {
       // They print what they found.
-      files: ["scripts/**/*.mjs"],
+      files: ["{scripts,evals}/**/*.mjs"],
       rules: { "no-console": "off" },
     },
     {

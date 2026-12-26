@@ -90,6 +90,9 @@ const run = (project, number, patience, more = []) =>
         // One red test has noticed it.
         "--bail",
         "1",
+        // The laws play thousands of stories, and stop at the first promise that breaks. A mistake needs a test of its own.
+        "--exclude",
+        "**/laws/**",
         "--maxWorkers",
         "1",
         ...more,
@@ -222,19 +225,20 @@ await runAll(waiting, async (planted) => {
   console.log(`SURVIVED ${describes}`);
 });
 
-// A slow machine runs out of time without any mistake. So these run again, alone and with six times the limit of a test: what waits for ever still does.
-for (const planted of outOfTime) {
+// A slow machine runs out of time without any mistake. So these run again, after all the others and with six times the limit of a test: what waits for ever still does. Waiting takes no core, so they wait side by side.
+await runAll(outOfTime, async (planted) => {
   const [, { describes }] = planted;
   const { hangs, failed } = await plant(planted, ["--testTimeout", "30000"]);
 
   if (hangs || (failed !== null && failed.length > 0)) {
     console.log(`caught   ${describes} (after it ran out of time once)`);
-    continue;
+
+    return;
   }
 
   survivors.push(describes);
   console.log(`SURVIVED ${describes} (it was only slow)`);
-}
+});
 
 console.log(`\n${count - survivors.length} of ${count} mutants caught.`);
 

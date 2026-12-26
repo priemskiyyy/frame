@@ -76,6 +76,7 @@ export default defineConfig({
         "**/*.contracts.ts",
         "**/types/**",
         "**/testing/**",
+        "**/laws/**",
         "**/index.ts",
         "**/mock.ts",
         "**/testing.ts",

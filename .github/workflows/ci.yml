@@ -24,3 +24,24 @@ jobs:
           cache: pnpm
       - run: pnpm install --frozen-lockfile
       - run: pnpm check:release
+
+  # The night in small, on a clean machine, so that it cannot be broken for a day without a sign.
+  attack:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+      - uses: pnpm/action-setup@v6
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: pnpm
+      # Tear runs under Bun, which the job above does not have.
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: "1.4.5"
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm attack orders races
+        env:
+          FRAME_DEPTH: "2"
+          FRAME_RUNS: "300"
