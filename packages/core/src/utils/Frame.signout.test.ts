@@ -212,3 +212,29 @@ test("a timeline that the adapter cannot do does not take the reset with it, als
   expect((await context).widgets.streak).toMatchObject({ status: "submitted" });
   expect(written).toEqual([FALLBACK]);
 });
+
+test("the reset that is sent after all never wipes what the new account publishes next", async () => {
+  const { frame, control } = await createAnnsFrame();
+
+  control.script(
+    { outcome: "fail", error: new Error("The layout threw.") },
+    { outcome: "hold" },
+  );
+
+  const context = frame.context();
+  const widget = frame.widget("streak");
+
+  expect(await widget.publish(BOB)).toMatchObject({ status: "failed" });
+
+  await settle();
+
+  const second = widget.publish(ready(2, "bob"));
+
+  await settle();
+  control.held()[0]?.release();
+
+  expect((await context).widgets.streak).toMatchObject({ status: "submitted" });
+  expect(await second).toMatchObject({ status: "submitted" });
+  expect(widget.get()).toEqual(ready(2, "bob"));
+  expect(control.stored()).toEqual([{ at: 0, data: ready(2, "bob") }]);
+});

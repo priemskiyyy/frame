@@ -186,6 +186,8 @@ if (reset === undefined || mayShowOldAccount[reset.status]) {
 
 A reset that ended `expired` was overtaken by a newer context, whose own reset replaces the widget. A newer context started with `reset: "preserve"` has none: then what the old account published stays, so never start one before a sign-out has resolved. A publication of the new account may take the place of a reset that waits. The report then names what came of it: `superseded` when that publication arrived, and the reset is sent after all when it wrote nothing. A widget is missing from the report only when the Frame was disposed.
 
+Frame persists nothing. When the app is closed after the sign-out and before the reset resolved, the next start knows nothing of it, and the old account's data is still on the home screen. So call `frame.context()` at launch too when nobody is signed in.
+
 ## Tell the user what is known
 
 An outcome names what Frame knows, so a message can too:

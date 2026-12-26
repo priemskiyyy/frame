@@ -1,8 +1,12 @@
 import { FrameError } from "src/utils/FrameError";
 
 const describeAnswer = <TAnswer>(answer: TAnswer) => {
-  if (answer === null || answer === undefined) {
-    return `${answer}`;
+  if (answer === undefined) {
+    return "undefined";
+  }
+
+  if (answer === null) {
+    return "null";
   }
 
   if (Array.isArray(answer)) {
