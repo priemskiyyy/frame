@@ -41,6 +41,8 @@ beside the file you touch. Where this file and `CONTRIBUTING.md` differ,
 - A new test is watched failing before it is trusted. When the implementation
   came first, break it on purpose and confirm the test goes red. A mistake worth
   remembering goes into `scripts/mutants.mjs`.
+- `packages/core/src/laws` says what is true whatever happens. After a change of
+  the runtime, the lanes or the contexts, run `pnpm attack orders races`.
 - `docs/limitations.md` says what never ran. Move a line from there only when it
   really ran, and never call a fake or a simulator a device.
 - Use plain punctuation and no em dashes in code, comments, prose and commit
