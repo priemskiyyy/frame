@@ -25,6 +25,22 @@ const observe = (app: App) => {
     hasSignedOutWhileCalling: app.calls.some(
       ({ person, end }) => end !== null && person < app.person(),
     ),
+    // Where the heaviest mistakes were: the new account has one publication at the provider and another one behind it.
+    hasOneBehindAnother:
+      app.person() > 1 &&
+      app.calls.some(
+        ({ value, person, end }) =>
+          end !== null && value !== null && person === app.person(),
+      ) &&
+      app.asked.some(
+        ({ kind, person, value, outcome }) =>
+          kind === "publication" &&
+          person === app.person() &&
+          outcome === null &&
+          app.calls.every(
+            (call) => call.end === null || call.value?.number !== value?.number,
+          ),
+      ),
   };
 };
 
@@ -82,6 +98,7 @@ const races = test<
     "a value arrived": 30,
     "somebody signed out while a call ran": 20,
     "a call never answered in time": 5,
+    "the new account had one call running and one waiting": 20,
     "everything ended": 20,
   },
   choices: () => CHOICES,
@@ -97,6 +114,10 @@ const races = test<
 
       if (seen.hasSignedOutWhileCalling) {
         world.collect("somebody signed out while a call ran");
+      }
+
+      if (seen.hasOneBehindAnother) {
+        world.collect("the new account had one call running and one waiting");
       }
 
       if (seen.hasTimedOut) {
