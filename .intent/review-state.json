@@ -88,7 +88,7 @@
       ]
     },
     "skill:packages/core/skills/frame-runtime/SKILL.md": {
-      "fingerprint": "fb1ed933b906ca5896aa8761e84442be87b97e1834579ce105bc69739e77eb1d",
+      "fingerprint": "d455eb099f1836c755b6bec52bacd03587669952597258390086723f46d47a8a",
       "snapshot": {
         "docs/mental-model.md": "a8695c6ea4b06576b2740d81fffd539c5bc93aa8d8f0f8534d42d82cbdc63b7d",
         "docs/outcomes.md": "92cb59d8d01daf50892e1d102d11f6fb798700a39b77d216366b92557c240c05",
@@ -104,18 +104,18 @@
         "packages/core/src/types/WidgetHandle.ts": "ab0f2581afeef5dd79e2180ac1554ecc5957a8cb3ea57e90873202ddd3199bf0",
         "packages/core/src/types/WidgetStatus.ts": "50fb562835166147c01ebff82fb25e8ec4bfb8ae5889c58455552f5e974f34b8",
         "packages/core/src/utils/Frame.ts": "801f0f5eb265252f473c4db9a9b30c4d500fe940fba62b252abb5116ea6a05d3",
-        "packages/core/src/utils/internal/widgets/WidgetHost.ts": "1ee0aab12f1d706ce259314968287bb31f0c28b0ff8bfdf1024a8e338303c649",
+        "packages/core/src/utils/internal/widgets/WidgetHost.ts": "8789bdb9017afcee58cc080809e5236a77b37fa0f5798ee77e2a900943686145",
         "packages/core/src/utils/internal/widgets/WidgetRuntime.ts": "47e2972a3c29f992ed74a258334e10c3e5b31cbd28bbce9117363e6ec2bbe4d3"
       },
-      "head": "f37fb031c3ebc74cfaa7a80b837cab6f20853976",
+      "head": "6a5c4cf70ff30f42bb343e549db188a2a7d94e6b",
       "outcome": "no-change",
-      "reason": "Frontmatter only: library_version now names the version the skill ships in",
+      "reason": "Only the checks of this repository and types that TypeScript had inferred as any changed; the packed code, types and docs are the same",
       "evidence": [
-        "Changed: packages/core/skills/frame-runtime/SKILL.md at 27780ddd6ced04ef927f49f8121c7d9bb984a4dc"
+        "Changed: packages/core/src/utils/internal/widgets/WidgetHost.ts at 6a5c4cf70ff30f42bb343e549db188a2a7d94e6b"
       ]
     },
     "skill:packages/core/skills/platform-adapters/SKILL.md": {
-      "fingerprint": "1fb068c08f04ba6c95c1fd64e18a81034d282c5bf7335733a885077a9fcd3534",
+      "fingerprint": "4ebfa3961d4afb919b2626392c9c888e2e549a72c483bbd4f579e65014134680",
       "snapshot": {
         "docs/adapters.md": "d90e947f4aaf50ceeadce2ccfb457ec953fa74b1f399edb461c4ceef27f57dd9",
         "docs/limitations.md": "77e86efa13701442720062e7accd4d5d5fec3ca120ccc900651f40e609d075ae",
@@ -123,14 +123,14 @@
         "packages/core/skills/platform-adapters/SKILL.md": "5c211e5a09e4a526d8d5ad83c70ac4e8821692f5f91cc8253646bcfcd5b65959",
         "packages/core/src/types/FrameOptions.ts": "19ea5c391a90e8b17d4b579846af6bce8acedbe92f4689d9b8d149d65e92679d",
         "packages/core/src/utils/internal/options/resolveAdapters.ts": "f57d982d5b555421abfd6c412213d2ec6b7e3347086eea573f5aad4c8c00917d",
-        "packages/core/src/utils/internal/widgets/WidgetHost.ts": "1ee0aab12f1d706ce259314968287bb31f0c28b0ff8bfdf1024a8e338303c649",
+        "packages/core/src/utils/internal/widgets/WidgetHost.ts": "8789bdb9017afcee58cc080809e5236a77b37fa0f5798ee77e2a900943686145",
         "packages/core/src/utils/internal/widgets/getUnavailableAnswer.ts": "9b5cdf36da32e4ee897f29ff0633dae3fa23d83f6755ddaff48f73ae2fe75a14"
       },
-      "head": "f37fb031c3ebc74cfaa7a80b837cab6f20853976",
+      "head": "6a5c4cf70ff30f42bb343e549db188a2a7d94e6b",
       "outcome": "no-change",
-      "reason": "Frontmatter only: library_version now names the version the skill ships in",
+      "reason": "Only the checks of this repository and types that TypeScript had inferred as any changed; the packed code, types and docs are the same",
       "evidence": [
-        "Changed: packages/core/skills/platform-adapters/SKILL.md at 27780ddd6ced04ef927f49f8121c7d9bb984a4dc"
+        "Changed: packages/core/src/utils/internal/widgets/WidgetHost.ts at 6a5c4cf70ff30f42bb343e549db188a2a7d94e6b"
       ]
     },
     "skill:packages/core/skills/test-widgets/SKILL.md": {
@@ -203,7 +203,7 @@
       ]
     },
     "planning:_artifacts": {
-      "fingerprint": "bdc98316bdd17482b75f3308cb3c1cd138c7955c5f48cc65999ff1f168bf097e",
+      "fingerprint": "dedef15efdc3da1d6db113e8eaa2da5ecb06726346f63cfe6a3a98666b4d0472",
       "snapshot": {
         "_artifacts/domain_map.yaml": "e2f39bea59695e95228711cfd32b241bccf0ad43134886778f2674e6a4255450",
         "_artifacts/skill_spec.md": "622c28be4e5b2cf011b65e1221aa7ed5f871387e8b2055866b7cdd8c2876f7c4",
@@ -281,7 +281,7 @@
         "packages/core/src/utils/internal/options/resolveAdapters.ts": "f57d982d5b555421abfd6c412213d2ec6b7e3347086eea573f5aad4c8c00917d",
         "packages/core/src/utils/internal/options/resolveFallbacks.ts": "db286f7e94feb1eff396eeb908ccec6f1e950a6a206b4b5911aa977d73879d1d",
         "packages/core/src/utils/internal/validation/validateSnapshot.ts": "bf39b231714d89765bea005b8704352519746de3fb5c1b3f2cd3974d62dd726d",
-        "packages/core/src/utils/internal/widgets/WidgetHost.ts": "1ee0aab12f1d706ce259314968287bb31f0c28b0ff8bfdf1024a8e338303c649",
+        "packages/core/src/utils/internal/widgets/WidgetHost.ts": "8789bdb9017afcee58cc080809e5236a77b37fa0f5798ee77e2a900943686145",
         "packages/core/src/utils/internal/widgets/WidgetRuntime.ts": "47e2972a3c29f992ed74a258334e10c3e5b31cbd28bbce9117363e6ec2bbe4d3",
         "packages/core/src/utils/internal/widgets/getUnavailableAnswer.ts": "9b5cdf36da32e4ee897f29ff0633dae3fa23d83f6755ddaff48f73ae2fe75a14",
         "packages/core/src/utils/internal/widgets/mapSubmissionResult.ts": "a453473fcee0d645e76358874309f73eb9dd9911b904d6d479104aac13d1b0fc",
@@ -298,11 +298,11 @@
         "packages/react/src/index.ts": "07055f8aa03d11b5866988c4ab7c35b6c8c44bf9ae49e052fa37fa46770d62aa",
         "packages/react/src/types/Register.ts": "4c80c2e41a1a4560a61001b96cbc22437de7cb64fa107f035345e73d0389606f"
       },
-      "head": "f37fb031c3ebc74cfaa7a80b837cab6f20853976",
+      "head": "6a5c4cf70ff30f42bb343e549db188a2a7d94e6b",
       "outcome": "no-change",
-      "reason": "Frontmatter only: library_version now names the version the skill ships in",
+      "reason": "Only the checks of this repository and types that TypeScript had inferred as any changed; the packed code, types and docs are the same",
       "evidence": [
-        "Changed: packages/adapters/android-widget/skills/android-widget-adapter/SKILL.md, packages/adapters/expo/skills/expo-widget-adapter/SKILL.md, packages/adapters/voltra-ios/skills/voltra-ios-adapter/SKILL.md, packages/core/skills/define-widgets/SKILL.md, packages/core/skills/frame-runtime/SKILL.md, packages/core/skills/platform-adapters/SKILL.md, packages/core/skills/test-widgets/SKILL.md, packages/core/skills/write-adapter/SKILL.md, packages/react/skills/react-widgets/SKILL.md at 27780ddd6ced04ef927f49f8121c7d9bb984a4dc"
+        "Changed: packages/core/src/utils/internal/widgets/WidgetHost.ts at 6a5c4cf70ff30f42bb343e549db188a2a7d94e6b"
       ]
     },
     "source:scripts/verify-release.mjs": {
@@ -318,27 +318,27 @@
       ]
     },
     "source:CONTRIBUTING.md": {
-      "fingerprint": "4918053d7c67402d09100822e6bff816746c82593e0686278c10c5a77149e981",
+      "fingerprint": "6c49f0a186af4e331541846aa4d0222ea7372a30b7e550c0f019c808bcef2733",
       "snapshot": {
-        "CONTRIBUTING.md": "d3774a9732b0d6d34b361ae5edfbbcc586c7a5a557fc605ab85f9af77fd19f98"
+        "CONTRIBUTING.md": "d2b96f65333afb16d572e909fb736d2b9ba3aec6d999be2b3a02b9365c9d219d"
       },
-      "head": "e0ab9aee7679dd5454439a55a7c8a5ecc059d44b",
+      "head": "6a5c4cf70ff30f42bb343e549db188a2a7d94e6b",
       "outcome": "no-change",
-      "reason": "Contributor guide and check script only; no skill teaches them",
+      "reason": "Only the checks of this repository and types that TypeScript had inferred as any changed; the packed code, types and docs are the same",
       "evidence": [
-        "Changed: CONTRIBUTING.md at bcafb987e4f26e322e7ae4bce2461df43a59026b"
+        "Changed: CONTRIBUTING.md at 6a5c4cf70ff30f42bb343e549db188a2a7d94e6b"
       ]
     },
     "source:README.md": {
-      "fingerprint": "8da699b4df02fd0d4e80b80aa05e89888070a3d253687a9a2b8b028eccdb36a4",
+      "fingerprint": "62d13e4914a179a64e9f173f32f555f3a8ba03c497fc39edb0d240fe40dfc464",
       "snapshot": {
-        "README.md": "dc3f2b6a59b618747737e7499528c69329d050023644579de89aac65c04c1f64"
+        "README.md": "97a1ba83fb877dfeda1fa5719fa485c7fcb104d6a44e16ec52dbe463d342c4f5"
       },
-      "head": "638f9c090f1dc908b7a3a3fa5b45e492d8856ac0",
+      "head": "6a5c4cf70ff30f42bb343e549db188a2a7d94e6b",
       "outcome": "no-change",
-      "reason": "README wording only: names the preview version",
+      "reason": "Only the checks of this repository and types that TypeScript had inferred as any changed; the packed code, types and docs are the same",
       "evidence": [
-        "Changed: README.md at a45b7dc6647550060dd5a828890093c8b6b53e0f"
+        "Changed: README.md at 6a5c4cf70ff30f42bb343e549db188a2a7d94e6b"
       ]
     },
     "source:packages/core/README.md": {
@@ -443,15 +443,327 @@
       ]
     },
     "source:scripts/verify-packages.mjs": {
-      "fingerprint": "49d2b94e9b6f8003c90672e8e87ca0818b9ecb9cea1e9e803af2ef423e976726",
+      "fingerprint": "7e31fa7ac13b87cb7c7b4393527f50bd1573a336708c9f7f14aa158585ac23f6",
       "snapshot": {
-        "scripts/verify-packages.mjs": "ce36fa25cf067d47faec2eb86443330cd0e938a7234bb9adfa01363977a7ec5a"
+        "scripts/verify-packages.mjs": "ca22a2594b7dd63a06b2aa1f247cd7812019913641e40e7a905942f80621daa2"
       },
-      "head": "52da4a78f748cfcae201b5f2d2c356c972f237f3",
+      "head": "6a5c4cf70ff30f42bb343e549db188a2a7d94e6b",
       "outcome": "no-change",
-      "reason": "Release preparation: the package check reads the shared version",
+      "reason": "Only the checks of this repository and types that TypeScript had inferred as any changed; the packed code, types and docs are the same",
       "evidence": [
-        "Changed: scripts/verify-packages.mjs at 52da4a78f748cfcae201b5f2d2c356c972f237f3"
+        "Changed: scripts/verify-packages.mjs at 6a5c4cf70ff30f42bb343e549db188a2a7d94e6b"
+      ]
+    },
+    "source:.github/PULL_REQUEST_TEMPLATE.md": {
+      "fingerprint": "07b77924ecb47ac2fb2bda04a69d3237550c1f706f008ae9fb4b4278216a29ac",
+      "snapshot": {
+        ".github/PULL_REQUEST_TEMPLATE.md": "09ed4026bce41b99b4467bd5b1644fa0255fa8d4a918644c271a36f6e20695b4"
+      },
+      "head": "6a5c4cf70ff30f42bb343e549db188a2a7d94e6b",
+      "outcome": "no-change",
+      "reason": "Only the checks of this repository and types that TypeScript had inferred as any changed; the packed code, types and docs are the same",
+      "evidence": [
+        "Changed: .github/PULL_REQUEST_TEMPLATE.md at 6a5c4cf70ff30f42bb343e549db188a2a7d94e6b"
+      ]
+    },
+    "source:.github/workflows/ci.yml": {
+      "fingerprint": "00f71eed54cc93de738a680bf80076d7326962f9f103fe9dcf9fbeb5f1b096e6",
+      "snapshot": {
+        ".github/workflows/ci.yml": "a37da62305f42a5307af8312d6853daa78d21d4ea8f5393ede81abcd0bfa0a8e"
+      },
+      "head": "6a5c4cf70ff30f42bb343e549db188a2a7d94e6b",
+      "outcome": "no-change",
+      "reason": "Only the checks of this repository and types that TypeScript had inferred as any changed; the packed code, types and docs are the same",
+      "evidence": [
+        "Changed: .github/workflows/ci.yml at 6a5c4cf70ff30f42bb343e549db188a2a7d94e6b"
+      ]
+    },
+    "source:.github/workflows/publish.yml": {
+      "fingerprint": "7b905559291864269a84703119a1660a8db4b2cd69b619f7f6251b7208e04567",
+      "snapshot": {
+        ".github/workflows/publish.yml": "c07291ef2b245df8f9220df12e6a789b1b05d52ed9ca677e1e4dab50d7f40da6"
+      },
+      "head": "6a5c4cf70ff30f42bb343e549db188a2a7d94e6b",
+      "outcome": "no-change",
+      "reason": "Only the checks of this repository and types that TypeScript had inferred as any changed; the packed code, types and docs are the same",
+      "evidence": [
+        "Changed: .github/workflows/publish.yml at 6a5c4cf70ff30f42bb343e549db188a2a7d94e6b"
+      ]
+    },
+    "source:examples/expo/tsconfig.json": {
+      "fingerprint": "71e4f968c3c434f95930963b05b71bfeb5aa873eeec08baf10d692479ca5d10f",
+      "snapshot": {
+        "examples/expo/tsconfig.json": "bc7da05be933219beb319abd568bd7fb5885469581703c0d7fe4fe7bb023350f"
+      },
+      "head": "6a5c4cf70ff30f42bb343e549db188a2a7d94e6b",
+      "outcome": "no-change",
+      "reason": "Only the checks of this repository and types that TypeScript had inferred as any changed; the packed code, types and docs are the same",
+      "evidence": [
+        "Changed: examples/expo/tsconfig.json at 6a5c4cf70ff30f42bb343e549db188a2a7d94e6b"
+      ]
+    },
+    "source:packages/adapters/android-widget/tsconfig.json": {
+      "fingerprint": "5963519b33bf67a30a44c4f12687c6f50106834b9b170e13a707570fdd81aed3",
+      "snapshot": {
+        "packages/adapters/android-widget/tsconfig.json": "d2d0c4ab4027418573e05766281104669d7b16f53481cc2aaeb6538d553aa2cc"
+      },
+      "head": "6a5c4cf70ff30f42bb343e549db188a2a7d94e6b",
+      "outcome": "no-change",
+      "reason": "Only the checks of this repository and types that TypeScript had inferred as any changed; the packed code, types and docs are the same",
+      "evidence": [
+        "Changed: packages/adapters/android-widget/tsconfig.json at 6a5c4cf70ff30f42bb343e549db188a2a7d94e6b"
+      ]
+    },
+    "source:packages/adapters/android-widget/tsdown.config.ts": {
+      "fingerprint": "59e1c71d1a41be5dfeb5eeead814f76742769e6b032287f741720ab9a6f86dec",
+      "snapshot": {
+        "packages/adapters/android-widget/tsdown.config.ts": "6310a94ac335f18ee29fb3bfe0d1b32120c26c3b0f9acc27dd8fb0b26a69ff8f"
+      },
+      "head": "6a5c4cf70ff30f42bb343e549db188a2a7d94e6b",
+      "outcome": "no-change",
+      "reason": "Only the checks of this repository and types that TypeScript had inferred as any changed; the packed code, types and docs are the same",
+      "evidence": [
+        "Changed: packages/adapters/android-widget/tsdown.config.ts at 6a5c4cf70ff30f42bb343e549db188a2a7d94e6b"
+      ]
+    },
+    "source:packages/adapters/expo/src/fakeExpoWidgets.fixture.ts": {
+      "fingerprint": "deef5dbac4f5159e30beedd28df1145ed8739123ac0ced8d54f3c67858de0945",
+      "snapshot": {
+        "packages/adapters/expo/src/fakeExpoWidgets.fixture.ts": "8d4c74c456b477063639d84fc158340912c2ff8ffb6728dbac2f2e58bcb2cec0"
+      },
+      "head": "6a5c4cf70ff30f42bb343e549db188a2a7d94e6b",
+      "outcome": "no-change",
+      "reason": "Only the checks of this repository and types that TypeScript had inferred as any changed; the packed code, types and docs are the same",
+      "evidence": [
+        "Changed: packages/adapters/expo/src/fakeExpoWidgets.fixture.ts at 6a5c4cf70ff30f42bb343e549db188a2a7d94e6b"
+      ]
+    },
+    "source:packages/adapters/expo/tsconfig.json": {
+      "fingerprint": "40c478f26c71d7405ffc5afa8913ec88a5dbf2c463e0d4237090b2a8e49b173c",
+      "snapshot": {
+        "packages/adapters/expo/tsconfig.json": "d2d0c4ab4027418573e05766281104669d7b16f53481cc2aaeb6538d553aa2cc"
+      },
+      "head": "6a5c4cf70ff30f42bb343e549db188a2a7d94e6b",
+      "outcome": "no-change",
+      "reason": "Only the checks of this repository and types that TypeScript had inferred as any changed; the packed code, types and docs are the same",
+      "evidence": [
+        "Changed: packages/adapters/expo/tsconfig.json at 6a5c4cf70ff30f42bb343e549db188a2a7d94e6b"
+      ]
+    },
+    "source:packages/adapters/expo/tsdown.config.ts": {
+      "fingerprint": "2f371f439e95a72917f693d1ecf1be8eca46aca4935b225f88be98d5d1120bf4",
+      "snapshot": {
+        "packages/adapters/expo/tsdown.config.ts": "6310a94ac335f18ee29fb3bfe0d1b32120c26c3b0f9acc27dd8fb0b26a69ff8f"
+      },
+      "head": "6a5c4cf70ff30f42bb343e549db188a2a7d94e6b",
+      "outcome": "no-change",
+      "reason": "Only the checks of this repository and types that TypeScript had inferred as any changed; the packed code, types and docs are the same",
+      "evidence": [
+        "Changed: packages/adapters/expo/tsdown.config.ts at 6a5c4cf70ff30f42bb343e549db188a2a7d94e6b"
+      ]
+    },
+    "source:packages/adapters/voltra-ios/tsconfig.json": {
+      "fingerprint": "67e9e690048bd197f063d157f0d23c91196ab0049acc5699e7f601e11c13901b",
+      "snapshot": {
+        "packages/adapters/voltra-ios/tsconfig.json": "d2d0c4ab4027418573e05766281104669d7b16f53481cc2aaeb6538d553aa2cc"
+      },
+      "head": "6a5c4cf70ff30f42bb343e549db188a2a7d94e6b",
+      "outcome": "no-change",
+      "reason": "Only the checks of this repository and types that TypeScript had inferred as any changed; the packed code, types and docs are the same",
+      "evidence": [
+        "Changed: packages/adapters/voltra-ios/tsconfig.json at 6a5c4cf70ff30f42bb343e549db188a2a7d94e6b"
+      ]
+    },
+    "source:packages/adapters/voltra-ios/tsdown.config.ts": {
+      "fingerprint": "8155f426ad377f217d7496bab38ff7ad2bc32b4c09139ae4ca205d2af6999c74",
+      "snapshot": {
+        "packages/adapters/voltra-ios/tsdown.config.ts": "6310a94ac335f18ee29fb3bfe0d1b32120c26c3b0f9acc27dd8fb0b26a69ff8f"
+      },
+      "head": "6a5c4cf70ff30f42bb343e549db188a2a7d94e6b",
+      "outcome": "no-change",
+      "reason": "Only the checks of this repository and types that TypeScript had inferred as any changed; the packed code, types and docs are the same",
+      "evidence": [
+        "Changed: packages/adapters/voltra-ios/tsdown.config.ts at 6a5c4cf70ff30f42bb343e549db188a2a7d94e6b"
+      ]
+    },
+    "source:packages/core/src/utils/Frame.publish.test.ts": {
+      "fingerprint": "6b981d9a11294c82dc815c4d9c7f9d80a3cb70ed0f5c3a33975cf440d7c70661",
+      "snapshot": {
+        "packages/core/src/utils/Frame.publish.test.ts": "7d14c05d9e4ee0c5300dc25cf9dffd9fd6d1aad20c16e858035dc0d54a8a6550"
+      },
+      "head": "6a5c4cf70ff30f42bb343e549db188a2a7d94e6b",
+      "outcome": "no-change",
+      "reason": "Only the checks of this repository and types that TypeScript had inferred as any changed; the packed code, types and docs are the same",
+      "evidence": [
+        "Changed: packages/core/src/utils/Frame.publish.test.ts at 6a5c4cf70ff30f42bb343e549db188a2a7d94e6b"
+      ]
+    },
+    "source:packages/core/src/utils/internal/lanes/Lane.ts": {
+      "fingerprint": "f25ac07c4b5e3e61599bae2e7f95a83f98c43d1790261f1729e289abf3920513",
+      "snapshot": {
+        "packages/core/src/utils/internal/lanes/Lane.ts": "d80dad7c7584f3b57e0958a57496052ca9b64fcc42627ba22ee73086a60abd91"
+      },
+      "head": "6a5c4cf70ff30f42bb343e549db188a2a7d94e6b",
+      "outcome": "no-change",
+      "reason": "Only the checks of this repository and types that TypeScript had inferred as any changed; the packed code, types and docs are the same",
+      "evidence": [
+        "Changed: packages/core/src/utils/internal/lanes/Lane.ts at 6a5c4cf70ff30f42bb343e549db188a2a7d94e6b"
+      ]
+    },
+    "source:packages/core/src/utils/internal/transport/SnapshotWalker.ts": {
+      "fingerprint": "12cd981a62d010ebb96faf8bd638b601426b57c559c4be0a11c54d648a99c8c0",
+      "snapshot": {
+        "packages/core/src/utils/internal/transport/SnapshotWalker.ts": "e70f5d6338dd89a4ae3936769c30744d7ed9b8eacb7d0d3dce78905af3dd5e7a"
+      },
+      "head": "6a5c4cf70ff30f42bb343e549db188a2a7d94e6b",
+      "outcome": "no-change",
+      "reason": "Only the checks of this repository and types that TypeScript had inferred as any changed; the packed code, types and docs are the same",
+      "evidence": [
+        "Changed: packages/core/src/utils/internal/transport/SnapshotWalker.ts at 6a5c4cf70ff30f42bb343e549db188a2a7d94e6b"
+      ]
+    },
+    "source:packages/core/tsconfig.json": {
+      "fingerprint": "55e0e31fc1c24dc89fab68289dcedd0dbfce877419c7fe5b5481a9a5842b4aae",
+      "snapshot": {
+        "packages/core/tsconfig.json": "9e7a9dd5ef471725a71aa3b519a8807482dadb41f59c6bff99ad4135b945b2b7"
+      },
+      "head": "6a5c4cf70ff30f42bb343e549db188a2a7d94e6b",
+      "outcome": "no-change",
+      "reason": "Only the checks of this repository and types that TypeScript had inferred as any changed; the packed code, types and docs are the same",
+      "evidence": [
+        "Changed: packages/core/tsconfig.json at 6a5c4cf70ff30f42bb343e549db188a2a7d94e6b"
+      ]
+    },
+    "source:packages/core/tsdown.config.ts": {
+      "fingerprint": "9392be4b5df9e8d39d04d4c7b3ffb415b06c7084dfb613cbb2d7c9c4611b873c",
+      "snapshot": {
+        "packages/core/tsdown.config.ts": "8bf38c784f6ab517047adf26eca82453ce6dfcee21326e217e2e068e73cb8542"
+      },
+      "head": "6a5c4cf70ff30f42bb343e549db188a2a7d94e6b",
+      "outcome": "no-change",
+      "reason": "Only the checks of this repository and types that TypeScript had inferred as any changed; the packed code, types and docs are the same",
+      "evidence": [
+        "Changed: packages/core/tsdown.config.ts at 6a5c4cf70ff30f42bb343e549db188a2a7d94e6b"
+      ]
+    },
+    "source:packages/react/src/hooks/hooks.fixture.tsx": {
+      "fingerprint": "1fceaf6e70b93e4ad0558a2b7c683959e1be6f6507508e5713cca346bf8c18af",
+      "snapshot": {
+        "packages/react/src/hooks/hooks.fixture.tsx": "e47255345f0d1851e8319d1afd4fae91e7994551af13b42f3c08d25db3129e50"
+      },
+      "head": "6a5c4cf70ff30f42bb343e549db188a2a7d94e6b",
+      "outcome": "no-change",
+      "reason": "Only the checks of this repository and types that TypeScript had inferred as any changed; the packed code, types and docs are the same",
+      "evidence": [
+        "Changed: packages/react/src/hooks/hooks.fixture.tsx at 6a5c4cf70ff30f42bb343e549db188a2a7d94e6b"
+      ]
+    },
+    "source:packages/react/tsconfig.json": {
+      "fingerprint": "56a4df9f342e3c1a0efd5f05167a66725e0e70d3e1dd80419233e1610d49c0e2",
+      "snapshot": {
+        "packages/react/tsconfig.json": "c1c982e23abc2a18b25b2edd3001142f63a0ea3203a173e7ed5dea82bb39fdb5"
+      },
+      "head": "6a5c4cf70ff30f42bb343e549db188a2a7d94e6b",
+      "outcome": "no-change",
+      "reason": "Only the checks of this repository and types that TypeScript had inferred as any changed; the packed code, types and docs are the same",
+      "evidence": [
+        "Changed: packages/react/tsconfig.json at 6a5c4cf70ff30f42bb343e549db188a2a7d94e6b"
+      ]
+    },
+    "source:packages/react/tsdown.config.ts": {
+      "fingerprint": "167216555a6cfe72dd9b92fe04a19db5b411e6f41a8c058d7f933519e61a3f0c",
+      "snapshot": {
+        "packages/react/tsdown.config.ts": "81821ca1c30f2d363090a20d5e39fcb380fdf74cf26ec74c0ab0c4e9d9371f2f"
+      },
+      "head": "6a5c4cf70ff30f42bb343e549db188a2a7d94e6b",
+      "outcome": "no-change",
+      "reason": "Only the checks of this repository and types that TypeScript had inferred as any changed; the packed code, types and docs are the same",
+      "evidence": [
+        "Changed: packages/react/tsdown.config.ts at 6a5c4cf70ff30f42bb343e549db188a2a7d94e6b"
+      ]
+    },
+    "source:pnpm-workspace.yaml": {
+      "fingerprint": "c93bba76548ba8c06824ced2580a3671fb51e5486b259b0a4069b811b20b66bb",
+      "snapshot": {
+        "pnpm-workspace.yaml": "f5506707091738a5e82b6d6a9c1f9317984411efdf42131a5f4afc77b8cd5ed1"
+      },
+      "head": "6a5c4cf70ff30f42bb343e549db188a2a7d94e6b",
+      "outcome": "no-change",
+      "reason": "Only the checks of this repository and types that TypeScript had inferred as any changed; the packed code, types and docs are the same",
+      "evidence": [
+        "Changed: pnpm-workspace.yaml at 6a5c4cf70ff30f42bb343e549db188a2a7d94e6b"
+      ]
+    },
+    "source:scripts/check.mjs": {
+      "fingerprint": "b57fa84563c0ea3c2ae1d700292393db2409b99c78ec16b8dc34c771c9cd45c1",
+      "snapshot": {
+        "scripts/check.mjs": "b1d005a3f705b38c7bc6823e9524930e863eeef5bd68cf651a71787e36866c7f"
+      },
+      "head": "6a5c4cf70ff30f42bb343e549db188a2a7d94e6b",
+      "outcome": "no-change",
+      "reason": "Only the checks of this repository and types that TypeScript had inferred as any changed; the packed code, types and docs are the same",
+      "evidence": [
+        "Changed: scripts/check.mjs at 6a5c4cf70ff30f42bb343e549db188a2a7d94e6b"
+      ]
+    },
+    "source:scripts/mutants.mjs": {
+      "fingerprint": "f6a2ba153b31d69d2c04e0a57667e36cabca8301e8765869f7f78fd0e31a2797",
+      "snapshot": {
+        "scripts/mutants.mjs": "583961207649c9494ca807894c7db38f2fc76b8758ab429241a73d3a0b9f3f90"
+      },
+      "head": "6a5c4cf70ff30f42bb343e549db188a2a7d94e6b",
+      "outcome": "no-change",
+      "reason": "Only the checks of this repository and types that TypeScript had inferred as any changed; the packed code, types and docs are the same",
+      "evidence": [
+        "Changed: scripts/mutants.mjs at 6a5c4cf70ff30f42bb343e549db188a2a7d94e6b"
+      ]
+    },
+    "source:scripts/mutate.config.mjs": {
+      "fingerprint": "9ccd9a456f10215c45313e3b38c212177b5b69b764467569873d27756d236d57",
+      "snapshot": {
+        "scripts/mutate.config.mjs": "2fdbc582ed7b8f4c2d7e7091f20f9d0716551d8fc8a02b8d8b6ff67eda4b7409"
+      },
+      "head": "6a5c4cf70ff30f42bb343e549db188a2a7d94e6b",
+      "outcome": "no-change",
+      "reason": "Only the checks of this repository and types that TypeScript had inferred as any changed; the packed code, types and docs are the same",
+      "evidence": [
+        "Changed: scripts/mutate.config.mjs at 6a5c4cf70ff30f42bb343e549db188a2a7d94e6b"
+      ]
+    },
+    "source:scripts/mutate.mjs": {
+      "fingerprint": "496728149fac37dd8b6cb9cedc13943402529ecf9fc860b1915a4ded453b0694",
+      "snapshot": {
+        "scripts/mutate.mjs": "4a207ce5d4c80e84d5057cbe92aeaf8c01d7ccc2999d740cdc236793ba06d461"
+      },
+      "head": "6a5c4cf70ff30f42bb343e549db188a2a7d94e6b",
+      "outcome": "no-change",
+      "reason": "Only the checks of this repository and types that TypeScript had inferred as any changed; the packed code, types and docs are the same",
+      "evidence": [
+        "Changed: scripts/mutate.mjs at 6a5c4cf70ff30f42bb343e549db188a2a7d94e6b"
+      ]
+    },
+    "source:scripts/packages.mjs": {
+      "fingerprint": "3c3475b8a0b12c419b3b518cca5afb6f2ecfabe2051b82c50151c8931e94c55b",
+      "snapshot": {
+        "scripts/packages.mjs": "232147ad4f8e4cd66a01e831ce7d8573c9b4928c838541da7a35f582a5f405b2"
+      },
+      "head": "6a5c4cf70ff30f42bb343e549db188a2a7d94e6b",
+      "outcome": "no-change",
+      "reason": "Only the checks of this repository and types that TypeScript had inferred as any changed; the packed code, types and docs are the same",
+      "evidence": [
+        "Changed: scripts/packages.mjs at 6a5c4cf70ff30f42bb343e549db188a2a7d94e6b"
+      ]
+    },
+    "source:scripts/verify-no-any.mjs": {
+      "fingerprint": "0c07993eb9f12aeb6c4287d0eb7c6edbc8717edad0c2134b0f718b81d2acc149",
+      "snapshot": {
+        "scripts/verify-no-any.mjs": "23e9f083c91dd5544cd30692f3c5f30bd61fbc3c55df71d1e7ec4b8f812ccaf9"
+      },
+      "head": "6a5c4cf70ff30f42bb343e549db188a2a7d94e6b",
+      "outcome": "no-change",
+      "reason": "Only the checks of this repository and types that TypeScript had inferred as any changed; the packed code, types and docs are the same",
+      "evidence": [
+        "Changed: scripts/verify-no-any.mjs at 6a5c4cf70ff30f42bb343e549db188a2a7d94e6b"
       ]
     }
   }
