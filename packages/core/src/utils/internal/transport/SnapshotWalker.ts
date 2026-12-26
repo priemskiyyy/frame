@@ -193,7 +193,7 @@ export class SnapshotWalker {
       return rejection;
     }
 
-    const prototype = Object.getPrototypeOf(node);
+    const prototype: object | null = Object.getPrototypeOf(node);
 
     if (prototype !== Object.prototype && prototype !== null) {
       return this.#reject(

@@ -1,6 +1,7 @@
 packages:
   - packages/*
   - packages/adapters/*
+  - tools/*
   - examples/*
 
 # A release younger than a day is not installed, so a compromised publish has

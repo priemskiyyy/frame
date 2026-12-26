@@ -74,8 +74,18 @@ const expect = (condition, message) => {
 const CONSUMER_DEPENDENCIES = {
   react: "19.2.8",
   "@types/react": "19.2.17",
-  typescript: "5.8.3",
   zod: "4.1.12",
+};
+
+const readVersion = (file) =>
+  JSON.parse(readFileSync(path.join(workspace, file), "utf8")).devDependencies
+    .typescript;
+
+// Whoever uses Frame may still be on TypeScript 5, or already on 7.
+const COMPILERS = {
+  "typescript-5": "5.8.3",
+  "typescript-6": readVersion("package.json"),
+  "typescript-7": readVersion("tools/typescript-7/package.json"),
 };
 
 try {
@@ -170,6 +180,12 @@ try {
         type: "module",
         dependencies: {
           ...CONSUMER_DEPENDENCIES,
+          ...Object.fromEntries(
+            Object.entries(COMPILERS).map(([name, version]) => [
+              name,
+              `npm:typescript@${version}`,
+            ]),
+          ),
           ...Object.fromEntries(
             packed.map(({ name, file }) => [name, `file:${file}`]),
           ),
@@ -360,13 +376,26 @@ export const mounted = createElement(FrameProvider, { frame });
 `,
   );
 
-  run("node_modules/.bin/tsc", ["-p", "tsconfig.json"], consumer);
-  run("node_modules/.bin/tsc", ["-p", "tsconfig.unregistered.json"], consumer);
+  const compile = (compiler, project, more = []) =>
+    run(
+      "node",
+      [`node_modules/${compiler}/bin/tsc`, "-p", project, ...more],
+      consumer,
+    );
+
+  for (const compiler of Object.keys(COMPILERS)) {
+    // Most applications leave exactOptionalPropertyTypes off, and it changes what a type accepts.
+    for (const isExact of ["true", "false"]) {
+      for (const project of ["tsconfig.json", "tsconfig.unregistered.json"]) {
+        compile(compiler, project, ["--exactOptionalPropertyTypes", isExact]);
+      }
+    }
+  }
 
   // The oldest resolution a React Native app still ships with cannot read
   // `exports`, and with skipLibCheck a subpath it cannot find would quietly
   // turn every adapter type into any. The expected errors in registered.ts
-  // still being errors proves the types arrived.
+  // still being errors proves the types arrived. TypeScript 7 no longer has it.
   writeFileSync(
     path.join(consumer, "tsconfig.node10.json"),
     `${JSON.stringify(
@@ -379,7 +408,11 @@ export const mounted = createElement(FrameProvider, { frame });
       2,
     )}\n`,
   );
-  run("node_modules/.bin/tsc", ["-p", "tsconfig.node10.json"], consumer);
+  compile("typescript-5", "tsconfig.node10.json");
+  compile("typescript-6", "tsconfig.node10.json", [
+    "--ignoreDeprecations",
+    "6.0",
+  ]);
 
   // 5. Package metadata a registry and a bundler read.
   for (const { directory, manifest } of packages) {
