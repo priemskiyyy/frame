@@ -18,6 +18,7 @@ const BEGINNINGS: Omit<Story, "inside">[] = [
   { provider: "sync", offers: "timeline", acts: [] },
   { provider: "sync", offers: "snapshot", acts: ["publish", "sign out"] },
   { provider: "held", offers: "snapshot", acts: ["publish"] },
+  { provider: "held", offers: "timeline", acts: ["publish", "adapter opens"] },
   {
     provider: "held",
     offers: "timeline",

@@ -929,4 +929,35 @@ export const mutants = [
     find: 'skipped: "arrived"',
     replace: 'skipped: "nothing-written"',
   },
+  {
+    describes: "an event carries the value that was published",
+    file: "packages/core/src/utils/internal/widgets/WidgetRuntime.ts",
+    find: '      type: "request-accepted",\n      widget: { key: this.#key },',
+    replace:
+      '      type: "request-accepted",\n      widget: { key: JSON.stringify(replacement) },',
+  },
+  {
+    describes: "two calls run at once in one write domain",
+    file: "packages/core/src/utils/internal/lanes/Lane.ts",
+    find: "const task = this.#running === null ? this.#queue.shift() : undefined;",
+    replace: "const task = this.#queue.shift();",
+  },
+  {
+    describes: "a call that wrote nothing is answered submitted",
+    file: "packages/core/src/utils/internal/widgets/mapSubmissionResult.ts",
+    find: 'return { status: "failed", error: answer.error };',
+    replace: 'return { status: "submitted", evidence: "simulated" };',
+  },
+  {
+    describes: "a listener is not told about a new value",
+    file: "packages/core/src/utils/internal/widgets/WidgetRuntime.ts",
+    find: "this.#later(this.#data.assign(current.snapshot));",
+    replace: "this.#data.assign(current.snapshot);",
+  },
+  {
+    describes: "a request that ended is still counted as work",
+    file: "packages/core/src/utils/internal/widgets/WidgetRuntime.ts",
+    find: "    this.#submitting.delete(request.id);\n    this.#announce(",
+    replace: "    this.#announce(",
+  },
 ];
