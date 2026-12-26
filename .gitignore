@@ -12,6 +12,7 @@ coverage/
 docs/.vitepress/dist/
 docs/.vitepress/cache/
 test-results/
+.tear-failures/
 playwright-report/
 
 # pnpm store created by the packed-consumer check
