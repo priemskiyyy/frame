@@ -12,6 +12,11 @@ type Sabotage = {
   callsProviderWhenCreated?: boolean;
   callsProviderWhenUnavailable?: boolean;
   swallowsFailure?: boolean;
+  swallowsTimelineFailure?: boolean;
+  swallowsReloadFailure?: boolean;
+  neverSchedules?: boolean;
+  addsToSchedule?: boolean;
+  forgetsWhatItStored?: boolean;
   sharesOneSession?: boolean;
   changesWriteDomain?: boolean;
   skipsEvidence?: boolean;
@@ -43,6 +48,7 @@ const createReference = (sabotage: Sabotage = {}) => {
   let failing = false;
   let openings = 0;
   let disposals = 0;
+  let stored: number[] = [];
   const publishAnswers = [...(sabotage.publishAnswers ?? [])];
 
   const call = () => {
@@ -57,16 +63,26 @@ const createReference = (sabotage: Sabotage = {}) => {
     throw new Error("provider failure");
   };
 
-  const publish = (): SubmissionResult => {
+  const callUnless = (isSwallowed: boolean) => {
     try {
       call();
+
+      return true;
     } catch (error) {
-      if (sabotage.swallowsFailure === true) {
-        return SUBMITTED;
+      if (isSwallowed) {
+        return false;
       }
 
       throw error;
     }
+  };
+
+  const publish = (): SubmissionResult => {
+    if (!callUnless(sabotage.swallowsFailure === true)) {
+      return SUBMITTED;
+    }
+
+    stored = [1];
 
     const scripted = publishAnswers.shift();
 
@@ -90,13 +106,39 @@ const createReference = (sabotage: Sabotage = {}) => {
     return {
       writeDomain,
       publish,
-      publishTimeline: () => sabotage.timelineAnswer ?? SUBMITTED,
-      reload: () => sabotage.reloadAnswer ?? SUBMITTED,
-      readback: () =>
-        sabotage.readbackAnswer ?? {
+      publishTimeline: (entries) => {
+        if (sabotage.neverSchedules === true) {
+          return SUBMITTED;
+        }
+
+        callUnless(sabotage.swallowsTimelineFailure === true);
+
+        const instants = entries.map(({ at }) => at);
+
+        stored =
+          sabotage.addsToSchedule === true
+            ? [...stored, ...instants]
+            : instants;
+
+        return sabotage.timelineAnswer ?? SUBMITTED;
+      },
+      reload: () => {
+        callUnless(sabotage.swallowsReloadFailure === true);
+
+        return sabotage.reloadAnswer ?? SUBMITTED;
+      },
+      readback: () => {
+        if (sabotage.readbackAnswer !== undefined) {
+          return sabotage.readbackAnswer;
+        }
+
+        const instants = sabotage.forgetsWhatItStored === true ? [] : stored;
+
+        return {
           status: "read",
-          entries: [{ at: 1, data: { state: "empty" } }],
-        },
+          entries: instants.map((at) => ({ at, data: { state: "empty" } })),
+        };
+      },
       dispose: () => {
         disposals += 1;
       },
@@ -334,5 +376,41 @@ test("a readback entry without a whole-millisecond instant fails", async () => {
       readbackAnswer: { status: "read", entries: [{ at: 1.5, data: {} }] },
     },
     "Every entry of a readback has an instant of epoch milliseconds.",
+  );
+});
+
+test("an adapter that swallows a failed timeline or a failed reload fails the suite", async () => {
+  await expectFailure(
+    { complete: true, swallowsTimelineFailure: true },
+    "A provider call that failed was answered submitted by publishTimeline",
+  );
+  await expectFailure(
+    { complete: true, swallowsReloadFailure: true },
+    "A provider call that failed was answered submitted by reload",
+  );
+});
+
+test("an adapter whose timeline never reaches its provider fails the suite", async () => {
+  const { harness } = createReference({ complete: true, neverSchedules: true });
+
+  // Where a call can fail on purpose, the check for that is red before this one.
+  await expect(
+    testWidgetAdapter({ ...harness, failNextCall: undefined }),
+  ).rejects.toThrowError(
+    "A timeline was answered submitted without a provider call.",
+  );
+});
+
+test("an adapter that adds a timeline to the one before fails the suite", async () => {
+  await expectFailure(
+    { complete: true, addsToSchedule: true },
+    "A timeline left entries of the one before it.",
+  );
+});
+
+test("an adapter whose readback finds nothing after a submitted snapshot fails the suite", async () => {
+  await expectFailure(
+    { complete: true, forgetsWhatItStored: true },
+    "A readback found nothing after a snapshot was submitted.",
   );
 });

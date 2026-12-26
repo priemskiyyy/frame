@@ -301,7 +301,7 @@ Without `available`, every opening off Apple calls `assertRunningOnApple()`. Tha
 
 ### MEDIUM: A widget with `serverUpdate` in its plugin configuration
 
-Once the server has answered, Voltra builds the timeline from the server and replaces the stored local payload; it falls back to the local payload only while no server content was ever fetched. Frame still answers `submitted`, because the call returned. Do not mix server updates and Frame publications on one widget without deciding which wins. Source: README.md#what-frame-does-not-normalize.
+Once the server has answered, Voltra builds the timeline from the server and replaces the stored local payload; it keeps the server's last answer only in the memory of the widget extension, so after iOS has ended that process a failed fetch shows the stored local payload again. Frame still answers `submitted`, because the call returned. Do not mix server updates and Frame publications on one widget without deciding which wins. Source: README.md#what-frame-does-not-normalize.
 
 ## Completion
 

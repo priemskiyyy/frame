@@ -109,7 +109,7 @@ Answer only what the provider proved:
 | Answer                                           | When                                                                                                                                                   |
 | ------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------ |
 | `{ status: "submitted", evidence }`              | The call returned: `sdk-call-returned` for a synchronous call or an SDK that does not await its effect, `sdk-promise-resolved` for a resolved promise. |
-| `{ status: "skipped", reason: "no-placements" }` | The provider reported no placed widget.                                                                                                                |
+| `{ status: "skipped", reason: "no-placements" }` | The provider reported no placed widget, and holds no older value for one placed later.                                                                 |
 | `{ status: "failed", error }`                    | Nothing reached the provider, such as your render function throwing before the call.                                                                   |
 | `{ status: "indeterminate", error }`             | The provider answered that effects are unknown.                                                                                                        |
 | A throw or a rejection                           | Leave it. Frame answers `indeterminate`, because effects may have happened.                                                                            |
@@ -217,6 +217,7 @@ The suite checks that:
 Rules for reading and wiring it:
 
 - A failing check rejects with its assertion message.
+- The failing-call check asks `publish`, `publishTimeline` and `reload`, so none of them may catch an error of the provider and answer `submitted`. After a submitted snapshot, a readback has to find something.
 - `skipped` lists the checks that do not apply: the failing-call check without `failNextCall`, the unavailability check without `createUnavailable`, and every operation the adapter lacks.
 - `calls` counts the provider calls of the adapter that `create` or `createUnavailable` returned last. A platform probe that acts on no widget may be left out of the count.
 - Model the fake on a named SDK version, because a fake that lacks the behavior under test makes the test vacuous. Say in the README what ran on a device and what did not.

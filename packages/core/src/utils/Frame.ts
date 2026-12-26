@@ -182,7 +182,7 @@ export class Frame<TWidgets extends Widgets = Widgets> {
       reset === "fallback"
         ? [...next].map(
             ([key, runtime]) =>
-              [key, runtime.reset()] satisfies [
+              [key, runtime.startWithFallback()] satisfies [
                 string,
                 Promise<PublicationOutcome>,
               ],

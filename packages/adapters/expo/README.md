@@ -84,6 +84,7 @@ A throw from a write or a reload is never `failed` and never swallowed: effects 
 - **Dates.** A timeline instant must fit a `Date`, which holds fewer values than a safe integer. Frame refuses an instant past it as `invalid`.
 - **Time.** The module stamps a snapshot with the device's own clock, not Frame's `clock` option, so a readback after a snapshot shows device time.
 - **Placement.** The module does not say whether a widget is placed, so this adapter never answers `skipped`.
+- **A tap while the app writes.** When a button in the widget is pressed, the module's extension reads the stored schedule, runs your layout, and writes the schedule back. A publication or a reset in between is overwritten by the older one. This is read from the source of 57.0.22 and was never seen on a device. Frame cannot see it: the call returned.
 - **The layout.** `render` runs inside the widget's own runtime, not in your app: it sees its `props` and the module's `environment`, and nothing else from your module. Frame does not check it. A layout that throws there is the module's to report, and Frame sees nothing of it.
 - **Platforms.** Frame does not know whether the module's stub reaches a particular Android or web build. It only reads what the module reports.
 

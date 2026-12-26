@@ -20,6 +20,19 @@ module.exports = {
 };
 ```
 
+pnpm keeps the packages in `node_modules/.pnpm`, unless `nodeLinker` is `hoisted`, and there the pattern above ignores all of them, React Native too. Use these two instead:
+
+```js
+// jest.config.js, with pnpm
+module.exports = {
+  preset: "react-native",
+  transformIgnorePatterns: [
+    "node_modules/(?!((jest-)?react-native|@react-native(-community)?|@priemskiyyy|\\.pnpm)/)",
+    "node_modules/\\.pnpm/(?!((jest-)?react-native|@react-native(-community)?|@priemskiyyy)[@+])",
+  ],
+};
+```
+
 ## The mock adapter
 
 `createMockAdapter` returns an adapter and the test's side of it, `control`. Give two mocks a `name` to tell them apart in diagnostics:
@@ -139,7 +152,7 @@ expect(control.sessions()).toBe(0);
 
 ## The conformance suite
 
-An adapter author proves an adapter with `testWidgetAdapter`, which runs the checks every adapter must pass: creating the adapter calls the provider nothing, every opening is a fresh session in one write domain, a snapshot is submitted with evidence, a Frame publishes through the adapter, a failing provider call is never answered `submitted`, the timeline, reload and readback it provides work, disposing releases a session once, and an unavailable adapter answers its reason without a provider call. `fake` stands for a fake of your provider's SDK, one you write and model on a named version of it: `createFakeExpoWidgets` is the one in this repository's Expo adapter tests, and the layout `render` is yours.
+An adapter author proves an adapter with `testWidgetAdapter`, which runs the checks every adapter must pass: creating the adapter calls the provider nothing, every opening is a fresh session in one write domain, a snapshot is submitted with evidence, a Frame publishes through the adapter, a failing provider call is never answered `submitted`, by a snapshot, a timeline or a reload, a timeline reaches the provider and leaves nothing of the one before, a readback finds what was submitted, disposing a session does not throw, and an unavailable adapter answers its reason without a provider call. `fake` stands for a fake of your provider's SDK, one you write and model on a named version of it: `createFakeExpoWidgets` is the one in this repository's Expo adapter tests, and the layout `render` is yours.
 
 ```ts
 import { testWidgetAdapter } from "@priemskiyyy/frame/testing";

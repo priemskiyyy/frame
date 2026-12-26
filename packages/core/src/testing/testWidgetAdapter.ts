@@ -1,7 +1,9 @@
 import { createTestClock } from "src/mock/createTestClock";
 import type { ConformanceReport } from "src/testing/types/ConformanceReport";
 import type { WidgetAdapterHarness } from "src/testing/types/WidgetAdapterHarness";
+import type { SubmissionResult } from "src/types/SubmissionResult";
 import type { WidgetAdapter } from "src/types/WidgetAdapter";
+import type { WidgetSession } from "src/types/WidgetSession";
 import { Frame } from "src/utils/Frame";
 
 type Check = {
@@ -31,6 +33,27 @@ const open = async (adapter: WidgetAdapter) => {
 
   return opening.session;
 };
+
+type Submitting = {
+  method: "publish" | "publishTimeline" | "reload";
+  submit: (
+    adapter: WidgetAdapter,
+    session: WidgetSession,
+  ) => SubmissionResult | Promise<SubmissionResult> | undefined;
+};
+
+const SUBMITTING: Submitting[] = [
+  {
+    method: "publish",
+    submit: (adapter, session) => session.publish(adapter.definition.fallback),
+  },
+  {
+    method: "publishTimeline",
+    submit: (adapter, session) =>
+      session.publishTimeline?.([{ at: 0, data: adapter.definition.fallback }]),
+  },
+  { method: "reload", submit: (_adapter, session) => session.reload?.() },
+];
 
 // Each check gets its own adapter, so none passes on what another left behind.
 const CHECKS: Check[] = [
@@ -138,19 +161,26 @@ const CHECKS: Check[] = [
     name: "a failing provider call is never answered submitted",
     applies: (harness) => harness.failNextCall !== undefined,
     run: async (harness) => {
-      const adapter = harness.create();
-      const session = await open(adapter);
+      for (const { method, submit } of SUBMITTING) {
+        const adapter = harness.create();
+        const session = await open(adapter);
 
-      harness.failNextCall?.();
+        // An operation the adapter leaves out is answered by Frame.
+        if (session[method] === undefined) {
+          continue;
+        }
 
-      const answer = await Promise.resolve()
-        .then(() => session.publish(adapter.definition.fallback))
-        .catch(() => ({ status: "threw" }));
+        harness.failNextCall?.();
 
-      assert(
-        answer.status !== "submitted" && answer.status !== "skipped",
-        `A provider call that failed was answered ${answer.status}: a thrown call is indeterminate, never a success.`,
-      );
+        const answer = await Promise.resolve()
+          .then(() => submit(adapter, session))
+          .catch(() => ({ status: "threw" }));
+
+        assert(
+          answer?.status !== "submitted" && answer?.status !== "skipped",
+          `A provider call that failed was answered ${answer?.status} by ${method}: a thrown call is indeterminate, never a success.`,
+        );
+      }
     },
   },
   {
@@ -164,13 +194,30 @@ const CHECKS: Check[] = [
         return "skipped";
       }
 
+      const data = adapter.definition.fallback;
+      const before = harness.calls();
+
       const answer = await session.publishTimeline([
-        { at: 0, data: adapter.definition.fallback },
+        { at: 0, data },
+        { at: 1, data },
       ]);
 
       assert(
         answer.status === "submitted",
         `A valid timeline was answered ${answer.status}.`,
+      );
+      assert(
+        harness.calls() > before,
+        "A timeline was answered submitted without a provider call.",
+      );
+
+      await session.publishTimeline([{ at: 2, data }]);
+
+      const stored = await session.readback?.();
+
+      assert(
+        stored?.status !== "read" || stored.entries.length <= 1,
+        "A timeline left entries of the one before it.",
       );
     },
   },
@@ -199,7 +246,7 @@ const CHECKS: Check[] = [
       const adapter = harness.create();
       const session = await open(adapter);
 
-      await session.publish(adapter.definition.fallback);
+      const { status } = await session.publish(adapter.definition.fallback);
 
       if (session.readback === undefined) {
         return "skipped";
@@ -214,6 +261,10 @@ const CHECKS: Check[] = [
       assert(
         answer.entries.every((entry) => Number.isSafeInteger(entry.at)),
         "Every entry of a readback has an instant of epoch milliseconds.",
+      );
+      assert(
+        status !== "submitted" || answer.entries.length > 0,
+        "A readback found nothing after a snapshot was submitted.",
       );
     },
   },
