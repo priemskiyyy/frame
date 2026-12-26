@@ -23,6 +23,7 @@ import type { WidgetStatus } from "src/types/WidgetStatus";
 import type { WidgetSummary } from "src/types/WidgetSummary";
 import type { WidgetWork } from "src/types/WidgetWork";
 import { ValueStore } from "src/utils/common/ValueStore";
+import { ARRIVALS } from "src/utils/constants/arrival";
 import {
   ABSENT_WIDGET_DESIRED,
   IDLE_WIDGET_STATUS,
@@ -748,7 +749,7 @@ export class WidgetRuntime {
     this.#started(unstarted);
 
     // Nothing was written, so what the account before published is still there. Nothing takes the reset's place this time.
-    if (outcome.status === "failed" || outcome.status === "unavailable") {
+    if (ARRIVALS[outcome.status] === "nothing-written") {
       this.#contextReset = {
         request,
         revision,
@@ -759,11 +760,7 @@ export class WidgetRuntime {
       return;
     }
 
-    if (
-      outcome.status === "submitted" ||
-      outcome.status === "unchanged" ||
-      outcome.status === "skipped"
-    ) {
+    if (ARRIVALS[outcome.status] === "arrived") {
       this.#settleSuperseded(request, by);
 
       return;

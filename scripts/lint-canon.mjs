@@ -190,6 +190,8 @@ const eslint = new ESLint({
         "canon/no-array-mutation": "off",
         "@typescript-eslint/require-array-sort-compare": "off",
         "canon/no-short-circuit-evaluation": "off",
+        // A promise names the few statuses it is about.
+        "canon/no-partial-union-checks": "off",
         // A fake has the switches that its test needs.
         "canon/no-boolean-parameters": "off",
         // A constructor that throws, and an error with a getter, are the odd input.

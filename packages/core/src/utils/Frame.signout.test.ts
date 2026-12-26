@@ -263,3 +263,19 @@ test("a reset whose replacement was disposed says disposed, not that something n
 
   expect((await first).widgets.streak).toMatchObject({ status: "disposed" });
 });
+
+test("where no widget is placed, the publication that says so answers for the reset too", async () => {
+  const { frame, control } = await createAnnsFrame();
+
+  control.script({ outcome: "skip" });
+
+  const context = frame.context();
+
+  expect(await frame.widget("streak").publish(BOB)).toMatchObject({
+    status: "skipped",
+  });
+  expect((await context).widgets.streak).toMatchObject({
+    status: "superseded",
+  });
+  expect(control.calls()).toHaveLength(2);
+});

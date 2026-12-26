@@ -811,32 +811,30 @@ export const mutants = [
   {
     describes:
       "a reset is not sent although the publication in its place failed",
-    file: "packages/core/src/utils/internal/widgets/WidgetRuntime.ts",
-    find: 'if (outcome.status === "failed" || outcome.status === "unavailable") {',
-    replace: 'if (outcome.status === "unavailable") {',
+    file: "packages/core/src/utils/constants/arrival.ts",
+    find: 'failed: "nothing-written"',
+    replace: 'failed: "stopped"',
   },
   {
     describes:
       "a reset is not sent although the timeline in its place is unavailable",
-    file: "packages/core/src/utils/internal/widgets/WidgetRuntime.ts",
-    find: 'if (outcome.status === "failed" || outcome.status === "unavailable") {',
-    replace: 'if (outcome.status === "failed") {',
+    file: "packages/core/src/utils/constants/arrival.ts",
+    find: 'unavailable: "nothing-written"',
+    replace: 'unavailable: "stopped"',
   },
   {
     describes:
       "a reset is reported superseded although the publication in its place was blocked",
-    file: "packages/core/src/utils/internal/widgets/WidgetRuntime.ts",
-    find: 'outcome.status === "submitted" ||\n      outcome.status === "unchanged" ||',
-    replace:
-      'outcome.status === "submitted" ||\n      outcome.status === "blocked" ||\n      outcome.status === "unchanged" ||',
+    file: "packages/core/src/utils/constants/arrival.ts",
+    find: 'blocked: "stopped"',
+    replace: 'blocked: "arrived"',
   },
   {
     describes:
       "a reset is reported superseded although the publication in its place may not have arrived",
-    file: "packages/core/src/utils/internal/widgets/WidgetRuntime.ts",
-    find: 'outcome.status === "submitted" ||\n      outcome.status === "unchanged" ||',
-    replace:
-      'outcome.status === "submitted" ||\n      outcome.status === "indeterminate" ||\n      outcome.status === "unchanged" ||',
+    file: "packages/core/src/utils/constants/arrival.ts",
+    find: 'indeterminate: "stopped"',
+    replace: 'indeterminate: "arrived"',
   },
   {
     describes: "a reset is sent while a newer publication is still on its way",
@@ -914,9 +912,14 @@ export const mutants = [
   {
     describes:
       "a reset is reported superseded although the publication in its place was disposed",
-    file: "packages/core/src/utils/internal/widgets/WidgetRuntime.ts",
-    find: 'outcome.status === "submitted" ||\n      outcome.status === "unchanged" ||',
-    replace:
-      'outcome.status === "submitted" ||\n      outcome.status === "disposed" ||\n      outcome.status === "unchanged" ||',
+    file: "packages/core/src/utils/constants/arrival.ts",
+    find: 'disposed: "stopped"',
+    replace: 'disposed: "arrived"',
+  },
+  {
+    describes: "a reset is sent again although no widget is placed",
+    file: "packages/core/src/utils/constants/arrival.ts",
+    find: 'skipped: "arrived"',
+    replace: 'skipped: "nothing-written"',
   },
 ];
