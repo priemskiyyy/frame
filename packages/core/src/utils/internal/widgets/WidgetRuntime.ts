@@ -759,17 +759,22 @@ export class WidgetRuntime {
       return;
     }
 
-    if (outcome.status === "indeterminate" || outcome.status === "blocked") {
-      this.#settlePublication(
-        request,
-        { ...outcome, request: { id: request.id } },
-        null,
-      );
+    if (
+      outcome.status === "submitted" ||
+      outcome.status === "unchanged" ||
+      outcome.status === "skipped"
+    ) {
+      this.#settleSuperseded(request, by);
 
       return;
     }
 
-    this.#settleSuperseded(request, by);
+    // Whatever stopped that publication leaves the reset as uncertain.
+    this.#settlePublication(
+      request,
+      { ...outcome, request: { id: request.id } },
+      null,
+    );
   };
 
   #learn = (outcome: PublicationOutcome, canonical: string | null) => {

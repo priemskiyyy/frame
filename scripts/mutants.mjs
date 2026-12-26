@@ -826,15 +826,17 @@ export const mutants = [
     describes:
       "a reset is reported superseded although the publication in its place was blocked",
     file: "packages/core/src/utils/internal/widgets/WidgetRuntime.ts",
-    find: 'if (outcome.status === "indeterminate" || outcome.status === "blocked") {',
-    replace: 'if (outcome.status === "indeterminate") {',
+    find: 'outcome.status === "submitted" ||\n      outcome.status === "unchanged" ||',
+    replace:
+      'outcome.status === "submitted" ||\n      outcome.status === "blocked" ||\n      outcome.status === "unchanged" ||',
   },
   {
     describes:
       "a reset is reported superseded although the publication in its place may not have arrived",
     file: "packages/core/src/utils/internal/widgets/WidgetRuntime.ts",
-    find: 'if (outcome.status === "indeterminate" || outcome.status === "blocked") {',
-    replace: 'if (outcome.status === "blocked") {',
+    find: 'outcome.status === "submitted" ||\n      outcome.status === "unchanged" ||',
+    replace:
+      'outcome.status === "submitted" ||\n      outcome.status === "indeterminate" ||\n      outcome.status === "unchanged" ||',
   },
   {
     describes: "a reset is sent while a newer publication is still on its way",
@@ -908,5 +910,13 @@ export const mutants = [
     file: "packages/core/src/testing/testWidgetAdapter.ts",
     find: 'status !== "submitted" || answer.entries.length > 0,',
     replace: "true,",
+  },
+  {
+    describes:
+      "a reset is reported superseded although the publication in its place was disposed",
+    file: "packages/core/src/utils/internal/widgets/WidgetRuntime.ts",
+    find: 'outcome.status === "submitted" ||\n      outcome.status === "unchanged" ||',
+    replace:
+      'outcome.status === "submitted" ||\n      outcome.status === "disposed" ||\n      outcome.status === "unchanged" ||',
   },
 ];

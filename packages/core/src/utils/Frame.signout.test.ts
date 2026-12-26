@@ -238,3 +238,28 @@ test("the reset that is sent after all never wipes what the new account publishe
   expect(widget.get()).toEqual(ready(2, "bob"));
   expect(control.stored()).toEqual([{ at: 0, data: ready(2, "bob") }]);
 });
+
+test("a reset whose replacement was disposed says disposed, not that something newer arrived", async () => {
+  const { frame, control, widget } = createStreakFrame();
+
+  control.script({ outcome: "hold" });
+  widget.publish(ANN);
+  await settle();
+
+  const first = frame.context();
+
+  frame.widget("streak").publish(BOB);
+  await settle();
+
+  // The Frame ends inside of the notice of the next reset, before the handles of this context do.
+  frame.diagnostics.events.subscribe(({ type }) => {
+    if (type !== "request-accepted") {
+      return;
+    }
+
+    frame.dispose();
+  });
+  frame.context();
+
+  expect((await first).widgets.streak).toMatchObject({ status: "disposed" });
+});
