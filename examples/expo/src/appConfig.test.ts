@@ -1,11 +1,9 @@
 import { readFileSync } from "node:fs";
 import { dirname, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
-
-import { expect, test } from "vitest";
-
 import { PREVIEW_FAMILY_IDS } from "src/utils/constants/previewFamilies";
 import { streakWidget } from "src/widgets/streak/streakWidget";
+import { expect, test } from "vitest";
 
 type AppConfig = {
   expo: {

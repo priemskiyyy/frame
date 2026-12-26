@@ -1,7 +1,6 @@
+import { SealCheck } from "phosphor-react-native/src/icons/SealCheck";
 import type React from "react";
 import { Text, View } from "react-native";
-import { SealCheck } from "phosphor-react-native/src/icons/SealCheck";
-
 import { Card } from "src/components/Card/Card";
 import { OutcomeBadge } from "src/components/OutcomeBadge/OutcomeBadge";
 import { OUTCOME_MEANINGS, OUTCOME_ORDER } from "src/utils/constants/outcomes";

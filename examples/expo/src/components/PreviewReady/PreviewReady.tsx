@@ -1,10 +1,9 @@
 import type React from "react";
 import { Text, View } from "react-native";
-
 import { WeekDots } from "src/components/WeekDots/WeekDots";
 import type { PreviewFamily } from "src/types/PreviewFamily";
-import { formatClockTime } from "src/utils/formatClockTime";
 import type { StreakData } from "src/types/StreakData";
+import { formatClockTime } from "src/utils/formatClockTime";
 
 type PreviewReadyProps = {
   data: Extract<StreakData, { state: "ready" }>;

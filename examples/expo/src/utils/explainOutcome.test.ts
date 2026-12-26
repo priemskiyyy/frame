@@ -1,7 +1,6 @@
 import type { PublicationOutcome } from "@priemskiyyy/frame";
-import { expect, test } from "vitest";
-
 import { explainOutcome } from "src/utils/explainOutcome";
+import { expect, test } from "vitest";
 
 const request = { id: "r7" };
 

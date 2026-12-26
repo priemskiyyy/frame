@@ -1,8 +1,8 @@
-import { expect, test } from "vitest";
 import { createMockAdapter } from "src/mock/createMockAdapter";
-import { widget } from "src/utils/widget";
 import { Frame } from "src/utils/Frame";
 import { streak } from "src/utils/Frame.fixture";
+import { widget } from "src/utils/widget";
+import { expect, test } from "vitest";
 
 const expectMisconfiguration = (create: () => Frame, pattern: RegExp) =>
   expect(create).toThrowError(

@@ -1,5 +1,5 @@
-import { isError } from "src/utils/internal/errors/isError";
 import { FrameError } from "src/utils/FrameError";
+import { isError } from "src/utils/internal/errors/isError";
 
 export const toError = <TThrown>(thrown: TThrown) => {
   if (isError(thrown)) {

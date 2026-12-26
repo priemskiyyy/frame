@@ -1,12 +1,12 @@
-import type { WidgetOptions } from "src/types/WidgetOptions";
 import type { JsonRecord } from "src/types/JsonRecord";
 import type { StandardSchema } from "src/types/StandardSchema";
 import type { WidgetDefinition } from "src/types/WidgetDefinition";
+import type { WidgetOptions } from "src/types/WidgetOptions";
 import { DEFAULT_LIMITS } from "src/utils/constants/limits";
 import { WIDGET_NAME_PATTERN } from "src/utils/constants/widgetName";
+import { FrameError } from "src/utils/FrameError";
 import { captureSnapshot } from "src/utils/internal/transport/captureSnapshot";
 import { validateSnapshot } from "src/utils/internal/validation/validateSnapshot";
-import { FrameError } from "src/utils/FrameError";
 
 /**
  * Declares a widget once: its native-safe name, the schema of its final

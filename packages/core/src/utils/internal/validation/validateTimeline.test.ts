@@ -1,6 +1,6 @@
-import { expect, test } from "vitest";
 import { MAX_INSTANT } from "src/utils/constants/instant";
 import { validateTimeline } from "src/utils/internal/validation/validateTimeline";
+import { expect, test } from "vitest";
 
 const limits = { entries: 3 };
 const entry = (at: number) => ({ at, data: {} });

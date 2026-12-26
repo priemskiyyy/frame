@@ -1,5 +1,5 @@
-import { expect, test } from "vitest";
 import { settle } from "src/mock/settle";
+import { expect, test } from "vitest";
 
 const startChain = (hops: number) => {
   const chain = { finished: false };

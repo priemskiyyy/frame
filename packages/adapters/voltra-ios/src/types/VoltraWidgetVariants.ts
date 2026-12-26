@@ -1,5 +1,4 @@
 import type { ReactNode } from "react";
-
 import type { VoltraWidgetFamily } from "src/types/VoltraWidgetFamily";
 
 /**

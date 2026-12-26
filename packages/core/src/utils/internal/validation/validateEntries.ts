@@ -1,7 +1,7 @@
+import type { FrameLimits } from "src/types/FrameLimits";
 import type { EntryText } from "src/types/internal/EntryText";
 import type { ValidatedEntries } from "src/types/internal/ValidatedEntries";
 import type { Validation } from "src/types/internal/Validation";
-import type { FrameLimits } from "src/types/FrameLimits";
 import type { JsonRecord } from "src/types/JsonRecord";
 import type { TimelineEntry } from "src/types/TimelineEntry";
 import type { WidgetDefinition } from "src/types/WidgetDefinition";

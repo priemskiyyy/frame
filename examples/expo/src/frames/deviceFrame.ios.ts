@@ -1,7 +1,6 @@
 import { Frame } from "@priemskiyyy/frame";
 import { expoWidget } from "@priemskiyyy/frame-expo";
 import * as ExpoWidgets from "expo-widgets";
-
 import type { StreakFrame } from "src/types/StreakFrame";
 import { StreakView } from "src/widgets/streak/streakView";
 import { streakWidget } from "src/widgets/streak/streakWidget";

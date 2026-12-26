@@ -1,5 +1,5 @@
-import { expect, test } from "vitest";
 import { createTestClock } from "src/mock/createTestClock";
+import { expect, test } from "vitest";
 
 test("time stands still until advanced", () => {
   const clock = createTestClock({ now: 100 });

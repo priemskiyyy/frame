@@ -1,6 +1,6 @@
-import { expect, test } from "vitest";
 import { DEFAULT_TIMEOUT, MAX_TIMEOUT } from "src/utils/constants/defaults";
 import { resolveTimeout } from "src/utils/internal/options/resolveTimeout";
+import { expect, test } from "vitest";
 
 test("a Frame that sets no timeout waits five seconds, and at most 2147483647 ms is allowed", () => {
   expect(resolveTimeout(undefined)).toBe(5_000);

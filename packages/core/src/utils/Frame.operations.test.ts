@@ -1,4 +1,3 @@
-import { expect, test } from "vitest";
 import { settle } from "src/mock/settle";
 import {
   createGatedFrame,
@@ -6,6 +5,7 @@ import {
   createStreakFrame,
   ready,
 } from "src/utils/Frame.fixture";
+import { expect, test } from "vitest";
 
 const NOW = 1_000_000;
 

@@ -1,7 +1,7 @@
+import { createTestClock } from "src/mock/createTestClock";
 import type { ConformanceReport } from "src/testing/types/ConformanceReport";
 import type { WidgetAdapterHarness } from "src/testing/types/WidgetAdapterHarness";
 import type { WidgetAdapter } from "src/types/WidgetAdapter";
-import { createTestClock } from "src/mock/createTestClock";
 import { Frame } from "src/utils/Frame";
 
 type Check = {

@@ -1,6 +1,5 @@
-import type React from "react";
 import type { PublicationOutcome } from "@priemskiyyy/frame";
-
+import type React from "react";
 import { Badge } from "src/components/Badge/Badge";
 import { OUTCOME_LABELS, OUTCOME_TONES } from "src/utils/constants/outcomes";
 

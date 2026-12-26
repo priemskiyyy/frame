@@ -1,8 +1,7 @@
+import { Terminal } from "phosphor-react-native/src/icons/Terminal";
 import type React from "react";
 import { useSyncExternalStore } from "react";
 import { Text, View } from "react-native";
-import { Terminal } from "phosphor-react-native/src/icons/Terminal";
-
 import { Card } from "src/components/Card/Card";
 import { EmptyState } from "src/components/EmptyState/EmptyState";
 import { ToneDot } from "src/components/ToneDot/ToneDot";

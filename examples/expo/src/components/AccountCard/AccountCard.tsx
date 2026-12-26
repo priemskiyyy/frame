@@ -1,10 +1,9 @@
-import type React from "react";
 import type { PublicationOutcome } from "@priemskiyyy/frame";
 import { useWidget } from "@priemskiyyy/frame-react";
+import { Users } from "phosphor-react-native/src/icons/Users";
+import type React from "react";
 import { useState } from "react";
 import { Text } from "react-native";
-import { Users } from "phosphor-react-native/src/icons/Users";
-
 import { ActionButton } from "src/components/ActionButton/ActionButton";
 import { Card } from "src/components/Card/Card";
 import { SegmentedControl } from "src/components/SegmentedControl/SegmentedControl";

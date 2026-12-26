@@ -1,5 +1,5 @@
-import { afterEach, expect, test, vi } from "vitest";
 import { createSystemClock } from "src/utils/internal/clock/createSystemClock";
+import { afterEach, expect, test, vi } from "vitest";
 
 afterEach(() => {
   vi.useRealTimers();

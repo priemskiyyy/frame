@@ -1,9 +1,8 @@
-import type React from "react";
 import type { PublicationOutcome } from "@priemskiyyy/frame";
 import { StatusBar } from "expo-status-bar";
+import type React from "react";
 import type { Dispatch } from "react";
 import { ScrollView } from "react-native";
-
 import { AccountCard } from "src/components/AccountCard/AccountCard";
 import { BurstCard } from "src/components/BurstCard/BurstCard";
 import { DuplicateCard } from "src/components/DuplicateCard/DuplicateCard";
@@ -23,13 +22,13 @@ import { Section } from "src/components/Section/Section";
 import { TimelineCard } from "src/components/TimelineCard/TimelineCard";
 import { ValidationCard } from "src/components/ValidationCard/ValidationCard";
 import type { ApplicationAction } from "src/state/ApplicationAction";
+import type { ApplicationState } from "src/state/ApplicationState";
 import type { AccountId } from "src/types/AccountId";
 import type { Provider } from "src/types/Provider";
 import type { Streak } from "src/types/Streak";
 import { OUTCOME_LABELS, OUTCOME_TONES } from "src/utils/constants/outcomes";
 import { explainOutcome } from "src/utils/explainOutcome";
 import { notifyOutcome } from "src/utils/notifyOutcome";
-import type { ApplicationState } from "src/state/ApplicationState";
 
 type StudioProps = {
   state: ApplicationState;

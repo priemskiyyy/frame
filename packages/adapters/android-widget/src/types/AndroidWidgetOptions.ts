@@ -1,5 +1,4 @@
 import type { JsonRecord } from "@priemskiyyy/frame/adapter";
-
 import type { AndroidLayout } from "src/types/AndroidLayout";
 import type { AndroidWidgetsLike } from "src/types/AndroidWidgetsLike";
 

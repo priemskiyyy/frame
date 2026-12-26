@@ -1,6 +1,5 @@
-import { expect, test } from "vitest";
-
 import { getOutcomeDetail } from "src/utils/getOutcomeDetail";
+import { expect, test } from "vitest";
 
 const request = { id: "r1" };
 

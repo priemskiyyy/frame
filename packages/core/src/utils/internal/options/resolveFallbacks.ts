@@ -1,11 +1,11 @@
-import type { ResolvedWidget } from "src/types/internal/ResolvedWidget";
 import type { FrameLimits } from "src/types/FrameLimits";
+import type { ResolvedWidget } from "src/types/internal/ResolvedWidget";
 import type { Widgets } from "src/types/Widgets";
 import { WIDGET_NAME_PATTERN } from "src/utils/constants/widgetName";
+import { FrameError } from "src/utils/FrameError";
 import { captureSnapshot } from "src/utils/internal/transport/captureSnapshot";
 import { createSnapshot } from "src/utils/internal/transport/createSnapshot";
 import { validateSnapshot } from "src/utils/internal/validation/validateSnapshot";
-import { FrameError } from "src/utils/FrameError";
 
 /**
  * Reads every widget's fallback into its canonical text once, under the

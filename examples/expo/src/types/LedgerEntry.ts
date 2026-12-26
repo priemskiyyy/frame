@@ -1,5 +1,4 @@
 import type { PublicationOutcome } from "@priemskiyyy/frame";
-
 import type { Provider } from "src/types/Provider";
 
 /** One thing the page asked of Frame, and what Frame answered. */

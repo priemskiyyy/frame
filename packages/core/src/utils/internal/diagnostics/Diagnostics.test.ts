@@ -1,8 +1,8 @@
-import { expect, test } from "vitest";
 import { createTestClock } from "src/mock/createTestClock";
-import type { DiagnosticEventInput } from "src/types/internal/DiagnosticEventInput";
 import type { FrameDiagnosticEvent } from "src/types/FrameDiagnosticEvent";
+import type { DiagnosticEventInput } from "src/types/internal/DiagnosticEventInput";
 import { Diagnostics } from "src/utils/internal/diagnostics/Diagnostics";
+import { expect, test } from "vitest";
 
 const createDiagnostics = () => {
   let builds = 0;

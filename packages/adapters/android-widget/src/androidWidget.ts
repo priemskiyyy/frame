@@ -3,7 +3,6 @@ import type {
   WidgetAdapter,
   WidgetDefinition,
 } from "@priemskiyyy/frame/adapter";
-
 import type { AndroidWidgetOptions } from "src/types/AndroidWidgetOptions";
 import {
   NOT_AVAILABLE_REASON,

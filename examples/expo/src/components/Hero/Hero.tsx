@@ -1,6 +1,5 @@
 import type React from "react";
 import { Text, View } from "react-native";
-
 import { GuideStep } from "src/components/GuideStep/GuideStep";
 import { Heading } from "src/components/Heading/Heading";
 import type { ApplicationState } from "src/state/ApplicationState";

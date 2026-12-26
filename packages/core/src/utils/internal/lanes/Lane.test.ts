@@ -1,4 +1,3 @@
-import { expect, test } from "vitest";
 import { createTestClock } from "src/mock/createTestClock";
 import { settle } from "src/mock/settle";
 import type { DiagnosticEventInput } from "src/types/internal/DiagnosticEventInput";
@@ -6,6 +5,7 @@ import type { LaneStop } from "src/types/internal/LaneStop";
 import type { LaneTask } from "src/types/internal/LaneTask";
 import { captureRethrown } from "src/utils/common/captureRethrown.fixture";
 import { Lane } from "src/utils/internal/lanes/Lane";
+import { expect, test } from "vitest";
 
 const createLane = () => {
   const clock = createTestClock();

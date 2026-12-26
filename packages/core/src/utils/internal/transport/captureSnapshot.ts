@@ -1,5 +1,5 @@
-import type { Capture } from "src/types/internal/Capture";
 import type { FrameLimits } from "src/types/FrameLimits";
+import type { Capture } from "src/types/internal/Capture";
 import type { JsonRecord } from "src/types/JsonRecord";
 import { toError } from "src/utils/internal/errors/toError";
 import { SnapshotWalker } from "src/utils/internal/transport/SnapshotWalker";

@@ -1,7 +1,6 @@
+import { Info } from "phosphor-react-native/src/icons/Info";
 import type React from "react";
 import { Text, View } from "react-native";
-import { Info } from "phosphor-react-native/src/icons/Info";
-
 import { useScheme } from "src/hooks/useScheme";
 import { getToneColor } from "src/utils/getToneColor";
 

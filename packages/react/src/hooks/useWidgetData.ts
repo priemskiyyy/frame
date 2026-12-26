@@ -1,5 +1,4 @@
 import type { ObservableValue } from "@priemskiyyy/frame";
-
 import { useObservableValue } from "src/hooks/internal/useObservableValue";
 import { useWidget } from "src/hooks/useWidget";
 import type { RegisteredData, RegisteredKey } from "src/types/Register";

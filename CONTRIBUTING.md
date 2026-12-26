@@ -30,6 +30,8 @@ ESLint enforces every rule it can check, and `pnpm test:lint` proves each one wi
 
 Frame never throws into its host at runtime. The only synchronous throw is `FrameError` with `INVALID_CONFIGURATION`, for a definition, options, an adapter for a widget the Frame does not list, a widget key that cannot work, or a hook outside a `FrameProvider`. `publish` and every other request resolves with an outcome, and the promise never rejects.
 
+`pnpm lint:canon` checks the owner's own rules, Canon. They are in a private repository, so it needs `ASSAY_CANON`, the path of a built checkout, and runs neither in `pnpm check` nor in CI. A rule that does not fit Frame is switched off in `scripts/lint-canon.mjs` with its reason.
+
 ## Adapters
 
 An adapter is a plain `{ name, definition, open }`, typed by the definition's name and data so a Frame can refuse one for a widget it does not list. `open` answers a session, or the reason this runtime cannot host the widget. A session is `{ writeDomain, publish, publishTimeline, reload, readback, dispose }`, and everything but `writeDomain` and `publish` is optional. A handle is the same on every platform, so an operation the hosting adapter leaves out answers `unavailable`. A Frame takes an ordered list of adapters and hosts each widget with the first one whose `open` answers a session. An adapter takes its types from `@priemskiyyy/frame/adapter`, which has no runtime names, and never imports the core's main entry. The rules:

@@ -1,6 +1,5 @@
 import * as Haptics from "expo-haptics";
 import { AccessibilityInfo } from "react-native";
-
 import type { Tone } from "src/types/Tone";
 
 const FEEDBACK = {

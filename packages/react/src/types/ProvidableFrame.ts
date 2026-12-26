@@ -1,5 +1,4 @@
 import type { Frame, Widgets } from "@priemskiyyy/frame";
-
 import type { RegisteredWidgets } from "src/types/Register";
 
 type OtherWidgets = {

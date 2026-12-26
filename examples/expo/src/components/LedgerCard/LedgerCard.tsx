@@ -1,8 +1,7 @@
-import type React from "react";
-import { View } from "react-native";
 import { ListChecks } from "phosphor-react-native/src/icons/ListChecks";
 import { Trash } from "phosphor-react-native/src/icons/Trash";
-
+import type React from "react";
+import { View } from "react-native";
 import { ActionButton } from "src/components/ActionButton/ActionButton";
 import { Card } from "src/components/Card/Card";
 import { EmptyState } from "src/components/EmptyState/EmptyState";

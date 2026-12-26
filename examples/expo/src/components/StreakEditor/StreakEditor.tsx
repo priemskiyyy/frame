@@ -1,9 +1,8 @@
-import type React from "react";
-import { Pressable, Text, View } from "react-native";
 import clsx from "clsx";
 import { Minus } from "phosphor-react-native/src/icons/Minus";
 import { Plus } from "phosphor-react-native/src/icons/Plus";
-
+import type React from "react";
+import { Pressable, Text, View } from "react-native";
 import { Fact } from "src/components/Fact/Fact";
 import { SegmentedControl } from "src/components/SegmentedControl/SegmentedControl";
 import { useScheme } from "src/hooks/useScheme";

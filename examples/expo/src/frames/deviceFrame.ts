@@ -1,5 +1,4 @@
 import { Frame } from "@priemskiyyy/frame";
-
 import type { StreakFrame } from "src/types/StreakFrame";
 import { streakWidget } from "src/widgets/streak/streakWidget";
 

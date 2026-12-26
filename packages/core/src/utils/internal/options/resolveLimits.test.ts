@@ -1,6 +1,6 @@
-import { expect, test } from "vitest";
 import { DEFAULT_LIMITS } from "src/utils/constants/limits";
 import { resolveLimits } from "src/utils/internal/options/resolveLimits";
+import { expect, test } from "vitest";
 
 test("a Frame that sets no limits gets the documented ones", () => {
   expect(resolveLimits()).toEqual({

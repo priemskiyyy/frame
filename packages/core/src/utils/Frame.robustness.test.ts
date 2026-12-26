@@ -1,13 +1,12 @@
 import { runInNewContext } from "node:vm";
-import { expect, test } from "vitest";
-import { settle } from "src/mock/settle";
 import { createMockAdapter } from "src/mock/createMockAdapter";
 import { createTestClock } from "src/mock/createTestClock";
+import { settle } from "src/mock/settle";
 import type { JsonRecord } from "src/types/JsonRecord";
 import type { StandardSchema } from "src/types/StandardSchema";
 import type { StandardSchemaResult } from "src/types/StandardSchemaResult";
-import type { WidgetData } from "src/types/WidgetData";
 import type { WidgetAdapter } from "src/types/WidgetAdapter";
+import type { WidgetData } from "src/types/WidgetData";
 import type { WidgetOpening } from "src/types/WidgetOpening";
 import { captureRethrown } from "src/utils/common/captureRethrown.fixture";
 import { Frame } from "src/utils/Frame";
@@ -18,6 +17,7 @@ import {
   streak,
 } from "src/utils/Frame.fixture";
 import { widget } from "src/utils/widget";
+import { expect, test } from "vitest";
 
 type StreakData = WidgetData<typeof streak>;
 

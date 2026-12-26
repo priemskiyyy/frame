@@ -1,6 +1,6 @@
 import { runInNewContext } from "node:vm";
-import { expect, test } from "vitest";
 import { toError } from "src/utils/internal/errors/toError";
+import { expect, test } from "vitest";
 
 test("an Error is returned as it is, whatever its tag says it is", () => {
   class Tagged extends Error {

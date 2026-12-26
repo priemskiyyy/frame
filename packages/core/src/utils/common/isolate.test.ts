@@ -1,7 +1,7 @@
-import { expect, test } from "vitest";
 import { settle } from "src/mock/settle";
 import { captureRethrown } from "src/utils/common/captureRethrown.fixture";
 import { isolate } from "src/utils/common/isolate";
+import { expect, test } from "vitest";
 
 test("a listener that throws is rethrown in a microtask, never into the caller", () => {
   const rethrown = captureRethrown();

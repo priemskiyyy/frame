@@ -1,5 +1,4 @@
 import type { JsonRecord } from "@priemskiyyy/frame/adapter";
-
 import type { VoltraIosClientLike } from "src/types/VoltraIosClientLike";
 import type { VoltraLayout } from "src/types/VoltraLayout";
 

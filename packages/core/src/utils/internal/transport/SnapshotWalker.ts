@@ -1,6 +1,6 @@
+import type { FrameLimits } from "src/types/FrameLimits";
 import type { Capture } from "src/types/internal/Capture";
 import type { Rejection } from "src/types/internal/Rejection";
-import type { FrameLimits } from "src/types/FrameLimits";
 import type { InvalidReason } from "src/types/InvalidReason";
 import type { JsonRecord } from "src/types/JsonRecord";
 import type { JsonValue } from "src/types/JsonValue";

@@ -1,6 +1,5 @@
 import { FrameError } from "@priemskiyyy/frame";
 import { useContext } from "react";
-
 import { FrameContext } from "src/context/FrameContext";
 import type { RegisteredFrame } from "src/types/Register";
 

@@ -1,5 +1,4 @@
 import { cva } from "class-variance-authority";
-
 import type { Tone } from "src/types/Tone";
 
 export const toneContainerStyles = cva("", {

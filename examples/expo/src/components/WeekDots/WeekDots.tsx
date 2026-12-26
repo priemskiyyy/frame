@@ -1,7 +1,6 @@
+import clsx from "clsx";
 import type React from "react";
 import { Text, View } from "react-native";
-import clsx from "clsx";
-
 import { WEEKDAYS } from "src/utils/constants/habits";
 
 type WeekDotsProps = {

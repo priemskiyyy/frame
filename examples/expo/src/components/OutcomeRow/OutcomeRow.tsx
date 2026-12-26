@@ -1,6 +1,5 @@
 import type React from "react";
 import { Text, View } from "react-native";
-
 import { OutcomeBadge } from "src/components/OutcomeBadge/OutcomeBadge";
 import type { LedgerEntry } from "src/types/LedgerEntry";
 import { PROVIDER_LABELS } from "src/utils/constants/providers";

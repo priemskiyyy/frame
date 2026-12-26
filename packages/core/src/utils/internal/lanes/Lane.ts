@@ -1,9 +1,9 @@
+import type { FrameClock } from "src/types/FrameClock";
 import type { DiagnosticEventInput } from "src/types/internal/DiagnosticEventInput";
 import type { LaneStop } from "src/types/internal/LaneStop";
 import type { LaneTask } from "src/types/internal/LaneTask";
-import type { FrameClock } from "src/types/FrameClock";
-import { Listeners } from "src/utils/common/Listeners";
 import { isolate } from "src/utils/common/isolate";
+import { Listeners } from "src/utils/common/Listeners";
 import { toError } from "src/utils/internal/errors/toError";
 
 type RunningTask = {

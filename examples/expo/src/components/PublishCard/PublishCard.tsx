@@ -1,12 +1,11 @@
-import type React from "react";
 import type { PublicationOutcome } from "@priemskiyyy/frame";
 import { useWidget } from "@priemskiyyy/frame-react";
-import { useState } from "react";
-import { View } from "react-native";
 import { ArrowCounterClockwise } from "phosphor-react-native/src/icons/ArrowCounterClockwise";
-import { PaperPlaneTilt } from "phosphor-react-native/src/icons/PaperPlaneTilt";
 import { Flame } from "phosphor-react-native/src/icons/Flame";
-
+import { PaperPlaneTilt } from "phosphor-react-native/src/icons/PaperPlaneTilt";
+import { useState } from "react";
+import type React from "react";
+import { View } from "react-native";
 import { ActionButton } from "src/components/ActionButton/ActionButton";
 import { Card } from "src/components/Card/Card";
 import { LifecycleFacts } from "src/components/LifecycleFacts/LifecycleFacts";

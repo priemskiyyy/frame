@@ -1,7 +1,6 @@
+import { cva } from "class-variance-authority";
 import type React from "react";
 import { View } from "react-native";
-import { cva } from "class-variance-authority";
-
 import type { Tone } from "src/types/Tone";
 
 const dotStyles = cva("h-2.5 w-2.5 rounded-full", {

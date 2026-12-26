@@ -1,5 +1,4 @@
 import type { JsonValue, SubmissionResult } from "@priemskiyyy/frame/adapter";
-
 import { NULL_REFUSED_MESSAGE } from "src/utils/constants/unavailable";
 import { findFirstNullPath } from "src/utils/findFirstNullPath";
 

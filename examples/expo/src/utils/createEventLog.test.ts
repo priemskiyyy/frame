@@ -1,10 +1,9 @@
-import { expect, test } from "vitest";
-
-import { createMockStreakFrame } from "src/frames/createMockStreakFrame.fixture";
 import { projectStreak } from "src/domain/projectStreak";
+import { createMockStreakFrame } from "src/frames/createMockStreakFrame.fixture";
+import { ACCOUNTS } from "src/utils/constants/accounts";
 import { EVENT_LOG_CAPACITY } from "src/utils/constants/ledger";
 import { createEventLog } from "src/utils/createEventLog";
-import { ACCOUNTS } from "src/utils/constants/accounts";
+import { expect, test } from "vitest";
 
 test("the newest event is first, and each one keeps the number it was logged under", async () => {
   const { frame } = createMockStreakFrame();

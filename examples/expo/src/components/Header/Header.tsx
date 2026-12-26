@@ -1,6 +1,6 @@
+import { Flame } from "phosphor-react-native/src/icons/Flame";
 import type React from "react";
 import { Text, View } from "react-native";
-import { Flame } from "phosphor-react-native/src/icons/Flame";
 
 export const Header: React.FunctionComponent = () => (
   <View className="flex-row items-center gap-2">

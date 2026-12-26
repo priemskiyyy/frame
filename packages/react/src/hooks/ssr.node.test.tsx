@@ -1,12 +1,11 @@
 // @vitest-environment node
 import { renderToString } from "react-dom/server";
-import { expect, test } from "vitest";
-
 import { FrameProvider } from "src/context/FrameProvider";
 import { createStreakFrame } from "src/hooks/hooks.fixture";
 import { useFrameDiagnostics } from "src/hooks/useFrameDiagnostics";
 import { useWidgetData } from "src/hooks/useWidgetData";
 import { useWidgetStatus } from "src/hooks/useWidgetStatus";
+import { expect, test } from "vitest";
 
 const View = () => {
   const data = useWidgetData("streak");

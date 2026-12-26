@@ -1,9 +1,8 @@
 import type { PublicationOutcome } from "@priemskiyyy/frame";
-import { expect, test } from "vitest";
-
 import { applicationReducer } from "src/state/applicationReducer";
 import { initialApplicationState } from "src/state/initialApplicationState";
 import { LEDGER_CAPACITY } from "src/utils/constants/ledger";
+import { expect, test } from "vitest";
 
 const outcomeOf = (
   status: "unchanged" | "submitted" | "invalid" | "expired",

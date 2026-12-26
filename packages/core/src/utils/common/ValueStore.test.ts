@@ -1,5 +1,5 @@
-import { expect, test } from "vitest";
 import { ValueStore } from "src/utils/common/ValueStore";
+import { expect, test } from "vitest";
 
 test("a value that is equal to the held one announces nothing", () => {
   const store = new ValueStore(1);

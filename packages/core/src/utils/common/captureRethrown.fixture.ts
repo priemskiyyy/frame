@@ -1,5 +1,5 @@
-import { vi } from "vitest";
 import { toError } from "src/utils/internal/errors/toError";
+import { vi } from "vitest";
 
 /** Takes over the microtask queue, so the errors `isolate` rethrows are read by the test instead of reaching the host. */
 export const captureRethrown = () => {

@@ -1,5 +1,4 @@
 import type { ReactNode } from "react";
-
 import type { VoltraScheduledEntry } from "src/types/VoltraScheduledEntry";
 import type { VoltraWidgetVariants } from "src/types/VoltraWidgetVariants";
 

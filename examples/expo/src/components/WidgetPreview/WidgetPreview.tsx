@@ -1,14 +1,13 @@
-import type React from "react";
 import { useWidgetData } from "@priemskiyyy/frame-react";
-import { View } from "react-native";
 import clsx from "clsx";
-import { match } from "ts-pattern";
-
+import type React from "react";
+import { View } from "react-native";
 import { GradientBackground } from "src/components/GradientBackground/GradientBackground";
 import { PreviewEmpty } from "src/components/PreviewEmpty/PreviewEmpty";
 import { PreviewReady } from "src/components/PreviewReady/PreviewReady";
 import type { PreviewFamily } from "src/types/PreviewFamily";
 import { PREVIEW_FAMILY_ASPECTS } from "src/utils/constants/previewFamilies";
+import { match } from "ts-pattern";
 
 type WidgetPreviewProps = {
   family: PreviewFamily;

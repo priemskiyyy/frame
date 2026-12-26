@@ -1,5 +1,5 @@
-import { expect, test } from "vitest";
 import { getUtf8Length } from "src/utils/internal/transport/getUtf8Length";
+import { expect, test } from "vitest";
 
 test("ASCII counts one byte per character", () => {
   expect(getUtf8Length('{"days":12}')).toBe(11);

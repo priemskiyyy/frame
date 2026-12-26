@@ -1,7 +1,6 @@
-import { expect, test } from "vitest";
-import { settle } from "src/mock/settle";
 import { createMockAdapter } from "src/mock/createMockAdapter";
 import { createTestClock } from "src/mock/createTestClock";
+import { settle } from "src/mock/settle";
 import { Frame } from "src/utils/Frame";
 import {
   createGatedFrame,
@@ -10,6 +9,7 @@ import {
   streak,
 } from "src/utils/Frame.fixture";
 import { widget } from "src/utils/widget";
+import { expect, test } from "vitest";
 
 test("a request waiting behind a call in flight is superseded by a newer one and never sent", async () => {
   const { widget, control } = createStreakFrame();

@@ -1,6 +1,5 @@
-import { expect, test } from "vitest";
-
 import { parseStreakJson } from "src/utils/parseStreakJson";
+import { expect, test } from "vitest";
 
 test("text that is JSON is parsed as it is, valid or not", () => {
   expect(parseStreakJson('{"state":"empty"}')).toEqual({

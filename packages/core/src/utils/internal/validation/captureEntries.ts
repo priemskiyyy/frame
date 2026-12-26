@@ -1,6 +1,6 @@
+import type { FrameLimits } from "src/types/FrameLimits";
 import type { EntryText } from "src/types/internal/EntryText";
 import type { Rejection } from "src/types/internal/Rejection";
-import type { FrameLimits } from "src/types/FrameLimits";
 import type { JsonRecord } from "src/types/JsonRecord";
 import type { TimelineEntry } from "src/types/TimelineEntry";
 import { captureSnapshot } from "src/utils/internal/transport/captureSnapshot";

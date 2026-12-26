@@ -1,5 +1,4 @@
 import type { ObservableValue } from "@priemskiyyy/frame";
-
 import type { LoggedEvent } from "src/types/LoggedEvent";
 import type { StreakFrame } from "src/types/StreakFrame";
 import { EVENT_LOG_CAPACITY } from "src/utils/constants/ledger";

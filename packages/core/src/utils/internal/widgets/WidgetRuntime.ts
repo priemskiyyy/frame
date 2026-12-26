@@ -1,12 +1,12 @@
+import type { FrameClock } from "src/types/FrameClock";
+import type { FrameLimits } from "src/types/FrameLimits";
 import type { Acquisition } from "src/types/internal/Acquisition";
 import type { DiagnosticEventInput } from "src/types/internal/DiagnosticEventInput";
 import type { LaneTask } from "src/types/internal/LaneTask";
-import type { RequestStatus } from "src/types/internal/RequestStatus";
 import type { Rejection } from "src/types/internal/Rejection";
 import type { Replacement } from "src/types/internal/Replacement";
+import type { RequestStatus } from "src/types/internal/RequestStatus";
 import type { Validation } from "src/types/internal/Validation";
-import type { FrameClock } from "src/types/FrameClock";
-import type { FrameLimits } from "src/types/FrameLimits";
 import type { JsonRecord } from "src/types/JsonRecord";
 import type { PublicationOutcome } from "src/types/PublicationOutcome";
 import type { PublishOptions } from "src/types/PublishOptions";
@@ -32,6 +32,9 @@ import type { Lane } from "src/utils/internal/lanes/Lane";
 import { captureSnapshot } from "src/utils/internal/transport/captureSnapshot";
 import { captureEntries } from "src/utils/internal/validation/captureEntries";
 import { copyTimeline } from "src/utils/internal/validation/copyTimeline";
+import { validateEntries } from "src/utils/internal/validation/validateEntries";
+import { validateSnapshot } from "src/utils/internal/validation/validateSnapshot";
+import { validateTimeline } from "src/utils/internal/validation/validateTimeline";
 import { checkReadbackAnswer } from "src/utils/internal/widgets/checkReadbackAnswer";
 import { getStopFailure } from "src/utils/internal/widgets/getStopFailure";
 import { getUnsupportedFailure } from "src/utils/internal/widgets/getUnsupportedFailure";
@@ -39,9 +42,6 @@ import { mapSubmissionResult } from "src/utils/internal/widgets/mapSubmissionRes
 import { readEntries } from "src/utils/internal/widgets/readEntries";
 import type { WidgetHost } from "src/utils/internal/widgets/WidgetHost";
 import { WidgetRequest } from "src/utils/internal/widgets/WidgetRequest";
-import { validateEntries } from "src/utils/internal/validation/validateEntries";
-import { validateSnapshot } from "src/utils/internal/validation/validateSnapshot";
-import { validateTimeline } from "src/utils/internal/validation/validateTimeline";
 
 type Unstarted = {
   settle: (failure: RequestFailure) => void;

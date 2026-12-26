@@ -1,6 +1,5 @@
-import { Pressable, Text, View } from "react-native";
 import clsx from "clsx";
-
+import { Pressable, Text, View } from "react-native";
 import { haptic } from "src/utils/haptic";
 
 type SegmentedControlProps<TId extends string> = {
