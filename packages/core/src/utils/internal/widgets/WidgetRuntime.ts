@@ -50,6 +50,9 @@ type Unstarted = {
 
 type Waiting = {
   request: WidgetRequest<PublicationOutcome>;
+  replacement: Replacement;
+  origin: "fallback" | "publication";
+  revision: number;
   force: boolean;
   unstarted: Unstarted;
 };
@@ -87,6 +90,8 @@ export class WidgetRuntime {
   #submitting = new Set<string>();
   #unstarted = new Set<Unstarted>();
   #waiting: Waiting | null = null;
+  // A snapshot whose place a timeline took before anybody could say whether the adapter has one.
+  #displaced: Waiting | null = null;
   // The fallback a context promised, until it reaches the provider or a newer publication did in its place.
   #contextReset: ContextReset | null = null;
   // Equal content is `unchanged` only against what was submitted for sure, never against what is merely wanted.
@@ -764,15 +769,7 @@ export class WidgetRuntime {
       return;
     }
 
-    this.#settlePublication(
-      request,
-      {
-        request: { id: request.id },
-        status: "superseded",
-        by: { id: by.id },
-      },
-      null,
-    );
+    this.#settleSuperseded(request, by);
   };
 
   #learn = (outcome: PublicationOutcome, canonical: string | null) => {
@@ -873,15 +870,7 @@ export class WidgetRuntime {
     const newest = this.#newest;
 
     if (newest !== null && request.sequence < newest.sequence) {
-      this.#settlePublication(
-        request,
-        {
-          request: { id: request.id },
-          status: "superseded",
-          by: { id: newest.id },
-        },
-        null,
-      );
+      this.#settleSuperseded(request, newest);
 
       return;
     }
@@ -905,22 +894,24 @@ export class WidgetRuntime {
       revision,
     }));
 
-    const forced = this.#supersedeWaiting(request) || force || handedOver;
+    const forced =
+      this.#supersedeWaiting(request, replacement) || force || handedOver;
 
-    this.#desired = Object.freeze({
-      state: "accepted",
-      origin,
-      revision,
-    });
-    this.#show(replacement);
     this.#validating.delete(request.id);
     this.#submitting.add(request.id);
-    this.#waiting = {
-      request,
-      force: forced,
-      unstarted: this.#dispatch(request, replacement, revision, forced),
-    };
+    this.#want({ request, replacement, origin, revision, force: forced });
     this.#refresh();
+  };
+
+  #want = (wanted: Omit<Waiting, "unstarted">) => {
+    const { request, replacement, origin, revision, force } = wanted;
+
+    this.#desired = Object.freeze({ state: "accepted", origin, revision });
+    this.#show(replacement);
+    this.#waiting = {
+      ...wanted,
+      unstarted: this.#dispatch(request, replacement, revision, force),
+    };
   };
 
   // A timeline shows its latest entry that is not in the future, the moment the schedule lands.
@@ -937,7 +928,10 @@ export class WidgetRuntime {
   };
 
   // Answers whether the request it took the place of was forced, because a force is about the widget, not one request.
-  #supersedeWaiting = (by: WidgetRequest<PublicationOutcome>) => {
+  #supersedeWaiting = (
+    by: WidgetRequest<PublicationOutcome>,
+    replacement: Replacement,
+  ) => {
     const waiting = this.#waiting;
 
     if (waiting === null) {
@@ -959,17 +953,64 @@ export class WidgetRuntime {
       return waiting.force;
     }
 
+    if (replacement.kind === "snapshot") {
+      this.#settleDisplaced(by);
+    }
+
+    if (
+      replacement.kind === "timeline" &&
+      waiting.replacement.kind === "snapshot" &&
+      this.#host.getReady() === null
+    ) {
+      const unstarted = this.#createUnstarted(waiting.request);
+
+      this.#unstarted.add(unstarted);
+      this.#displaced = { ...waiting, unstarted };
+
+      return waiting.force;
+    }
+
+    this.#settleSuperseded(waiting.request, by);
+
+    return waiting.force;
+  };
+
+  #settleSuperseded = (
+    request: WidgetRequest<PublicationOutcome>,
+    by: WidgetRequest<PublicationOutcome>,
+  ) =>
     this.#settlePublication(
-      waiting.request,
+      request,
       {
-        request: { id: waiting.request.id },
+        request: { id: request.id },
         status: "superseded",
         by: { id: by.id },
       },
       null,
     );
 
-    return waiting.force;
+  #settleDisplaced = (by: WidgetRequest<PublicationOutcome>) => {
+    const displaced = this.#displaced;
+
+    if (displaced === null) {
+      return;
+    }
+
+    this.#started(displaced.unstarted);
+    this.#settleSuperseded(displaced.request, by);
+  };
+
+  // The timeline in its place cannot be done here, so the snapshot is the newest publication again.
+  #restoreDisplaced = () => {
+    const displaced = this.#displaced;
+
+    if (displaced === null) {
+      return;
+    }
+
+    this.#started(displaced.unstarted);
+    this.#newest = displaced.request;
+    this.#want(displaced);
   };
 
   #createUnstarted = (
@@ -1017,6 +1058,10 @@ export class WidgetRuntime {
       this.#contextReset = null;
     }
 
+    if (this.#displaced?.unstarted === unstarted) {
+      this.#displaced = null;
+    }
+
     if (this.#waiting?.unstarted !== unstarted) {
       return;
     }
@@ -1046,6 +1091,7 @@ export class WidgetRuntime {
         { request: { id: request.id }, ...acquisition },
         null,
       );
+      this.#settleDisplaced(request);
 
       return;
     }
@@ -1054,6 +1100,7 @@ export class WidgetRuntime {
 
     if (call === null) {
       this.#started(unstarted);
+      this.#restoreDisplaced();
       this.#settlePublication(
         request,
         {
@@ -1065,6 +1112,8 @@ export class WidgetRuntime {
 
       return;
     }
+
+    this.#settleDisplaced(request);
 
     const task: LaneTask = {
       start: async () => {
