@@ -81,6 +81,7 @@ export const createApp = ({
         beside: calls.filter(({ end }) => end !== null).length,
         isAfterRelease: session.released > 0,
         hasWritten: false,
+        hasConfirmed: false,
         end: null,
       };
 
@@ -96,6 +97,7 @@ export const createApp = ({
       const endings = {
         return: () => {
           write();
+          started.hasConfirmed = true;
           resolve({ status: "submitted", evidence: "simulated" });
         },
         fail: () =>

@@ -11,6 +11,8 @@ export type ProviderCall = {
   /** Whether its session had been given back when it began. */
   isAfterRelease: boolean;
   hasWritten: boolean;
+  /** Whether it also said so: one that threw may have written, and nobody can know. */
+  hasConfirmed: boolean;
   /** Ends it: null once it has answered. */
   end:
     | ((

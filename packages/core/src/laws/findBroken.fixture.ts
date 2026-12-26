@@ -162,6 +162,30 @@ const LAWS: Law[] = [
     },
   },
   {
+    // docs/outcomes.md, superseded: the newer request carries the value, so the reset it replaced is over.
+    says: "a reset nobody asked for never wipes what the account that is here is known to have on the widget",
+    holds: ({ calls, asked }) =>
+      calls.every(({ value, person }, at) => {
+        const hasAsked = asked.some(
+          (request) => request.kind === "reset" && request.person === person,
+        );
+
+        if (value?.number !== 0 || hasAsked) {
+          return true;
+        }
+
+        return !calls
+          .slice(0, at)
+          .some(
+            (before) =>
+              before.person === person &&
+              before.hasConfirmed &&
+              before.value !== null &&
+              before.value.number !== 0,
+          );
+      }),
+  },
+  {
     // docs/mental-model.md, A publication is a complete replacement.
     says: "the last publication that arrived is what is there",
     holds: (app) => {
