@@ -22,6 +22,7 @@ import type { WidgetSession } from "src/types/WidgetSession";
 import type { WidgetStatus } from "src/types/WidgetStatus";
 import type { WidgetSummary } from "src/types/WidgetSummary";
 import type { WidgetWork } from "src/types/WidgetWork";
+import { assertUnreachable } from "src/utils/common/assertUnreachable";
 import { ValueStore } from "src/utils/common/ValueStore";
 import { ARRIVALS } from "src/utils/constants/arrival";
 import {
@@ -772,11 +773,17 @@ export class WidgetRuntime {
     }
 
     // Whatever stopped that publication leaves the reset as uncertain.
-    this.#settlePublication(
-      request,
-      { ...outcome, request: { id: request.id } },
-      null,
-    );
+    if (arrival === "stopped") {
+      this.#settlePublication(
+        request,
+        { ...outcome, request: { id: request.id } },
+        null,
+      );
+
+      return;
+    }
+
+    assertUnreachable(arrival);
   };
 
   #learn = (outcome: PublicationOutcome, canonical: string | null) => {
