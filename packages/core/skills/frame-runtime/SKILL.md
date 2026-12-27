@@ -189,7 +189,7 @@ export const mirrorHabit = (state: HabitState) => {
 - Requests are ordered by when you made them. One write domain, one native widget kind, takes one call at a time.
 - A request still waiting when a newer one arrives ends `superseded` without being sent.
 - Content equal to what was last submitted for sure ends `unchanged` without a provider call. No throttle, debounce or "last value" cache is needed.
-- After `indeterminate` or `skipped` nothing is known to be submitted, so the next publish goes out even with equal content. Frame never retries on its own.
+- After `indeterminate` or `skipped` nothing is known to be submitted, so the next publish goes out even with equal content. Frame never retries on its own; only the reset of a `frame.context()` that ended `blocked`, and so was never tried, is sent later.
 
 ### Observe a widget without copying it
 
@@ -260,8 +260,9 @@ export const signOut = async () => {
 ```
 
 - Every handle of the old context ends at once, before anything is awaited. Its `get()` reads `null` and its lifecycle is `retired`. Its requests that had not reached the provider end `expired`, and it never publishes into the new context.
-- `reset` defaults to `"fallback"`, which replaces every widget with its fallback behind any call still in flight. The report carries each reset's outcome: `expired` there means a newer context overtook it, whose own reset replaces the widget, except when that one was started with `reset: "preserve"`: then what the old account published stays, so await the sign-out first. `superseded` means a publication of the new context arrived in its place. When that publication wrote nothing, the reset is sent after all. A widget is missing from the report only when the Frame was disposed.
-- Where the previous account may still be shown, and the new account has published nothing yet, call `frame.widget("streak").reset()` again until it ends `submitted`, `unchanged` or `skipped`: a moment later after `indeterminate` or `failed`, longer each time, and once `status.work` is no longer `blocked` after `blocked`. Frame never repeats it on its own.
+- `reset` defaults to `"fallback"`, which replaces every widget with its fallback behind any call still in flight. The report carries each reset's outcome: `expired` there means a newer context overtook it, whose own reset replaces the widget. A newer context started with `reset: "preserve"` takes over a reset that still waits, and this report says how it ended. `superseded` means a publication of the new context arrived in its place. When that publication wrote nothing, the reset is sent after all. A widget is missing from the report only when the Frame was disposed.
+- After `blocked`, Frame sends the reset itself once the write domain is free, unless something newer has replaced the widget by then. The report is over, so read how it ended from `status.latest` of the new handle. Write no retry for it.
+- After `indeterminate` or `failed`, Frame does not repeat the reset. As long as the new account has published nothing, call `frame.widget("streak").reset()` again a moment later, longer each time, until it ends `submitted`, `unchanged` or `skipped`.
 - When the app was closed before the reset resolved, the next start knows nothing of it. Call `frame.context()` at launch too when nobody is signed in.
 - Use `{ reset: "preserve" }` only for content that is the same for every account.
 - Take the handle again from `frame.widget()` after a context change.
@@ -466,7 +467,7 @@ Ordering, coalescing, deduplication and write domains live inside one Frame. A F
 
 ### MEDIUM: Expecting a publish to reopen an unavailable adapter
 
-A publish keeps the `unavailable` answer it got and never asks the adapters again; only `frame.prepare()` does. After `failed`, when opening threw, the next publish tries again. If availability can change while the app runs, call `prepare()` after the change. Source: src/utils/internal/widgets/WidgetHost.ts.
+A publish keeps the `unavailable` answer it got and never asks the adapters again; only `frame.prepare()` does. After `failed`, when opening threw, the next publish tries again, but only once the request that failed has ended: one made inside the status notice of `failed` ends with the same failure. If availability can change while the app runs, call `prepare()` after the change. Source: src/utils/internal/widgets/WidgetHost.ts.
 
 ### MEDIUM: Expecting `get()` to follow a timeline
 

@@ -31,7 +31,21 @@ const isQuiet = ({ asked, calls }: App) =>
   asked.every(({ outcome }) => outcome !== null) &&
   calls.every(({ end }) => end === null);
 
-// What the recipe "Switch accounts" calls safe. `expired` is not among them here, because a preserving context may have come after it.
+/** The last sign-out that promised a reset, up to a person. One that preserves makes no promise, and keeps this one. */
+const findPromise = ({ asked }: App, upTo: number) => {
+  const [last] = asked
+    .filter(
+      ({ kind, isPreserving, person }) =>
+        kind === "context" && !isPreserving && person <= upTo,
+    )
+    .sort((one, other) => other.person - one.person);
+
+  return last ?? null;
+};
+
+const isFallback = (value: Value | null) => value?.number === 0;
+
+// What the recipe "Switch accounts" calls safe. `expired` has a law of its own: a newer reset answers for it.
 const SAFE = ["submitted", "unchanged", "superseded", "skipped"];
 
 const NEVER_SENT = [
@@ -91,7 +105,7 @@ const LAWS: Law[] = [
     // docs/outcomes.md, The eleven: submitted reached the boundary, failed wrote nothing.
     says: "an outcome names what happened at the provider",
     holds: (app) =>
-      app.asked.filter(isPublication).every(({ value, outcome }) => {
+      app.asked.filter(isPublication).every(({ kind, value, outcome }) => {
         const calls = findCalls(app, value);
         const wanted = app.asked.filter((other) => isSame(other.value, value));
 
@@ -105,6 +119,11 @@ const LAWS: Law[] = [
 
         if (outcome.status === "failed") {
           return calls.every(({ hasWritten }) => !hasWritten);
+        }
+
+        // The reset of a sign-out that was blocked is sent later, as a request of its own.
+        if (kind === "context" && outcome.status === "blocked") {
+          return true;
         }
 
         return !NEVER_SENT.includes(outcome.status) || calls.length === 0;
@@ -163,27 +182,82 @@ const LAWS: Law[] = [
   },
   {
     // docs/outcomes.md, superseded: the newer request carries the value, so the reset it replaced is over.
-    says: "a reset nobody asked for never wipes what the account that is here is known to have on the widget",
-    holds: ({ calls, asked }) =>
-      calls.every(({ value, person }, at) => {
-        const hasAsked = asked.some(
-          (request) => request.kind === "reset" && request.person === person,
+    says: "a reset nobody asked for never wipes what somebody is known to have put on the widget since the sign-out",
+    holds: (app) =>
+      app.calls.every(({ value, person }, at) => {
+        const since = findPromise(app, person)?.person ?? person;
+
+        const hasAsked = app.asked.some(
+          (request) =>
+            request.kind === "reset" &&
+            request.person >= since &&
+            request.person <= person,
         );
 
-        if (value?.number !== 0 || hasAsked) {
+        if (!isFallback(value) || hasAsked) {
           return true;
         }
 
-        return !calls
+        return !app.calls
           .slice(0, at)
           .some(
             (before) =>
-              before.person === person &&
+              before.person >= since &&
               before.hasConfirmed &&
               before.value !== null &&
-              before.value.number !== 0,
+              !isFallback(before.value),
           );
       }),
+  },
+  {
+    // docs/recipes.md, Switch accounts: a reset that ended expired was overtaken by one of a newer context.
+    says: "a sign-out ends expired only when a newer one brings a reset of its own",
+    holds: ({ asked }) =>
+      asked.every(
+        ({ kind, isPreserving, person, outcome }) =>
+          kind !== "context" ||
+          isPreserving ||
+          outcome?.status !== "expired" ||
+          asked.some(
+            (other) =>
+              other.kind === "context" &&
+              !other.isPreserving &&
+              other.person > person,
+          ),
+      ),
+  },
+  {
+    // docs/mental-model.md, Contexts: a reset that ended blocked is sent once the write domain is free.
+    says: "a reset that was blocked is sent once the write domain is free, unless something newer arrived",
+    holds: (app) => {
+      const promise = findPromise(app, app.person());
+      const stored = app.stored();
+
+      if (
+        !isQuiet(app) ||
+        app.isDisposed() ||
+        promise?.outcome?.status !== "blocked" ||
+        stored === null ||
+        isFallback(stored) ||
+        getOwner(stored) >= promise.person
+      ) {
+        return true;
+      }
+
+      return app.calls.some(
+        ({ value, person }) => isFallback(value) && person >= promise.person,
+      );
+    },
+  },
+  {
+    // docs/mental-model.md, Contexts: the reset of a sign-out reaches the provider once at most.
+    says: "a reset is not sent more often than it was asked for",
+    holds: ({ calls, asked }) =>
+      calls.filter(({ value }) => isFallback(value)).length <=
+      asked.filter(
+        ({ kind, isPreserving }) =>
+          kind === "reset" || (kind === "context" && !isPreserving),
+      ).length,
   },
   {
     // docs/mental-model.md, A publication is a complete replacement.

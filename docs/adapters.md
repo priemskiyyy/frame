@@ -53,7 +53,7 @@ if (outcome.status === "unavailable") {
 }
 ```
 
-An adapter that throws while opening is not skipped. The search stops, the request ends `failed`, and the next publish opens the adapters again from the start.
+An adapter that throws while opening is not skipped. The search stops, the request ends `failed`, and the next publish opens the adapters again from the start. A request made before that one has ended, such as from a status listener that hears `failed`, joins the opening that just failed and ends `failed` too, so retry after the outcome and not inside the notice.
 
 ## How an adapter knows it cannot work
 

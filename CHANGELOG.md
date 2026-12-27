@@ -4,13 +4,19 @@ All notable changes to this project are documented here. The format follows [Kee
 
 ## [Unreleased]
 
+### Changed
+
+- `@priemskiyyy/frame`: The reset of a `frame.context()` that ended `blocked` is sent when its write domain is free again, once at most, unless a publication of the new account arrived, a newer context brought a reset of its own, or the Frame was disposed. The report still says `blocked`; `status.latest` and the diagnostics tell how the later one ended.
+
 ### Fixed
 
+- `@priemskiyyy/frame`: `context({ reset: "preserve" })` before the reset of an earlier `context()` was sent dropped that reset, and the previous account's data stayed on the widget. The new context takes the reset over, and the report of the earlier call says what came of it instead of `expired`.
+- `@priemskiyyy/frame`: With two widgets, a publication or a context change made while the reset of the first widget was announced came before the reset of the second, which then replaced the publication. All resets are asked before anything is announced.
 - `@priemskiyyy/frame`: After `frame.context()`, a publication that took the place of the waiting reset and then wrote nothing left the previous account's data on the widget, and the report said `superseded`. The reset is now sent after all, and the report says `blocked` or `indeterminate` when that is what is known. `context()` therefore resolves once that publication is over.
 - `@priemskiyyy/frame`: A timeline published before the adapter opened took a snapshot's place even when the adapter has no timeline, so nothing reached the widget. The snapshot is sent then.
 - `@priemskiyyy/frame`: An `INVALID_ANSWER` error names what kind of answer an adapter gave, and no longer quotes it, because it could hold what a widget shows.
 - `@priemskiyyy/frame/testing`: `testWidgetAdapter` refuses an adapter that swallows a failed timeline or reload, never hands a timeline to its provider, adds one to the schedule before, or reads nothing back after a submitted snapshot.
-- Docs: the Jest setup for pnpm, what a `preserve` context does to a reset that still waits, and two races inside of Voltra and `expo-widgets`.
+- Docs: the Jest setup for pnpm, two races inside of Voltra and `expo-widgets`, that a request made inside the notice of `failed` ends with the same failure, and that `limits.nodes` counts each entry of a timeline on its own.
 
 ## [0.1.1] - 2026-12-14
 

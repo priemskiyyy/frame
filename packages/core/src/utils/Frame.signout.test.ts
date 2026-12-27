@@ -116,6 +116,21 @@ test("a reset waits through several publications, and names the one that arrived
   expect(control.stored()).toEqual([{ at: 0, data: ready(2, "bob") }]);
 });
 
+test("a publication that a newer one replaced says nothing about the reset, and the newer one does", async () => {
+  const { frame, control } = await createAnnsFrame();
+
+  control.script({ outcome: "fail" });
+
+  const context = frame.context();
+  const widget = frame.widget("streak");
+
+  widget.publish(BOB);
+  widget.publish(ready(2, "bob"));
+
+  expect((await context).widgets.streak).toMatchObject({ status: "submitted" });
+  expect(control.stored()).toEqual([{ at: 0, data: FALLBACK }]);
+});
+
 test("an application that publishes again at every failure cannot push the reset away", async () => {
   const { frame, written, calls } = createSnapshotOnlyFrame(
     (data) => data.label === "bob",

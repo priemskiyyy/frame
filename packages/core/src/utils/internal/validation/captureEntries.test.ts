@@ -45,6 +45,18 @@ test("the entries are counted together, however small each one is", () => {
   );
 });
 
+test("the values of each entry are counted on their own, however many the timeline has", () => {
+  const limits = { ...DEFAULT_LIMITS, nodes: 2 };
+  const full = { a: 1, b: 2 };
+
+  expect(captureEntries([entry(1, full), entry(2, full)], limits).status).toBe(
+    "captured",
+  );
+  expect(
+    captureEntries([entry(1, full), entry(2, { ...full, c: 3 })], limits),
+  ).toMatchObject({ status: "rejected", reason: "limit-exceeded" });
+});
+
 test("an entry that cannot travel is named by its place in the timeline", () => {
   expect(
     captureEntries(

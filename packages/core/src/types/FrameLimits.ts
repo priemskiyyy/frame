@@ -8,11 +8,11 @@
  * ```
  */
 export type FrameLimits = {
-  /** Deepest nesting of records and arrays. Defaults to 64. */
+  /** Deepest nesting of records and arrays in one value. Defaults to 64. */
   depth: number;
-  /** Most values below the top-level record in one publication, counting every record, array and scalar. Defaults to 50000. */
+  /** Most values below the top-level record of one value, counting every record, array and scalar. Each entry of a timeline is counted on its own. Defaults to 50000. */
   nodes: number;
-  /** Largest canonical UTF-8 size of one publication. Defaults to 262144. */
+  /** Largest canonical UTF-8 size of one publication, all entries of a timeline together. Defaults to 262144. */
   bytes: number;
   /** Most entries in one timeline. Defaults to 64. */
   entries: number;

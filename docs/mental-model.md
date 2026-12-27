@@ -108,6 +108,13 @@ await frame.context();
 
 `reset` defaults to `"fallback"`, and `{ reset: "preserve" }` keeps what the widgets show. Every handle of the old context ends at once, before anything is awaited. A request of it that has not reached the provider ends `expired`, and an old handle never publishes into the new context. With `reset: "fallback"` every widget is replaced with its fallback, behind any call still in flight, so one account's data never lingers for the next.
 
+Frame keeps the promise of such a reset until something else has taken the old account off the widget:
+
+- A context started with `reset: "preserve"` while the reset still waits takes it over. The report of the first `context()` says what came of it.
+- A reset that ended `blocked` was never tried, so Frame sends it, once, when its write domain is free again. The report has said `blocked` by then, and `status.latest` tells how it ended.
+
+A publication of a newer account that arrives makes the reset pointless, and so does a newer context with a reset of its own. It is not sent then, and never after `dispose()`.
+
 ## What may throw
 
 Only misconfiguration: a definition, an option, an adapter for a widget the Frame does not list, or a hook outside its provider throws `FrameError` with `INVALID_CONFIGURATION`. Everything else is an outcome.

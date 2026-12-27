@@ -13,10 +13,35 @@ import { settle } from "src/mock/settle";
 
 type Move = Act | "everything ends";
 
+/** The last sign-out that promised a reset, and whether somebody came after it who preserves. */
+const observePromise = ({ asked, calls, person }: App) => {
+  const [promise] = asked
+    .filter(({ kind, isPreserving }) => kind === "context" && !isPreserving)
+    .sort((one, other) => other.person - one.person);
+
+  if (promise === undefined) {
+    return { isKept: false, isSentLater: false };
+  }
+
+  return {
+    isKept: promise.person < person() && promise.outcome === null,
+    isSentLater:
+      promise.outcome?.status === "blocked" &&
+      asked.every(
+        ({ kind, person: asker }) => kind !== "reset" || asker < promise.person,
+      ) &&
+      calls.some(
+        ({ value, person: caller }) =>
+          value?.number === 0 && caller >= promise.person,
+      ),
+  };
+};
+
 const observe = (app: App) => {
   const outcomes = app.asked.map(({ outcome }) => outcome?.status);
 
   return {
+    ...observePromise(app),
     broken: findBroken(app),
     brokenAtTheEnd: findBrokenAtTheEnd(app),
     isAnswered: outcomes.every((status) => status !== undefined),
@@ -73,9 +98,9 @@ const WEIGHTS: Partial<Record<Act, number>> = {
   "call returns": 18,
   "call fails": 8,
   "sign out": 8,
-  "sign out and preserve": 2,
+  "sign out and preserve": 6,
   "adapter breaks": 2,
-  time: 2,
+  time: 8,
   dispose: 1,
 };
 
@@ -99,6 +124,8 @@ const races = test<
     "somebody signed out while a call ran": 20,
     "a call never answered in time": 5,
     "the new account had one call running and one waiting": 20,
+    "a context that preserves kept a reset": 15,
+    "a blocked reset was sent later": 5,
     "everything ended": 20,
   },
   choices: () => CHOICES,
@@ -118,6 +145,14 @@ const races = test<
 
       if (seen.hasOneBehindAnother) {
         world.collect("the new account had one call running and one waiting");
+      }
+
+      if (seen.isKept) {
+        world.collect("a context that preserves kept a reset");
+      }
+
+      if (seen.isSentLater) {
+        world.collect("a blocked reset was sent later");
       }
 
       if (seen.hasTimedOut) {

@@ -152,12 +152,12 @@ export const frame = new Frame({
 });
 ```
 
-| Limit     | Default | What it bounds                                                                |
-| --------- | ------- | ----------------------------------------------------------------------------- |
-| `depth`   | 64      | The deepest nesting of records and arrays.                                    |
-| `nodes`   | 50000   | Every record, array and scalar below the top-level record of one publication. |
-| `bytes`   | 262144  | The canonical UTF-8 size of one publication.                                  |
-| `entries` | 64      | The entries of one timeline.                                                  |
+| Limit     | Default | What it bounds                                                                                                          |
+| --------- | ------- | ----------------------------------------------------------------------------------------------------------------------- |
+| `depth`   | 64      | The deepest nesting of records and arrays.                                                                              |
+| `nodes`   | 50000   | Every record, array and scalar below the top-level record of one value. Each entry of a timeline is counted on its own. |
+| `bytes`   | 262144  | The canonical UTF-8 size of one publication, all entries of a timeline together.                                        |
+| `entries` | 64      | The entries of one timeline.                                                                                            |
 
 - The limits are Frame's guardrails, not Apple's or Android's.
 - A value over a limit ends `invalid` with reason `limit-exceeded`.

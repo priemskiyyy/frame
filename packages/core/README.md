@@ -52,7 +52,7 @@ export const frame = new Frame({
 | `widgets`  | What can be shown, by the name your app uses. The same on every platform.                                                                                                                                                                          |
 | `adapters` | What draws the widgets here, in order of preference. A widget is hosted by the first of its adapters that can work in this runtime. Leave it out where nothing can host them. An adapter for a widget `widgets` does not list is a type error.     |
 | `timeout`  | How long one provider call may take, in milliseconds, before its request ends `indeterminate` and its write domain stops taking work. It also bounds opening an adapter and an asynchronous schema's answer. Defaults to 5000, at most 2147483647. |
-| `limits`   | `depth` (64), `nodes` (50000), `bytes` (262144) and `entries` (64) of one publication.                                                                                                                                                             |
+| `limits`   | `bytes` (262144) and `entries` (64) of one publication, and `depth` (64) and `nodes` (50000) of its value, or of each entry of a timeline.                                                                                                         |
 | `clock`    | The clock, for tests. Every time and timer Frame reads goes through it.                                                                                                                                                                            |
 
 Constructing a Frame calls no provider. An adapter opens when you call `frame.prepare()` or at the first publish. Misconfiguration throws `INVALID_CONFIGURATION`: a duplicate widget name, an invalid option, a fallback the schema rejects, or an adapter for a widget the Frame does not list where the types were widened. It is the only thing Frame throws.
@@ -127,7 +127,9 @@ await frame.context({ reset: "fallback" });
 const next = frame.widget("streak");
 ```
 
-`reset` defaults to `"fallback"`: every widget is replaced with its fallback before this resolves, behind any call still in flight, so one account's data never lingers for the next. `reset: "preserve"` keeps what the widget shows.
+`reset` defaults to `"fallback"`: every widget is replaced with its fallback before this resolves, behind any call still in flight, so one account's data never lingers for the next. `reset: "preserve"` keeps what the widget shows, and takes over a reset that is still to be sent.
+
+The report names how each reset ended. One that ended `blocked`, because an earlier call has not answered, is sent once that call answers, unless something newer has replaced the widget by then.
 
 ## Diagnostics
 

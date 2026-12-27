@@ -132,6 +132,47 @@ test("an adapter that throws while opening fails, and the next publish tries aga
   expect(widget.status.get().lifecycle).toEqual({ state: "ready" });
 });
 
+test("a request made while a failed open is announced ends with it, and the next one opens again", async () => {
+  const { adapter } = createMockAdapter(streak);
+  const error = new Error("boom");
+  let opens = 0;
+
+  const frame = new Frame({
+    widgets: { streak },
+    adapters: [
+      {
+        ...adapter,
+        open: () => {
+          opens += 1;
+
+          if (opens === 1) {
+            throw error;
+          }
+
+          return adapter.open();
+        },
+      },
+    ],
+    clock: createTestClock(),
+  });
+
+  const widget = frame.widget("streak");
+  const inside: ReturnType<typeof widget.publish>[] = [];
+
+  widget.status.subscribe(() => {
+    if (inside.length > 0 || widget.status.get().lifecycle.state !== "failed") {
+      return;
+    }
+
+    inside.push(widget.publish(ready(1)));
+  });
+  await frame.prepare();
+
+  expect(await inside[0]).toMatchObject({ status: "failed", error });
+  expect(opens).toBe(1);
+  expect(await widget.publish(ready(1))).toMatchObject({ status: "submitted" });
+});
+
 test("a failed open is reported by prepare, not thrown", async () => {
   const { adapter } = createMockAdapter(streak);
   const error = new Error("boom");

@@ -1,29 +1,17 @@
 import { createMockAdapter } from "src/mock/createMockAdapter";
 import { createTestClock } from "src/mock/createTestClock";
 import { settle } from "src/mock/settle";
-import type { JsonRecord } from "src/types/JsonRecord";
 import { Frame } from "src/utils/Frame";
-import { createStreakFrame, ready, streak } from "src/utils/Frame.fixture";
+import {
+  createStreakFrame,
+  getPublished,
+  ready,
+  streak,
+} from "src/utils/Frame.fixture";
 import { widget } from "src/utils/widget";
 import { expect, test } from "vitest";
 
 const NOW = 1_000_000;
-
-const getPublished = (
-  control: ReturnType<typeof createStreakFrame>["control"],
-) => {
-  const published: JsonRecord[] = [];
-
-  for (const call of control.calls()) {
-    if (call.operation !== "publish") {
-      continue;
-    }
-
-    published.push(call.data);
-  }
-
-  return published;
-};
 
 test("a reset is sent again only when forced", async () => {
   const { widget: handle, control } = createStreakFrame();
@@ -64,7 +52,7 @@ test("only an uncertain or skipped write makes the submitted content unknown", a
     "failed",
     "unchanged",
   ]);
-  expect(getPublished(control)).toEqual([ready(1), ready(2)]);
+  expect(getPublished({ control })).toEqual([ready(1), ready(2)]);
 });
 
 test("a force that already reached the provider is not handed to a later request", async () => {
@@ -116,7 +104,7 @@ test("a publication waiting behind a queued reload is still superseded by a newe
     "reload",
     "publish",
   ]);
-  expect(getPublished(control)).toEqual([ready(1), ready(3)]);
+  expect(getPublished({ control })).toEqual([ready(1), ready(3)]);
 });
 
 test("a forced request the lane refused leaves no force for the next request", async () => {
