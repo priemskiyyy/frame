@@ -13,7 +13,7 @@ description: What Frame does not do, and exactly what has and has not run on a d
 - **It is not a store.** A publication is a complete replacement, never a merge. Frame persists nothing: after your app restarts, `get()` is `null` until you publish.
 - **It does not handle taps.** A press or a deep link is part of the layout, written with the provider's own primitive, and a [recipe](recipes.md#open-a-screen-when-the-widget-is-tapped) shows how to carry the destination in the widget's data.
 - **It does not target placements.** Every placed widget of a kind receives the same data.
-- **It does not retry.** An `indeterminate` outcome is yours to read. The next publish goes out, but nothing publishes on its own.
+- **It does not retry.** An `indeterminate` outcome is yours to read. The next publish goes out, but nothing publishes on its own. The one thing Frame sends later was never tried: the reset of a `frame.context()` that ended `blocked` goes out [once its write domain is free](mental-model.md#contexts).
 - **It does not fake an operation.** A provider without a timeline, reload or readback answers `unavailable`, and Frame never replaces it with a timer or a second call.
 
 ## What a provider decides

@@ -158,7 +158,9 @@ export class Frame<TWidgets extends Widgets = Widgets> {
    * request of it that has not reached the provider is dropped. With
    * `reset: "fallback"` every widget is replaced with its fallback before
    * this resolves, behind any call still in flight. A later context that
-   * preserves takes over a reset that still waits.
+   * preserves takes over a reset that still waits, and one that ended
+   * `blocked` is sent once its write domain is free, unless something newer
+   * replaced the widget.
    *
    * @example
    * ```ts

@@ -65,8 +65,11 @@ type ContextReset = {
   /**
    * - `waiting`: on its way to the provider.
    * - `held`: a newer publication took its place, so it waits to see whether that one writes.
+   * - `blocked`: it was never tried, and goes out again once the write domain is free.
    */
-  state: "waiting" | "held";
+  state: "waiting" | "held" | "blocked";
+  /** Whether `context()` already answered `blocked`, so its report can say nothing more. */
+  isReported: boolean;
 };
 
 type Session = WidgetSession;
@@ -269,6 +272,7 @@ export class WidgetRuntime {
           revision,
           unstarted: waiting.unstarted,
           state: "waiting",
+          isReported: false,
         };
       }
 
@@ -612,6 +616,13 @@ export class WidgetRuntime {
     });
   };
 
+  #handleLaneChange = () => {
+    this.#step(() => {
+      this.#sendBlockedReset();
+      this.#refresh();
+    });
+  };
+
   #followLane = () => {
     const ready = this.#host.getReady();
 
@@ -620,7 +631,7 @@ export class WidgetRuntime {
     }
 
     this.#lane = ready.lane;
-    this.#stopLane = ready.lane.subscribe(this.#refresh);
+    this.#stopLane = ready.lane.subscribe(this.#handleLaneChange);
   };
 
   #getStatus = (): WidgetStatus => {
@@ -763,6 +774,8 @@ export class WidgetRuntime {
   ) => {
     this.#step(() => {
       if (!this.#settleOnce(request, outcome)) {
+        this.#weighLateAnswer(request, outcome);
+
         return;
       }
 
@@ -799,18 +812,40 @@ export class WidgetRuntime {
     this.#started(reset.unstarted);
 
     // Whatever stopped that publication leaves the reset as uncertain, and its report says so.
-    if (arrival === "stopped") {
-      this.#settlePublication(
-        reset.request,
-        { ...outcome, request: { id: reset.request.id } },
-        null,
-      );
+    if (arrival === "stopped" && !reset.isReported) {
+      this.#settleHeldReset(reset, outcome);
 
       return;
     }
 
     // What the account before published may still be there. Nothing takes the reset's place this time.
     this.#sendReset(reset);
+  };
+
+  // A call that outlived its deadline still says whether its value arrived, and a blocked reset must not wipe it then.
+  #weighLateAnswer = (
+    by: WidgetRequest<PublicationOutcome>,
+    outcome: PublicationOutcome,
+  ) => {
+    if (ARRIVALS[outcome.status] !== "arrived") {
+      return;
+    }
+
+    this.#dropReset(by);
+  };
+
+  #settleHeldReset = (reset: ContextReset, outcome: PublicationOutcome) => {
+    const { request } = reset;
+
+    if (outcome.status === "blocked") {
+      this.#keepBlockedReset(reset);
+    }
+
+    this.#settlePublication(
+      request,
+      { ...outcome, request: { id: request.id } },
+      null,
+    );
   };
 
   // The publication may be from the context before, still at the provider when that one handed its reset over.
@@ -834,6 +869,29 @@ export class WidgetRuntime {
       reset.unstarted.cancel();
       this.#settleSuperseded(reset.request, by);
     });
+  };
+
+  // Of all endings only this one says that the reset was never tried, and when it can be.
+  #keepBlockedReset = (reset: ContextReset) => {
+    this.#contextReset = { ...reset, state: "blocked", isReported: true };
+  };
+
+  // The newest publication may take the reset's place, so it is over first. Its answer frees the write domain, which asks again.
+  #sendBlockedReset = () => {
+    const reset = this.#contextReset;
+
+    if (
+      reset?.state !== "blocked" ||
+      this.#lane?.isBlocked() !== false ||
+      this.#newest?.isSettled() === false
+    ) {
+      return;
+    }
+
+    const request = new WidgetRequest<PublicationOutcome>(this.#nextRequest());
+
+    this.#announceAccepted(request, reset.revision);
+    this.#sendReplaceableReset({ ...reset, request });
   };
 
   #sendReplaceableReset = (reset: ContextReset) => {
@@ -865,7 +923,16 @@ export class WidgetRuntime {
     this.#step(() => {
       this.#revision += 1;
 
-      this.#sendReplaceableReset({ ...reset, revision: this.#revision });
+      const inherited = { ...reset, revision: this.#revision };
+
+      if (reset.state !== "blocked") {
+        this.#sendReplaceableReset(inherited);
+
+        return;
+      }
+
+      this.#contextReset = inherited;
+      this.#sendBlockedReset();
     });
   };
 
@@ -1246,7 +1313,15 @@ export class WidgetRuntime {
         );
       },
       onStop: (stop) => {
+        const reset = this.#contextReset;
+
         this.#started(unstarted);
+
+        // Stopped before it began, so the write domain is blocked, or the Frame is over and owes nothing.
+        if (reset?.unstarted === unstarted) {
+          this.#keepBlockedReset(reset);
+        }
+
         this.#settlePublication(
           request,
           { request: { id: request.id }, ...getStopFailure(stop) },

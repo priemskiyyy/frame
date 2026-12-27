@@ -734,8 +734,8 @@ export const mutants = [
   {
     describes: "a request the lane refused leaves its force to the next one",
     file: "packages/core/src/utils/internal/widgets/WidgetRuntime.ts",
-    find: "      onStop: (stop) => {\n        this.#started(unstarted);\n        this.#settlePublication(",
-    replace: "      onStop: (stop) => {\n        this.#settlePublication(",
+    find: "        const reset = this.#contextReset;\n\n        this.#started(unstarted);\n",
+    replace: "        const reset = this.#contextReset;\n",
   },
   {
     describes: "a reload or readback asks an unavailable adapter again",
@@ -1055,6 +1055,67 @@ export const mutants = [
     replace: "      this.#settleSuperseded(reset.request, by);",
   },
   {
+    describes: "a reset that the write domain refused is forgotten",
+    file: "packages/core/src/utils/internal/widgets/WidgetRuntime.ts",
+    find: "if (reset?.unstarted === unstarted) {",
+    replace: "if (false && reset !== null) {",
+  },
+  {
+    describes:
+      "a reset is forgotten when the publication in its place was blocked",
+    file: "packages/core/src/utils/internal/widgets/WidgetRuntime.ts",
+    find: 'if (outcome.status === "blocked") {\n      this.#keepBlockedReset(reset);\n    }',
+    replace: "if (false) {\n      this.#keepBlockedReset(reset);\n    }",
+  },
+  {
+    describes:
+      "a blocked reset is not sent when the write domain is free again",
+    file: "packages/core/src/utils/internal/widgets/WidgetRuntime.ts",
+    find: "ready.lane.subscribe(this.#handleLaneChange)",
+    replace: "ready.lane.subscribe(this.#refresh)",
+  },
+  {
+    describes:
+      "a blocked reset is sent again while the write domain is still blocked",
+    file: "packages/core/src/utils/internal/widgets/WidgetRuntime.ts",
+    find: "      this.#lane?.isBlocked() !== false ||\n",
+    replace: "      this.#lane === null ||\n",
+  },
+  {
+    describes:
+      "a blocked reset does not wait for the publication that is on its way",
+    file: "packages/core/src/utils/internal/widgets/WidgetRuntime.ts",
+    find: "      this.#newest?.isSettled() === false\n",
+    replace: "      false\n",
+  },
+  {
+    describes:
+      "a blocked reset wipes a value of the new account that arrived after its deadline",
+    file: "packages/core/src/utils/internal/widgets/WidgetRuntime.ts",
+    find: "        this.#weighLateAnswer(request, outcome);\n",
+    replace: "",
+  },
+  {
+    describes:
+      "a blocked reset that a publication took the place of ends as uncertain as that one",
+    file: "packages/core/src/utils/internal/widgets/WidgetRuntime.ts",
+    find: 'if (arrival === "stopped" && !reset.isReported) {',
+    replace: 'if (arrival === "stopped") {',
+  },
+  {
+    describes: "a blocked reset outlives its context",
+    file: "packages/core/src/utils/internal/widgets/WidgetRuntime.ts",
+    find: "      this.#silent = false;\n      this.#contextReset = null;\n",
+    replace: "      this.#silent = false;\n",
+  },
+  {
+    describes:
+      "a context that keeps a blocked reset waits for the write domain although it is free",
+    file: "packages/core/src/utils/internal/widgets/WidgetRuntime.ts",
+    find: "      this.#contextReset = inherited;\n      this.#sendBlockedReset();",
+    replace: "      this.#contextReset = inherited;",
+  },
+  {
     describes:
       "a reset that a context kept takes the number of its first publication",
     file: "packages/core/src/utils/internal/widgets/WidgetRuntime.ts",
@@ -1066,7 +1127,14 @@ export const mutants = [
     describes:
       "a reset that a context kept cannot be replaced by a publication",
     file: "packages/core/src/utils/internal/widgets/WidgetRuntime.ts",
-    find: "this.#sendReplaceableReset({ ...reset, revision: this.#revision });",
-    replace: "this.#sendReset({ ...reset, revision: this.#revision });",
+    find: '      if (reset.state !== "blocked") {\n        this.#sendReplaceableReset(inherited);',
+    replace:
+      '      if (reset.state !== "blocked") {\n        this.#sendReset(inherited);',
+  },
+  {
+    describes: "a reset that is sent later is not told about",
+    file: "packages/core/src/utils/internal/widgets/WidgetRuntime.ts",
+    find: "    this.#announceAccepted(request, reset.revision);\n",
+    replace: "",
   },
 ];

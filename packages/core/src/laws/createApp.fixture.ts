@@ -384,7 +384,9 @@ export const createApp = ({
   const finish = async () => {
     for (
       let left = 20;
-      left > 0 && asked.some(({ outcome }) => outcome === null);
+      left > 0 &&
+      (asked.some(({ outcome }) => outcome === null) ||
+        calls.some(({ end }) => end !== null));
       left -= 1
     ) {
       acts["schema answers"]();

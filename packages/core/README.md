@@ -129,6 +129,8 @@ const next = frame.widget("streak");
 
 `reset` defaults to `"fallback"`: every widget is replaced with its fallback before this resolves, behind any call still in flight, so one account's data never lingers for the next. `reset: "preserve"` keeps what the widget shows, and takes over a reset that is still to be sent.
 
+The report names how each reset ended. One that ended `blocked`, because an earlier call has not answered, is sent once that call answers, unless something newer has replaced the widget by then.
+
 ## Diagnostics
 
 ```ts

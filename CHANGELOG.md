@@ -4,6 +4,10 @@ All notable changes to this project are documented here. The format follows [Kee
 
 ## [Unreleased]
 
+### Changed
+
+- `@priemskiyyy/frame`: The reset of a `frame.context()` that ended `blocked` is sent when its write domain is free again, once at most, unless a publication of the new account arrived, a newer context brought a reset of its own, or the Frame was disposed. The report still says `blocked`; `status.latest` and the diagnostics tell how the later one ended.
+
 ### Fixed
 
 - `@priemskiyyy/frame`: `context({ reset: "preserve" })` before the reset of an earlier `context()` was sent dropped that reset, and the previous account's data stayed on the widget. The new context takes the reset over, and the report of the earlier call says what came of it instead of `expired`.

@@ -105,7 +105,7 @@ const LAWS: Law[] = [
     // docs/outcomes.md, The eleven: submitted reached the boundary, failed wrote nothing.
     says: "an outcome names what happened at the provider",
     holds: (app) =>
-      app.asked.filter(isPublication).every(({ value, outcome }) => {
+      app.asked.filter(isPublication).every(({ kind, value, outcome }) => {
         const calls = findCalls(app, value);
         const wanted = app.asked.filter((other) => isSame(other.value, value));
 
@@ -119,6 +119,11 @@ const LAWS: Law[] = [
 
         if (outcome.status === "failed") {
           return calls.every(({ hasWritten }) => !hasWritten);
+        }
+
+        // The reset of a sign-out that was blocked is sent later, as a request of its own.
+        if (kind === "context" && outcome.status === "blocked") {
+          return true;
         }
 
         return !NEVER_SENT.includes(outcome.status) || calls.length === 0;
@@ -220,6 +225,29 @@ const LAWS: Law[] = [
               other.person > person,
           ),
       ),
+  },
+  {
+    // docs/mental-model.md, Contexts: a reset that ended blocked is sent once the write domain is free.
+    says: "a reset that was blocked is sent once the write domain is free, unless something newer arrived",
+    holds: (app) => {
+      const promise = findPromise(app, app.person());
+      const stored = app.stored();
+
+      if (
+        !isQuiet(app) ||
+        app.isDisposed() ||
+        promise?.outcome?.status !== "blocked" ||
+        stored === null ||
+        isFallback(stored) ||
+        getOwner(stored) >= promise.person
+      ) {
+        return true;
+      }
+
+      return app.calls.some(
+        ({ value, person }) => isFallback(value) && person >= promise.person,
+      );
+    },
   },
   {
     // docs/mental-model.md, Contexts: the reset of a sign-out reaches the provider once at most.
