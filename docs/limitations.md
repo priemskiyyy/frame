@@ -23,6 +23,7 @@ Each adapter's README lists what Frame does not normalize. The ones that matter 
 - **Refresh budgets.** WidgetKit and Android launchers limit how often a widget redraws. A reload buys no extra display opportunity, and `force: true` does not either.
 - **Placement.** Expo does not say whether a widget is placed, and the Voltra adapter does not ask, so neither answers `skipped`. The Android adapter answers it when the SDK lists none.
 - **Layout errors.** Expo evaluates a layout inside the widget's own runtime, and Voltra turns JSX into its payload inside its own call. A layout the provider rejects there is the provider's to report, and Frame sees an `indeterminate` call at most.
+- **An old schedule.** The widget extensions of `expo-widgets` and Voltra read the stored schedule and write it back, `expo-widgets` when a button in the widget is pressed and Voltra before it draws, so a reset that lands in between can be overwritten by the old account's schedule. This was read in the source, never seen, and Frame cannot know of it, because the call returned.
 
 ## What has run
 
