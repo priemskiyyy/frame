@@ -5,7 +5,7 @@
  * - `preparing`: its adapter is opening.
  * - `ready`: its adapter opened.
  * - `unavailable`: its adapter answered that it cannot work here.
- * - `failed`: opening threw. The next `publish` or `frame.prepare()` tries again.
+ * - `failed`: opening threw. Once the requests that waited for it have ended, the next `publish` or `frame.prepare()` tries again. One made before that, such as inside the notice of `failed`, ends with the same failure.
  * - `retired`: its context ended. A handle never comes back; ask the Frame for the new one.
  * - `disposed`: the Frame was disposed.
  *

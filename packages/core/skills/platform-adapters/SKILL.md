@@ -322,7 +322,7 @@ A shared `frame.ts` that imports `@use-voltra/ios-client` throws when the web bu
 
 ### MEDIUM: Expecting a throwing adapter to be skipped
 
-Only an `unavailable` answer moves Frame to the next adapter. An adapter that throws while opening stops the search: the request ends `failed`, the lifecycle is `failed`, and the next publish opens the adapters again from the start. Fix the throw instead of reordering. Source: docs/adapters.md#one-frame-for-every-platform, src/utils/internal/widgets/WidgetHost.ts.
+Only an `unavailable` answer moves Frame to the next adapter. An adapter that throws while opening stops the search: the request ends `failed`, the lifecycle is `failed`, and the next publish opens the adapters again from the start. Retry after the outcome, not from a status listener that hears `failed`: that request joins the opening that just failed. Fix the throw instead of reordering. Source: docs/adapters.md#one-frame-for-every-platform, src/utils/internal/widgets/WidgetHost.ts.
 
 ### MEDIUM: Voltra's default probe beside other platforms' adapters
 

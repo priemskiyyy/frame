@@ -16,7 +16,7 @@ All notable changes to this project are documented here. The format follows [Kee
 - `@priemskiyyy/frame`: A timeline published before the adapter opened took a snapshot's place even when the adapter has no timeline, so nothing reached the widget. The snapshot is sent then.
 - `@priemskiyyy/frame`: An `INVALID_ANSWER` error names what kind of answer an adapter gave, and no longer quotes it, because it could hold what a widget shows.
 - `@priemskiyyy/frame/testing`: `testWidgetAdapter` refuses an adapter that swallows a failed timeline or reload, never hands a timeline to its provider, adds one to the schedule before, or reads nothing back after a submitted snapshot.
-- Docs: the Jest setup for pnpm, and two races inside of Voltra and `expo-widgets`.
+- Docs: the Jest setup for pnpm, two races inside of Voltra and `expo-widgets`, that a request made inside the notice of `failed` ends with the same failure, and that `limits.nodes` counts each entry of a timeline on its own.
 
 ## [0.1.1] - 2026-12-14
 

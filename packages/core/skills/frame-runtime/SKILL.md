@@ -467,7 +467,7 @@ Ordering, coalescing, deduplication and write domains live inside one Frame. A F
 
 ### MEDIUM: Expecting a publish to reopen an unavailable adapter
 
-A publish keeps the `unavailable` answer it got and never asks the adapters again; only `frame.prepare()` does. After `failed`, when opening threw, the next publish tries again. If availability can change while the app runs, call `prepare()` after the change. Source: src/utils/internal/widgets/WidgetHost.ts.
+A publish keeps the `unavailable` answer it got and never asks the adapters again; only `frame.prepare()` does. After `failed`, when opening threw, the next publish tries again, but only once the request that failed has ended: one made inside the status notice of `failed` ends with the same failure. If availability can change while the app runs, call `prepare()` after the change. Source: src/utils/internal/widgets/WidgetHost.ts.
 
 ### MEDIUM: Expecting `get()` to follow a timeline
 
