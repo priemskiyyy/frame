@@ -3,9 +3,9 @@
   "baseline": "246de8188d235b12fda0d4af582fe42497ccec3b",
   "items": {
     "skill:packages/adapters/android-widget/skills/android-widget-adapter/SKILL.md": {
-      "fingerprint": "a0028be4970038b8141e1453208a542a3f022ad92f8a68b3542cd295c4ad7728",
+      "fingerprint": "c3e40827f28ef9729b8c77f09eb567118d40307cf0814c4e1e2440b2d0229688",
       "snapshot": {
-        "docs/limitations.md": "297421f7449e445279d86d17e832432f50b68b6893559770dd6b15d67ca62324",
+        "docs/limitations.md": "113337570c0383eb7d01731cbe26615b5dfa8f517a75495df591470592bad837",
         "packages/adapters/android-widget/README.md": "6b2a72fffef3665fb6ba423561556a576cde6b8290814525bb62c64a67b8f0c1",
         "packages/adapters/android-widget/skills/android-widget-adapter/SKILL.md": "01d64e50e4557b496aba0f1eb62ac63a890694232925efd9ca3f497747523187",
         "packages/adapters/android-widget/src/androidWidget.ts": "ba39f04915c251ecd2e12b78c9f2a44ca4fb068d6a2adde8992ef4b43d41f1fa",
@@ -16,18 +16,18 @@
         "packages/adapters/android-widget/src/utils/constants/unavailable.ts": "abf5b34c4028da1db40e55aa1c0f13b67c77d013a1aa3136e9ba4dc0d143eb70",
         "packages/adapters/android-widget/src/utils/publishToPlacements.ts": "206ba2f16312bcc489bab68645c02bb79fc04ea72bf950d5b6bcb70f76d000de"
       },
-      "head": "8613ac6a8e12f6d763994f2ca0a9929abcd98d3d",
+      "head": "53e2b4c70676340d2e7b0dfeada679d7b2556f94",
       "outcome": "no-change",
-      "reason": "Tests, checks and docs about them; the packages are the same but for one README sentence",
+      "reason": "Read against the change: nothing it says about resets, contexts, limits or openings became untrue",
       "evidence": [
-        "Changed: docs/limitations.md at 8613ac6a8e12f6d763994f2ca0a9929abcd98d3d"
+        "Changed: docs/limitations.md at 53e2b4c70676340d2e7b0dfeada679d7b2556f94"
       ]
     },
     "skill:packages/adapters/expo/skills/expo-widget-adapter/SKILL.md": {
-      "fingerprint": "e0f1c6ce3bf5fbc6e8685e56652a7f12581cc603158ad3cc18d6089c1ce2cc71",
+      "fingerprint": "9c888fe7f79952884b7d00a48b5480c892adfbc3847f3bdec52d8b39f2335bbb",
       "snapshot": {
         "docs/getting-started.md": "9397ca5eec1a2d421b94f310d0cd7a030ea97d4f2a41a0566ff71004e375b22b",
-        "docs/recipes.md": "b94c0e7c645d29478209a8dfadb19781c996365bd2b51956b2e2532912fe785d",
+        "docs/recipes.md": "738762de4ae6d01bf87df69c800175827ed1fe1ca9a8087c280264b1976694df",
         "packages/adapters/expo/README.md": "5ac90d765051130bd79c9c84c6b86b43e6a863d6d5c03aba34b9eb2e425058a8",
         "packages/adapters/expo/skills/expo-widget-adapter/SKILL.md": "b6333433f0d789d5194fb2d8ab8370b819676006705b7c0bbbd2df719faed90c",
         "packages/adapters/expo/src/expoWidget.ts": "eedf248aab87b7d5ffc34137489b05bf688eb7ebffdc23214fe635c953070267",
@@ -37,18 +37,18 @@
         "packages/adapters/expo/src/utils/constants/unavailable.ts": "482695abfb00bb5cb5f743c29b63a29d2256051f0f18444596f907b703cda65a",
         "packages/adapters/expo/src/utils/getNullRefusal.ts": "af4e8fc8597b020af08430bc95f82c2ba1a23baa785e2b18820bdae55a9c3550"
       },
-      "head": "5b11c88ea740ed41ff91cf7927fa77f9ff614b31",
-      "outcome": "updated",
-      "reason": "Sign-out: what the report of a reset says, how to repeat one, and what a preserving context leaves; the conformance suite asks timelines and reloads too; Jest with pnpm; where Voltra keeps the server's answer",
+      "head": "53e2b4c70676340d2e7b0dfeada679d7b2556f94",
+      "outcome": "no-change",
+      "reason": "Read against the change: nothing it says about resets, contexts, limits or openings became untrue",
       "evidence": [
-        "Changed: docs/recipes.md, packages/adapters/expo/README.md, packages/adapters/expo/src/expoWidget.ts, packages/adapters/expo/src/types/ExpoLayout.ts, packages/adapters/expo/src/types/ExpoWidgetsLike.ts, packages/adapters/expo/src/utils/getNullRefusal.ts at 5b11c88ea740ed41ff91cf7927fa77f9ff614b31"
+        "Changed: docs/recipes.md at 53e2b4c70676340d2e7b0dfeada679d7b2556f94"
       ]
     },
     "skill:packages/adapters/voltra-ios/skills/voltra-ios-adapter/SKILL.md": {
-      "fingerprint": "9a42af0860077beee19fe8e976fee740fea2bab4d9039f7536cfef3d9a452634",
+      "fingerprint": "80be5f2e17f8a1265089054692fe079f909c4b094cc49fbb4b81b396e923a777",
       "snapshot": {
-        "docs/adapters.md": "d90e947f4aaf50ceeadce2ccfb457ec953fa74b1f399edb461c4ceef27f57dd9",
-        "docs/recipes.md": "b94c0e7c645d29478209a8dfadb19781c996365bd2b51956b2e2532912fe785d",
+        "docs/adapters.md": "c0db59e76d37e5fac678c7016eb31b29516f57a46c46bd3a9966e6fe969e88ca",
+        "docs/recipes.md": "738762de4ae6d01bf87df69c800175827ed1fe1ca9a8087c280264b1976694df",
         "packages/adapters/voltra-ios/README.md": "84b3ab0797690dd42ede6325b3c08b3f5841c5085303395454d1e75cd09141dd",
         "packages/adapters/voltra-ios/skills/voltra-ios-adapter/SKILL.md": "0bb9e385b42f5c9ed3412c5e459c9c334e6f54bb28937c15d842215ff3a9babf",
         "packages/adapters/voltra-ios/src/types/VoltraLayout.ts": "ffdd744db6b199e3b99d8e3f8ac61ca5d7750059cc7a003c1939dc38c1b0d99e",
@@ -58,21 +58,21 @@
         "packages/adapters/voltra-ios/src/utils/constants/unavailable.ts": "5ed702a3e42acae00ff3ad4afd68a13884aca29ed3801bbabab2ec7330a57699",
         "packages/adapters/voltra-ios/src/voltraPayloadWidget.ts": "240aaf9866db1cd62e9f923ce484a698d3e625015a6463b4c23523542b77d712"
       },
-      "head": "8613ac6a8e12f6d763994f2ca0a9929abcd98d3d",
+      "head": "53e2b4c70676340d2e7b0dfeada679d7b2556f94",
       "outcome": "no-change",
-      "reason": "Tests, checks and docs about them; the packages are the same but for one README sentence",
+      "reason": "Read against the change: nothing it says about resets, contexts, limits or openings became untrue",
       "evidence": [
-        "Changed: packages/adapters/voltra-ios/README.md at 8613ac6a8e12f6d763994f2ca0a9929abcd98d3d"
+        "Changed: docs/adapters.md, docs/recipes.md at 53e2b4c70676340d2e7b0dfeada679d7b2556f94"
       ]
     },
     "skill:packages/core/skills/define-widgets/SKILL.md": {
-      "fingerprint": "2543384b47601fe81a45afed319141c8ad7cfadd0fedf049a8edc769ed5e0633",
+      "fingerprint": "b8c1d65a259382367e463218f9a2d2008da7b2ed01516347195ffcefd9808e15",
       "snapshot": {
         "docs/getting-started.md": "9397ca5eec1a2d421b94f310d0cd7a030ea97d4f2a41a0566ff71004e375b22b",
-        "docs/mental-model.md": "a8695c6ea4b06576b2740d81fffd539c5bc93aa8d8f0f8534d42d82cbdc63b7d",
-        "docs/outcomes.md": "cdb76444120227d719202f4089dad6eb3d08dd825e8dd8e3e8d9f774168b5906",
-        "packages/core/skills/define-widgets/SKILL.md": "9cbc6b26c67599339ba944dfde6b4008cc5148d73c248d1a689f5157685551f6",
-        "packages/core/src/types/FrameLimits.ts": "164eab04d48e9ada17318471b70e6e817517eb8019d4854905f93515c1169ba4",
+        "docs/mental-model.md": "108653b7c07b774de4313ef8c274c0b9a52660f54a8fac5867b8da33bd3fbdbe",
+        "docs/outcomes.md": "3375998355330f5610628ebcc48d936f43ec8d756aada0e8555406192016cdf1",
+        "packages/core/skills/define-widgets/SKILL.md": "48a1703be22ad926d1d6bbcd2b46298049abbcbb6bf1da6d4eea48fd5f4f5d83",
+        "packages/core/src/types/FrameLimits.ts": "3054c7ccfd68b909419f99e65837e1e67ae984b69e88c1ea9513188f79452c36",
         "packages/core/src/types/JsonRecord.ts": "d2be0cf26786117e7d979ed302de10901e8d6eb711d07d06d6484ed36b8d99af",
         "packages/core/src/types/UnchangedSchema.ts": "ab5f2d7ce904f29467da879607492347b47ef687fb848ee0b0869638caabe571",
         "packages/core/src/types/WidgetOptions.ts": "7ddf94774dfc0c6b2ecefb736cef73d57383ba836d6d05c43241c55e6edd598c",
@@ -80,57 +80,57 @@
         "packages/core/src/utils/internal/validation/validateSnapshot.ts": "bf39b231714d89765bea005b8704352519746de3fb5c1b3f2cd3974d62dd726d",
         "packages/core/src/utils/widget.ts": "64ddd30795bdb0684083b6d956002185cc45c0282282f8c2a79d80a1ccccbd50"
       },
-      "head": "5b11c88ea740ed41ff91cf7927fa77f9ff614b31",
+      "head": "53e2b4c70676340d2e7b0dfeada679d7b2556f94",
       "outcome": "updated",
-      "reason": "Sign-out: what the report of a reset says, how to repeat one, and what a preserving context leaves; the conformance suite asks timelines and reloads too; Jest with pnpm; where Voltra keeps the server's answer",
+      "reason": "limits.nodes counts each entry of a timeline on its own, and bytes all of them together",
       "evidence": [
-        "Changed: docs/outcomes.md, packages/core/src/utils/internal/options/resolveFallbacks.ts, packages/core/src/utils/widget.ts at 5b11c88ea740ed41ff91cf7927fa77f9ff614b31"
+        "Changed: docs/mental-model.md, docs/outcomes.md, packages/core/skills/define-widgets/SKILL.md, packages/core/src/types/FrameLimits.ts at 53e2b4c70676340d2e7b0dfeada679d7b2556f94"
       ]
     },
     "skill:packages/core/skills/frame-runtime/SKILL.md": {
-      "fingerprint": "33c8422bd9a0e4f6e937f787d249969d4694fcfad392d0fa687dea4622e3d9a5",
+      "fingerprint": "05adba43a3e9910497393af6caa1c9fbb646eeaf0e24295ef5ff49a215462f72",
       "snapshot": {
-        "docs/mental-model.md": "a8695c6ea4b06576b2740d81fffd539c5bc93aa8d8f0f8534d42d82cbdc63b7d",
-        "docs/outcomes.md": "cdb76444120227d719202f4089dad6eb3d08dd825e8dd8e3e8d9f774168b5906",
-        "docs/recipes.md": "b94c0e7c645d29478209a8dfadb19781c996365bd2b51956b2e2532912fe785d",
+        "docs/mental-model.md": "108653b7c07b774de4313ef8c274c0b9a52660f54a8fac5867b8da33bd3fbdbe",
+        "docs/outcomes.md": "3375998355330f5610628ebcc48d936f43ec8d756aada0e8555406192016cdf1",
+        "docs/recipes.md": "738762de4ae6d01bf87df69c800175827ed1fe1ca9a8087c280264b1976694df",
         "docs/timelines.md": "8dff19bab5c4774aee0776f9b52c95f8ecaee3c7d2c9f1d9fab6ab096136e02c",
-        "packages/core/skills/frame-runtime/SKILL.md": "ff7ef9947152452841e5726da76d86694c7ce08a9b5a095a1ade0f631af42506",
+        "packages/core/skills/frame-runtime/SKILL.md": "17b09ecde2a598118a6c028d6e1e1453ccf68afefcdcd3a84750032e7d34da64",
         "packages/core/skills/frame-runtime/references/diagnostics.md": "baa8e02b3af5582a3273b4b0393f6936fc663746db76331f4f0811cbef7d55d7",
-        "packages/core/skills/frame-runtime/references/outcomes.md": "c333bd2140cc2ec9b29ab3619e34207e54196b450f5376baf38e25862a410d82",
+        "packages/core/skills/frame-runtime/references/outcomes.md": "ff82cee97d787b760c4a0b88648580b2ea5aba0e3fc44524979e317c36000b60",
         "packages/core/skills/frame-runtime/references/timelines.md": "b7a317f0db6f2cac79e8c704ca751eebd171c5f429bbc175294bbf5f527220fa",
         "packages/core/src/types/FrameDiagnostics.ts": "99ee9271b9fd568627a2a9610d49a1adbd05dd9a44f983381df79ec39c110e9b",
         "packages/core/src/types/ObservableValue.ts": "b5d0f8c1e1aadb19e350e5802678384242df3827bb64eb090adb9565d0ee4ec5",
         "packages/core/src/types/PublicationOutcome.ts": "d2461986c365e2598168391cd7e915dcd245eef3aa125971b54a62c1eead2310",
         "packages/core/src/types/WidgetHandle.ts": "ab0f2581afeef5dd79e2180ac1554ecc5957a8cb3ea57e90873202ddd3199bf0",
         "packages/core/src/types/WidgetStatus.ts": "50fb562835166147c01ebff82fb25e8ec4bfb8ae5889c58455552f5e974f34b8",
-        "packages/core/src/utils/Frame.ts": "6dc1557c38dbca3b4f5c05a83d8c1cc2767d951dacf3ef4a4dba88b4d0699745",
+        "packages/core/src/utils/Frame.ts": "a9581fe406401b5f9a78d1095ccb905b02c6e518bb34afa1ebd5216599cc6e47",
         "packages/core/src/utils/internal/widgets/WidgetHost.ts": "e6ce861b49e75964b65d1cc67f6a4fe0f00232cfaeff5046d7aefb32d6f152d2",
-        "packages/core/src/utils/internal/widgets/WidgetRuntime.ts": "1174deb8684825b68a7938c8f303c967f3cab7365cd5def75ba24cc6993e2a1d"
+        "packages/core/src/utils/internal/widgets/WidgetRuntime.ts": "7e5534633c8d483147b9d83e5c43bf3e75971f95ac208aaf6b239bcc3831f371"
       },
-      "head": "8613ac6a8e12f6d763994f2ca0a9929abcd98d3d",
-      "outcome": "no-change",
-      "reason": "Tests, checks and docs about them; the packages are the same but for one README sentence",
+      "head": "53e2b4c70676340d2e7b0dfeada679d7b2556f94",
+      "outcome": "updated",
+      "reason": "A context that preserves keeps the reset before it, a blocked reset is sent by Frame itself, and a request made inside of the notice of failed ends with it",
       "evidence": [
-        "Changed: packages/core/src/utils/internal/widgets/WidgetRuntime.ts at 8613ac6a8e12f6d763994f2ca0a9929abcd98d3d"
+        "Changed: docs/mental-model.md, docs/outcomes.md, docs/recipes.md, packages/core/skills/frame-runtime/SKILL.md, packages/core/skills/frame-runtime/references/outcomes.md, packages/core/src/utils/Frame.ts, packages/core/src/utils/internal/widgets/WidgetRuntime.ts at 53e2b4c70676340d2e7b0dfeada679d7b2556f94"
       ]
     },
     "skill:packages/core/skills/platform-adapters/SKILL.md": {
-      "fingerprint": "12f2458d2d5fd26a94b4f5429c6166a35fa01f045b9208c344a7caf5020b23a3",
+      "fingerprint": "fa58442b70f34f8bb506dd368f9e7e9e7315360b945e845816348c7ca96f50cb",
       "snapshot": {
-        "docs/adapters.md": "d90e947f4aaf50ceeadce2ccfb457ec953fa74b1f399edb461c4ceef27f57dd9",
-        "docs/limitations.md": "297421f7449e445279d86d17e832432f50b68b6893559770dd6b15d67ca62324",
+        "docs/adapters.md": "c0db59e76d37e5fac678c7016eb31b29516f57a46c46bd3a9966e6fe969e88ca",
+        "docs/limitations.md": "113337570c0383eb7d01731cbe26615b5dfa8f517a75495df591470592bad837",
         "docs/timelines.md": "8dff19bab5c4774aee0776f9b52c95f8ecaee3c7d2c9f1d9fab6ab096136e02c",
-        "packages/core/skills/platform-adapters/SKILL.md": "5c211e5a09e4a526d8d5ad83c70ac4e8821692f5f91cc8253646bcfcd5b65959",
+        "packages/core/skills/platform-adapters/SKILL.md": "d2aa61868353532657b992838c750712565049b5226015f404788b353d839440",
         "packages/core/src/types/FrameOptions.ts": "19ea5c391a90e8b17d4b579846af6bce8acedbe92f4689d9b8d149d65e92679d",
         "packages/core/src/utils/internal/options/resolveAdapters.ts": "f57d982d5b555421abfd6c412213d2ec6b7e3347086eea573f5aad4c8c00917d",
         "packages/core/src/utils/internal/widgets/WidgetHost.ts": "e6ce861b49e75964b65d1cc67f6a4fe0f00232cfaeff5046d7aefb32d6f152d2",
         "packages/core/src/utils/internal/widgets/getUnavailableAnswer.ts": "9b5cdf36da32e4ee897f29ff0633dae3fa23d83f6755ddaff48f73ae2fe75a14"
       },
-      "head": "8613ac6a8e12f6d763994f2ca0a9929abcd98d3d",
-      "outcome": "no-change",
-      "reason": "Tests, checks and docs about them; the packages are the same but for one README sentence",
+      "head": "53e2b4c70676340d2e7b0dfeada679d7b2556f94",
+      "outcome": "updated",
+      "reason": "Retry after the outcome of a failed opening, not inside of its notice",
       "evidence": [
-        "Changed: docs/limitations.md at 8613ac6a8e12f6d763994f2ca0a9929abcd98d3d"
+        "Changed: docs/adapters.md, docs/limitations.md, packages/core/skills/platform-adapters/SKILL.md at 53e2b4c70676340d2e7b0dfeada679d7b2556f94"
       ]
     },
     "skill:packages/core/skills/test-widgets/SKILL.md": {
@@ -178,10 +178,10 @@
       ]
     },
     "skill:packages/react/skills/react-widgets/SKILL.md": {
-      "fingerprint": "c235e3a48b9e105e9221107937e9854cf2b1baabc8ec91a144dab3663ee86b21",
+      "fingerprint": "eba8e11d5cf85b0cec928635eb03f7d374176014dbc36cb5c1c71c8fecf05575",
       "snapshot": {
         "docs/react.md": "6198c95e5866fa7fba117aa95e84821be1d20ba51c1ed821db302fb3fa787904",
-        "docs/recipes.md": "b94c0e7c645d29478209a8dfadb19781c996365bd2b51956b2e2532912fe785d",
+        "docs/recipes.md": "738762de4ae6d01bf87df69c800175827ed1fe1ca9a8087c280264b1976694df",
         "docs/testing.md": "fdca3a6d71e8f139bec565598b99d080202e34dd2fdd33ee9c4dcc2fd3a8cd06",
         "packages/react/skills/react-widgets/SKILL.md": "5c96186488348982ae6adf80662efa558069385032c8fc3fe688269d21ea95b2",
         "packages/react/skills/react-widgets/references/debug-screen.md": "2034d02facd80497ab06422e25afe6e37f00ac052d9f37f439c57ec65c8bb91d",
@@ -195,26 +195,26 @@
         "packages/react/src/index.ts": "07055f8aa03d11b5866988c4ab7c35b6c8c44bf9ae49e052fa37fa46770d62aa",
         "packages/react/src/types/Register.ts": "4c80c2e41a1a4560a61001b96cbc22437de7cb64fa107f035345e73d0389606f"
       },
-      "head": "5b11c88ea740ed41ff91cf7927fa77f9ff614b31",
-      "outcome": "updated",
-      "reason": "Sign-out: what the report of a reset says, how to repeat one, and what a preserving context leaves; the conformance suite asks timelines and reloads too; Jest with pnpm; where Voltra keeps the server's answer",
+      "head": "53e2b4c70676340d2e7b0dfeada679d7b2556f94",
+      "outcome": "no-change",
+      "reason": "Read against the change: nothing it says about resets, contexts, limits or openings became untrue",
       "evidence": [
-        "Changed: docs/recipes.md, docs/testing.md, packages/react/src/hooks/useFrame.ts, packages/react/src/hooks/useFrameDiagnostics.ts, packages/react/src/hooks/useWidget.ts, packages/react/src/hooks/useWidgetData.ts, packages/react/src/hooks/useWidgetStatus.ts at 5b11c88ea740ed41ff91cf7927fa77f9ff614b31"
+        "Changed: docs/recipes.md at 53e2b4c70676340d2e7b0dfeada679d7b2556f94"
       ]
     },
     "planning:_artifacts": {
-      "fingerprint": "fc5c309c29aa254fe4644ffb35245a564ecba4e51f924f2800de2c035ef9d1f5",
+      "fingerprint": "0ae6d76174e8b683803c08aeddc68bcbd56d0a6f1191e7a9ff89a871b2bc465a",
       "snapshot": {
         "_artifacts/domain_map.yaml": "e2f39bea59695e95228711cfd32b241bccf0ad43134886778f2674e6a4255450",
         "_artifacts/skill_spec.md": "622c28be4e5b2cf011b65e1221aa7ed5f871387e8b2055866b7cdd8c2876f7c4",
         "_artifacts/skill_tree.yaml": "56c258367175e273cab08c7bae6bc2d0a2226a61016516696ef86163d84724b8",
-        "docs/adapters.md": "d90e947f4aaf50ceeadce2ccfb457ec953fa74b1f399edb461c4ceef27f57dd9",
+        "docs/adapters.md": "c0db59e76d37e5fac678c7016eb31b29516f57a46c46bd3a9966e6fe969e88ca",
         "docs/getting-started.md": "9397ca5eec1a2d421b94f310d0cd7a030ea97d4f2a41a0566ff71004e375b22b",
-        "docs/limitations.md": "297421f7449e445279d86d17e832432f50b68b6893559770dd6b15d67ca62324",
-        "docs/mental-model.md": "a8695c6ea4b06576b2740d81fffd539c5bc93aa8d8f0f8534d42d82cbdc63b7d",
-        "docs/outcomes.md": "cdb76444120227d719202f4089dad6eb3d08dd825e8dd8e3e8d9f774168b5906",
+        "docs/limitations.md": "113337570c0383eb7d01731cbe26615b5dfa8f517a75495df591470592bad837",
+        "docs/mental-model.md": "108653b7c07b774de4313ef8c274c0b9a52660f54a8fac5867b8da33bd3fbdbe",
+        "docs/outcomes.md": "3375998355330f5610628ebcc48d936f43ec8d756aada0e8555406192016cdf1",
         "docs/react.md": "6198c95e5866fa7fba117aa95e84821be1d20ba51c1ed821db302fb3fa787904",
-        "docs/recipes.md": "b94c0e7c645d29478209a8dfadb19781c996365bd2b51956b2e2532912fe785d",
+        "docs/recipes.md": "738762de4ae6d01bf87df69c800175827ed1fe1ca9a8087c280264b1976694df",
         "docs/testing.md": "fdca3a6d71e8f139bec565598b99d080202e34dd2fdd33ee9c4dcc2fd3a8cd06",
         "docs/timelines.md": "8dff19bab5c4774aee0776f9b52c95f8ecaee3c7d2c9f1d9fab6ab096136e02c",
         "docs/writing-an-adapter.md": "d6da8f1da081746a2ff15a6242824e3e69efb3d34e4307a73c7e87659078ec3e",
@@ -243,12 +243,12 @@
         "packages/adapters/voltra-ios/src/utils/attemptRender.ts": "3d1a68057043051a50cb858b74bed40a0ce67959e1bcdced82f8183636db6251",
         "packages/adapters/voltra-ios/src/utils/constants/unavailable.ts": "5ed702a3e42acae00ff3ad4afd68a13884aca29ed3801bbabab2ec7330a57699",
         "packages/adapters/voltra-ios/src/voltraPayloadWidget.ts": "240aaf9866db1cd62e9f923ce484a698d3e625015a6463b4c23523542b77d712",
-        "packages/core/skills/define-widgets/SKILL.md": "9cbc6b26c67599339ba944dfde6b4008cc5148d73c248d1a689f5157685551f6",
-        "packages/core/skills/frame-runtime/SKILL.md": "ff7ef9947152452841e5726da76d86694c7ce08a9b5a095a1ade0f631af42506",
+        "packages/core/skills/define-widgets/SKILL.md": "48a1703be22ad926d1d6bbcd2b46298049abbcbb6bf1da6d4eea48fd5f4f5d83",
+        "packages/core/skills/frame-runtime/SKILL.md": "17b09ecde2a598118a6c028d6e1e1453ccf68afefcdcd3a84750032e7d34da64",
         "packages/core/skills/frame-runtime/references/diagnostics.md": "baa8e02b3af5582a3273b4b0393f6936fc663746db76331f4f0811cbef7d55d7",
-        "packages/core/skills/frame-runtime/references/outcomes.md": "c333bd2140cc2ec9b29ab3619e34207e54196b450f5376baf38e25862a410d82",
+        "packages/core/skills/frame-runtime/references/outcomes.md": "ff82cee97d787b760c4a0b88648580b2ea5aba0e3fc44524979e317c36000b60",
         "packages/core/skills/frame-runtime/references/timelines.md": "b7a317f0db6f2cac79e8c704ca751eebd171c5f429bbc175294bbf5f527220fa",
-        "packages/core/skills/platform-adapters/SKILL.md": "5c211e5a09e4a526d8d5ad83c70ac4e8821692f5f91cc8253646bcfcd5b65959",
+        "packages/core/skills/platform-adapters/SKILL.md": "d2aa61868353532657b992838c750712565049b5226015f404788b353d839440",
         "packages/core/skills/test-widgets/SKILL.md": "f6ec5f69498954f6bfe78dc51e2d94d046dea8794050d0bc5363a54c3af53523",
         "packages/core/skills/test-widgets/references/deadlines.md": "e83dd1762bcc0fab617b8f818ff9c68b7c60b315cc265b615d7db33b5dc96891",
         "packages/core/skills/test-widgets/references/jest.md": "dd789b4c32e26e6853f2de5a00667f16faa6e4cd6a612973a860d1d68b189db2",
@@ -263,7 +263,7 @@
         "packages/core/src/testing/testWidgetAdapter.ts": "260c3de376a8e541664205db2bf11398fb881b91f986fece17c425e145302d0a",
         "packages/core/src/testing/types/WidgetAdapterHarness.ts": "fd8981236b13e3fa503aadfe089b9a2769c1bc445add513e587e2f814a1fb9c3",
         "packages/core/src/types/FrameDiagnostics.ts": "99ee9271b9fd568627a2a9610d49a1adbd05dd9a44f983381df79ec39c110e9b",
-        "packages/core/src/types/FrameLimits.ts": "164eab04d48e9ada17318471b70e6e817517eb8019d4854905f93515c1169ba4",
+        "packages/core/src/types/FrameLimits.ts": "3054c7ccfd68b909419f99e65837e1e67ae984b69e88c1ea9513188f79452c36",
         "packages/core/src/types/FrameOptions.ts": "19ea5c391a90e8b17d4b579846af6bce8acedbe92f4689d9b8d149d65e92679d",
         "packages/core/src/types/JsonRecord.ts": "d2be0cf26786117e7d979ed302de10901e8d6eb711d07d06d6484ed36b8d99af",
         "packages/core/src/types/ObservableValue.ts": "b5d0f8c1e1aadb19e350e5802678384242df3827bb64eb090adb9565d0ee4ec5",
@@ -277,12 +277,12 @@
         "packages/core/src/types/WidgetOptions.ts": "7ddf94774dfc0c6b2ecefb736cef73d57383ba836d6d05c43241c55e6edd598c",
         "packages/core/src/types/WidgetSession.ts": "a154f06d98542855ef0795946c22628cdfe8a08ba407db242113f3611c41adef",
         "packages/core/src/types/WidgetStatus.ts": "50fb562835166147c01ebff82fb25e8ec4bfb8ae5889c58455552f5e974f34b8",
-        "packages/core/src/utils/Frame.ts": "6dc1557c38dbca3b4f5c05a83d8c1cc2767d951dacf3ef4a4dba88b4d0699745",
+        "packages/core/src/utils/Frame.ts": "a9581fe406401b5f9a78d1095ccb905b02c6e518bb34afa1ebd5216599cc6e47",
         "packages/core/src/utils/internal/options/resolveAdapters.ts": "f57d982d5b555421abfd6c412213d2ec6b7e3347086eea573f5aad4c8c00917d",
         "packages/core/src/utils/internal/options/resolveFallbacks.ts": "8f91443834248c05bd481426b03c13afe9c69cfbc198fd5077290a571cb0a9ec",
         "packages/core/src/utils/internal/validation/validateSnapshot.ts": "bf39b231714d89765bea005b8704352519746de3fb5c1b3f2cd3974d62dd726d",
         "packages/core/src/utils/internal/widgets/WidgetHost.ts": "e6ce861b49e75964b65d1cc67f6a4fe0f00232cfaeff5046d7aefb32d6f152d2",
-        "packages/core/src/utils/internal/widgets/WidgetRuntime.ts": "1174deb8684825b68a7938c8f303c967f3cab7365cd5def75ba24cc6993e2a1d",
+        "packages/core/src/utils/internal/widgets/WidgetRuntime.ts": "7e5534633c8d483147b9d83e5c43bf3e75971f95ac208aaf6b239bcc3831f371",
         "packages/core/src/utils/internal/widgets/getUnavailableAnswer.ts": "9b5cdf36da32e4ee897f29ff0633dae3fa23d83f6755ddaff48f73ae2fe75a14",
         "packages/core/src/utils/internal/widgets/mapSubmissionResult.ts": "a453473fcee0d645e76358874309f73eb9dd9911b904d6d479104aac13d1b0fc",
         "packages/core/src/utils/widget.ts": "64ddd30795bdb0684083b6d956002185cc45c0282282f8c2a79d80a1ccccbd50",
@@ -298,11 +298,11 @@
         "packages/react/src/index.ts": "07055f8aa03d11b5866988c4ab7c35b6c8c44bf9ae49e052fa37fa46770d62aa",
         "packages/react/src/types/Register.ts": "4c80c2e41a1a4560a61001b96cbc22437de7cb64fa107f035345e73d0389606f"
       },
-      "head": "8613ac6a8e12f6d763994f2ca0a9929abcd98d3d",
+      "head": "53e2b4c70676340d2e7b0dfeada679d7b2556f94",
       "outcome": "no-change",
-      "reason": "Tests, checks and docs about them; the packages are the same but for one README sentence",
+      "reason": "Read against the change: nothing it says about resets, contexts, limits or openings became untrue",
       "evidence": [
-        "Changed: docs/limitations.md, packages/adapters/voltra-ios/README.md, packages/core/src/utils/internal/widgets/WidgetRuntime.ts at 8613ac6a8e12f6d763994f2ca0a9929abcd98d3d"
+        "Changed: docs/adapters.md, docs/limitations.md, docs/mental-model.md, docs/outcomes.md, docs/recipes.md, packages/core/skills/define-widgets/SKILL.md, packages/core/skills/frame-runtime/SKILL.md, packages/core/skills/frame-runtime/references/outcomes.md, packages/core/skills/platform-adapters/SKILL.md, packages/core/src/types/FrameLimits.ts, packages/core/src/utils/Frame.ts, packages/core/src/utils/internal/widgets/WidgetRuntime.ts at 53e2b4c70676340d2e7b0dfeada679d7b2556f94"
       ]
     },
     "source:scripts/verify-release.mjs": {
@@ -342,15 +342,15 @@
       ]
     },
     "source:packages/core/README.md": {
-      "fingerprint": "3c6b517df37785387bae2610cec967bf218c60e181e96792cd9cee38764c4695",
+      "fingerprint": "847c0b163af25aed67e3ea949c262d4e45ff77300243cb9ab269e5373ef0b66c",
       "snapshot": {
-        "packages/core/README.md": "6f6dcfc4ffdac52db54771a89966f0c7ec530b18417cfa6d474651cc20daa843"
+        "packages/core/README.md": "7073840753cab562ae1580e491de90198fc51cb429019bc8c43bc105d64cd7bb"
       },
-      "head": "638f9c090f1dc908b7a3a3fa5b45e492d8856ac0",
+      "head": "53e2b4c70676340d2e7b0dfeada679d7b2556f94",
       "outcome": "no-change",
-      "reason": "README wording only: names the preview version",
+      "reason": "Tests, checks, types and docs whose behavior the updated core skills describe",
       "evidence": [
-        "Changed: packages/core/README.md at a45b7dc6647550060dd5a828890093c8b6b53e0f"
+        "Changed: packages/core/README.md at 53e2b4c70676340d2e7b0dfeada679d7b2556f94"
       ]
     },
     "source:packages/react/README.md": {
@@ -431,15 +431,15 @@
       ]
     },
     "source:CHANGELOG.md": {
-      "fingerprint": "d159c783f88ea5ba91fc309306ad54d83c94b68229b0cdad523035eab73cc074",
+      "fingerprint": "b0a8c98558ca004f590b980eb8b58d9ecebd965586d238a6133ce6a8449529b0",
       "snapshot": {
-        "CHANGELOG.md": "8d1302fc4f7fcfa503e52331656970bd0e1937357d871ed4e2f2278d4ef4f78b"
+        "CHANGELOG.md": "ac7f54489d47e7771f604b4e26343e421d82fb189ec941cda8e4c94eb0d84841"
       },
-      "head": "5b11c88ea740ed41ff91cf7927fa77f9ff614b31",
-      "outcome": "updated",
-      "reason": "Sign-out: what the report of a reset says, how to repeat one, and what a preserving context leaves; the conformance suite asks timelines and reloads too; Jest with pnpm; where Voltra keeps the server's answer",
+      "head": "53e2b4c70676340d2e7b0dfeada679d7b2556f94",
+      "outcome": "no-change",
+      "reason": "Tests, checks, types and docs whose behavior the updated core skills describe",
       "evidence": [
-        "Changed: CHANGELOG.md at 5b11c88ea740ed41ff91cf7927fa77f9ff614b31"
+        "Changed: CHANGELOG.md at 53e2b4c70676340d2e7b0dfeada679d7b2556f94"
       ]
     },
     "source:scripts/verify-packages.mjs": {
@@ -707,15 +707,15 @@
       ]
     },
     "source:scripts/mutants.mjs": {
-      "fingerprint": "ef2436af762db4e703f11a3df66fa7c88949b2611b8d252a63a6263ee4867331",
+      "fingerprint": "c0d7a7ad73bde8b6c55040610950098ccce123886e570e7228ad52c2379b6beb",
       "snapshot": {
-        "scripts/mutants.mjs": "25428bd041768e63f7e0f96611e90692d3d03a8e803d6745167098986e5df508"
+        "scripts/mutants.mjs": "8660b115352c878284da96ea3a829fe11a1d3c66aae4ca38bd2403c9891f3136"
       },
-      "head": "8613ac6a8e12f6d763994f2ca0a9929abcd98d3d",
+      "head": "53e2b4c70676340d2e7b0dfeada679d7b2556f94",
       "outcome": "no-change",
-      "reason": "Tests, checks and docs about them; the packages are the same but for one README sentence",
+      "reason": "Tests, checks, types and docs whose behavior the updated core skills describe",
       "evidence": [
-        "Changed: scripts/mutants.mjs at 8613ac6a8e12f6d763994f2ca0a9929abcd98d3d"
+        "Changed: scripts/mutants.mjs at 53e2b4c70676340d2e7b0dfeada679d7b2556f94"
       ]
     },
     "source:scripts/mutate.config.mjs": {
@@ -1835,27 +1835,27 @@
       ]
     },
     "source:packages/core/src/utils/Frame.displaced.test.ts": {
-      "fingerprint": "f7f746ae7f1f5bbe91f93105d69f2f9b472022465238f27634cf9ddf76ecd15b",
+      "fingerprint": "baa899064f2166a774fac1a32c361b327a9202fa782d74f4081689a32bbf1f22",
       "snapshot": {
-        "packages/core/src/utils/Frame.displaced.test.ts": "39ed46c3feb9c83df05ce872ca1486746ec3a7439dcf5a8f947285b0d65d0f84"
+        "packages/core/src/utils/Frame.displaced.test.ts": "ce0e73b4a80c80eedd017f8123578d5190fbe3eec5996c946ba3ec1d5f7c8257"
       },
-      "head": "5b11c88ea740ed41ff91cf7927fa77f9ff614b31",
-      "outcome": "updated",
-      "reason": "Sign-out: what the report of a reset says, how to repeat one, and what a preserving context leaves; the conformance suite asks timelines and reloads too; Jest with pnpm; where Voltra keeps the server's answer",
+      "head": "53e2b4c70676340d2e7b0dfeada679d7b2556f94",
+      "outcome": "no-change",
+      "reason": "Tests, checks, types and docs whose behavior the updated core skills describe",
       "evidence": [
-        "Changed: packages/core/src/utils/Frame.displaced.test.ts at 5b11c88ea740ed41ff91cf7927fa77f9ff614b31"
+        "Changed: packages/core/src/utils/Frame.displaced.test.ts at 53e2b4c70676340d2e7b0dfeada679d7b2556f94"
       ]
     },
     "source:packages/core/src/utils/Frame.fixture.ts": {
-      "fingerprint": "8ca73833cc6b26a2f38bb7f6ccfd3e7a5a09a81ae3652108b1f299371c481cbf",
+      "fingerprint": "3f72acf8118059c39535a29b7471cbeb50add9516fc7bdc3b7465ba4c0d949bd",
       "snapshot": {
-        "packages/core/src/utils/Frame.fixture.ts": "90ddd3a3fb1dfc183c17f56f56075ad8c34c889325b5e2ea95f429965a2ac15f"
+        "packages/core/src/utils/Frame.fixture.ts": "be160ac628b1f469ebe75ac0eb694dc9bf074361a43ee3bd1477253d6be2ed10"
       },
-      "head": "5b11c88ea740ed41ff91cf7927fa77f9ff614b31",
-      "outcome": "updated",
-      "reason": "Sign-out: what the report of a reset says, how to repeat one, and what a preserving context leaves; the conformance suite asks timelines and reloads too; Jest with pnpm; where Voltra keeps the server's answer",
+      "head": "53e2b4c70676340d2e7b0dfeada679d7b2556f94",
+      "outcome": "no-change",
+      "reason": "Tests, checks, types and docs whose behavior the updated core skills describe",
       "evidence": [
-        "Changed: packages/core/src/utils/Frame.fixture.ts at 5b11c88ea740ed41ff91cf7927fa77f9ff614b31"
+        "Changed: packages/core/src/utils/Frame.fixture.ts at 53e2b4c70676340d2e7b0dfeada679d7b2556f94"
       ]
     },
     "source:packages/core/src/utils/Frame.freezing.test.ts": {
@@ -1883,15 +1883,15 @@
       ]
     },
     "source:packages/core/src/utils/Frame.lifecycle.test.ts": {
-      "fingerprint": "29b6bc45d0ab07ecfab9fd61ca34fdbecf166dcc04744e640bb7bcc224ab7c08",
+      "fingerprint": "539073e21df270f837c81a2857fc1c8049417be8424f923cb3f9f5134f9ca67f",
       "snapshot": {
-        "packages/core/src/utils/Frame.lifecycle.test.ts": "7ad7818e4f5cbb1279bfbbef2333bc726f6c60165738d6050a780215830fccc5"
+        "packages/core/src/utils/Frame.lifecycle.test.ts": "edcdfa83ca4ba335a5737896b10d67c97a94a288249848b33841453a77882a0e"
       },
-      "head": "5b11c88ea740ed41ff91cf7927fa77f9ff614b31",
-      "outcome": "updated",
-      "reason": "Sign-out: what the report of a reset says, how to repeat one, and what a preserving context leaves; the conformance suite asks timelines and reloads too; Jest with pnpm; where Voltra keeps the server's answer",
+      "head": "53e2b4c70676340d2e7b0dfeada679d7b2556f94",
+      "outcome": "no-change",
+      "reason": "Tests, checks, types and docs whose behavior the updated core skills describe",
       "evidence": [
-        "Changed: packages/core/src/utils/Frame.lifecycle.test.ts at 5b11c88ea740ed41ff91cf7927fa77f9ff614b31"
+        "Changed: packages/core/src/utils/Frame.lifecycle.test.ts at 53e2b4c70676340d2e7b0dfeada679d7b2556f94"
       ]
     },
     "source:packages/core/src/utils/Frame.operations.test.ts": {
@@ -1919,15 +1919,15 @@
       ]
     },
     "source:packages/core/src/utils/Frame.races.test.ts": {
-      "fingerprint": "dd4c3c3a535db37b42a429db5f05691e2f3cbf1c383531ac184e6dc2e3916c6c",
+      "fingerprint": "5d0b832725406246b5a1d0d5194f37adb28edc5bf09d0d7218bd7c2f8b3acf77",
       "snapshot": {
-        "packages/core/src/utils/Frame.races.test.ts": "5afd1b3b68c11ff9bac3da674d0d7cf92c3f9974a55fbf8d236f4c3396d588a8"
+        "packages/core/src/utils/Frame.races.test.ts": "a172870d1100eb7440caa5fd5fbbfc8a0b8d18253f4c019ebcea5a5d47c28265"
       },
-      "head": "5b11c88ea740ed41ff91cf7927fa77f9ff614b31",
-      "outcome": "updated",
-      "reason": "Sign-out: what the report of a reset says, how to repeat one, and what a preserving context leaves; the conformance suite asks timelines and reloads too; Jest with pnpm; where Voltra keeps the server's answer",
+      "head": "53e2b4c70676340d2e7b0dfeada679d7b2556f94",
+      "outcome": "no-change",
+      "reason": "Tests, checks, types and docs whose behavior the updated core skills describe",
       "evidence": [
-        "Changed: packages/core/src/utils/Frame.races.test.ts at 5b11c88ea740ed41ff91cf7927fa77f9ff614b31"
+        "Changed: packages/core/src/utils/Frame.races.test.ts at 53e2b4c70676340d2e7b0dfeada679d7b2556f94"
       ]
     },
     "source:packages/core/src/utils/Frame.reentrancy.test.ts": {
@@ -1967,15 +1967,15 @@
       ]
     },
     "source:packages/core/src/utils/Frame.signout.test.ts": {
-      "fingerprint": "268ec4b58d1c6459c1b0728262b6eefb023a9926cd92fa0be4d1ff7661a3a0c6",
+      "fingerprint": "6f942eab23da70950780147e09c003fcf1b05e9fcc2c22dca126baf3a277ce08",
       "snapshot": {
-        "packages/core/src/utils/Frame.signout.test.ts": "48fb6d3c6e3606728b99fdb2dee587b5a47e07fcd3dbc24275ecd6490c8e95f2"
+        "packages/core/src/utils/Frame.signout.test.ts": "d8055afd82356e1e78a60d3f49c2f98e769deab900238a01142ed739c46a0ae0"
       },
-      "head": "12007f990861ea80807176b78165a98ed3f2ac11",
-      "outcome": "updated",
-      "reason": "write-adapter says when skipped is honest; the reset of a sign-out leaves alone what the new account has published",
+      "head": "53e2b4c70676340d2e7b0dfeada679d7b2556f94",
+      "outcome": "no-change",
+      "reason": "Tests, checks, types and docs whose behavior the updated core skills describe",
       "evidence": [
-        "Changed: packages/core/src/utils/Frame.signout.test.ts at 12007f990861ea80807176b78165a98ed3f2ac11"
+        "Changed: packages/core/src/utils/Frame.signout.test.ts at 53e2b4c70676340d2e7b0dfeada679d7b2556f94"
       ]
     },
     "source:packages/core/src/utils/Frame.status.test.ts": {
@@ -1991,15 +1991,15 @@
       ]
     },
     "source:packages/core/src/utils/Frame.supersession.test.ts": {
-      "fingerprint": "5d21fa15f6195cf3a4ac651898e95a07e588b9ea6e3a93093da1585f2cbf32b0",
+      "fingerprint": "b87fe35c439fe3b40029077b48575cbca32fdf4b0c5ee59ff05e99b836cb1849",
       "snapshot": {
-        "packages/core/src/utils/Frame.supersession.test.ts": "cd754b0d8c2e122085fd8937c61a2c2daa7b762a4a16928a4a2f043192d087ba"
+        "packages/core/src/utils/Frame.supersession.test.ts": "e5a82c81d2d681ef21c3d9dba5885933672933a3e077c93ba35bed97e5703b76"
       },
-      "head": "5b11c88ea740ed41ff91cf7927fa77f9ff614b31",
-      "outcome": "updated",
-      "reason": "Sign-out: what the report of a reset says, how to repeat one, and what a preserving context leaves; the conformance suite asks timelines and reloads too; Jest with pnpm; where Voltra keeps the server's answer",
+      "head": "53e2b4c70676340d2e7b0dfeada679d7b2556f94",
+      "outcome": "no-change",
+      "reason": "Tests, checks, types and docs whose behavior the updated core skills describe",
       "evidence": [
-        "Changed: packages/core/src/utils/Frame.supersession.test.ts at 5b11c88ea740ed41ff91cf7927fa77f9ff614b31"
+        "Changed: packages/core/src/utils/Frame.supersession.test.ts at 53e2b4c70676340d2e7b0dfeada679d7b2556f94"
       ]
     },
     "source:packages/core/src/utils/common/Listeners.test.ts": {
@@ -2219,15 +2219,15 @@
       ]
     },
     "source:packages/core/src/utils/internal/validation/captureEntries.test.ts": {
-      "fingerprint": "a713581e179428766855739435a39f4c123913b992e7d49324b08c9e00b248f3",
+      "fingerprint": "39322bb658777299859b7f88a2215d6694b00bb36fb84ac5996b9178398aeb28",
       "snapshot": {
-        "packages/core/src/utils/internal/validation/captureEntries.test.ts": "fc45b70f7ae9564b86010cc4cb2ef9f34b8495ebf5048f018fc0775cc4fe547c"
+        "packages/core/src/utils/internal/validation/captureEntries.test.ts": "80aab1727601b208ca6172c150203f7d2d5195f6b933b334e955146c46cc8ec7"
       },
-      "head": "5b11c88ea740ed41ff91cf7927fa77f9ff614b31",
-      "outcome": "updated",
-      "reason": "Sign-out: what the report of a reset says, how to repeat one, and what a preserving context leaves; the conformance suite asks timelines and reloads too; Jest with pnpm; where Voltra keeps the server's answer",
+      "head": "53e2b4c70676340d2e7b0dfeada679d7b2556f94",
+      "outcome": "no-change",
+      "reason": "Tests, checks, types and docs whose behavior the updated core skills describe",
       "evidence": [
-        "Changed: packages/core/src/utils/internal/validation/captureEntries.test.ts at 5b11c88ea740ed41ff91cf7927fa77f9ff614b31"
+        "Changed: packages/core/src/utils/internal/validation/captureEntries.test.ts at 53e2b4c70676340d2e7b0dfeada679d7b2556f94"
       ]
     },
     "source:packages/core/src/utils/internal/validation/captureEntries.ts": {
@@ -2675,27 +2675,27 @@
       ]
     },
     "source:packages/core/src/laws/createApp.fixture.ts": {
-      "fingerprint": "1d8ac7a2ab529e173adc9b8d4b156f4ae7e92bd01b328c690d0341ca7d06354f",
+      "fingerprint": "7b59c50abd7f58db885f08ea0c918512b48f76e955b5c2856e6c2b679e8a8781",
       "snapshot": {
-        "packages/core/src/laws/createApp.fixture.ts": "2a28c782545f171e8aadf8cba9bbe74082d58fe66129e99a864b3d282b146f75"
+        "packages/core/src/laws/createApp.fixture.ts": "c88fd93a8010cf09b075ac57e0e2907b00c53cb160e74d1919c15d69930f05b5"
       },
-      "head": "8613ac6a8e12f6d763994f2ca0a9929abcd98d3d",
+      "head": "53e2b4c70676340d2e7b0dfeada679d7b2556f94",
       "outcome": "no-change",
-      "reason": "Tests, checks and docs about them; the packages are the same but for one README sentence",
+      "reason": "Tests, checks, types and docs whose behavior the updated core skills describe",
       "evidence": [
-        "Changed: packages/core/src/laws/createApp.fixture.ts at 8613ac6a8e12f6d763994f2ca0a9929abcd98d3d"
+        "Changed: packages/core/src/laws/createApp.fixture.ts at 53e2b4c70676340d2e7b0dfeada679d7b2556f94"
       ]
     },
     "source:packages/core/src/laws/findBroken.fixture.ts": {
-      "fingerprint": "eaea05479c83bb0a4f456fb9a82147414cc55fa767771b5bfff965c5707d18eb",
+      "fingerprint": "e839c078f5ff846513c3a723ca36668dbae5b4c7acaf9ea0c10df18615919778",
       "snapshot": {
-        "packages/core/src/laws/findBroken.fixture.ts": "740f6aae6da9ebdda937b18a2be8c414585e933500ea1f09480d91295d42cbc7"
+        "packages/core/src/laws/findBroken.fixture.ts": "d99c7280687b5913ef7e9934de494c1dc978f80e952e90a8d76468133aa0f4cd"
       },
-      "head": "8613ac6a8e12f6d763994f2ca0a9929abcd98d3d",
+      "head": "53e2b4c70676340d2e7b0dfeada679d7b2556f94",
       "outcome": "no-change",
-      "reason": "Tests, checks and docs about them; the packages are the same but for one README sentence",
+      "reason": "Tests, checks, types and docs whose behavior the updated core skills describe",
       "evidence": [
-        "Changed: packages/core/src/laws/findBroken.fixture.ts at 8613ac6a8e12f6d763994f2ca0a9929abcd98d3d"
+        "Changed: packages/core/src/laws/findBroken.fixture.ts at 53e2b4c70676340d2e7b0dfeada679d7b2556f94"
       ]
     },
     "source:packages/core/src/laws/listActs.fixture.ts": {
@@ -2723,15 +2723,15 @@
       ]
     },
     "source:packages/core/src/laws/orders.test.ts": {
-      "fingerprint": "ddb0c0d52f8ff3bc148bfb2eb247b47e0edda2b890d62abd654ff5cbbafdddb9",
+      "fingerprint": "0b6bbaa7448b076acbc94867238b15067e79ebda25562c26cdce285a388147af",
       "snapshot": {
-        "packages/core/src/laws/orders.test.ts": "51ed9878e92f4f37dbd4f8697a9dcd2f32bf5fb6bc9caf46ab4e21ba28f320a3"
+        "packages/core/src/laws/orders.test.ts": "ae5ba8cf3a964b754945d81ce0c764c0bb408c7ede9e46212b025ad0294af441"
       },
-      "head": "8613ac6a8e12f6d763994f2ca0a9929abcd98d3d",
+      "head": "53e2b4c70676340d2e7b0dfeada679d7b2556f94",
       "outcome": "no-change",
-      "reason": "Tests, checks and docs about them; the packages are the same but for one README sentence",
+      "reason": "Tests, checks, types and docs whose behavior the updated core skills describe",
       "evidence": [
-        "Changed: packages/core/src/laws/orders.test.ts at 8613ac6a8e12f6d763994f2ca0a9929abcd98d3d"
+        "Changed: packages/core/src/laws/orders.test.ts at 53e2b4c70676340d2e7b0dfeada679d7b2556f94"
       ]
     },
     "source:packages/core/src/laws/playStory.fixture.ts": {
@@ -2747,15 +2747,15 @@
       ]
     },
     "source:packages/core/src/laws/races.tear.ts": {
-      "fingerprint": "61d0d00d5701d33accc8fca3e119f00ce41c858eef71ea5d0e500730ef6150ca",
+      "fingerprint": "a0371ec7c13a77630dc26d95b019eaebe8d522aed5605a98d96c91666e5ff507",
       "snapshot": {
-        "packages/core/src/laws/races.tear.ts": "20385c1dbdeccd3a0ab7b688a0031e1c6ce0f5918084b987a8ce51c9de3a179c"
+        "packages/core/src/laws/races.tear.ts": "40d3f8380fb930ad9d9f87b1f2b43368052e524ba91c01d8fa640a2257d8531f"
       },
-      "head": "f6b7bec11e273662299feae0e344e67c90e582e5",
+      "head": "53e2b4c70676340d2e7b0dfeada679d7b2556f94",
       "outcome": "no-change",
-      "reason": "Tests of the promises only; no skill describes them",
+      "reason": "Tests, checks, types and docs whose behavior the updated core skills describe",
       "evidence": [
-        "Changed: packages/core/src/laws/races.tear.ts at f6b7bec11e273662299feae0e344e67c90e582e5"
+        "Changed: packages/core/src/laws/races.tear.ts at 53e2b4c70676340d2e7b0dfeada679d7b2556f94"
       ]
     },
     "source:packages/core/src/laws/types/Act.ts": {
@@ -2864,6 +2864,66 @@
       "reason": "Tests, checks and docs about them; the packages are the same but for one README sentence",
       "evidence": [
         "Changed: vitest.config.ts at 8613ac6a8e12f6d763994f2ca0a9929abcd98d3d"
+      ]
+    },
+    "source:packages/core/src/types/FrameContextOptions.ts": {
+      "fingerprint": "f9b3137b3817850a76616051f41b4d8ba1b40d6f703cf4f9a4333ebc8a8aa2f2",
+      "snapshot": {
+        "packages/core/src/types/FrameContextOptions.ts": "f8939c0c2474d5823c0e6d2132aff66cd2a4298442bf5d4bd4c1389aeb8a8a59"
+      },
+      "head": "53e2b4c70676340d2e7b0dfeada679d7b2556f94",
+      "outcome": "no-change",
+      "reason": "Tests, checks, types and docs whose behavior the updated core skills describe",
+      "evidence": [
+        "Changed: packages/core/src/types/FrameContextOptions.ts at 53e2b4c70676340d2e7b0dfeada679d7b2556f94"
+      ]
+    },
+    "source:packages/core/src/types/FrameContextReport.ts": {
+      "fingerprint": "9c66f76b8990862d193b7b4e9c14fff7e626e7c2e4e9ef8d6df8fdfa0eee0a80",
+      "snapshot": {
+        "packages/core/src/types/FrameContextReport.ts": "012430605559133b6e976c25b2b7315ef40852a8d6586534ce01e813b7a8c12a"
+      },
+      "head": "53e2b4c70676340d2e7b0dfeada679d7b2556f94",
+      "outcome": "no-change",
+      "reason": "Tests, checks, types and docs whose behavior the updated core skills describe",
+      "evidence": [
+        "Changed: packages/core/src/types/FrameContextReport.ts at 53e2b4c70676340d2e7b0dfeada679d7b2556f94"
+      ]
+    },
+    "source:packages/core/src/types/WidgetLifecycle.ts": {
+      "fingerprint": "c6ee5450e4523ef508173d088162f9df7baa1ff9d071077f651f53a67214caf6",
+      "snapshot": {
+        "packages/core/src/types/WidgetLifecycle.ts": "8f9f86123b9e14aaa2d64b566f24e37565f4552ac934bd056a41c8f6b2dee81f"
+      },
+      "head": "53e2b4c70676340d2e7b0dfeada679d7b2556f94",
+      "outcome": "no-change",
+      "reason": "Tests, checks, types and docs whose behavior the updated core skills describe",
+      "evidence": [
+        "Changed: packages/core/src/types/WidgetLifecycle.ts at 53e2b4c70676340d2e7b0dfeada679d7b2556f94"
+      ]
+    },
+    "source:packages/core/src/utils/Frame.overdue.test.ts": {
+      "fingerprint": "34a17205e1d6afab8dd347d4ec7be045b740ea783e6f5af76a434f5a8fedd852",
+      "snapshot": {
+        "packages/core/src/utils/Frame.overdue.test.ts": "2ab9ffc8d3d2db5fd8d2eb10e169eb616fd5d220d33606f1cac59db9d92ffce0"
+      },
+      "head": "53e2b4c70676340d2e7b0dfeada679d7b2556f94",
+      "outcome": "no-change",
+      "reason": "Tests, checks, types and docs whose behavior the updated core skills describe",
+      "evidence": [
+        "Changed: packages/core/src/utils/Frame.overdue.test.ts at 53e2b4c70676340d2e7b0dfeada679d7b2556f94"
+      ]
+    },
+    "source:packages/core/src/utils/Frame.preserve.test.ts": {
+      "fingerprint": "3e8bcfe03473bd0137a9314b5b9a92d6cea932a2ea8f3109370449799c526cbe",
+      "snapshot": {
+        "packages/core/src/utils/Frame.preserve.test.ts": "82ad94f9c5ff9467ade23c655e17fa76210871795875e9a944e9e682afc9bb2f"
+      },
+      "head": "53e2b4c70676340d2e7b0dfeada679d7b2556f94",
+      "outcome": "no-change",
+      "reason": "Tests, checks, types and docs whose behavior the updated core skills describe",
+      "evidence": [
+        "Changed: packages/core/src/utils/Frame.preserve.test.ts at 53e2b4c70676340d2e7b0dfeada679d7b2556f94"
       ]
     }
   }
