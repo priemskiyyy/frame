@@ -2747,15 +2747,15 @@
       ]
     },
     "source:packages/core/src/laws/races.tear.ts": {
-      "fingerprint": "5dace3e597c7befa4d396bb83312dee5b9b4f8de2c70d78a5c1562b212afa1f9",
+      "fingerprint": "61d0d00d5701d33accc8fca3e119f00ce41c858eef71ea5d0e500730ef6150ca",
       "snapshot": {
-        "packages/core/src/laws/races.tear.ts": "18dc5e232dcc45c950bf71b44342512408bb08a12ffa436709baa97e6402295e"
+        "packages/core/src/laws/races.tear.ts": "20385c1dbdeccd3a0ab7b688a0031e1c6ce0f5918084b987a8ce51c9de3a179c"
       },
-      "head": "8613ac6a8e12f6d763994f2ca0a9929abcd98d3d",
+      "head": "f6b7bec11e273662299feae0e344e67c90e582e5",
       "outcome": "no-change",
-      "reason": "Tests, checks and docs about them; the packages are the same but for one README sentence",
+      "reason": "Tests of the promises only; no skill describes them",
       "evidence": [
-        "Changed: packages/core/src/laws/races.tear.ts at 8613ac6a8e12f6d763994f2ca0a9929abcd98d3d"
+        "Changed: packages/core/src/laws/races.tear.ts at f6b7bec11e273662299feae0e344e67c90e582e5"
       ]
     },
     "source:packages/core/src/laws/types/Act.ts": {
