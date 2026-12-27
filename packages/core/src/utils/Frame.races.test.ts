@@ -203,7 +203,7 @@ test("a diagnostics subscriber heard while a context is made finds every widget"
   expect(errors).toEqual([]);
 });
 
-test("a context started by a retirement listener does not receive the outer call's fallback reset", async () => {
+test("a context that preserves, started by a retirement listener, keeps the outer call's fallback reset", async () => {
   const { frame, widget: old, control } = createStreakFrame();
 
   await old.publish(ready(1));
@@ -223,10 +223,11 @@ test("a context started by a retirement listener does not receive the outer call
 
   await settle();
 
-  expect(report.widgets.streak?.status).toBe("expired");
-  expect(
-    control.calls().filter((call) => call.operation === "publish"),
-  ).toHaveLength(1);
+  expect(report.widgets.streak?.status).toBe("submitted");
+  expect(control.calls()).toMatchObject([
+    { operation: "publish", data: ready(1) },
+    { operation: "publish", data: { state: "empty" } },
+  ]);
 });
 
 test("a publish by a retirement listener into the new context is not undone by the context's own reset", async () => {

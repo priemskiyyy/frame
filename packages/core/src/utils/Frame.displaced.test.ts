@@ -1,7 +1,10 @@
 import { createTestClock } from "src/mock/createTestClock";
+import type { JsonRecord } from "src/types/JsonRecord";
+import type { StandardSchema } from "src/types/StandardSchema";
 import type { WidgetAdapter } from "src/types/WidgetAdapter";
 import { Frame } from "src/utils/Frame";
 import { createStreakFrame, ready, streak } from "src/utils/Frame.fixture";
+import { widget } from "src/utils/widget";
 import { expect, test } from "vitest";
 
 const NOW = 1_000_000;
@@ -141,4 +144,62 @@ test("every snapshot settles, also when timelines take the place of one after th
     "unavailable",
   ]);
   expect(written).toEqual([ready(3)]);
+});
+
+test("a snapshot asked between the two is sent, although the timeline after it was newer", async () => {
+  const gates: (() => void)[] = [];
+  const written: JsonRecord[] = [];
+
+  const schema: StandardSchema<JsonRecord, JsonRecord> = {
+    "~standard": {
+      version: 1,
+      vendor: "slow",
+      validate: (value) => {
+        if (value.slow !== true) {
+          return { value };
+        }
+
+        return new Promise((resolve) => {
+          gates.push(() => resolve({ value }));
+        });
+      },
+    },
+  };
+
+  const slow = widget({ name: "SlowWidget", schema, fallback: {} });
+
+  const frame = new Frame({
+    widgets: { slow },
+    adapters: [
+      {
+        name: "snapshot-only",
+        definition: slow,
+        open: () => ({
+          status: "opened",
+          session: {
+            writeDomain: "snapshot-only:SlowWidget",
+            publish: (data) => {
+              written.push(data);
+
+              return { status: "submitted", evidence: "sdk-call-returned" };
+            },
+          },
+        }),
+      },
+    ],
+    clock: createTestClock({ now: NOW }),
+  });
+
+  const handle = frame.widget("slow");
+  const first = handle.publish({ n: 1 });
+  const between = handle.publish({ n: 2, slow: true });
+  const timeline = handle.publishTimeline([{ at: NOW, data: { n: 3 } }]);
+
+  expect(await timeline).toMatchObject({ status: "unavailable" });
+  expect(await first).toMatchObject({ status: "submitted" });
+
+  gates[0]?.();
+
+  expect(await between).toMatchObject({ status: "submitted" });
+  expect(written).toEqual([{ n: 1 }, { n: 2, slow: true }]);
 });

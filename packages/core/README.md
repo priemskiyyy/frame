@@ -127,7 +127,7 @@ await frame.context({ reset: "fallback" });
 const next = frame.widget("streak");
 ```
 
-`reset` defaults to `"fallback"`: every widget is replaced with its fallback before this resolves, behind any call still in flight, so one account's data never lingers for the next. `reset: "preserve"` keeps what the widget shows.
+`reset` defaults to `"fallback"`: every widget is replaced with its fallback before this resolves, behind any call still in flight, so one account's data never lingers for the next. `reset: "preserve"` keeps what the widget shows, and takes over a reset that is still to be sent.
 
 ## Diagnostics
 

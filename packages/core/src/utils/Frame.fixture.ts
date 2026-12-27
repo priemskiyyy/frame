@@ -60,6 +60,23 @@ export const createStreakFrame = (
   return { frame, clock, control, widget: frame.widget("streak") };
 };
 
+/** Every value that reached a mock provider as a snapshot, in order. */
+export const getPublished = ({
+  control,
+}: Pick<ReturnType<typeof createMockAdapter>, "control">) => {
+  const published: JsonRecord[] = [];
+
+  for (const call of control.calls()) {
+    if (call.operation !== "publish") {
+      continue;
+    }
+
+    published.push(call.data);
+  }
+
+  return published;
+};
+
 /** A schema that answers its fallback at once, and every other value when the test releases it. */
 export const createGatedSchema = () => {
   const gates: (() => void)[] = [];

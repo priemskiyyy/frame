@@ -22,7 +22,6 @@ import type { WidgetSession } from "src/types/WidgetSession";
 import type { WidgetStatus } from "src/types/WidgetStatus";
 import type { WidgetSummary } from "src/types/WidgetSummary";
 import type { WidgetWork } from "src/types/WidgetWork";
-import { assertUnreachable } from "src/utils/common/assertUnreachable";
 import { ValueStore } from "src/utils/common/ValueStore";
 import { ARRIVALS } from "src/utils/constants/arrival";
 import {
@@ -63,8 +62,11 @@ type ContextReset = {
   request: WidgetRequest<PublicationOutcome>;
   revision: number;
   unstarted: Unstarted;
-  /** Whether a newer publication took its place, so it waits to see whether that one writes. */
-  isHeld: boolean;
+  /**
+   * - `waiting`: on its way to the provider.
+   * - `held`: a newer publication took its place, so it waits to see whether that one writes.
+   */
+  state: "waiting" | "held";
 };
 
 type Session = WidgetSession;
@@ -96,6 +98,8 @@ export class WidgetRuntime {
   #displaced: Waiting | null = null;
   // The fallback a context promised, until it reaches the provider or a newer publication did in its place.
   #contextReset: ContextReset | null = null;
+  // The context after this one that preserves what the widget shows, and so took this one's reset over.
+  #heir: WidgetRuntime | null = null;
   // Equal content is `unchanged` only against what was submitted for sure, never against what is merely wanted.
   #lastSubmitted: string | null = null;
   #latest: PublicationOutcome | null = null;
@@ -106,6 +110,7 @@ export class WidgetRuntime {
   #outbox: (() => void)[] = [];
   #depth = 0;
   #flushing = false;
+  #silent = true;
 
   handle: WidgetHandle<JsonRecord>;
 
@@ -217,6 +222,30 @@ export class WidgetRuntime {
       return request.promise;
     });
 
+  /**
+   * Tells what happened since this runtime was made. A Frame starts its runtimes
+   * once each of them has its reset, because whoever hears of the first reset
+   * may start another context, which has to find all of them.
+   */
+  start = () => {
+    this.#silent = false;
+    this.#flush();
+  };
+
+  /** Gives the reset that is still owed to a context that preserves: it keeps what the new account shows, and never the account before. */
+  handOver = (heir: WidgetRuntime) => {
+    const reset = this.#contextReset;
+
+    if (reset === null) {
+      return;
+    }
+
+    this.#heir = heir;
+    this.#started(reset.unstarted);
+    reset.unstarted.cancel();
+    heir.#inherit(reset);
+  };
+
   /** Resets the widget because its context began. Nothing may forget this one: it is what takes the account before off the widget. */
   startWithFallback = (): Promise<PublicationOutcome> =>
     this.#step(() => {
@@ -239,7 +268,7 @@ export class WidgetRuntime {
           request,
           revision,
           unstarted: waiting.unstarted,
-          isHeld: false,
+          state: "waiting",
         };
       }
 
@@ -482,9 +511,21 @@ export class WidgetRuntime {
     this.#later(() => this.#emit(build));
   };
 
+  #announceAccepted = (
+    request: WidgetRequest<PublicationOutcome>,
+    revision: number,
+  ) => {
+    this.#announce(() => ({
+      type: "request-accepted",
+      widget: { key: this.#key },
+      request: { id: request.id },
+      revision,
+    }));
+  };
+
   // A listener that publishes starts a step of its own, and its notifications are picked up here in order.
   #flush = () => {
-    if (this.#depth > 0 || this.#flushing) {
+    if (this.#depth > 0 || this.#flushing || this.#silent) {
       return;
     }
 
@@ -504,6 +545,8 @@ export class WidgetRuntime {
   #end = (failure: RequestFailure) => {
     this.#step(() => {
       this.#retired = true;
+      this.#silent = false;
+      this.#contextReset = null;
       this.#stopHost();
       this.#stopLane?.();
 
@@ -724,7 +767,7 @@ export class WidgetRuntime {
       }
 
       this.#learn(outcome, canonical);
-      this.#settleHeldReset(request, outcome);
+      this.#weighReset(request, outcome);
 
       if (outcome.status !== "superseded" && !this.#retired) {
         this.#latest = outcome;
@@ -735,55 +778,95 @@ export class WidgetRuntime {
   };
 
   // Asked whenever a publication of this context is over. Whatever arrives has taken the account before off the widget, also when a newer one waits; otherwise only the newest can say that nothing did.
-  #settleHeldReset = (
+  #weighReset = (
     by: WidgetRequest<PublicationOutcome>,
     outcome: PublicationOutcome,
   ) => {
-    const reset = this.#contextReset;
     const arrival = ARRIVALS[outcome.status];
 
-    if (reset?.isHeld !== true || this.#retired) {
-      return;
-    }
-
-    if (arrival !== "arrived" && by !== this.#newest) {
-      return;
-    }
-
-    const { request, revision, unstarted } = reset;
-
-    this.#started(unstarted);
-
     if (arrival === "arrived") {
-      this.#settleSuperseded(request, by);
+      this.#dropReset(by);
 
       return;
     }
 
-    // Nothing was written, so what the account before published is still there. Nothing takes the reset's place this time.
-    if (arrival === "nothing-written") {
-      this.#contextReset = {
-        request,
-        revision,
-        unstarted: this.#dispatch(request, this.#fallback, revision, false),
-        isHeld: false,
-      };
+    const reset = this.#contextReset;
 
+    if (reset?.state !== "held" || by !== this.#newest) {
       return;
     }
 
-    // Whatever stopped that publication leaves the reset as uncertain.
+    this.#started(reset.unstarted);
+
+    // Whatever stopped that publication leaves the reset as uncertain, and its report says so.
     if (arrival === "stopped") {
       this.#settlePublication(
-        request,
-        { ...outcome, request: { id: request.id } },
+        reset.request,
+        { ...outcome, request: { id: reset.request.id } },
         null,
       );
 
       return;
     }
 
-    assertUnreachable(arrival);
+    // What the account before published may still be there. Nothing takes the reset's place this time.
+    this.#sendReset(reset);
+  };
+
+  // The publication may be from the context before, still at the provider when that one handed its reset over.
+  #dropReset = (by: WidgetRequest<PublicationOutcome>) => {
+    this.#step(() => {
+      const heir = this.#heir;
+
+      if (heir !== null) {
+        this.#later(() => heir.#dropReset(by));
+
+        return;
+      }
+
+      const reset = this.#contextReset;
+
+      if (reset === null) {
+        return;
+      }
+
+      this.#started(reset.unstarted);
+      reset.unstarted.cancel();
+      this.#settleSuperseded(reset.request, by);
+    });
+  };
+
+  #sendReplaceableReset = (reset: ContextReset) => {
+    const { request, revision } = reset;
+
+    this.#waiting = {
+      request,
+      replacement: this.#fallback,
+      origin: "fallback",
+      revision,
+      force: false,
+      unstarted: this.#sendReset(reset),
+    };
+  };
+
+  #sendReset = (reset: ContextReset) => {
+    const { request, revision } = reset;
+    const unstarted = this.#dispatch(request, this.#fallback, revision, false);
+
+    this.#contextReset = { ...reset, unstarted, state: "waiting" };
+    this.#submitting.add(request.id);
+    this.#refresh();
+
+    return unstarted;
+  };
+
+  // It wants nothing shown: `get()` stays null, because this is about the account before, and no publication of this context.
+  #inherit = (reset: ContextReset) => {
+    this.#step(() => {
+      this.#revision += 1;
+
+      this.#sendReplaceableReset({ ...reset, revision: this.#revision });
+    });
   };
 
   #learn = (outcome: PublicationOutcome, canonical: string | null) => {
@@ -901,12 +984,7 @@ export class WidgetRuntime {
     const revision = this.#revision;
 
     // Heard before the request it replaces is, so `superseded.by` was announced.
-    this.#announce(() => ({
-      type: "request-accepted",
-      widget: { key: this.#key },
-      request: { id: request.id },
-      revision,
-    }));
+    this.#announceAccepted(request, revision);
 
     const forced =
       this.#supersedeWaiting(request, replacement) || force || handedOver;
@@ -962,7 +1040,7 @@ export class WidgetRuntime {
       const unstarted = this.#createUnstarted(waiting.request);
 
       this.#unstarted.add(unstarted);
-      this.#contextReset = { ...reset, unstarted, isHeld: true };
+      this.#contextReset = { ...reset, unstarted, state: "held" };
 
       return waiting.force;
     }

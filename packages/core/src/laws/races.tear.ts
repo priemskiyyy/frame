@@ -13,10 +13,24 @@ import { settle } from "src/mock/settle";
 
 type Move = Act | "everything ends";
 
+/** Whether somebody who preserves came before the reset of the last sign-out was over. */
+const isPromiseKept = ({ asked, person }: App) => {
+  const [promise] = asked
+    .filter(({ kind, isPreserving }) => kind === "context" && !isPreserving)
+    .sort((one, other) => other.person - one.person);
+
+  return (
+    promise !== undefined &&
+    promise.person < person() &&
+    promise.outcome === null
+  );
+};
+
 const observe = (app: App) => {
   const outcomes = app.asked.map(({ outcome }) => outcome?.status);
 
   return {
+    isKept: isPromiseKept(app),
     broken: findBroken(app),
     brokenAtTheEnd: findBrokenAtTheEnd(app),
     isAnswered: outcomes.every((status) => status !== undefined),
@@ -73,7 +87,7 @@ const WEIGHTS: Partial<Record<Act, number>> = {
   "call returns": 18,
   "call fails": 8,
   "sign out": 8,
-  "sign out and preserve": 2,
+  "sign out and preserve": 6,
   "adapter breaks": 2,
   time: 2,
   dispose: 1,
@@ -99,6 +113,7 @@ const races = test<
     "somebody signed out while a call ran": 20,
     "a call never answered in time": 5,
     "the new account had one call running and one waiting": 20,
+    "a context that preserves kept a reset": 15,
     "everything ended": 20,
   },
   choices: () => CHOICES,
@@ -118,6 +133,10 @@ const races = test<
 
       if (seen.hasOneBehindAnother) {
         world.collect("the new account had one call running and one waiting");
+      }
+
+      if (seen.isKept) {
+        world.collect("a context that preserves kept a reset");
       }
 
       if (seen.hasTimedOut) {

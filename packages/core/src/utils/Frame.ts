@@ -97,7 +97,7 @@ export class Frame<TWidgets extends Widgets = Widgets> {
       }),
     }));
 
-    this.#swapContext();
+    this.#start(this.#swapContext().next);
   }
 
   /**
@@ -157,7 +157,8 @@ export class Frame<TWidgets extends Widgets = Widgets> {
    * the old context stops at once and never follows the new one, and a
    * request of it that has not reached the provider is dropped. With
    * `reset: "fallback"` every widget is replaced with its fallback before
-   * this resolves, behind any call still in flight.
+   * this resolves, behind any call still in flight. A later context that
+   * preserves takes over a reset that still waits.
    *
    * @example
    * ```ts
@@ -189,6 +190,11 @@ export class Frame<TWidgets extends Widgets = Widgets> {
           )
         : [];
 
+    if (reset === "preserve") {
+      this.#handOver(retiring, next);
+    }
+
+    this.#start(next);
     this.#retire(retiring);
 
     if (!this.#disposed) {
@@ -274,7 +280,7 @@ export class Frame<TWidgets extends Widgets = Widgets> {
 
   // Made before any old handle ends, so whoever hears a retirement is already given its replacement.
   #swapContext = () => {
-    const retiring = [...this.#runtimes.values()];
+    const retiring = this.#runtimes;
     const next = new Map<string, WidgetRuntime>();
 
     this.#epoch += 1;
@@ -303,8 +309,23 @@ export class Frame<TWidgets extends Widgets = Widgets> {
     return { retiring, next };
   };
 
-  #retire = (retiring: WidgetRuntime[]) => {
-    for (const runtime of retiring) {
+  #handOver = (
+    retiring: Map<string, WidgetRuntime>,
+    next: Map<string, WidgetRuntime>,
+  ) => {
+    for (const [key, heir] of next) {
+      retiring.get(key)?.handOver(heir);
+    }
+  };
+
+  #start = (next: Map<string, WidgetRuntime>) => {
+    for (const runtime of next.values()) {
+      runtime.start();
+    }
+  };
+
+  #retire = (retiring: Map<string, WidgetRuntime>) => {
+    for (const runtime of retiring.values()) {
       runtime.retire();
     }
 

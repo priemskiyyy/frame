@@ -184,7 +184,7 @@ if (reset === undefined || mayShowOldAccount[reset.status]) {
 }
 ```
 
-A reset that ended `expired` was overtaken by a newer context, whose own reset replaces the widget. A newer context started with `reset: "preserve"` has none: then what the old account published stays, so never start one before a sign-out has resolved. A publication of the new account may take the place of a reset that waits. The report then names what came of it: `superseded` when that publication arrived, and the reset is sent after all when it wrote nothing. A widget is missing from the report only when the Frame was disposed.
+A reset that ended `expired` was overtaken by a newer context, whose own reset replaces the widget. A newer context started with `reset: "preserve"` has none, so it takes over the one that waits: the widget is still reset, and the report of the sign-out says how that ended. A publication of the new account may take the place of a reset that waits. The report then names what came of it: `superseded` when that publication arrived, and the reset is sent after all when it wrote nothing. A widget is missing from the report only when the Frame was disposed.
 
 Where the old account may still be shown, take it off yourself, because Frame does not retry. As long as the new account has published nothing, call `frame.widget("streak").reset()` again until it ends `submitted`, `unchanged` or `skipped`: a moment later after `indeterminate` or `failed`, and once `status.work` is no longer `blocked` after `blocked`. Wait longer each time, because a provider that is broken answers at once. A publication of the new account that arrives replaces the old one's data as well.
 

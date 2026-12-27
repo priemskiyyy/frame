@@ -41,6 +41,23 @@ const BEGINNINGS: Omit<Story, "inside">[] = [
       "publish",
     ],
   },
+  {
+    provider: "held",
+    offers: "timeline",
+    acts: ["publish", "adapter opens", "sign out", "sign out and preserve"],
+  },
+  {
+    provider: "held",
+    offers: "snapshot",
+    acts: [
+      "publish",
+      "adapter opens",
+      "sign out",
+      "publish",
+      "call returns",
+      "sign out and preserve",
+    ],
+  },
 ];
 
 const expectPromises = async (story: Story) => {
