@@ -88,7 +88,7 @@
       ]
     },
     "skill:packages/core/skills/frame-runtime/SKILL.md": {
-      "fingerprint": "05adba43a3e9910497393af6caa1c9fbb646eeaf0e24295ef5ff49a215462f72",
+      "fingerprint": "3c5fb9e9959e46c4daa0cde9613ec003698d1d13daa326dbff77bbf5bd4999ef",
       "snapshot": {
         "docs/mental-model.md": "108653b7c07b774de4313ef8c274c0b9a52660f54a8fac5867b8da33bd3fbdbe",
         "docs/outcomes.md": "3375998355330f5610628ebcc48d936f43ec8d756aada0e8555406192016cdf1",
@@ -105,13 +105,13 @@
         "packages/core/src/types/WidgetStatus.ts": "50fb562835166147c01ebff82fb25e8ec4bfb8ae5889c58455552f5e974f34b8",
         "packages/core/src/utils/Frame.ts": "a9581fe406401b5f9a78d1095ccb905b02c6e518bb34afa1ebd5216599cc6e47",
         "packages/core/src/utils/internal/widgets/WidgetHost.ts": "e6ce861b49e75964b65d1cc67f6a4fe0f00232cfaeff5046d7aefb32d6f152d2",
-        "packages/core/src/utils/internal/widgets/WidgetRuntime.ts": "7e5534633c8d483147b9d83e5c43bf3e75971f95ac208aaf6b239bcc3831f371"
+        "packages/core/src/utils/internal/widgets/WidgetRuntime.ts": "254eb4790453e78a0515e96352832c00699db7dd57863b29bb87dc96f48aa8c6"
       },
-      "head": "53e2b4c70676340d2e7b0dfeada679d7b2556f94",
-      "outcome": "updated",
-      "reason": "A context that preserves keeps the reset before it, a blocked reset is sent by Frame itself, and a request made inside of the notice of failed ends with it",
+      "head": "e3a1a4f773d7034ce4d1e86589cd03c1f65d5ff4",
+      "outcome": "no-change",
+      "reason": "Read the skills beside the changed code. They say that Frame sends a blocked reset itself once the write domain is free, and that a retired handle shows nothing, which the code keeps now also when an application acts while a block is told.",
       "evidence": [
-        "Changed: docs/mental-model.md, docs/outcomes.md, docs/recipes.md, packages/core/skills/frame-runtime/SKILL.md, packages/core/skills/frame-runtime/references/outcomes.md, packages/core/src/utils/Frame.ts, packages/core/src/utils/internal/widgets/WidgetRuntime.ts at 53e2b4c70676340d2e7b0dfeada679d7b2556f94"
+        "Changed: packages/core/src/utils/internal/widgets/WidgetRuntime.ts at e3a1a4f773d7034ce4d1e86589cd03c1f65d5ff4"
       ]
     },
     "skill:packages/core/skills/platform-adapters/SKILL.md": {
@@ -203,7 +203,7 @@
       ]
     },
     "planning:_artifacts": {
-      "fingerprint": "0ae6d76174e8b683803c08aeddc68bcbd56d0a6f1191e7a9ff89a871b2bc465a",
+      "fingerprint": "ad0c9f4fb7e6c3c1d4a7fa10fb26935518ed31275fa981d779dee7ea260f62c6",
       "snapshot": {
         "_artifacts/domain_map.yaml": "e2f39bea59695e95228711cfd32b241bccf0ad43134886778f2674e6a4255450",
         "_artifacts/skill_spec.md": "622c28be4e5b2cf011b65e1221aa7ed5f871387e8b2055866b7cdd8c2876f7c4",
@@ -282,7 +282,7 @@
         "packages/core/src/utils/internal/options/resolveFallbacks.ts": "8f91443834248c05bd481426b03c13afe9c69cfbc198fd5077290a571cb0a9ec",
         "packages/core/src/utils/internal/validation/validateSnapshot.ts": "bf39b231714d89765bea005b8704352519746de3fb5c1b3f2cd3974d62dd726d",
         "packages/core/src/utils/internal/widgets/WidgetHost.ts": "e6ce861b49e75964b65d1cc67f6a4fe0f00232cfaeff5046d7aefb32d6f152d2",
-        "packages/core/src/utils/internal/widgets/WidgetRuntime.ts": "7e5534633c8d483147b9d83e5c43bf3e75971f95ac208aaf6b239bcc3831f371",
+        "packages/core/src/utils/internal/widgets/WidgetRuntime.ts": "254eb4790453e78a0515e96352832c00699db7dd57863b29bb87dc96f48aa8c6",
         "packages/core/src/utils/internal/widgets/getUnavailableAnswer.ts": "9b5cdf36da32e4ee897f29ff0633dae3fa23d83f6755ddaff48f73ae2fe75a14",
         "packages/core/src/utils/internal/widgets/mapSubmissionResult.ts": "a453473fcee0d645e76358874309f73eb9dd9911b904d6d479104aac13d1b0fc",
         "packages/core/src/utils/widget.ts": "64ddd30795bdb0684083b6d956002185cc45c0282282f8c2a79d80a1ccccbd50",
@@ -298,11 +298,11 @@
         "packages/react/src/index.ts": "07055f8aa03d11b5866988c4ab7c35b6c8c44bf9ae49e052fa37fa46770d62aa",
         "packages/react/src/types/Register.ts": "4c80c2e41a1a4560a61001b96cbc22437de7cb64fa107f035345e73d0389606f"
       },
-      "head": "53e2b4c70676340d2e7b0dfeada679d7b2556f94",
+      "head": "e3a1a4f773d7034ce4d1e86589cd03c1f65d5ff4",
       "outcome": "no-change",
-      "reason": "Read against the change: nothing it says about resets, contexts, limits or openings became untrue",
+      "reason": "Read the skills beside the changed code. They say that Frame sends a blocked reset itself once the write domain is free, and that a retired handle shows nothing, which the code keeps now also when an application acts while a block is told.",
       "evidence": [
-        "Changed: docs/adapters.md, docs/limitations.md, docs/mental-model.md, docs/outcomes.md, docs/recipes.md, packages/core/skills/define-widgets/SKILL.md, packages/core/skills/frame-runtime/SKILL.md, packages/core/skills/frame-runtime/references/outcomes.md, packages/core/skills/platform-adapters/SKILL.md, packages/core/src/types/FrameLimits.ts, packages/core/src/utils/Frame.ts, packages/core/src/utils/internal/widgets/WidgetRuntime.ts at 53e2b4c70676340d2e7b0dfeada679d7b2556f94"
+        "Changed: packages/core/src/utils/internal/widgets/WidgetRuntime.ts at e3a1a4f773d7034ce4d1e86589cd03c1f65d5ff4"
       ]
     },
     "source:scripts/verify-release.mjs": {
@@ -431,15 +431,15 @@
       ]
     },
     "source:CHANGELOG.md": {
-      "fingerprint": "b0a8c98558ca004f590b980eb8b58d9ecebd965586d238a6133ce6a8449529b0",
+      "fingerprint": "7062722343fe1357f7273051bd31d8e7da13ddb492ac7f7f0b845950291fef84",
       "snapshot": {
-        "CHANGELOG.md": "ac7f54489d47e7771f604b4e26343e421d82fb189ec941cda8e4c94eb0d84841"
+        "CHANGELOG.md": "654653d62fb830c2e4c3649989c99c7774a8452bcd0306e26c6e7e9f25575556"
       },
-      "head": "53e2b4c70676340d2e7b0dfeada679d7b2556f94",
+      "head": "e3a1a4f773d7034ce4d1e86589cd03c1f65d5ff4",
       "outcome": "no-change",
-      "reason": "Tests, checks, types and docs whose behavior the updated core skills describe",
+      "reason": "Read the skills beside the changed code. They say that Frame sends a blocked reset itself once the write domain is free, and that a retired handle shows nothing, which the code keeps now also when an application acts while a block is told.",
       "evidence": [
-        "Changed: CHANGELOG.md at 53e2b4c70676340d2e7b0dfeada679d7b2556f94"
+        "Changed: CHANGELOG.md at e3a1a4f773d7034ce4d1e86589cd03c1f65d5ff4"
       ]
     },
     "source:scripts/verify-packages.mjs": {
@@ -599,15 +599,15 @@
       ]
     },
     "source:packages/core/src/utils/internal/lanes/Lane.ts": {
-      "fingerprint": "fa8ca0bd16cbbb3cc2314ebaa1efbd1c8cea8201a07611b17ceb07b1af944022",
+      "fingerprint": "106112f0e984a6e36b6982cd2f53c71c408c001be39e48f7b23fb9a9b0f0a27b",
       "snapshot": {
-        "packages/core/src/utils/internal/lanes/Lane.ts": "ce68338d12288b1f41546bd42b3d9ff243bdae9dbafed3ceb352e1bf8d6ff14a"
+        "packages/core/src/utils/internal/lanes/Lane.ts": "f63de127ff828ca744a2b86b80322121ecbffadebe1073cc8ac73b0831ceb17d"
       },
-      "head": "5b11c88ea740ed41ff91cf7927fa77f9ff614b31",
-      "outcome": "updated",
-      "reason": "Sign-out: what the report of a reset says, how to repeat one, and what a preserving context leaves; the conformance suite asks timelines and reloads too; Jest with pnpm; where Voltra keeps the server's answer",
+      "head": "e3a1a4f773d7034ce4d1e86589cd03c1f65d5ff4",
+      "outcome": "no-change",
+      "reason": "Read the skills beside the changed code. They say that Frame sends a blocked reset itself once the write domain is free, and that a retired handle shows nothing, which the code keeps now also when an application acts while a block is told.",
       "evidence": [
-        "Changed: packages/core/src/utils/internal/lanes/Lane.ts at 5b11c88ea740ed41ff91cf7927fa77f9ff614b31"
+        "Changed: packages/core/src/utils/internal/lanes/Lane.ts at e3a1a4f773d7034ce4d1e86589cd03c1f65d5ff4"
       ]
     },
     "source:packages/core/src/utils/internal/transport/SnapshotWalker.ts": {
@@ -707,15 +707,15 @@
       ]
     },
     "source:scripts/mutants.mjs": {
-      "fingerprint": "c0d7a7ad73bde8b6c55040610950098ccce123886e570e7228ad52c2379b6beb",
+      "fingerprint": "698ed03f9d8a1f4e790b681f028013e185ad88222ee87d8f9e55f825e04aad7a",
       "snapshot": {
-        "scripts/mutants.mjs": "8660b115352c878284da96ea3a829fe11a1d3c66aae4ca38bd2403c9891f3136"
+        "scripts/mutants.mjs": "d0e8d5e64e21a4816095d5602a1cb93228dab2115a5873b59524eb3b8c062de5"
       },
-      "head": "53e2b4c70676340d2e7b0dfeada679d7b2556f94",
+      "head": "e3a1a4f773d7034ce4d1e86589cd03c1f65d5ff4",
       "outcome": "no-change",
-      "reason": "Tests, checks, types and docs whose behavior the updated core skills describe",
+      "reason": "Read the skills beside the changed code. They say that Frame sends a blocked reset itself once the write domain is free, and that a retired handle shows nothing, which the code keeps now also when an application acts while a block is told.",
       "evidence": [
-        "Changed: scripts/mutants.mjs at 53e2b4c70676340d2e7b0dfeada679d7b2556f94"
+        "Changed: scripts/mutants.mjs at e3a1a4f773d7034ce4d1e86589cd03c1f65d5ff4"
       ]
     },
     "source:scripts/mutate.config.mjs": {
@@ -2135,15 +2135,15 @@
       ]
     },
     "source:packages/core/src/utils/internal/lanes/Lane.test.ts": {
-      "fingerprint": "cc0943576342c99448e89aff61c491f7ea0ec05b64054087dc1d3a6eb851eda7",
+      "fingerprint": "ba14cff1e9960a8b9dcdb7d3a395a4d1912fdf86769518d9de46ea0c1a6243d7",
       "snapshot": {
-        "packages/core/src/utils/internal/lanes/Lane.test.ts": "b096def613cc0fe3a76a52d79de7a338bffac5384656726f6f6a82dcb0e87642"
+        "packages/core/src/utils/internal/lanes/Lane.test.ts": "47c6a9555d05f25c95e5e22dc52d8c20d326f95e79977f02b15d5e2969ece467"
       },
-      "head": "5b11c88ea740ed41ff91cf7927fa77f9ff614b31",
-      "outcome": "updated",
-      "reason": "Sign-out: what the report of a reset says, how to repeat one, and what a preserving context leaves; the conformance suite asks timelines and reloads too; Jest with pnpm; where Voltra keeps the server's answer",
+      "head": "e3a1a4f773d7034ce4d1e86589cd03c1f65d5ff4",
+      "outcome": "no-change",
+      "reason": "Read the skills beside the changed code. They say that Frame sends a blocked reset itself once the write domain is free, and that a retired handle shows nothing, which the code keeps now also when an application acts while a block is told.",
       "evidence": [
-        "Changed: packages/core/src/utils/internal/lanes/Lane.test.ts at 5b11c88ea740ed41ff91cf7927fa77f9ff614b31"
+        "Changed: packages/core/src/utils/internal/lanes/Lane.test.ts at e3a1a4f773d7034ce4d1e86589cd03c1f65d5ff4"
       ]
     },
     "source:packages/core/src/utils/internal/options/resolveFallbacks.test.ts": {
@@ -2675,15 +2675,15 @@
       ]
     },
     "source:packages/core/src/laws/createApp.fixture.ts": {
-      "fingerprint": "7b59c50abd7f58db885f08ea0c918512b48f76e955b5c2856e6c2b679e8a8781",
+      "fingerprint": "affbb1c35b4494c7cfd4ffee64330b7bdae5b3b0462a8dd7c1eb3b633dfa32df",
       "snapshot": {
-        "packages/core/src/laws/createApp.fixture.ts": "c88fd93a8010cf09b075ac57e0e2907b00c53cb160e74d1919c15d69930f05b5"
+        "packages/core/src/laws/createApp.fixture.ts": "795d15f456f9257308b8aa378b9ecb7fb55c64222754181ad919bec11013104a"
       },
-      "head": "53e2b4c70676340d2e7b0dfeada679d7b2556f94",
+      "head": "e3a1a4f773d7034ce4d1e86589cd03c1f65d5ff4",
       "outcome": "no-change",
-      "reason": "Tests, checks, types and docs whose behavior the updated core skills describe",
+      "reason": "Read the skills beside the changed code. They say that Frame sends a blocked reset itself once the write domain is free, and that a retired handle shows nothing, which the code keeps now also when an application acts while a block is told.",
       "evidence": [
-        "Changed: packages/core/src/laws/createApp.fixture.ts at 53e2b4c70676340d2e7b0dfeada679d7b2556f94"
+        "Changed: packages/core/src/laws/createApp.fixture.ts at e3a1a4f773d7034ce4d1e86589cd03c1f65d5ff4"
       ]
     },
     "source:packages/core/src/laws/findBroken.fixture.ts": {
@@ -2723,15 +2723,15 @@
       ]
     },
     "source:packages/core/src/laws/orders.test.ts": {
-      "fingerprint": "0b6bbaa7448b076acbc94867238b15067e79ebda25562c26cdce285a388147af",
+      "fingerprint": "0023dca63f7a965ffa6da2d02bb59b8cbbb1c2ab42b80ff321cebf98c9c9ea2e",
       "snapshot": {
-        "packages/core/src/laws/orders.test.ts": "ae5ba8cf3a964b754945d81ce0c764c0bb408c7ede9e46212b025ad0294af441"
+        "packages/core/src/laws/orders.test.ts": "7e6ac00c20890b37c552ad7ec9018f0c12d57439deac233e599d8bb27b0d57d1"
       },
-      "head": "53e2b4c70676340d2e7b0dfeada679d7b2556f94",
+      "head": "e3a1a4f773d7034ce4d1e86589cd03c1f65d5ff4",
       "outcome": "no-change",
-      "reason": "Tests, checks, types and docs whose behavior the updated core skills describe",
+      "reason": "Read the skills beside the changed code. They say that Frame sends a blocked reset itself once the write domain is free, and that a retired handle shows nothing, which the code keeps now also when an application acts while a block is told.",
       "evidence": [
-        "Changed: packages/core/src/laws/orders.test.ts at 53e2b4c70676340d2e7b0dfeada679d7b2556f94"
+        "Changed: packages/core/src/laws/orders.test.ts at e3a1a4f773d7034ce4d1e86589cd03c1f65d5ff4"
       ]
     },
     "source:packages/core/src/laws/playStory.fixture.ts": {
@@ -2747,15 +2747,15 @@
       ]
     },
     "source:packages/core/src/laws/races.tear.ts": {
-      "fingerprint": "a0371ec7c13a77630dc26d95b019eaebe8d522aed5605a98d96c91666e5ff507",
+      "fingerprint": "7189642ac54a5db74eff52b3499aceb941687f98eee86ff227f7c55817234266",
       "snapshot": {
-        "packages/core/src/laws/races.tear.ts": "40d3f8380fb930ad9d9f87b1f2b43368052e524ba91c01d8fa640a2257d8531f"
+        "packages/core/src/laws/races.tear.ts": "a02ff5d2aa5439b69c46a9856e76955f199f612cde18df6eac417dd2198330fa"
       },
-      "head": "53e2b4c70676340d2e7b0dfeada679d7b2556f94",
+      "head": "e3a1a4f773d7034ce4d1e86589cd03c1f65d5ff4",
       "outcome": "no-change",
-      "reason": "Tests, checks, types and docs whose behavior the updated core skills describe",
+      "reason": "Read the skills beside the changed code. They say that Frame sends a blocked reset itself once the write domain is free, and that a retired handle shows nothing, which the code keeps now also when an application acts while a block is told.",
       "evidence": [
-        "Changed: packages/core/src/laws/races.tear.ts at 53e2b4c70676340d2e7b0dfeada679d7b2556f94"
+        "Changed: packages/core/src/laws/races.tear.ts at e3a1a4f773d7034ce4d1e86589cd03c1f65d5ff4"
       ]
     },
     "source:packages/core/src/laws/types/Act.ts": {
@@ -2771,15 +2771,15 @@
       ]
     },
     "source:packages/core/src/laws/types/App.ts": {
-      "fingerprint": "c34a714edb4d2f08b9c7caaed253556b5f03225b5a9ab0cc430689e30e988220",
+      "fingerprint": "424662807b9448dd73be1f0758c5892534eecb1ffb323c54e8a9031a7334ab43",
       "snapshot": {
-        "packages/core/src/laws/types/App.ts": "31e9dfaeaaee847392c96bbfe108377a4c2a4455ced6e4b1952b8044f3323b6a"
+        "packages/core/src/laws/types/App.ts": "41ff3794e19f580c12a8bd7f19ebe8842a2305a82f48b9c74ec0991b0898bfa9"
       },
-      "head": "8613ac6a8e12f6d763994f2ca0a9929abcd98d3d",
+      "head": "e3a1a4f773d7034ce4d1e86589cd03c1f65d5ff4",
       "outcome": "no-change",
-      "reason": "Tests, checks and docs about them; the packages are the same but for one README sentence",
+      "reason": "Read the skills beside the changed code. They say that Frame sends a blocked reset itself once the write domain is free, and that a retired handle shows nothing, which the code keeps now also when an application acts while a block is told.",
       "evidence": [
-        "Changed: packages/core/src/laws/types/App.ts at 8613ac6a8e12f6d763994f2ca0a9929abcd98d3d"
+        "Changed: packages/core/src/laws/types/App.ts at e3a1a4f773d7034ce4d1e86589cd03c1f65d5ff4"
       ]
     },
     "source:packages/core/src/laws/types/Asked.ts": {
@@ -2807,15 +2807,15 @@
       ]
     },
     "source:packages/core/src/laws/types/Story.ts": {
-      "fingerprint": "fdf50ba451ddddbd52b692c233c6e52257fdca3790fa970948a39e403a3c9019",
+      "fingerprint": "8f50679ab31f6700e37f2689e3fa46115c4c443e34f59d03a0f556350c24ff35",
       "snapshot": {
-        "packages/core/src/laws/types/Story.ts": "af8e69faaaa862b9d6d3fa854643340b511f3053a45dd7ca58b81665c9ced1a8"
+        "packages/core/src/laws/types/Story.ts": "03a4d21e49e110e5d82b9fa4654b542c00b2ca4f3e51eb5fde97d8de65d560ef"
       },
-      "head": "8613ac6a8e12f6d763994f2ca0a9929abcd98d3d",
+      "head": "e3a1a4f773d7034ce4d1e86589cd03c1f65d5ff4",
       "outcome": "no-change",
-      "reason": "Tests, checks and docs about them; the packages are the same but for one README sentence",
+      "reason": "Read the skills beside the changed code. They say that Frame sends a blocked reset itself once the write domain is free, and that a retired handle shows nothing, which the code keeps now also when an application acts while a block is told.",
       "evidence": [
-        "Changed: packages/core/src/laws/types/Story.ts at 8613ac6a8e12f6d763994f2ca0a9929abcd98d3d"
+        "Changed: packages/core/src/laws/types/Story.ts at e3a1a4f773d7034ce4d1e86589cd03c1f65d5ff4"
       ]
     },
     "source:packages/core/src/laws/types/Value.ts": {
@@ -2903,15 +2903,15 @@
       ]
     },
     "source:packages/core/src/utils/Frame.overdue.test.ts": {
-      "fingerprint": "34a17205e1d6afab8dd347d4ec7be045b740ea783e6f5af76a434f5a8fedd852",
+      "fingerprint": "b03d70a1e817dd1f38a2e43b0fa71171a3dcc9088a411ae8c168cfba28ca5162",
       "snapshot": {
-        "packages/core/src/utils/Frame.overdue.test.ts": "2ab9ffc8d3d2db5fd8d2eb10e169eb616fd5d220d33606f1cac59db9d92ffce0"
+        "packages/core/src/utils/Frame.overdue.test.ts": "c04cd5e1ddee3c8ac6d747e2fa418345bd5b30591f217c2e2e64f34c06529ccc"
       },
-      "head": "53e2b4c70676340d2e7b0dfeada679d7b2556f94",
+      "head": "e3a1a4f773d7034ce4d1e86589cd03c1f65d5ff4",
       "outcome": "no-change",
-      "reason": "Tests, checks, types and docs whose behavior the updated core skills describe",
+      "reason": "Read the skills beside the changed code. They say that Frame sends a blocked reset itself once the write domain is free, and that a retired handle shows nothing, which the code keeps now also when an application acts while a block is told.",
       "evidence": [
-        "Changed: packages/core/src/utils/Frame.overdue.test.ts at 53e2b4c70676340d2e7b0dfeada679d7b2556f94"
+        "Changed: packages/core/src/utils/Frame.overdue.test.ts at e3a1a4f773d7034ce4d1e86589cd03c1f65d5ff4"
       ]
     },
     "source:packages/core/src/utils/Frame.preserve.test.ts": {
