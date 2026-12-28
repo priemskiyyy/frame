@@ -781,6 +781,7 @@ export class WidgetRuntime {
 
       this.#learn(outcome, canonical);
       this.#weighReset(request, outcome);
+      this.#sendBlockedReset();
 
       if (outcome.status !== "superseded" && !this.#retired) {
         this.#latest = outcome;
@@ -876,7 +877,7 @@ export class WidgetRuntime {
     this.#contextReset = { ...reset, state: "blocked", isReported: true };
   };
 
-  // The newest publication may take the reset's place, so it is over first. Its answer frees the write domain, which asks again.
+  // The newest publication may take the reset's place, so it is over first. Asked again when it is, and when the write domain is free.
   #sendBlockedReset = () => {
     const reset = this.#contextReset;
 

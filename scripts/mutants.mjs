@@ -1103,6 +1103,13 @@ export const mutants = [
     replace: 'if (arrival === "stopped") {',
   },
   {
+    describes:
+      "a blocked reset forgotten after the publication in its place threw",
+    file: "packages/core/src/utils/internal/widgets/WidgetRuntime.ts",
+    find: "      this.#weighReset(request, outcome);\n      this.#sendBlockedReset();\n",
+    replace: "      this.#weighReset(request, outcome);\n",
+  },
+  {
     describes: "a blocked reset outlives its context",
     file: "packages/core/src/utils/internal/widgets/WidgetRuntime.ts",
     find: "      this.#silent = false;\n      this.#contextReset = null;\n",
