@@ -505,6 +505,139 @@ test("an overdue reset is sent after a publication that was already on its way a
   expect(accepted).toHaveLength(2);
 });
 
+test("an overdue reset is sent after a publication that was already on its way and threw", async () => {
+  const { second, accepted } = await publishAtOnce({
+    outcome: "throw",
+    error: new Error("The provider threw."),
+  });
+
+  expect(getPublished(second)).toEqual([BOB, FALLBACK]);
+  expect(accepted).toHaveLength(2);
+});
+
+test("nothing of a person is sent once they signed out in the notice of an overdue reset", async () => {
+  const { frame, first, second } = await createSharedFrame();
+  const bobs = frame.widget("streak");
+  const accepted: string[] = [];
+
+  let waiting: ReturnType<typeof bobs.publish> | null = null;
+
+  second.control.script({
+    outcome: "throw",
+    error: new Error("The provider threw."),
+  });
+  frame.diagnostics.events.subscribe((event) => {
+    if (event.type !== "request-accepted") {
+      return;
+    }
+
+    accepted.push(event.widget.key);
+
+    // The overdue reset of the sibling, whose publication threw.
+    if (accepted.length === 4) {
+      frame.context();
+
+      return;
+    }
+
+    // The overdue reset of the streak: the sibling gets in front of what Bob publishes in its place.
+    if (accepted.length !== 1) {
+      return;
+    }
+
+    frame.widget("sibling").publish(BOB);
+    waiting = bobs.publish(BOB);
+  });
+  first.control.held()[0]?.release();
+  await settle();
+
+  expect(accepted.slice(0, 4)).toEqual([
+    "streak",
+    "sibling",
+    "streak",
+    "sibling",
+  ]);
+  expect(await waiting).toMatchObject({ status: "expired" });
+  expect(getPublished(first)).toEqual([ANN, FALLBACK]);
+});
+
+test("a context that preserves waits for nothing once the resets it took over in the notice of a blocked one are over", async () => {
+  const { frame, clock, first, second } = createSharedWidgets();
+
+  await frame.prepare();
+  first.control.script({ outcome: "hold" });
+  frame.widget("streak").publish(ANN);
+  await settle();
+
+  const signOut = frame.context();
+  let done = false;
+
+  await settle();
+  frame.diagnostics.events.subscribe((event) => {
+    if (
+      done ||
+      event.type !== "request-settled" ||
+      event.outcome.status !== "blocked"
+    ) {
+      return;
+    }
+
+    done = true;
+    frame.context({ reset: "preserve" });
+  });
+  clock.advance(TIMEOUT);
+
+  expect((await signOut).widgets).toMatchObject({
+    streak: { status: "blocked" },
+    sibling: { status: "blocked" },
+  });
+
+  first.control.held()[0]?.release();
+  await settle();
+
+  expect(getPublished(first)).toEqual([ANN, FALLBACK]);
+  expect(getPublished(second)).toEqual([FALLBACK]);
+  expect(frame.widget("streak").status.get().work).toBe("idle");
+  expect(frame.widget("sibling").status.get().work).toBe("idle");
+});
+
+test("a sign-out in the notice of a blocked write domain leaves nothing of who published there", async () => {
+  const { frame, clock, second } = createSharedWidgets();
+
+  await frame.prepare();
+  second.control.script({ outcome: "hold" });
+  frame.widget("sibling").publish(ANN);
+  await settle();
+  frame.context();
+  await settle();
+
+  const bobs = frame.widget("streak");
+  let waiting: ReturnType<typeof bobs.publish> | null = null;
+
+  frame.widget("sibling").status.subscribe(() => {
+    if (waiting === null && bobs.get() === null) {
+      return;
+    }
+
+    frame.context();
+  });
+  frame.diagnostics.events.subscribe((event) => {
+    if (event.type !== "request-settled" || waiting !== null) {
+      return;
+    }
+
+    waiting = bobs.publish(BOB);
+  });
+  clock.advance(TIMEOUT);
+
+  expect(await waiting).toMatchObject({ status: "expired" });
+  expect(bobs.get()).toBeNull();
+  expect(bobs.status.get()).toMatchObject({
+    lifecycle: { state: "retired" },
+    desired: { state: "absent" },
+  });
+});
+
 test("an overdue reset that waits for a publication is dropped by a context with a reset of its own", async () => {
   const { frame, second } = await publishAtOnce({ outcome: "hold" });
 

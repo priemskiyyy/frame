@@ -760,8 +760,23 @@ export const mutants = [
   {
     describes: "queued writes reach the provider newest first",
     file: "packages/core/src/utils/internal/lanes/Lane.ts",
-    find: "this.#queue.shift()",
-    replace: "this.#queue.pop()",
+    find: "? this.#queue.shift()",
+    replace: "? this.#queue.pop()",
+  },
+  {
+    describes:
+      "a request that was taken out while the queue was told of a block is answered twice",
+    file: "packages/core/src/utils/internal/lanes/Lane.ts",
+    find: "let task = this.#queue.shift();\n      task !== undefined;\n      task = this.#queue.shift()",
+    replace:
+      "let task = this.#queue.shift(), rest = this.#queue.splice(0);\n      task !== undefined;\n      task = rest.shift()",
+  },
+  {
+    describes:
+      "a sibling hears of the write domain in the middle of what takes a request out",
+    file: "packages/core/src/utils/internal/lanes/Lane.ts",
+    find: "    this.#queue.splice(index, 1);\n",
+    replace: "    this.#queue.splice(index, 1);\n    this.#notify();\n",
   },
   {
     describes: "a stop handler that throws wedges the write domain",
@@ -1101,6 +1116,13 @@ export const mutants = [
     file: "packages/core/src/utils/internal/widgets/WidgetRuntime.ts",
     find: 'if (arrival === "stopped" && !reset.isReported) {',
     replace: 'if (arrival === "stopped") {',
+  },
+  {
+    describes:
+      "a blocked reset forgotten after the publication in its place threw",
+    file: "packages/core/src/utils/internal/widgets/WidgetRuntime.ts",
+    find: "      this.#weighReset(request, outcome);\n      this.#sendBlockedReset();\n",
+    replace: "      this.#weighReset(request, outcome);\n",
   },
   {
     describes: "a blocked reset outlives its context",
