@@ -5,7 +5,7 @@ metadata:
   purpose: "Teach how the Voltra adapter renders Frame data into Voltra's payload and calls updateWidget, scheduleWidget and reloadWidgets in order, what its outcomes prove, and the Voltra behaviors Frame does not hide: family fallback, undeclared ids, schedules cleared by snapshots, server updates and a module that cannot load on the web."
   type: core
   library: "@priemskiyyy/frame-voltra-ios"
-  library_version: "0.1.1"
+  library_version: "0.1.2"
 sources:
   - src/voltraPayloadWidget.ts
   - src/types/VoltraPayloadOptions.ts
