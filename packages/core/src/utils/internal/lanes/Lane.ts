@@ -63,9 +63,7 @@ export class Lane {
   dispose = () => {
     this.#disposed = true;
 
-    for (const task of this.#queue.splice(0)) {
-      this.#stop(task, { status: "disposed" });
-    }
+    this.#stopQueue({ status: "disposed" });
 
     const running = this.#running;
 
@@ -93,7 +91,6 @@ export class Lane {
     }
 
     this.#queue.splice(index, 1);
-    this.#notify();
   };
 
   #abandon = (running: RunningTask) => {
@@ -107,6 +104,17 @@ export class Lane {
 
   #stop = (task: LaneTask, stop: LaneStop) => {
     isolate(() => task.onStop(stop));
+  };
+
+  // One at a time, because whoever hears of the first may take another one out.
+  #stopQueue = (stop: LaneStop) => {
+    for (
+      let task = this.#queue.shift();
+      task !== undefined;
+      task = this.#queue.shift()
+    ) {
+      this.#stop(task, stop);
+    }
   };
 
   #notify = () => {
@@ -191,9 +199,7 @@ export class Lane {
       return;
     }
 
-    for (const task of this.#queue.splice(0)) {
-      this.#stop(task, { status: "blocked" });
-    }
+    this.#stopQueue({ status: "blocked" });
 
     this.#notify();
     this.#emit(() => ({

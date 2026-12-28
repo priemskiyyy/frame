@@ -26,7 +26,7 @@ export type App = {
   };
   /** Everything that a log could hold: each event, and each error of Frame's own. */
   logged: string[];
-  snapshot: () => FrameSnapshot<"subject">;
+  snapshot: () => FrameSnapshot;
   person: () => number;
   isDisposed: () => boolean;
   /** Each session that was opened, and how often it was given back. */

@@ -1,6 +1,7 @@
 import { listActs } from "src/laws/listActs.fixture";
 import { listOrders } from "src/laws/listOrders.fixture";
 import { playStory } from "src/laws/playStory.fixture";
+import type { Act } from "src/laws/types/Act";
 import type { Story } from "src/laws/types/Story";
 import { expect, test } from "vitest";
 
@@ -76,6 +77,29 @@ const BEGINNINGS: Omit<Story, "inside">[] = [
       "time",
     ],
   },
+  {
+    provider: "held",
+    offers: "snapshot",
+    hasSibling: true,
+    acts: [
+      "prepare",
+      "publish",
+      "adapter opens",
+      "sign out",
+      "time",
+      "call returns",
+      "call returns",
+    ],
+  },
+];
+
+/** What an application does in a listener that changes who or what is on the widget. */
+const TURNS: Act[] = [
+  "publish",
+  "reset",
+  "sign out",
+  "sign out and preserve",
+  "dispose",
 ];
 
 const expectPromises = async (story: Story) => {
@@ -96,7 +120,7 @@ test.each(BEGINNINGS)(
       await expectPromises({
         ...world,
         acts: [...acts, ...order],
-        inside: null,
+        inside: [],
       });
     }
   },
@@ -108,11 +132,47 @@ test.each(BEGINNINGS)(
   async ({ acts, ...world }) => {
     for (const order of listOrders(listActs(world.provider), DEPTH - 1)) {
       const story = { ...world, acts: [...acts, ...order] };
-      const callbacks = await expectPromises({ ...story, inside: null });
+      const callbacks = await expectPromises({ ...story, inside: [] });
 
       for (let at = 0; at < callbacks; at += 1) {
         for (const act of listActs(world.provider)) {
-          await expectPromises({ ...story, inside: { at, act } });
+          await expectPromises({ ...story, inside: [{ at, act }] });
+        }
+      }
+    }
+  },
+);
+
+test.each(TURNS)(
+  "whatever a second listener does after %s in a first keeps every promise, while a write domain is blocked",
+  PATIENCE,
+  async (act) => {
+    const world: Omit<Story, "inside"> = {
+      provider: "held",
+      offers: "snapshot",
+      hasSibling: true,
+      acts: ["prepare", "publish", "adapter opens", "sign out"],
+    };
+
+    const before = await expectPromises({ ...world, inside: [] });
+
+    const story: Omit<Story, "inside"> = {
+      ...world,
+      acts: [...world.acts, "time"],
+    };
+
+    const callbacks = await expectPromises({ ...story, inside: [] });
+
+    for (let at = before; at < callbacks; at += 1) {
+      const first = { at, act };
+      const heard = await expectPromises({ ...story, inside: [first] });
+
+      for (let later = at + 1; later < heard; later += 1) {
+        for (const other of TURNS) {
+          await expectPromises({
+            ...story,
+            inside: [first, { at: later, act: other }],
+          });
         }
       }
     }

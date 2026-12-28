@@ -71,7 +71,7 @@ const observe = (app: App) => {
 
 const createHost = (offers: "timeline" | "snapshot") =>
   host<App, Move, null, ReturnType<typeof observe>>({
-    open: () => createApp({ provider: "held", offers, inside: null }),
+    open: () => createApp({ provider: "held", offers, inside: [] }),
     act: async (app, move) => {
       if (move === "everything ends") {
         await app.finish();

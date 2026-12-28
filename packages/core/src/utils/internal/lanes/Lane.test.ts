@@ -321,7 +321,7 @@ test("a task's own timer is cancelled when it answers", async () => {
   expect(clock.pending()).toBe(0);
 });
 
-test("cancelling a queued task tells the lane's listeners", () => {
+test("cancelling a queued task tells nobody, because the lane is as free as before", () => {
   const { lane } = createLane();
   const running = createTask("running", []);
   const queued = createTask("queued", []);
@@ -336,7 +336,29 @@ test("cancelling a queued task tells the lane's listeners", () => {
   });
   cancel();
 
-  expect(heard).toBe(1);
+  expect(heard).toBe(0);
+});
+
+test("a task that is taken out while the one before it hears of the block hears nothing", () => {
+  const { lane, clock } = createLane();
+  const stops: LaneStop[] = [];
+  const last = createTask("last", []);
+
+  let takeOut: () => void = () => {};
+
+  lane.enqueue(createTask("stuck", []).task);
+  lane.enqueue({
+    start: () => Promise.resolve(),
+    onStop: (stop) => {
+      stops.push(stop);
+      takeOut();
+    },
+  });
+  takeOut = lane.enqueue(last.task);
+  clock.advance(100);
+
+  expect(stops).toEqual([{ status: "blocked" }]);
+  expect(last.stops).toEqual([]);
 });
 
 test("disposing a lane tells its listeners once", () => {

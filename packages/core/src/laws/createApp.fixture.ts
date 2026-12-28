@@ -10,6 +10,7 @@ import type { StandardSchema } from "src/types/StandardSchema";
 import type { StandardSchemaResult } from "src/types/StandardSchemaResult";
 import type { SubmissionResult } from "src/types/SubmissionResult";
 import type { WidgetAdapter } from "src/types/WidgetAdapter";
+import type { WidgetDefinition } from "src/types/WidgetDefinition";
 import type { WidgetOpening } from "src/types/WidgetOpening";
 import type { WidgetSession } from "src/types/WidgetSession";
 import { Frame } from "src/utils/Frame";
@@ -18,15 +19,25 @@ import { widget } from "src/utils/widget";
 const TIMEOUT = 1_000;
 const NOW = 1_000_000;
 const FALLBACK: Value = { owner: "nobody", number: 0 };
+const WRITE_DOMAIN = "laws:Subject";
 
 type Opening = WidgetOpening<Value>;
 
-/** One application over one widget. The provider is as real ones are: it keeps the last value that was written, also over a sign-out. */
+type World = {
+  widgets: Record<string, WidgetDefinition<string, Value>>;
+  adapters: WidgetAdapter<Value>[];
+};
+
+/**
+ * One application over one widget. The provider is as real ones are: it keeps the last value that was written, also over a sign-out.
+ * With a sibling there is a second widget in the same write domain, so whoever hears of the one can act while Frame is about to reach the other.
+ */
 export const createApp = ({
   provider,
   offers,
+  hasSibling = false,
   inside,
-}: Pick<Story, "provider" | "offers" | "inside">): App => {
+}: Omit<Story, "acts">): App => {
   const clock = createTestClock({ now: NOW });
   const asked: Asked[] = [];
   const calls: ProviderCall[] = [];
@@ -69,6 +80,7 @@ export const createApp = ({
   };
 
   const subject = widget({ name: "Subject", schema, fallback: FALLBACK });
+  const sibling = widget({ name: "Sibling", schema, fallback: FALLBACK });
 
   const call = (
     session: App["sessions"][number],
@@ -140,7 +152,7 @@ export const createApp = ({
     sessions.push(own);
 
     const session: WidgetSession<Value> = {
-      writeDomain: "laws:Subject",
+      writeDomain: WRITE_DOMAIN,
       publish: (value) => call(own, value),
       reload: () => call(own, null),
       readback: async () => {
@@ -198,9 +210,36 @@ export const createApp = ({
     },
   };
 
+  // Its calls write nothing of the subject.
+  const siblingAdapter: WidgetAdapter<Value, "Sibling"> = {
+    name: "laws",
+    definition: sibling,
+    open: () => {
+      const own = { released: 0 };
+
+      return {
+        status: "opened",
+        session: {
+          writeDomain: WRITE_DOMAIN,
+          publish: () => call(own, null),
+          dispose: () => {
+            own.released += 1;
+          },
+        },
+      };
+    },
+  };
+
+  const alone: World = { widgets: { subject }, adapters: [adapter] };
+
+  // The sibling comes first, so it hears of the write domain before the subject does.
+  const together: World = {
+    widgets: { sibling, subject },
+    adapters: [siblingAdapter, adapter],
+  };
+
   const frame = new Frame({
-    widgets: { subject },
-    adapters: [adapter],
+    ...(hasSibling ? together : alone),
     clock,
     timeout: TIMEOUT,
   });
@@ -229,6 +268,9 @@ export const createApp = ({
         toldStatus = current.status.get();
         callback();
       }),
+      ...(hasSibling
+        ? [frame.widget("sibling").status.subscribe(callback)]
+        : []),
     ];
 
     stopListening = () => {
@@ -368,11 +410,13 @@ export const createApp = ({
 
     callbacks += 1;
 
-    if (inside?.at !== at) {
+    const planned = inside.find((entry) => entry.at === at);
+
+    if (planned === undefined) {
       return;
     }
 
-    acts[inside.act]();
+    acts[planned.act]();
   };
 
   frame.diagnostics.events.subscribe((event) => {

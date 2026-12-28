@@ -561,6 +561,83 @@ test("nothing of a person is sent once they signed out in the notice of an overd
   expect(getPublished(first)).toEqual([ANN, FALLBACK]);
 });
 
+test("a context that preserves waits for nothing once the resets it took over in the notice of a blocked one are over", async () => {
+  const { frame, clock, first, second } = createSharedWidgets();
+
+  await frame.prepare();
+  first.control.script({ outcome: "hold" });
+  frame.widget("streak").publish(ANN);
+  await settle();
+
+  const signOut = frame.context();
+  let done = false;
+
+  await settle();
+  frame.diagnostics.events.subscribe((event) => {
+    if (
+      done ||
+      event.type !== "request-settled" ||
+      event.outcome.status !== "blocked"
+    ) {
+      return;
+    }
+
+    done = true;
+    frame.context({ reset: "preserve" });
+  });
+  clock.advance(TIMEOUT);
+
+  expect((await signOut).widgets).toMatchObject({
+    streak: { status: "blocked" },
+    sibling: { status: "blocked" },
+  });
+
+  first.control.held()[0]?.release();
+  await settle();
+
+  expect(getPublished(first)).toEqual([ANN, FALLBACK]);
+  expect(getPublished(second)).toEqual([FALLBACK]);
+  expect(frame.widget("streak").status.get().work).toBe("idle");
+  expect(frame.widget("sibling").status.get().work).toBe("idle");
+});
+
+test("a sign-out in the notice of a blocked write domain leaves nothing of who published there", async () => {
+  const { frame, clock, second } = createSharedWidgets();
+
+  await frame.prepare();
+  second.control.script({ outcome: "hold" });
+  frame.widget("sibling").publish(ANN);
+  await settle();
+  frame.context();
+  await settle();
+
+  const bobs = frame.widget("streak");
+  let waiting: ReturnType<typeof bobs.publish> | null = null;
+
+  frame.widget("sibling").status.subscribe(() => {
+    if (waiting === null && bobs.get() === null) {
+      return;
+    }
+
+    frame.context();
+  });
+  frame.diagnostics.events.subscribe((event) => {
+    if (event.type !== "request-settled" || waiting !== null) {
+      return;
+    }
+
+    waiting = bobs.publish(BOB);
+  });
+  clock.advance(TIMEOUT);
+
+  expect(await waiting).toMatchObject({ status: "expired" });
+  expect(bobs.get()).toBeNull();
+  expect(bobs.status.get()).toMatchObject({
+    lifecycle: { state: "retired" },
+    desired: { state: "absent" },
+  });
+});
+
 test("an overdue reset that waits for a publication is dropped by a context with a reset of its own", async () => {
   const { frame, second } = await publishAtOnce({ outcome: "hold" });
 

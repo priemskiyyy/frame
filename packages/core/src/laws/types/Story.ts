@@ -6,7 +6,9 @@ export type Story = {
   provider: "sync" | "held";
   /** Whether the provider has a timeline, as the iOS ones, or only a snapshot, as the Android one. */
   offers: "timeline" | "snapshot";
+  /** Whether a second widget writes to the same place. */
+  hasSibling?: boolean | undefined;
   acts: Act[];
-  /** One more act, done inside of the callback with this number. */
-  inside: { at: number; act: Act } | null;
+  /** More acts, each done inside of the callback with this number. */
+  inside: { at: number; act: Act }[];
 };
