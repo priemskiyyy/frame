@@ -9,17 +9,21 @@ import {
   NO_APP_GROUP_REMEDIATION,
   NO_NATIVE_SIDE_REASON,
   NO_NATIVE_SIDE_REMEDIATION,
+  NOT_AVAILABLE_REASON,
+  NOT_AVAILABLE_REMEDIATION,
 } from "src/utils/constants/unavailable";
 import { WRITE_DOMAIN_PREFIX } from "src/utils/constants/writeDomain";
+import { getInitialProps } from "src/utils/getInitialProps";
 import { getNullRefusal } from "src/utils/getNullRefusal";
 import { toError } from "src/utils/toError";
 
 /**
  * Draws a widget definition as an iOS home screen widget through the `expo-
  * widgets` you inject: creating the adapter calls nothing, and opening it
- * registers `render` with the native extension. Every submission answers `sdk-
- * call-returned`, and where the module has no shared directory the adapter is
- * unavailable.
+ * registers `render` with the native extension, and the fallback as what a
+ * widget draws before the first publication. Every submission answers `sdk-call-
+ * returned`, and where `available` says no, or the module has no shared
+ * directory, the adapter is unavailable.
  *
  * @example
  * ```ts
@@ -27,17 +31,31 @@ import { toError } from "src/utils/toError";
  *
  * const frame = new Frame({
  *   widgets: { streak },
- *   adapters: [expoWidget(streak, { sdk: ExpoWidgets, render: StreakView })],
+ *   adapters: [
+ *     expoWidget(streak, {
+ *       sdk: ExpoWidgets,
+ *       render: StreakView,
+ *       available: () => Platform.OS === "ios",
+ *     }),
+ *   ],
  * });
  * ```
  */
 export const expoWidget = <TName extends string, TData extends JsonRecord>(
   definition: WidgetDefinition<TName, TData>,
-  { sdk, render }: ExpoWidgetOptions<NoInfer<TData>>,
+  { sdk, render, available }: ExpoWidgetOptions<NoInfer<TData>>,
 ): WidgetAdapter<TData, TName> => ({
   name: "expo",
   definition,
   open: () => {
+    if (!available()) {
+      return {
+        status: "unavailable",
+        reason: NOT_AVAILABLE_REASON,
+        remediation: NOT_AVAILABLE_REMEDIATION,
+      };
+    }
+
     if (sdk.widgetsDirectory === null) {
       return {
         status: "unavailable",
@@ -54,7 +72,11 @@ export const expoWidget = <TName extends string, TData extends JsonRecord>(
       };
     }
 
-    const widget = sdk.createWidget(definition.name, render);
+    const widget = sdk.createWidget(
+      definition.name,
+      render,
+      getInitialProps(definition.fallback),
+    );
 
     return {
       status: "opened",

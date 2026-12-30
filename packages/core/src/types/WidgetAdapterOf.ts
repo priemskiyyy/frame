@@ -10,7 +10,7 @@ import type { Widgets } from "src/types/Widgets";
  * @example
  * ```ts
  * const adapters: WidgetAdapterOf<{ streak: typeof streak }>[] = [
- *   expoWidget(streak, { sdk: ExpoWidgets, render: StreakView }),
+ *   expoWidget(streak, { sdk: ExpoWidgets, render: StreakView, available: () => Platform.OS === "ios" }),
  * ];
  * ```
  */

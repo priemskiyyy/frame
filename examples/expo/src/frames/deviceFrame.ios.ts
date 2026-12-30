@@ -9,6 +9,10 @@ import { streakWidget } from "src/widgets/streak/streakWidget";
 export const deviceFrame: StreakFrame = new Frame({
   widgets: { streak: streakWidget },
   adapters: [
-    expoWidget(streakWidget, { sdk: ExpoWidgets, render: StreakView }),
+    expoWidget(streakWidget, {
+      sdk: ExpoWidgets,
+      render: StreakView,
+      available: () => true,
+    }),
   ],
 });

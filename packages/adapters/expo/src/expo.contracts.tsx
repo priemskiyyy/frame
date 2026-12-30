@@ -35,13 +35,19 @@ const StreakView = (
   );
 };
 
-const adapter = expoWidget(streak, { sdk: ExpoWidgets, render: StreakView });
+const available = () => true;
+
+const adapter = expoWidget(streak, {
+  sdk: ExpoWidgets,
+  render: StreakView,
+  available,
+});
 
 export const frame = new Frame({ widgets: { streak }, adapters: [adapter] });
 
 export type StructuralWidgetCoversTheSdkWidget = Expect<
   Equal<
-    keyof ExpoWidgetLike<{ days: number }>,
+    keyof ExpoWidgetLike<{ days: number }> | "setConfigurationParameterEnum",
     keyof Widget<{ days: number }, undefined>
   >
 >;
@@ -59,10 +65,14 @@ expoWidget(streak, {
   sdk: ExpoWidgets,
   // @ts-expect-error the data of the definition is what the render function receives
   render: (props: { label: string }) => <Text>{props.label}</Text>,
+  available,
 });
 
 // @ts-expect-error an object that is not the module is refused
-expoWidget(streak, { sdk: { createWidget: 1 }, render: StreakView });
+expoWidget(streak, { sdk: { createWidget: 1 }, render: StreakView, available });
 
 // @ts-expect-error the module is required: Frame never imports it
-expoWidget(streak, { render: StreakView });
+expoWidget(streak, { render: StreakView, available });
+
+// @ts-expect-error the application says where the adapter may open, because the module draws on Android too
+expoWidget(streak, { sdk: ExpoWidgets, render: StreakView });

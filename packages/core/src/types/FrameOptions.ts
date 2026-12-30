@@ -10,7 +10,7 @@ import type { Widgets } from "src/types/Widgets";
  * ```ts
  * const frame = new Frame({
  *   widgets: { streak },
- *   adapters: [expoWidget(streak, { sdk: ExpoWidgets, render: StreakView })],
+ *   adapters: [expoWidget(streak, { sdk: ExpoWidgets, render: StreakView, available: () => Platform.OS === "ios" })],
  * });
  * ```
  */

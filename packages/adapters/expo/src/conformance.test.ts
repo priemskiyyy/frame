@@ -24,14 +24,22 @@ test("the expo adapter passes the conformance suite", async () => {
     create: () => {
       fake = createFakeExpoWidgets();
 
-      return expoWidget(streak, { sdk: fake.sdk, render });
+      return expoWidget(streak, {
+        sdk: fake.sdk,
+        render,
+        available: () => true,
+      });
     },
     calls: () => fake.calls.length,
     failNextCall: () => fake.failNext(new Error("native failure")),
     createUnavailable: () => {
       fake = createFakeExpoWidgets({ widgetsDirectory: "" });
 
-      return expoWidget(streak, { sdk: fake.sdk, render });
+      return expoWidget(streak, {
+        sdk: fake.sdk,
+        render,
+        available: () => true,
+      });
     },
   });
 
