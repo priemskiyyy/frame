@@ -10,7 +10,7 @@ import type { WidgetAdapter } from "src/types/WidgetAdapter";
  * ```ts
  * const harness: WidgetAdapterHarness = {
  *   name: "expo",
- *   create: () => expoWidget(streak, { sdk: fake.sdk, render }),
+ *   create: () => expoWidget(streak, { sdk: fake.sdk, render, available: () => true }),
  *   calls: () => fake.calls.length,
  *   failNextCall: () => fake.failNext(new Error("native failure")),
  * };

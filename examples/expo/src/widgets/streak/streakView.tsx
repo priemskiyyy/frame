@@ -12,8 +12,8 @@ import type { StreakData } from "src/types/StreakData";
 
 // The widget runtime evaluates this function alone, as source, in its own
 // JavaScript context: the components and modifiers above are globals there,
-// and nothing else from this module exists. Native may also call it with an
-// empty record before the first publication, which the first branch covers.
+// and nothing else from this module exists. Before the first publication it
+// draws the definition's fallback, which the first branch covers.
 export const StreakView = (
   props: StreakData,
   environment: WidgetEnvironment<undefined>,

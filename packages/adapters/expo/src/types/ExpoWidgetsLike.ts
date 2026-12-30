@@ -12,7 +12,11 @@ import type { ExpoWidgetLike } from "src/types/ExpoWidgetLike";
  * ```ts
  * import * as ExpoWidgets from "expo-widgets";
  *
- * const adapter = expoWidget(streak, { sdk: ExpoWidgets, render: StreakView });
+ * const adapter = expoWidget(streak, {
+ *   sdk: ExpoWidgets,
+ *   render: StreakView,
+ *   available: () => Platform.OS === "ios",
+ * });
  * ```
  */
 export type ExpoWidgetsLike<TData extends JsonRecord> = {
@@ -20,5 +24,6 @@ export type ExpoWidgetsLike<TData extends JsonRecord> = {
   createWidget: (
     name: string,
     layout: ExpoLayout<TData>,
+    initialProps?: TData,
   ) => ExpoWidgetLike<TData>;
 };

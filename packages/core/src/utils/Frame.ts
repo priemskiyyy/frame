@@ -38,7 +38,7 @@ import { WidgetRuntime } from "src/utils/internal/widgets/WidgetRuntime";
  * ```ts
  * const frame = new Frame({
  *   widgets: { streak },
- *   adapters: [expoWidget(streak, { sdk: ExpoWidgets, render: StreakView })],
+ *   adapters: [expoWidget(streak, { sdk: ExpoWidgets, render: StreakView, available: () => Platform.OS === "ios" })],
  * });
  * const widget = frame.widget("streak");
  * const outcome = await widget.publish({ days: 12 });

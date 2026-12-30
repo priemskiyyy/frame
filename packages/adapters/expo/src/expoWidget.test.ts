@@ -1,5 +1,5 @@
 import { Frame, widget } from "@priemskiyyy/frame";
-import { createTestClock } from "@priemskiyyy/frame/mock";
+import { createMockAdapter, createTestClock } from "@priemskiyyy/frame/mock";
 import { createElement } from "react";
 import { expoWidget } from "src/expoWidget";
 import { createFakeExpoWidgets } from "src/fakeExpoWidgets.fixture";
@@ -18,7 +18,12 @@ const render: ExpoLayout<{ days: number }> = (props) =>
 
 const create = (options: Parameters<typeof createFakeExpoWidgets>[0] = {}) => {
   const fake = createFakeExpoWidgets(options);
-  const adapter = expoWidget(streak, { sdk: fake.sdk, render });
+
+  const adapter = expoWidget(streak, {
+    sdk: fake.sdk,
+    render,
+    available: () => true,
+  });
 
   return { fake, adapter };
 };
@@ -53,6 +58,7 @@ test("the module's directory is read at every opening and never when the adapter
       createWidget: fake.sdk.createWidget,
     },
     render,
+    available: () => true,
   });
 
   expect((await adapter.open()).status).toBe("unavailable");
@@ -134,6 +140,69 @@ test("a readback maps the stored dates back to instants", async () => {
   });
 });
 
+test("where the application says no, the module is neither read nor called, although it has a directory", async () => {
+  const fake = createFakeExpoWidgets();
+  let available = false;
+  let reads = 0;
+
+  const adapter = expoWidget(streak, {
+    sdk: {
+      get widgetsDirectory() {
+        reads += 1;
+
+        return fake.sdk.widgetsDirectory;
+      },
+      createWidget: fake.sdk.createWidget,
+    },
+    render,
+    available: () => available,
+  });
+
+  expect(await adapter.open()).toMatchObject({
+    status: "unavailable",
+    reason: expect.stringContaining("not available here"),
+    remediation: expect.stringContaining("Platform.OS is ios"),
+  });
+  expect(reads).toBe(0);
+  expect(fake.calls).toEqual([]);
+
+  available = true;
+
+  expect((await adapter.open()).status).toBe("opened");
+});
+
+test("a widget placed before anything was published draws the fallback", async () => {
+  const { fake, adapter } = create();
+  const session = await open(adapter);
+
+  expect(fake.drawn("StreakWidget")).toEqual({ days: 0 });
+  expect(await session.readback?.()).toEqual({ status: "read", entries: [] });
+
+  await session.publish({ days: 4 });
+  await open(adapter);
+
+  expect(fake.drawn("StreakWidget")).toEqual({ days: 4 });
+});
+
+test("a fallback holding null is not handed over, because the module's storage would refuse it", async () => {
+  const fake = createFakeExpoWidgets();
+
+  const label = widget({
+    name: "LabelWidget",
+    schema: z.object({ label: z.string().nullable() }),
+    fallback: { label: null },
+  });
+
+  const opening = await expoWidget(label, {
+    sdk: fake.sdk,
+    render: (props) => createElement("span", null, props.label),
+    available: () => true,
+  }).open();
+
+  expect(opening.status).toBe("opened");
+  expect(fake.drawn("LabelWidget")).toBeUndefined();
+});
+
 test("a module with no App Group is unavailable with that reason, and is never asked to create a widget", async () => {
   const { fake, adapter } = create({ widgetsDirectory: null });
 
@@ -168,7 +237,12 @@ const nullable = widget({
 
 const openNullable = async () => {
   const fake = createFakeExpoWidgets();
-  const opening = await expoWidget(nullable, { sdk: fake.sdk, render }).open();
+
+  const opening = await expoWidget(nullable, {
+    sdk: fake.sdk,
+    render,
+    available: () => true,
+  }).open();
 
   if (opening.status !== "opened") {
     throw new Error("The adapter did not open.");
@@ -251,6 +325,7 @@ test("a readback the module rejects with something that is not an Error is faile
       }),
     },
     render,
+    available: () => true,
   });
 
   const answer = await (await open(adapter)).readback?.();
@@ -347,7 +422,7 @@ test("through a Frame, a publication is submitted, equal content is unchanged, a
   expect((await widget.publish({ days: 2 })).status).toBe("submitted");
 });
 
-test("through a Frame, a web or Android runtime answers unavailable instead of pretending", async () => {
+test("through a Frame, a runtime with no native side answers unavailable instead of pretending", async () => {
   const { fake, adapter } = create({ widgetsDirectory: "" });
   const frame = new Frame({ widgets: { streak }, adapters: [adapter] });
 
@@ -357,5 +432,24 @@ test("through a Frame, a web or Android runtime answers unavailable instead of p
   expect(frame.widget("streak").status.get().lifecycle.state).toBe(
     "unavailable",
   );
+  expect(fake.calls).toEqual([]);
+});
+
+test("through a Frame on Android, where the module draws too, the next adapter hosts the widget", async () => {
+  const { fake } = create();
+  const { adapter: next, control } = createMockAdapter(streak);
+
+  const frame = new Frame({
+    widgets: { streak },
+    adapters: [
+      expoWidget(streak, { sdk: fake.sdk, render, available: () => false }),
+      next,
+    ],
+  });
+
+  expect((await frame.widget("streak").publish({ days: 1 })).status).toBe(
+    "submitted",
+  );
+  expect(control.calls()).toHaveLength(1);
   expect(fake.calls).toEqual([]);
 });

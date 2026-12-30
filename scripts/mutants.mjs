@@ -155,6 +155,24 @@ export const mutants = [
     replace: "if (false) {",
   },
   {
+    describes: "the expo adapter opens where the application said no",
+    file: "packages/adapters/expo/src/expoWidget.ts",
+    find: "if (!available()) {",
+    replace: "if (false) {",
+  },
+  {
+    describes: "expo draws nothing before the first publication",
+    file: "packages/adapters/expo/src/expoWidget.ts",
+    find: "getInitialProps(definition.fallback),",
+    replace: "undefined,",
+  },
+  {
+    describes: "expo hands a fallback holding null to the module",
+    file: "packages/adapters/expo/src/utils/getInitialProps.ts",
+    find: "if (findFirstNullPath(fallback) !== null) {",
+    replace: "if (false) {",
+  },
+  {
     describes: "an expo widgets directory of nothing counts as a native side",
     file: "packages/adapters/expo/src/expoWidget.ts",
     find: 'if (sdk.widgetsDirectory === "") {',
@@ -536,9 +554,9 @@ export const mutants = [
   {
     describes: "expo hands the SDK a wrapper instead of the render function",
     file: "packages/adapters/expo/src/expoWidget.ts",
-    find: "sdk.createWidget(definition.name, render)",
+    find: "      render,\n      getInitialProps",
     replace:
-      "sdk.createWidget(definition.name, (props, environment) => render(props, environment))",
+      "      (props, environment) => render(props, environment),\n      getInitialProps",
   },
   {
     describes: "an expo timeline call that throws is answered failed",

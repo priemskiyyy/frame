@@ -1,9 +1,9 @@
-import type { JsonRecord } from "@priemskiyyy/frame";
+import type { JsonRecord, JsonValue } from "@priemskiyyy/frame";
 import type { ExpoLayout } from "src/types/ExpoLayout";
 
 type FakeEntry<TProps extends JsonRecord> = { date: Date; props: TProps };
 
-// A fake of expo-widgets 57.0.22: storage is a property list keyed by the widget's name, so it outlives the widget object and cannot hold null.
+// A fake of expo-widgets 58.0.35: storage is a property list keyed by the widget's name, so it outlives the widget object and cannot hold null.
 export type FakeWidget<TProps extends JsonRecord> = {
   name: string;
   layout: ExpoLayout<TProps>;
@@ -21,6 +21,7 @@ export const createFakeExpoWidgets = ({
   const reloads: string[] = [];
   const layouts = new Map<string, ExpoLayout<never>>();
   const stored = new Map<string, string>();
+  const initial = new Map<string, JsonRecord>();
   let failure: Error | null = null;
 
   const take = (call: string) => {
@@ -37,20 +38,20 @@ export const createFakeExpoWidgets = ({
     throw error;
   };
 
+  const toPropertyList = (value: JsonValue) =>
+    JSON.stringify(value, <TValue>(_key: string, child: TValue) => {
+      if (child === null) {
+        throw new Error("Attempt to insert non-property list object NSNull.");
+      }
+
+      return child;
+    });
+
   const persist = (name: string, entries: FakeEntry<JsonRecord>[]) => {
     stored.set(
       name,
-      JSON.stringify(
+      toPropertyList(
         entries.map(({ date, props }) => ({ at: date.getTime(), props })),
-        <TValue>(_key: string, value: TValue) => {
-          if (value === null) {
-            throw new Error(
-              "Attempt to insert non-property list object NSNull.",
-            );
-          }
-
-          return value;
-        },
       ),
     );
   };
@@ -74,9 +75,16 @@ export const createFakeExpoWidgets = ({
     createWidget: <TProps extends JsonRecord>(
       name: string,
       layout: ExpoLayout<TProps>,
+      initialProps?: TProps,
     ): FakeWidget<TProps> => {
       calls.push(`createWidget:${name}`);
       layouts.set(name, layout);
+      initial.delete(name);
+
+      if (initialProps !== undefined) {
+        toPropertyList(initialProps);
+        initial.set(name, initialProps);
+      }
 
       const widget: FakeWidget<TProps> = {
         name,
@@ -112,6 +120,9 @@ export const createFakeExpoWidgets = ({
     reloads,
     layouts,
     stored: (name: string) => load<JsonRecord>(name),
+    /** What the host hands the layout: the stored entry, else the initial props, else nothing at all. */
+    drawn: (name: string) =>
+      load<JsonRecord>(name).at(0)?.props ?? initial.get(name),
     failNext: (error: Error) => {
       failure = error;
     },

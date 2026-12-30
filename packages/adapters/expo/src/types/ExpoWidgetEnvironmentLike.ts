@@ -11,8 +11,10 @@
  * ```
  */
 export type ExpoWidgetEnvironmentLike = {
-  date: Date;
-  widgetFamily:
+  /** Absent on Android only, where this adapter does not open, but the SDK types it for both. */
+  date?: Date;
+  /** Absent on Android only, like `date`. */
+  widgetFamily?:
     | "systemSmall"
     | "systemMedium"
     | "systemLarge"
