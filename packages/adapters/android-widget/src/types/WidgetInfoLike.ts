@@ -1,7 +1,7 @@
 /**
- * One placed widget as the SDK reports it: its id, its size and the device's
- * screen. It mirrors the SDK's `WidgetInfo`, so a render function written
- * against the SDK's own type is accepted.
+ * What every supported version of the SDK reports about one placed widget: its
+ * id, its size and the device's screen. A newer version may report more, and a
+ * layout sees it, because `androidWidget` takes the type from the `sdk`.
  *
  * @example
  * ```ts

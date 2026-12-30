@@ -82,8 +82,11 @@ importers:
         specifier: 0.88.2
         version: 0.88.2(@babel/core@7.29.7)(@types/react@19.3.4)(react@19.3.0)
       react-native-android-widget:
-        specifier: 0.22.1
-        version: 0.22.1(expo@58.1.5)(react-native@0.88.2(@babel/core@7.29.7)(@types/react@19.3.4)(react@19.3.0))(react@19.3.0)
+        specifier: 0.26.1
+        version: 0.26.1(expo@58.1.5)(react-native@0.88.2(@babel/core@7.29.7)(@types/react@19.3.4)(react@19.3.0))(react@19.3.0)
+      react-native-android-widget-0.22:
+        specifier: npm:react-native-android-widget@0.22.1
+        version: react-native-android-widget@0.22.1(expo@58.1.5)(react-native@0.88.2(@babel/core@7.29.7)(@types/react@19.3.4)(react@19.3.0))(react@19.3.0)
       tsdown:
         specifier: 0.23.11
         version: 0.23.11(publint@0.3.25)(typescript@6.0.3)
@@ -182,8 +185,8 @@ importers:
         specifier: '>=19.2.0 <20'
         version: 19.2.17
       react-native-android-widget:
-        specifier: '>=0.22.1 <0.23'
-        version: 0.22.1(expo@58.1.5)(react-native@0.88.2(@babel/core@7.29.7)(@types/react@19.2.17)(react@19.3.0))(react@19.3.0)
+        specifier: '>=0.22.1 <0.27'
+        version: 0.26.1(expo@58.1.5)(react-native@0.88.2(@babel/core@7.29.7)(@types/react@19.2.17)(react@19.3.0))(react@19.3.0)
     devDependencies:
       '@priemskiyyy/frame':
         specifier: workspace:*
@@ -3615,6 +3618,16 @@ packages:
       expo:
         optional: true
 
+  react-native-android-widget@0.26.1:
+    resolution: {integrity: sha512-4YbqquoYcpnYmO9wEtiY7N/WXdZHhHij/8sx913hbExfDSiunn+DHl03m2RznX6+OgbzdirG3K/ve9pGsn4Mew==}
+    peerDependencies:
+      expo: '>=54.0.0'
+      react: '*'
+      react-native: '*'
+    peerDependenciesMeta:
+      expo:
+        optional: true
+
   react-native-safe-area-context@5.11.1:
     resolution: {integrity: sha512-yCltXXwhwp42vMqfhAsH5BWgAysbLNgwfn3PDwNpOn/CgwfM+eMWgScZIbHbMzJYNLi5bKJEOIUEG4RwKNiECA==}
     peerDependencies:
@@ -4440,15 +4453,15 @@ snapshots:
 
   '@babel/core@7.29.7':
     dependencies:
-      '@babel/code-frame': 7.29.7
-      '@babel/generator': 7.29.8
+      '@babel/code-frame': 7.29.20
+      '@babel/generator': 7.29.21
       '@babel/helper-compilation-targets': 7.29.7
       '@babel/helper-module-transforms': 7.29.7(@babel/core@7.29.7)
       '@babel/helpers': 7.29.7
-      '@babel/parser': 7.29.9
-      '@babel/template': 7.29.7
-      '@babel/traverse': 7.29.8
-      '@babel/types': 7.29.8
+      '@babel/parser': 7.29.21
+      '@babel/template': 7.29.17
+      '@babel/traverse': 7.29.20
+      '@babel/types': 7.29.20
       '@jridgewell/remapping': 2.3.5
       convert-source-map: 2.0.0
       debug: 4.4.3
@@ -4530,8 +4543,8 @@ snapshots:
 
   '@babel/helper-module-imports@7.29.7':
     dependencies:
-      '@babel/traverse': 7.29.8
-      '@babel/types': 7.29.8
+      '@babel/traverse': 7.29.20
+      '@babel/types': 7.29.20
     transitivePeerDependencies:
       - supports-color
 
@@ -4539,8 +4552,8 @@ snapshots:
     dependencies:
       '@babel/core': 7.29.7
       '@babel/helper-module-imports': 7.29.7
-      '@babel/helper-validator-identifier': 7.29.7
-      '@babel/traverse': 7.29.8
+      '@babel/helper-validator-identifier': 7.29.20
+      '@babel/traverse': 7.29.20
     transitivePeerDependencies:
       - supports-color
 
@@ -4595,8 +4608,8 @@ snapshots:
 
   '@babel/helpers@7.29.7':
     dependencies:
-      '@babel/template': 7.29.7
-      '@babel/types': 7.29.8
+      '@babel/template': 7.29.17
+      '@babel/types': 7.29.20
 
   '@babel/highlight@7.25.9':
     dependencies:
@@ -5300,7 +5313,7 @@ snapshots:
 
   '@expo/json-file@11.2.1':
     dependencies:
-      '@babel/code-frame': 7.29.7
+      '@babel/code-frame': 7.29.20
       json5: 2.2.3
 
   '@expo/json-file@9.1.5':
@@ -5343,9 +5356,9 @@ snapshots:
   '@expo/metro-config@58.0.29(expo@58.1.5)(typescript@6.0.3)':
     dependencies:
       2g: 1.0.1(typescript@6.0.3)
-      '@babel/code-frame': 7.29.7
+      '@babel/code-frame': 7.29.20
       '@babel/core': 7.29.7
-      '@babel/generator': 7.29.8
+      '@babel/generator': 7.29.21
       '@expo/config': 58.0.14(typescript@6.0.3)
       '@expo/env': 2.6.0
       '@expo/json-file': 11.2.1
@@ -5491,7 +5504,7 @@ snapshots:
 
   '@expo/require-utils@58.0.6(typescript@6.0.3)':
     dependencies:
-      '@babel/code-frame': 7.29.7
+      '@babel/code-frame': 7.29.20
       '@babel/core': 7.29.7
       '@babel/plugin-transform-modules-commonjs': 7.29.7(@babel/core@7.29.7)
     optionalDependencies:
@@ -5951,24 +5964,24 @@ snapshots:
 
   '@types/babel__core@7.20.5':
     dependencies:
-      '@babel/parser': 7.29.9
-      '@babel/types': 7.29.8
+      '@babel/parser': 7.29.21
+      '@babel/types': 7.29.20
       '@types/babel__generator': 7.27.1
       '@types/babel__template': 7.4.4
       '@types/babel__traverse': 7.28.0
 
   '@types/babel__generator@7.27.1':
     dependencies:
-      '@babel/types': 7.29.8
+      '@babel/types': 7.29.20
 
   '@types/babel__template@7.4.4':
     dependencies:
-      '@babel/parser': 7.29.9
-      '@babel/types': 7.29.8
+      '@babel/parser': 7.29.21
+      '@babel/types': 7.29.20
 
   '@types/babel__traverse@7.28.0':
     dependencies:
-      '@babel/types': 7.29.8
+      '@babel/types': 7.29.20
 
   '@types/chai@5.2.3':
     dependencies:
@@ -7644,7 +7657,7 @@ snapshots:
   metro-babel-transformer@0.88.2:
     dependencies:
       '@babel/core': 7.29.7
-      '@babel/types': 7.29.8
+      '@babel/types': 7.29.20
       '@types/babel__core': 7.20.5
       flow-enums-runtime: 0.0.6
       flow-parser: 0.340.0
@@ -7786,7 +7799,7 @@ snapshots:
     dependencies:
       '@babel/core': 7.29.7
       '@babel/traverse': 7.29.20
-      '@babel/types': 7.29.8
+      '@babel/types': 7.29.20
       '@types/babel__core': 7.20.5
       flow-enums-runtime: 0.0.6
       invariant: 2.2.4
@@ -7834,10 +7847,10 @@ snapshots:
   metro-transform-plugins@0.88.2:
     dependencies:
       '@babel/core': 7.29.7
-      '@babel/generator': 7.29.8
-      '@babel/template': 7.29.7
+      '@babel/generator': 7.29.21
+      '@babel/template': 7.29.17
       '@babel/traverse': 7.29.20
-      '@babel/types': 7.29.8
+      '@babel/types': 7.29.20
       '@types/babel__core': 7.20.5
       '@types/babel__traverse': 7.28.0
       flow-enums-runtime: 0.0.6
@@ -7869,9 +7882,9 @@ snapshots:
   metro-transform-worker@0.88.2:
     dependencies:
       '@babel/core': 7.29.7
-      '@babel/generator': 7.29.8
-      '@babel/parser': 7.29.9
-      '@babel/types': 7.29.8
+      '@babel/generator': 7.29.21
+      '@babel/parser': 7.29.21
+      '@babel/types': 7.29.20
       '@jridgewell/sourcemap-codec': 1.6.0
       flow-enums-runtime: 0.0.6
       metro: 0.88.2
@@ -7932,13 +7945,13 @@ snapshots:
 
   metro@0.88.2:
     dependencies:
-      '@babel/code-frame': 7.29.7
+      '@babel/code-frame': 7.29.20
       '@babel/core': 7.29.7
-      '@babel/generator': 7.29.8
-      '@babel/parser': 7.29.9
-      '@babel/template': 7.29.7
+      '@babel/generator': 7.29.21
+      '@babel/parser': 7.29.21
+      '@babel/template': 7.29.17
       '@babel/traverse': 7.29.20
-      '@babel/types': 7.29.8
+      '@babel/types': 7.29.20
       '@types/babel__core': 7.20.5
       '@types/babel__traverse': 7.28.0
       '@types/connect': 3.4.38
@@ -8043,7 +8056,7 @@ snapshots:
 
   noxcturnal@0.2.5:
     dependencies:
-      '@babel/code-frame': 7.29.7
+      '@babel/code-frame': 7.29.20
       '@oxc-project/types': 0.154.0
     optionalDependencies:
       '@noxcturnal/noxcturnal-darwin-arm64': 0.2.5
@@ -8250,14 +8263,21 @@ snapshots:
 
   react-is@19.3.0: {}
 
-  react-native-android-widget@0.22.1(expo@58.1.5)(react-native@0.88.2(@babel/core@7.29.7)(@types/react@19.2.17)(react@19.3.0))(react@19.3.0):
+  react-native-android-widget@0.22.1(expo@58.1.5)(react-native@0.88.2(@babel/core@7.29.7)(@types/react@19.3.4)(react@19.3.0))(react@19.3.0):
+    dependencies:
+      react: 19.3.0
+      react-native: 0.88.2(@babel/core@7.29.7)(@types/react@19.3.4)(react@19.3.0)
+    optionalDependencies:
+      expo: 58.1.5(@babel/core@7.29.7)(@expo/dom-webview@58.0.2)(@expo/metro-runtime@58.0.19)(expo-widgets@58.0.35)(react-dom@19.3.0(react@19.3.0))(react-native-web@0.21.4(react-dom@19.3.0(react@19.3.0))(react@19.3.0))(react-native@0.88.2(@babel/core@7.29.7)(@types/react@19.3.4)(react@19.3.0))(react@19.3.0)(typescript@6.0.3)
+
+  react-native-android-widget@0.26.1(expo@58.1.5)(react-native@0.88.2(@babel/core@7.29.7)(@types/react@19.2.17)(react@19.3.0))(react@19.3.0):
     dependencies:
       react: 19.3.0
       react-native: 0.88.2(@babel/core@7.29.7)(@types/react@19.2.17)(react@19.3.0)
     optionalDependencies:
       expo: 58.1.5(@babel/core@7.29.7)(@expo/dom-webview@58.0.2)(@expo/metro-runtime@58.0.19)(expo-widgets@58.0.35)(react-dom@19.3.0(react@19.3.0))(react-native-web@0.21.4(react-dom@19.3.0(react@19.3.0))(react@19.3.0))(react-native@0.88.2(@babel/core@7.29.7)(@types/react@19.2.17)(react@19.3.0))(react@19.3.0)(typescript@6.0.3)
 
-  react-native-android-widget@0.22.1(expo@58.1.5)(react-native@0.88.2(@babel/core@7.29.7)(@types/react@19.3.4)(react@19.3.0))(react@19.3.0):
+  react-native-android-widget@0.26.1(expo@58.1.5)(react-native@0.88.2(@babel/core@7.29.7)(@types/react@19.3.4)(react@19.3.0))(react@19.3.0):
     dependencies:
       react: 19.3.0
       react-native: 0.88.2(@babel/core@7.29.7)(@types/react@19.3.4)(react@19.3.0)

@@ -14,8 +14,12 @@ import type { WidgetRepresentationLike } from "src/types/WidgetRepresentationLik
  *   <TextWidget text={`${data.days} days on ${placement.width} wide`} />
  * );
  * ```
+ *
+ * `TPlacement` is the SDK's own `WidgetInfo`. `androidWidget` reads it from
+ * the `sdk`, so a layout sees what the installed version reports, such as
+ * `screenInfo.fontScale` since 0.24.
  */
-export type AndroidLayout<TData extends JsonRecord> = (
-  data: TData,
-  placement: WidgetInfoLike,
-) => WidgetRepresentationLike;
+export type AndroidLayout<
+  TData extends JsonRecord,
+  TPlacement extends WidgetInfoLike = WidgetInfoLike,
+> = (data: TData, placement: TPlacement) => WidgetRepresentationLike;

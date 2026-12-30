@@ -1,12 +1,16 @@
 import type { JsonRecord, SubmissionResult } from "@priemskiyyy/frame/adapter";
 import type { AndroidLayout } from "src/types/AndroidLayout";
 import type { AndroidWidgetsLike } from "src/types/AndroidWidgetsLike";
+import type { WidgetInfoLike } from "src/types/WidgetInfoLike";
 import { attemptRender } from "src/utils/attemptRender";
 
-export const publishToPlacements = async <TData extends JsonRecord>(request: {
-  sdk: AndroidWidgetsLike;
+export const publishToPlacements = async <
+  TData extends JsonRecord,
+  TPlacement extends WidgetInfoLike,
+>(request: {
+  sdk: AndroidWidgetsLike<TPlacement>;
   name: string;
-  render: AndroidLayout<TData>;
+  render: AndroidLayout<TData, TPlacement>;
   data: TData;
 }): Promise<SubmissionResult> => {
   const { sdk, name, render, data } = request;
@@ -27,7 +31,7 @@ export const publishToPlacements = async <TData extends JsonRecord>(request: {
     return attempt;
   }
 
-  // requestWidgetUpdate (0.22.1) never awaits its renders, so only the ById variant reports a render failure; allSettled, not all, because a rejection must not end the call while other draws are in flight.
+  // requestWidgetUpdate (0.22.1 to 0.26.1) never awaits its renders, so only the ById variant reports a render failure; allSettled, not all, because a rejection must not end the call while other draws are in flight.
   const settled = await Promise.allSettled(
     attempt.rendered.map(({ placement, representation }) =>
       sdk.requestWidgetUpdateById({
