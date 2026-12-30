@@ -5,7 +5,7 @@ metadata:
   purpose: "Teach how one module-level Frame owns every widget's writes: open it at launch, publish whenever state changes and let Frame order, coalesce and deduplicate, read each outcome for exactly what it proves, observe through subscriptions instead of copies, and end a context when the account changes."
   type: core
   library: "@priemskiyyy/frame"
-  library_version: "0.1.2"
+  library_version: "0.2.0"
 sources:
   - src/utils/Frame.ts
   - src/types/WidgetHandle.ts
@@ -48,6 +48,7 @@ import { expoWidget } from "@priemskiyyy/frame-expo";
 import type { ExpoLayout } from "@priemskiyyy/frame-expo";
 import { Text } from "@expo/ui/swift-ui";
 import * as ExpoWidgets from "expo-widgets";
+import { Platform } from "react-native";
 import { z } from "zod";
 
 export const streak = widget({
@@ -67,7 +68,13 @@ const StreakView: ExpoLayout<WidgetData<typeof streak>> = (props) => {
 
 export const frame = new Frame({
   widgets: { streak },
-  adapters: [expoWidget(streak, { sdk: ExpoWidgets, render: StreakView })],
+  adapters: [
+    expoWidget(streak, {
+      sdk: ExpoWidgets,
+      render: StreakView,
+      available: () => Platform.OS === "ios",
+    }),
+  ],
 });
 ```
 

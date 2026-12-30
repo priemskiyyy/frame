@@ -167,6 +167,8 @@ skills:
       - src/types/ExpoLayout.ts
       - src/types/ExpoWidgetsLike.ts
       - src/types/ExpoWidgetEnvironmentLike.ts
+      - src/types/ExpoWidgetOptions.ts
+      - src/utils/getInitialProps.ts
       - src/utils/getNullRefusal.ts
       - src/utils/constants/unavailable.ts
       - README.md

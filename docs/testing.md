@@ -165,14 +165,14 @@ const { passed, skipped } = await testWidgetAdapter({
   create: () => {
     fake = createFakeExpoWidgets();
 
-    return expoWidget(streak, { sdk: fake.sdk, render });
+    return expoWidget(streak, { sdk: fake.sdk, render, available: () => true });
   },
   calls: () => fake.calls.length,
   failNextCall: () => fake.failNext(new Error("native failure")),
   createUnavailable: () => {
     fake = createFakeExpoWidgets({ widgetsDirectory: "" });
 
-    return expoWidget(streak, { sdk: fake.sdk, render });
+    return expoWidget(streak, { sdk: fake.sdk, render, available: () => true });
   },
 });
 ```

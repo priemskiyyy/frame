@@ -5,12 +5,14 @@ metadata:
   purpose: "Teach how the Expo adapter maps Frame onto expo-widgets, what its outcomes do and do not prove, and the provider constraints Frame does not hide: a self-contained layout, a layout registered only when the adapter opens, property-list storage that cannot hold null, and a widget host that never reports placement or drawing."
   type: core
   library: "@priemskiyyy/frame-expo"
-  library_version: "0.1.2"
+  library_version: "0.2.0"
 sources:
   - src/expoWidget.ts
   - src/types/ExpoLayout.ts
   - src/types/ExpoWidgetsLike.ts
   - src/types/ExpoWidgetEnvironmentLike.ts
+  - src/types/ExpoWidgetOptions.ts
+  - src/utils/getInitialProps.ts
   - src/utils/getNullRefusal.ts
   - src/utils/constants/unavailable.ts
   - README.md
@@ -26,6 +28,8 @@ Read platform-adapters first for how this adapter sits in a Frame's `adapters` l
 
 ## Rules
 
+- Answer `available` with `() => Platform.OS === "ios"`. `expo-widgets` draws on Android too, where it drops schedules and reads nothing back, so this adapter would take the widget from the Android adapter.
+- Use this version with Expo SDK 58. On SDK 57 install `@priemskiyyy/frame@0.1` and `@priemskiyyy/frame-expo@0.1`, which have no `available` option.
 - Give the definition the `name` of the config plugin's widget, and build with an App Group in a development build (see Setup).
 - Call `frame.prepare()` at launch (see Skipping prepare() at launch).
 - Write the layout as a self-contained `"widget"` function that uses only its props, its environment and Expo UI (see Write a layout that stands alone).
@@ -51,6 +55,7 @@ import { expoWidget } from "@priemskiyyy/frame-expo";
 import type { ExpoLayout } from "@priemskiyyy/frame-expo";
 import { Text, VStack } from "@expo/ui/swift-ui";
 import * as ExpoWidgets from "expo-widgets";
+import { Platform } from "react-native";
 import { z } from "zod";
 
 export const streak = widget({
@@ -75,7 +80,13 @@ export const StreakView: ExpoLayout<WidgetData<typeof streak>> = (props) => {
 
 export const frame = new Frame({
   widgets: { streak },
-  adapters: [expoWidget(streak, { sdk: ExpoWidgets, render: StreakView })],
+  adapters: [
+    expoWidget(streak, {
+      sdk: ExpoWidgets,
+      render: StreakView,
+      available: () => Platform.OS === "ios",
+    }),
+  ],
 });
 ```
 
@@ -88,22 +99,23 @@ export const startWidgets = async () => {
 };
 ```
 
-Creating the adapter calls nothing, so it may run at module scope. Opening it calls `createWidget(name, render)`, which registers the layout with the native extension, once per opening. The extension keeps the layout it last registered until then, even after an app update, so call `frame.prepare()` at launch.
+Creating the adapter calls nothing, so it may run at module scope. Opening it calls `createWidget(name, render, fallback)`, which registers the layout with the native extension, and the fallback as what a widget draws before the first publication, once per opening. A fallback that holds `null` is left out. The extension keeps the layout it last registered until then, even after an app update, so call `frame.prepare()` at launch.
 
-| Option   | Meaning                                                                                             |
-| -------- | --------------------------------------------------------------------------------------------------- |
-| `sdk`    | `import * as ExpoWidgets from "expo-widgets"`. Only `widgetsDirectory` and `createWidget` are read. |
-| `render` | `ExpoLayout<TData>`: `(props, environment) => JSX.Element`, marked with the `"widget"` directive.   |
+| Option      | Meaning                                                                                                           |
+| ----------- | ----------------------------------------------------------------------------------------------------------------- |
+| `sdk`       | `import * as ExpoWidgets from "expo-widgets"`. Only `widgetsDirectory` and `createWidget` are read.               |
+| `render`    | `ExpoLayout<TData>`: `(props, environment) => JSX.Element`, marked with the `"widget"` directive.                 |
+| `available` | `() => Platform.OS === "ios"`. Asked each time Frame opens the adapter; on `false` nothing of the module is read. |
 
 What each Frame request calls and answers:
 
-| Frame request              | `expo-widgets` call                           | Answer                                                                                                                       |
-| -------------------------- | --------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------- |
-| open                       | reads `widgetsDirectory`, then `createWidget` | `opened`, or `unavailable` when the directory is `null` (no App Group) or empty (no native side, as on Android and the web). |
-| `publish(data)`            | `widget.updateSnapshot(data)`                 | `submitted` with `sdk-call-returned`. A throw is `indeterminate`.                                                            |
-| `publishTimeline(entries)` | `widget.updateTimeline([{ date, props }])`    | The same. Each instant becomes a `Date`.                                                                                     |
-| `reload()`                 | `widget.reload()`                             | The same. It acknowledges the request, never a render.                                                                       |
-| `readback()`               | `widget.getTimeline()`                        | `read` with entries as epoch milliseconds, parsed by your schema. A throw is `failed`.                                       |
+| Frame request              | `expo-widgets` call                                             | Answer                                                                                                                                   |
+| -------------------------- | --------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------- |
+| open                       | asks `available`, reads `widgetsDirectory`, then `createWidget` | `opened`, or `unavailable` when `available` says no, or the directory is `null` (no App Group) or empty (no native side, as on the web). |
+| `publish(data)`            | `widget.updateSnapshot(data)`                                   | `submitted` with `sdk-call-returned`. A throw is `indeterminate`.                                                                        |
+| `publishTimeline(entries)` | `widget.updateTimeline([{ date, props }])`                      | The same. Each instant becomes a `Date`.                                                                                                 |
+| `reload()`                 | `widget.reload()`                                               | The same. It acknowledges the request, never a render.                                                                                   |
+| `readback()`               | `widget.getTimeline()`                                          | `read` with entries as epoch milliseconds, parsed by your schema. A throw is `failed`.                                                   |
 
 - Every write and reload call is synchronous and returns nothing, so the strongest evidence is `sdk-call-returned`. Only `getTimeline()` is asynchronous.
 - The write domain is `expo:<definition name>`.
@@ -343,11 +355,11 @@ The direct call registers a second layout and writes outside Frame's write domai
 
 ### MEDIUM: Treating `unavailable` on iOS as a Frame bug
 
-`expo-widgets reports no shared widgets directory: the App Group is not configured.` means `widgetsDirectory` is `null`: set `groupIdentifier` in the config plugin and rebuild. A build without the App Group entitlement looks the same: an unsigned simulator build cannot reach the shared storage until it is signed, ad hoc for a simulator. An empty directory means no native side, as on Android and the web. Source: src/utils/constants/unavailable.ts, docs/limitations.md#native-project-setup.
+`expo-widgets reports no shared widgets directory: the App Group is not configured.` means `widgetsDirectory` is `null`: set `groupIdentifier` in the config plugin and rebuild. A build without the App Group entitlement looks the same: an unsigned simulator build cannot reach the shared storage until it is signed, ad hoc for a simulator. An empty directory means no native side, as on the web. `The application said the widgets of expo-widgets are not available here.` means `available` answered `false`. Source: src/utils/constants/unavailable.ts, docs/limitations.md#native-project-setup.
 
 ### MEDIUM: Running in Expo Go
 
-On an iOS binary without the native module, importing `expo-widgets` throws before any adapter exists, so the whole module that creates the Frame fails to load. Use a development build. Source: README.md#create-an-adapter.
+On a binary without the native module, importing `expo-widgets` throws before any adapter exists, so the whole module that creates the Frame fails to load. Use a development build. Source: README.md#create-an-adapter.
 
 ### MEDIUM: Expecting `skipped` for an unplaced widget
 

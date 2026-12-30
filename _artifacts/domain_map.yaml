@@ -200,7 +200,7 @@ skills:
     subsystems:
       - name: Expo
         package: "@priemskiyyy/frame-expo"
-        config_surface: sdk and render
+        config_surface: sdk, render and required available
       - name: Voltra iOS
         package: "@priemskiyyy/frame-voltra-ios"
         config_surface: sdk, render and optional available
@@ -469,7 +469,7 @@ skills:
     packages:
       - "@priemskiyyy/frame-expo"
     tasks:
-      - Create an expoWidget adapter over the injected expo-widgets module
+      - Create an expoWidget adapter over the injected expo-widgets module, with an available answer that says iOS
       - Write a self-contained widget layout and prepare at launch
       - Keep null out of the data and read what the adapter answers
     covers:

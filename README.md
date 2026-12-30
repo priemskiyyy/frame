@@ -8,6 +8,7 @@ Frame answers one question: what did your app put on a home screen widget, and w
 import { Frame, widget } from "@priemskiyyy/frame";
 import { expoWidget } from "@priemskiyyy/frame-expo";
 import * as ExpoWidgets from "expo-widgets";
+import { Platform } from "react-native";
 import { z } from "zod";
 
 const streak = widget({
@@ -18,7 +19,13 @@ const streak = widget({
 
 export const frame = new Frame({
   widgets: { streak },
-  adapters: [expoWidget(streak, { sdk: ExpoWidgets, render: StreakView })],
+  adapters: [
+    expoWidget(streak, {
+      sdk: ExpoWidgets,
+      render: StreakView,
+      available: () => Platform.OS === "ios",
+    }),
+  ],
 });
 
 const outcome = await frame.widget("streak").publish({ days: 12 });
@@ -77,7 +84,7 @@ The guides live in [`docs/`](docs):
 
 ## Status
 
-Version 0.1.2 is a preview. The API may change before 1.0. The adapters are tested against fakes modelled on named SDK versions and type-checked against the real SDKs. All three adapters have run in native simulator or emulator development builds, including rendered home screen widgets. Physical devices and long-term refresh budgets remain unverified. Each adapter's README and the [verification limits](docs/limitations.md) say exactly what ran.
+Version 0.2.0 is a preview. The API may change before 1.0. The adapters are tested against fakes modelled on named SDK versions and type-checked against the real SDKs. All three adapters have run in native simulator or emulator development builds, including rendered home screen widgets. Physical devices and long-term refresh budgets remain unverified. Each adapter's README and the [verification limits](docs/limitations.md) say exactly what ran.
 
 ## Development
 

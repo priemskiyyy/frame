@@ -100,7 +100,7 @@ packages/adapters/<name>/
   src/utils/<helper>.ts            one arrow per file, named for what it returns or does
 ```
 
-The `package.json` has no `dependencies`: the core is a peer at `>=0.1.0 <0.2` and a `workspace:*` dev dependency, and the provider SDK is an optional peer with a range that follows what was tested, such as `>=2.3.2 <3`. It sets `sideEffects: false`. The README has, in order: the name, one paragraph, Installation, Create an adapter, Options, Capabilities, How a call is mapped, What Frame does not normalize, Tests (what ran and what did not) and License.
+The `package.json` has no `dependencies`: the core is a peer at `>=0.2.0 <0.3` and a `workspace:*` dev dependency, and the provider SDK is an optional peer with a range that follows what was tested, such as `>=2.3.2 <3`. It sets `sideEffects: false`. The README has, in order: the name, one paragraph, Installation, Create an adapter, Options, Capabilities, How a call is mapped, What Frame does not normalize, Tests (what ran and what did not) and License.
 
 ## Prove it
 
