@@ -6,7 +6,7 @@ metadata:
   type: framework
   framework: react
   library: "@priemskiyyy/frame-react"
-  library_version: "0.1.2"
+  library_version: "0.2.0"
 sources:
   - src/index.ts
   - src/context/FrameProvider.tsx

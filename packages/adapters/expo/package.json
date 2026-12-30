@@ -1,6 +1,6 @@
 {
   "name": "@priemskiyyy/frame-expo",
-  "version": "0.1.2",
+  "version": "0.2.0",
   "description": "Expo Widgets adapter for frame: typed publication into iOS home screen widgets over the expo-widgets you inject, with timelines, reload and readback.",
   "type": "module",
   "license": "MIT",
@@ -39,7 +39,7 @@
     "test:unit": "vitest run --root ../../.. --project expo"
   },
   "peerDependencies": {
-    "@priemskiyyy/frame": ">=0.1.0 <0.2",
+    "@priemskiyyy/frame": ">=0.2.0 <0.3",
     "@types/react": ">=19.2.0 <20",
     "expo-widgets": ">=58.0.35 <59"
   },
