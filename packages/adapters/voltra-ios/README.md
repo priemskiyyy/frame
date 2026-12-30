@@ -2,7 +2,7 @@
 
 The Voltra iOS payload adapter for [frame](https://github.com/priemskiyyy/frame): it publishes typed, validated widget data to an iOS home screen widget through the `@use-voltra/ios-client` your application already set up. You write the Voltra JSX once as a `render` function from your data, and Frame calls `updateWidget`, `scheduleWidget` and `reloadWidgets` for you, in order, answering only what it knows. It covers Voltra's payload mode on iOS and nothing else: not Dynamic Widgets, not Live Activities, not Android.
 
-Version 0.2.0 is a preview. APIs may change before 1.0. See the [verification limits](https://github.com/priemskiyyy/frame/blob/main/docs/limitations.md) before adopting an adapter.
+Version 0.2.1 is a preview. APIs may change before 1.0. See the [verification limits](https://github.com/priemskiyyy/frame/blob/main/docs/limitations.md) before adopting an adapter.
 
 ## Installation
 
@@ -108,6 +108,8 @@ These are Voltra's own limits, and Frame does not hide them.
 What ran: unit tests with an in-process fake of `@use-voltra/ios-client` 2.3.2 (its behavior off Apple, its persist then reload order, and its async functions are modelled on the 2.3.2 source), the shared conformance suite from `@priemskiyyy/frame/testing`, and type contracts compiled against the real installed `@use-voltra/ios-client` and `@use-voltra/ios` 2.8.1 types. On 2026-12-26 the contracts also compiled once against 2.3.2, the oldest supported version, and 2.9.1.
 
 Native smoke check, 2026-10-30: the packed 0.1.0 candidate ran against the real 2.3.2 native module and App Group in an iOS 26.5 simulator development build. Snapshots, replacements, reload and a three-entry timeline returned `submitted`; duplicates answered `unchanged`, and invalid data answered `invalid`. The placed widget displayed the first and final timeline values while the application stayed in the background. Readback answered `unavailable`, as this adapter provides none. See the [native setup notes](https://github.com/priemskiyyy/frame/blob/main/docs/limitations.md#native-project-setup) for the combined test application.
+
+On 2026-12-30 the packed 0.2.0 ran with `@use-voltra/ios-client` 2.9.1 in a release build of an Expo 58.1.5 app, on an iPhone 17 Pro simulator with iOS 26.5: a snapshot, a duplicate, a reload, a three-entry timeline that finished in the background, and a context reset.
 
 What did not run: a physical device, every widget family, long-term WidgetKit refresh budgets, Live Activities or Dynamic Widgets. The native smoke check is separate from the automated test suite.
 
