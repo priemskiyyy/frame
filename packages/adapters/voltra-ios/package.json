@@ -1,6 +1,6 @@
 {
   "name": "@priemskiyyy/frame-voltra-ios",
-  "version": "0.1.2",
+  "version": "0.2.0",
   "description": "Voltra iOS payload adapter for frame: typed publication into iOS home screen widgets over the @use-voltra/ios-client you inject, with timelines and reload.",
   "type": "module",
   "license": "MIT",
@@ -39,7 +39,7 @@
     "test:unit": "vitest run --root ../../.. --project voltra-ios"
   },
   "peerDependencies": {
-    "@priemskiyyy/frame": ">=0.1.0 <0.2",
+    "@priemskiyyy/frame": ">=0.2.0 <0.3",
     "@types/react": ">=19.2.0 <20",
     "@use-voltra/ios": ">=2.3.2 <3",
     "@use-voltra/ios-client": ">=2.3.2 <3"

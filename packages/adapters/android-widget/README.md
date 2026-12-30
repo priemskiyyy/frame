@@ -2,7 +2,7 @@
 
 Android home screen widgets for Frame, over the `react-native-android-widget` you inject. A publication is a snapshot: the adapter lists the placed widgets of one kind, renders each with your function, and asks the SDK to update each one. It has no timeline, reload or readback, because the SDK has none, so those three answer `unavailable` on a widget this adapter hosts. Frame never initializes, configures or closes the SDK.
 
-Version 0.1.2 is a preview. APIs may change before 1.0. See the [verification limits](https://github.com/priemskiyyy/frame/blob/main/docs/limitations.md) before adopting an adapter.
+Version 0.2.0 is a preview. APIs may change before 1.0. See the [verification limits](https://github.com/priemskiyyy/frame/blob/main/docs/limitations.md) before adopting an adapter.
 
 ## Installation
 
@@ -10,7 +10,7 @@ Version 0.1.2 is a preview. APIs may change before 1.0. See the [verification li
 pnpm add @priemskiyyy/frame @priemskiyyy/frame-android-widget react-native-android-widget
 ```
 
-`@priemskiyyy/frame` is a peer at `>=0.1.0 <0.2`, and `react-native-android-widget` an optional peer at `>=0.22.1 <0.23`: the adapter never imports it, you pass it in. Its types mention React elements, so `@types/react` `>=19.2 <20` is an optional peer, as it is in every React Native app. Set the SDK up as its own documentation says (the config plugin, the widget provider, a development build); Frame does none of it. The definition's `name` must be the `name` you gave the widget in the SDK's config plugin, because that is what the SDK looks widgets up by.
+`@priemskiyyy/frame` is a peer at `>=0.2.0 <0.3`, and `react-native-android-widget` an optional peer at `>=0.22.1 <0.23`: the adapter never imports it, you pass it in. Its types mention React elements, so `@types/react` `>=19.2 <20` is an optional peer, as it is in every React Native app. Set the SDK up as its own documentation says (the config plugin, the widget provider, a development build); Frame does none of it. The definition's `name` must be the `name` you gave the widget in the SDK's config plugin, because that is what the SDK looks widgets up by.
 
 ## Create an adapter
 

@@ -4,6 +4,20 @@ All notable changes to this project are documented here. The format follows [Kee
 
 ## [Unreleased]
 
+## [0.2.0] - 2026-12-30
+
+Frame 0.2 draws iOS widgets on Expo SDK 58. An app on Expo SDK 57 stays on Frame 0.1.
+
+### Changed
+
+- **Breaking.** `@priemskiyyy/frame-expo`: The `expo-widgets` peer range is `>=58.0.35 <59`. On Expo SDK 57 keep `@priemskiyyy/frame@0.1` and `@priemskiyyy/frame-expo@0.1`.
+- **Breaking.** `@priemskiyyy/frame-expo`: `expoWidget` requires `available`, which says whether the adapter may draw here: `() => Platform.OS === "ios"`. Since SDK 58 `expo-widgets` draws on Android too, where it drops a schedule without a word and reads nothing back, so the adapter would open there, take the widget from `@priemskiyyy/frame-android-widget` and answer `submitted` for a schedule that never happens.
+- **Breaking.** `@priemskiyyy/frame-expo`: `date` and `widgetFamily` of `ExpoWidgetEnvironmentLike` are optional, as in `expo-widgets` 58.
+
+### Fixed
+
+- `@priemskiyyy/frame-expo`: A widget placed before the first publication draws the definition's `fallback`. `expo-widgets` 58 hands a layout `undefined` as its props until something is published, so a layout that read them threw, and the widget stayed blank (an error box in a debug build). A `fallback` that holds `null` is left out, because the module cannot store it.
+
 ## [0.1.2] - 2026-12-29
 
 ### Changed
@@ -47,7 +61,8 @@ Initial preview. The API may change before 1.0. See the documented native verifi
 - `examples/expo`: Frame Studio, a showcase app over a real widget and over the mock.
 - Native smoke checks for all three adapters, including rendered home screen widgets on iOS 26.5 and Android API 36; the verification limits record the operations and native setup corrections.
 
-[Unreleased]: https://github.com/priemskiyyy/frame/compare/v0.1.2...HEAD
+[Unreleased]: https://github.com/priemskiyyy/frame/compare/v0.2.0...HEAD
+[0.2.0]: https://github.com/priemskiyyy/frame/compare/v0.1.2...v0.2.0
 [0.1.2]: https://github.com/priemskiyyy/frame/compare/v0.1.1...v0.1.2
 [0.1.1]: https://github.com/priemskiyyy/frame/compare/v0.1.0...v0.1.1
 [0.1.0]: https://github.com/priemskiyyy/frame/releases/tag/v0.1.0
