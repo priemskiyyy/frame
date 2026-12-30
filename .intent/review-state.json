@@ -3,33 +3,33 @@
   "baseline": "246de8188d235b12fda0d4af582fe42497ccec3b",
   "items": {
     "skill:packages/adapters/android-widget/skills/android-widget-adapter/SKILL.md": {
-      "fingerprint": "9314517b7da4f97c170f9ebb098fa70b385fd758bac73a94416b9f5299de6cf2",
+      "fingerprint": "e52393298f7b9c379f858d1b7061740d733846c38f6fb21b5ab31b5e364845a1",
       "snapshot": {
-        "docs/limitations.md": "2c5700b04ef4afcb7a0da484e8380cdab40d991c5b03b6a289f07c3e012e99c5",
-        "packages/adapters/android-widget/README.md": "a29c178f4eaa49a9a65649f92007c3e2e03b5ee681da1da068e2fda3eefd939f",
-        "packages/adapters/android-widget/skills/android-widget-adapter/SKILL.md": "0fa41aa4667d67ea2b673e50c64ff5a2f553d36aa78556a0a4ddf325c04238e1",
-        "packages/adapters/android-widget/src/androidWidget.ts": "ba39f04915c251ecd2e12b78c9f2a44ca4fb068d6a2adde8992ef4b43d41f1fa",
-        "packages/adapters/android-widget/src/types/AndroidLayout.ts": "ff4346c6847adad89fbd5b70c4d2442d4c2fa249a71d8d5e0d540f32912416cd",
-        "packages/adapters/android-widget/src/types/AndroidWidgetOptions.ts": "088e3f748a13d5f52e156a652526b9447a3bb511ebdfe821aa86ebea4949b955",
+        "docs/limitations.md": "1273a7da8d074a6e6a413ac093ec64b48fca2c19209ee3abec553662de08cb10",
+        "packages/adapters/android-widget/README.md": "31cc151d4aa6a634e17086d8e02ab47d8ba45609f095b970f5527aa3f02c3aa2",
+        "packages/adapters/android-widget/skills/android-widget-adapter/SKILL.md": "4ce9b98ce1ad1bc1891c7e8197716b676c41cd10d90dbddcee956299584029e7",
+        "packages/adapters/android-widget/src/androidWidget.ts": "f8f4131bb7dc8e0b22f2c6ea01a9a29a20debb375cf2cd29953666873a21453b",
+        "packages/adapters/android-widget/src/types/AndroidLayout.ts": "78bad8316f71d1322ec7c378da35dec327ba31641a19563098862be7dd77a225",
+        "packages/adapters/android-widget/src/types/AndroidWidgetOptions.ts": "caf6e2322cb0e686fcc8bae465af55306cbc4960e0fe8e92e8d86fccbc2efec6",
         "packages/adapters/android-widget/src/types/WidgetRepresentationLike.ts": "4da1766ecd26833dc5ff3c261236f24d60c274d5afed3cd0e2ffb5d80a92656a",
         "packages/adapters/android-widget/src/utils/attemptRender.ts": "9ee66ff45702932185d9cf16ac6e8f870c1179e117042775cef7ad47a2f474cf",
         "packages/adapters/android-widget/src/utils/constants/unavailable.ts": "abf5b34c4028da1db40e55aa1c0f13b67c77d013a1aa3136e9ba4dc0d143eb70",
-        "packages/adapters/android-widget/src/utils/publishToPlacements.ts": "206ba2f16312bcc489bab68645c02bb79fc04ea72bf950d5b6bcb70f76d000de"
+        "packages/adapters/android-widget/src/utils/publishToPlacements.ts": "f769989e2afae2716429683b5b26d6aafe839907e97041643f3ee8f1ba40ca12"
       },
-      "head": "85361b0811df7a6f106850e15c66b2e277a57616",
+      "head": "f328bf42ed68992b52effcb19dbb2c7ebc37beb8",
       "outcome": "updated",
-      "reason": "The Expo adapter draws on SDK 58, needs an available answer and hands over the fallback: expo-widget-adapter, platform-adapters and frame-runtime say so. The other skills change their version only.",
+      "reason": "react-native-android-widget is supported up to 0.26, and the android-widget-adapter skill says that a layout gets the placement of the version passed. The other skills change their version only.",
       "evidence": [
-        "Changed: docs/limitations.md, packages/adapters/android-widget/README.md, packages/adapters/android-widget/skills/android-widget-adapter/SKILL.md at 85361b0811df7a6f106850e15c66b2e277a57616"
+        "Changed: docs/limitations.md, packages/adapters/android-widget/README.md, packages/adapters/android-widget/skills/android-widget-adapter/SKILL.md, packages/adapters/android-widget/src/androidWidget.ts, packages/adapters/android-widget/src/types/AndroidLayout.ts, packages/adapters/android-widget/src/types/AndroidWidgetOptions.ts, packages/adapters/android-widget/src/utils/publishToPlacements.ts at f328bf42ed68992b52effcb19dbb2c7ebc37beb8"
       ]
     },
     "skill:packages/adapters/expo/skills/expo-widget-adapter/SKILL.md": {
-      "fingerprint": "120ddae5d99c4e6cc5dcc32d2895515dd7b398d82d5a6d75f1bf8d5bc18d7e42",
+      "fingerprint": "30d13d2da4720ce526f1ffb0f54af7505d59bc020f1bcf4d14c51ee16581fdaf",
       "snapshot": {
         "docs/getting-started.md": "fca8c9bd96a0d2690a1c47b2389c0e6dddc60acff847a9bd545cb0763ac9fbb8",
         "docs/recipes.md": "738762de4ae6d01bf87df69c800175827ed1fe1ca9a8087c280264b1976694df",
-        "packages/adapters/expo/README.md": "5a8dc4d754d8446e775d1ca0bf63d42801cfa835a5ff6cafca2ab1ed65ba2f71",
-        "packages/adapters/expo/skills/expo-widget-adapter/SKILL.md": "9e9e928ff4da9b9750af63743cceef1398dab46adb90c556677a03e9e415d1da",
+        "packages/adapters/expo/README.md": "b423860172a41d51dbb3349a7423e12c29768c49dae018c79c3547fb2588161f",
+        "packages/adapters/expo/skills/expo-widget-adapter/SKILL.md": "627151631dec621d0d385379c4a815da7e4e3a1a8e459d4e2f4565c9104b2262",
         "packages/adapters/expo/src/expoWidget.ts": "8dbbbd63e29b817e93a520881ebfeaf67ac28545ea347bf497655c50ce24dff9",
         "packages/adapters/expo/src/types/ExpoLayout.ts": "e0ef71c7dbaf7f48e5f6fe1355ecf7305a6fe53940e4e08aeed4d165015cd4f7",
         "packages/adapters/expo/src/types/ExpoWidgetEnvironmentLike.ts": "080f719504e09a4865236fc76206757a953841a3bc4b6e732d2bb785499c882f",
@@ -39,20 +39,20 @@
         "packages/adapters/expo/src/utils/getInitialProps.ts": "a5b874a368c5b960674a78a91c7897e3c9fb31445802acc9644e46b676b115d7",
         "packages/adapters/expo/src/utils/getNullRefusal.ts": "af4e8fc8597b020af08430bc95f82c2ba1a23baa785e2b18820bdae55a9c3550"
       },
-      "head": "85361b0811df7a6f106850e15c66b2e277a57616",
+      "head": "f328bf42ed68992b52effcb19dbb2c7ebc37beb8",
       "outcome": "updated",
-      "reason": "The Expo adapter draws on SDK 58, needs an available answer and hands over the fallback: expo-widget-adapter, platform-adapters and frame-runtime say so. The other skills change their version only.",
+      "reason": "react-native-android-widget is supported up to 0.26, and the android-widget-adapter skill says that a layout gets the placement of the version passed. The other skills change their version only.",
       "evidence": [
-        "Changed: docs/getting-started.md, packages/adapters/expo/README.md, packages/adapters/expo/skills/expo-widget-adapter/SKILL.md, packages/adapters/expo/src/expoWidget.ts, packages/adapters/expo/src/types/ExpoWidgetEnvironmentLike.ts, packages/adapters/expo/src/types/ExpoWidgetOptions.ts, packages/adapters/expo/src/types/ExpoWidgetsLike.ts, packages/adapters/expo/src/utils/constants/unavailable.ts, packages/adapters/expo/src/utils/getInitialProps.ts at 85361b0811df7a6f106850e15c66b2e277a57616"
+        "Changed: packages/adapters/expo/README.md, packages/adapters/expo/skills/expo-widget-adapter/SKILL.md at f328bf42ed68992b52effcb19dbb2c7ebc37beb8"
       ]
     },
     "skill:packages/adapters/voltra-ios/skills/voltra-ios-adapter/SKILL.md": {
-      "fingerprint": "1354fa0821fd18d2239aa73073feece7ac8d974ef9b9b271198ca9208c00ca83",
+      "fingerprint": "58c323d383593ed5ad0d03e3a760e021c8ab5d89c08bda6b2239edc9237aa70d",
       "snapshot": {
-        "docs/adapters.md": "6c9859a4a7fe35d63074da80c056f2d64a37daad673d03e295323198330fc276",
+        "docs/adapters.md": "2c980b427e71e460efc91097fa6cd9a9eb6964bbb5a04d5494d5446cf353353b",
         "docs/recipes.md": "738762de4ae6d01bf87df69c800175827ed1fe1ca9a8087c280264b1976694df",
-        "packages/adapters/voltra-ios/README.md": "1ce31eb5137b101ae3f0ef0c43a52cbe41d920bf3fded788bdac42beef14edc7",
-        "packages/adapters/voltra-ios/skills/voltra-ios-adapter/SKILL.md": "61f5b31e438cddb55607f18c2c950eab4fe183949d00cb8cb7aed9712a72db8e",
+        "packages/adapters/voltra-ios/README.md": "de336434d6210c8d9be5bfeb031e45cec26d10f404428a6b90dfa0124be01e3a",
+        "packages/adapters/voltra-ios/skills/voltra-ios-adapter/SKILL.md": "a13e4bab2d2493fa07dd553ac1699c82579d7136cffe06e6f301aeff58622477",
         "packages/adapters/voltra-ios/src/types/VoltraLayout.ts": "ffdd744db6b199e3b99d8e3f8ac61ca5d7750059cc7a003c1939dc38c1b0d99e",
         "packages/adapters/voltra-ios/src/types/VoltraPayloadOptions.ts": "90d4ac4065556a50c338fcdb5bc28d449e0100af7d346f0f737e5dc6652106be",
         "packages/adapters/voltra-ios/src/types/VoltraWidgetVariants.ts": "35572a49196d1e15e14863b05c4d868ed882b12ac1cdd139ea8f4ec6779c18b5",
@@ -60,20 +60,20 @@
         "packages/adapters/voltra-ios/src/utils/constants/unavailable.ts": "5ed702a3e42acae00ff3ad4afd68a13884aca29ed3801bbabab2ec7330a57699",
         "packages/adapters/voltra-ios/src/voltraPayloadWidget.ts": "240aaf9866db1cd62e9f923ce484a698d3e625015a6463b4c23523542b77d712"
       },
-      "head": "85361b0811df7a6f106850e15c66b2e277a57616",
+      "head": "f328bf42ed68992b52effcb19dbb2c7ebc37beb8",
       "outcome": "updated",
-      "reason": "The Expo adapter draws on SDK 58, needs an available answer and hands over the fallback: expo-widget-adapter, platform-adapters and frame-runtime say so. The other skills change their version only.",
+      "reason": "react-native-android-widget is supported up to 0.26, and the android-widget-adapter skill says that a layout gets the placement of the version passed. The other skills change their version only.",
       "evidence": [
-        "Changed: docs/adapters.md, packages/adapters/voltra-ios/README.md, packages/adapters/voltra-ios/skills/voltra-ios-adapter/SKILL.md at 85361b0811df7a6f106850e15c66b2e277a57616"
+        "Changed: docs/adapters.md, packages/adapters/voltra-ios/README.md, packages/adapters/voltra-ios/skills/voltra-ios-adapter/SKILL.md at f328bf42ed68992b52effcb19dbb2c7ebc37beb8"
       ]
     },
     "skill:packages/core/skills/define-widgets/SKILL.md": {
-      "fingerprint": "fb9b838c95614ee85eee2c5ca1a9a0596b9629ebbb8c79ecf56ed6ea4ef00165",
+      "fingerprint": "67bf083503cb2107bacfed15006b34a16770e13e3094f995553099438fd0ed96",
       "snapshot": {
         "docs/getting-started.md": "fca8c9bd96a0d2690a1c47b2389c0e6dddc60acff847a9bd545cb0763ac9fbb8",
         "docs/mental-model.md": "d19242fc9659f1d02e9101ec002d4a178c94db828c5c39e8cb047583c5901c50",
         "docs/outcomes.md": "3375998355330f5610628ebcc48d936f43ec8d756aada0e8555406192016cdf1",
-        "packages/core/skills/define-widgets/SKILL.md": "f1f49ffa8f9422144bd5d2de61113d931c19391cd06906d9b64704ee0fb579a5",
+        "packages/core/skills/define-widgets/SKILL.md": "2dcfcfc123c183cf253a797433c2ae12ced1df7d0266f5252018b4b66b84969f",
         "packages/core/src/types/FrameLimits.ts": "3054c7ccfd68b909419f99e65837e1e67ae984b69e88c1ea9513188f79452c36",
         "packages/core/src/types/JsonRecord.ts": "d2be0cf26786117e7d979ed302de10901e8d6eb711d07d06d6484ed36b8d99af",
         "packages/core/src/types/UnchangedSchema.ts": "ab5f2d7ce904f29467da879607492347b47ef687fb848ee0b0869638caabe571",
@@ -82,21 +82,21 @@
         "packages/core/src/utils/internal/validation/validateSnapshot.ts": "bf39b231714d89765bea005b8704352519746de3fb5c1b3f2cd3974d62dd726d",
         "packages/core/src/utils/widget.ts": "64ddd30795bdb0684083b6d956002185cc45c0282282f8c2a79d80a1ccccbd50"
       },
-      "head": "85361b0811df7a6f106850e15c66b2e277a57616",
+      "head": "f328bf42ed68992b52effcb19dbb2c7ebc37beb8",
       "outcome": "updated",
-      "reason": "The Expo adapter draws on SDK 58, needs an available answer and hands over the fallback: expo-widget-adapter, platform-adapters and frame-runtime say so. The other skills change their version only.",
+      "reason": "react-native-android-widget is supported up to 0.26, and the android-widget-adapter skill says that a layout gets the placement of the version passed. The other skills change their version only.",
       "evidence": [
-        "Changed: docs/getting-started.md, docs/mental-model.md, packages/core/skills/define-widgets/SKILL.md at 85361b0811df7a6f106850e15c66b2e277a57616"
+        "Changed: packages/core/skills/define-widgets/SKILL.md at f328bf42ed68992b52effcb19dbb2c7ebc37beb8"
       ]
     },
     "skill:packages/core/skills/frame-runtime/SKILL.md": {
-      "fingerprint": "8d07105bc43a1b481cdd58493471e6f6a77386bc0714622be4031ac1d3a3e8b3",
+      "fingerprint": "a9815b421250b5fe1e23311220af9f5aacd68b618f52aed18433e61f0e782789",
       "snapshot": {
         "docs/mental-model.md": "d19242fc9659f1d02e9101ec002d4a178c94db828c5c39e8cb047583c5901c50",
         "docs/outcomes.md": "3375998355330f5610628ebcc48d936f43ec8d756aada0e8555406192016cdf1",
         "docs/recipes.md": "738762de4ae6d01bf87df69c800175827ed1fe1ca9a8087c280264b1976694df",
         "docs/timelines.md": "8dff19bab5c4774aee0776f9b52c95f8ecaee3c7d2c9f1d9fab6ab096136e02c",
-        "packages/core/skills/frame-runtime/SKILL.md": "63d8549929c97d6d4ba3488806f65977ba1b2b6285872c3b34068758389e4ae3",
+        "packages/core/skills/frame-runtime/SKILL.md": "a31f8b1c6f7a4f47b5e35fdae183acd1fbb35464b13b7a48e711fccc737b074d",
         "packages/core/skills/frame-runtime/references/diagnostics.md": "baa8e02b3af5582a3273b4b0393f6936fc663746db76331f4f0811cbef7d55d7",
         "packages/core/skills/frame-runtime/references/outcomes.md": "ff82cee97d787b760c4a0b88648580b2ea5aba0e3fc44524979e317c36000b60",
         "packages/core/skills/frame-runtime/references/timelines.md": "b7a317f0db6f2cac79e8c704ca751eebd171c5f429bbc175294bbf5f527220fa",
@@ -109,37 +109,37 @@
         "packages/core/src/utils/internal/widgets/WidgetHost.ts": "e6ce861b49e75964b65d1cc67f6a4fe0f00232cfaeff5046d7aefb32d6f152d2",
         "packages/core/src/utils/internal/widgets/WidgetRuntime.ts": "254eb4790453e78a0515e96352832c00699db7dd57863b29bb87dc96f48aa8c6"
       },
-      "head": "85361b0811df7a6f106850e15c66b2e277a57616",
+      "head": "f328bf42ed68992b52effcb19dbb2c7ebc37beb8",
       "outcome": "updated",
-      "reason": "The Expo adapter draws on SDK 58, needs an available answer and hands over the fallback: expo-widget-adapter, platform-adapters and frame-runtime say so. The other skills change their version only.",
+      "reason": "react-native-android-widget is supported up to 0.26, and the android-widget-adapter skill says that a layout gets the placement of the version passed. The other skills change their version only.",
       "evidence": [
-        "Changed: docs/mental-model.md, packages/core/skills/frame-runtime/SKILL.md, packages/core/src/utils/Frame.ts at 85361b0811df7a6f106850e15c66b2e277a57616"
+        "Changed: packages/core/skills/frame-runtime/SKILL.md at f328bf42ed68992b52effcb19dbb2c7ebc37beb8"
       ]
     },
     "skill:packages/core/skills/platform-adapters/SKILL.md": {
-      "fingerprint": "f9c1a63f0876d08d70679879437add88cc7cc698bf921832378e7479d91cc369",
+      "fingerprint": "611006ba53aeb55052196fbe96ef9b99bacc9ebac393b8b92fed68b9ebe04bda",
       "snapshot": {
-        "docs/adapters.md": "6c9859a4a7fe35d63074da80c056f2d64a37daad673d03e295323198330fc276",
-        "docs/limitations.md": "2c5700b04ef4afcb7a0da484e8380cdab40d991c5b03b6a289f07c3e012e99c5",
+        "docs/adapters.md": "2c980b427e71e460efc91097fa6cd9a9eb6964bbb5a04d5494d5446cf353353b",
+        "docs/limitations.md": "1273a7da8d074a6e6a413ac093ec64b48fca2c19209ee3abec553662de08cb10",
         "docs/timelines.md": "8dff19bab5c4774aee0776f9b52c95f8ecaee3c7d2c9f1d9fab6ab096136e02c",
-        "packages/core/skills/platform-adapters/SKILL.md": "0792e9f4dfcc251a443dc609853948f9cbef333c5d8464f2e5da0bea2fefffee",
+        "packages/core/skills/platform-adapters/SKILL.md": "cd96701e80d817b4a43847deec7f6b23c754db767d2776058bbf263aed40619e",
         "packages/core/src/types/FrameOptions.ts": "7321dd742e9f057734d2156fa272aaf0a1cd13378777728fcba27e82487032cb",
         "packages/core/src/utils/internal/options/resolveAdapters.ts": "f57d982d5b555421abfd6c412213d2ec6b7e3347086eea573f5aad4c8c00917d",
         "packages/core/src/utils/internal/widgets/WidgetHost.ts": "e6ce861b49e75964b65d1cc67f6a4fe0f00232cfaeff5046d7aefb32d6f152d2",
         "packages/core/src/utils/internal/widgets/getUnavailableAnswer.ts": "9b5cdf36da32e4ee897f29ff0633dae3fa23d83f6755ddaff48f73ae2fe75a14"
       },
-      "head": "85361b0811df7a6f106850e15c66b2e277a57616",
+      "head": "f328bf42ed68992b52effcb19dbb2c7ebc37beb8",
       "outcome": "updated",
-      "reason": "The Expo adapter draws on SDK 58, needs an available answer and hands over the fallback: expo-widget-adapter, platform-adapters and frame-runtime say so. The other skills change their version only.",
+      "reason": "react-native-android-widget is supported up to 0.26, and the android-widget-adapter skill says that a layout gets the placement of the version passed. The other skills change their version only.",
       "evidence": [
-        "Changed: docs/adapters.md, docs/limitations.md, packages/core/skills/platform-adapters/SKILL.md, packages/core/src/types/FrameOptions.ts at 85361b0811df7a6f106850e15c66b2e277a57616"
+        "Changed: docs/adapters.md, docs/limitations.md, packages/core/skills/platform-adapters/SKILL.md at f328bf42ed68992b52effcb19dbb2c7ebc37beb8"
       ]
     },
     "skill:packages/core/skills/test-widgets/SKILL.md": {
-      "fingerprint": "57859f914244977ec00f50136cc68b7f8c8f9fa026282e883b5962fdf88d9241",
+      "fingerprint": "abdf00818de2e56a20c1ff5b0ad3ed80e6d625d5c6279ebc549a3e5bf85e03af",
       "snapshot": {
         "docs/testing.md": "b6a727ed942409a685f6727d2bcd7a27bc2d53477eff3d9875637356b55f0534",
-        "packages/core/skills/test-widgets/SKILL.md": "0afb5fff434de5fcd952b6771afb913da319acc74b628b3b63deb1fa954c6637",
+        "packages/core/skills/test-widgets/SKILL.md": "1762c14200f33607d8353877072934899268ab0835aa101ebb76b0a3fb585edc",
         "packages/core/skills/test-widgets/references/deadlines.md": "e83dd1762bcc0fab617b8f818ff9c68b7c60b315cc265b615d7db33b5dc96891",
         "packages/core/skills/test-widgets/references/jest.md": "dd789b4c32e26e6853f2de5a00667f16faa6e4cd6a612973a860d1d68b189db2",
         "packages/core/src/mock/createMockAdapter.ts": "1c8861c048356fb36eeb9181bc9eb9758f9c36fd0d5494f2c6819ff0bd404178",
@@ -148,19 +148,19 @@
         "packages/core/src/mock/types/MockPlan.ts": "7f45fbd7566a7feeac74a93ed3760668097b26024c9c609c58f1120f6c711841",
         "packages/core/src/mock/types/MockWidgetControl.ts": "69270b1007b81074733bfb374ebd5313095cfc1bcbbf312de0c776473e33186d"
       },
-      "head": "85361b0811df7a6f106850e15c66b2e277a57616",
+      "head": "f328bf42ed68992b52effcb19dbb2c7ebc37beb8",
       "outcome": "updated",
-      "reason": "The Expo adapter draws on SDK 58, needs an available answer and hands over the fallback: expo-widget-adapter, platform-adapters and frame-runtime say so. The other skills change their version only.",
+      "reason": "react-native-android-widget is supported up to 0.26, and the android-widget-adapter skill says that a layout gets the placement of the version passed. The other skills change their version only.",
       "evidence": [
-        "Changed: docs/testing.md, packages/core/skills/test-widgets/SKILL.md at 85361b0811df7a6f106850e15c66b2e277a57616"
+        "Changed: packages/core/skills/test-widgets/SKILL.md at f328bf42ed68992b52effcb19dbb2c7ebc37beb8"
       ]
     },
     "skill:packages/core/skills/write-adapter/SKILL.md": {
-      "fingerprint": "a756d587071536c555a0de70978dd87228ea8bb699f08b422df6b126085ae400",
+      "fingerprint": "8eb5f0d9cf2aad705e5be7a1720c6d275b76b66541fd4e9e26911d17c054ded7",
       "snapshot": {
         "docs/testing.md": "b6a727ed942409a685f6727d2bcd7a27bc2d53477eff3d9875637356b55f0534",
         "docs/writing-an-adapter.md": "997b5d4292694e8b020457cf1740d1e12f4f706bbdda77ed33936531758135a9",
-        "packages/core/skills/write-adapter/SKILL.md": "7ee030b85ad310bdaeb5049ec34fa468cbfec420b247eeb1ba038b8b8dfb1644",
+        "packages/core/skills/write-adapter/SKILL.md": "3b259345271432ccfacc27036d6f41845cf56de5a6a79011f9c6971c10800dee",
         "packages/core/skills/write-adapter/references/render-before-the-call.md": "4bcd1309a2763f1d9fc29ab63290488aa4953e85400a3d3fe0491e11502e2ee9",
         "packages/core/src/adapter.ts": "8f652d9c3f1c921b64d34b146a37b9f54400e55ec92b58bc459e8aae5d66b2b9",
         "packages/core/src/testing/testWidgetAdapter.ts": "260c3de376a8e541664205db2bf11398fb881b91f986fece17c425e145302d0a",
@@ -172,20 +172,20 @@
         "packages/core/src/types/WidgetSession.ts": "a154f06d98542855ef0795946c22628cdfe8a08ba407db242113f3611c41adef",
         "packages/core/src/utils/internal/widgets/mapSubmissionResult.ts": "a453473fcee0d645e76358874309f73eb9dd9911b904d6d479104aac13d1b0fc"
       },
-      "head": "85361b0811df7a6f106850e15c66b2e277a57616",
+      "head": "f328bf42ed68992b52effcb19dbb2c7ebc37beb8",
       "outcome": "updated",
-      "reason": "The Expo adapter draws on SDK 58, needs an available answer and hands over the fallback: expo-widget-adapter, platform-adapters and frame-runtime say so. The other skills change their version only.",
+      "reason": "react-native-android-widget is supported up to 0.26, and the android-widget-adapter skill says that a layout gets the placement of the version passed. The other skills change their version only.",
       "evidence": [
-        "Changed: docs/testing.md, docs/writing-an-adapter.md, packages/core/skills/write-adapter/SKILL.md, packages/core/src/testing/types/WidgetAdapterHarness.ts at 85361b0811df7a6f106850e15c66b2e277a57616"
+        "Changed: packages/core/skills/write-adapter/SKILL.md at f328bf42ed68992b52effcb19dbb2c7ebc37beb8"
       ]
     },
     "skill:packages/react/skills/react-widgets/SKILL.md": {
-      "fingerprint": "af32922729788329c826effb023858314606c6cbcb6603db22c1ed50a85a1e79",
+      "fingerprint": "7a8e54d46f47d17b692685fd80247f8108aaf042286e9bf13c87a5ebfe78ae88",
       "snapshot": {
         "docs/react.md": "6198c95e5866fa7fba117aa95e84821be1d20ba51c1ed821db302fb3fa787904",
         "docs/recipes.md": "738762de4ae6d01bf87df69c800175827ed1fe1ca9a8087c280264b1976694df",
         "docs/testing.md": "b6a727ed942409a685f6727d2bcd7a27bc2d53477eff3d9875637356b55f0534",
-        "packages/react/skills/react-widgets/SKILL.md": "0ea89c3777ecbdc6994674a31be2718e46fe732646a9427713729a6a6bf9d671",
+        "packages/react/skills/react-widgets/SKILL.md": "b5f9b142b04b4aeecd17514b5b7b1227050088f2f0fe381745f43e7fcc4ba00a",
         "packages/react/skills/react-widgets/references/debug-screen.md": "2034d02facd80497ab06422e25afe6e37f00ac052d9f37f439c57ec65c8bb91d",
         "packages/react/skills/react-widgets/references/testing.md": "b48a561e17df4f5c02de79c0d8273aa4ee90b400c2a00870bde129456f40c0a5",
         "packages/react/src/context/FrameProvider.tsx": "da4c921c0f38a12b9a07bb70dbdbe1097eebcb3c9668e8a3b837b038e3c9d173",
@@ -197,22 +197,22 @@
         "packages/react/src/index.ts": "07055f8aa03d11b5866988c4ab7c35b6c8c44bf9ae49e052fa37fa46770d62aa",
         "packages/react/src/types/Register.ts": "4c80c2e41a1a4560a61001b96cbc22437de7cb64fa107f035345e73d0389606f"
       },
-      "head": "85361b0811df7a6f106850e15c66b2e277a57616",
+      "head": "f328bf42ed68992b52effcb19dbb2c7ebc37beb8",
       "outcome": "updated",
-      "reason": "The Expo adapter draws on SDK 58, needs an available answer and hands over the fallback: expo-widget-adapter, platform-adapters and frame-runtime say so. The other skills change their version only.",
+      "reason": "react-native-android-widget is supported up to 0.26, and the android-widget-adapter skill says that a layout gets the placement of the version passed. The other skills change their version only.",
       "evidence": [
-        "Changed: docs/testing.md, packages/react/skills/react-widgets/SKILL.md at 85361b0811df7a6f106850e15c66b2e277a57616"
+        "Changed: packages/react/skills/react-widgets/SKILL.md at f328bf42ed68992b52effcb19dbb2c7ebc37beb8"
       ]
     },
     "planning:_artifacts": {
-      "fingerprint": "5db209b5f60ad07992b9a71a2b52fcb8327c3e547e96cc5652b54a4b8dfa0462",
+      "fingerprint": "617c3379e9c1f6e9a0f888ff0ef73e7da36bba993b428e9478cb80c08fdb0780",
       "snapshot": {
         "_artifacts/domain_map.yaml": "3efd63cfa03a0983fbb226e318d5d5b44356bbaca55adc9f447f3b6856b43797",
         "_artifacts/skill_spec.md": "622c28be4e5b2cf011b65e1221aa7ed5f871387e8b2055866b7cdd8c2876f7c4",
         "_artifacts/skill_tree.yaml": "af3f4e7586b8ed461ae8aad7cdf244a92705be0af90dabcfd33c571b5e9a639f",
-        "docs/adapters.md": "6c9859a4a7fe35d63074da80c056f2d64a37daad673d03e295323198330fc276",
+        "docs/adapters.md": "2c980b427e71e460efc91097fa6cd9a9eb6964bbb5a04d5494d5446cf353353b",
         "docs/getting-started.md": "fca8c9bd96a0d2690a1c47b2389c0e6dddc60acff847a9bd545cb0763ac9fbb8",
-        "docs/limitations.md": "2c5700b04ef4afcb7a0da484e8380cdab40d991c5b03b6a289f07c3e012e99c5",
+        "docs/limitations.md": "1273a7da8d074a6e6a413ac093ec64b48fca2c19209ee3abec553662de08cb10",
         "docs/mental-model.md": "d19242fc9659f1d02e9101ec002d4a178c94db828c5c39e8cb047583c5901c50",
         "docs/outcomes.md": "3375998355330f5610628ebcc48d936f43ec8d756aada0e8555406192016cdf1",
         "docs/react.md": "6198c95e5866fa7fba117aa95e84821be1d20ba51c1ed821db302fb3fa787904",
@@ -220,17 +220,17 @@
         "docs/testing.md": "b6a727ed942409a685f6727d2bcd7a27bc2d53477eff3d9875637356b55f0534",
         "docs/timelines.md": "8dff19bab5c4774aee0776f9b52c95f8ecaee3c7d2c9f1d9fab6ab096136e02c",
         "docs/writing-an-adapter.md": "997b5d4292694e8b020457cf1740d1e12f4f706bbdda77ed33936531758135a9",
-        "packages/adapters/android-widget/README.md": "a29c178f4eaa49a9a65649f92007c3e2e03b5ee681da1da068e2fda3eefd939f",
-        "packages/adapters/android-widget/skills/android-widget-adapter/SKILL.md": "0fa41aa4667d67ea2b673e50c64ff5a2f553d36aa78556a0a4ddf325c04238e1",
-        "packages/adapters/android-widget/src/androidWidget.ts": "ba39f04915c251ecd2e12b78c9f2a44ca4fb068d6a2adde8992ef4b43d41f1fa",
-        "packages/adapters/android-widget/src/types/AndroidLayout.ts": "ff4346c6847adad89fbd5b70c4d2442d4c2fa249a71d8d5e0d540f32912416cd",
-        "packages/adapters/android-widget/src/types/AndroidWidgetOptions.ts": "088e3f748a13d5f52e156a652526b9447a3bb511ebdfe821aa86ebea4949b955",
+        "packages/adapters/android-widget/README.md": "31cc151d4aa6a634e17086d8e02ab47d8ba45609f095b970f5527aa3f02c3aa2",
+        "packages/adapters/android-widget/skills/android-widget-adapter/SKILL.md": "4ce9b98ce1ad1bc1891c7e8197716b676c41cd10d90dbddcee956299584029e7",
+        "packages/adapters/android-widget/src/androidWidget.ts": "f8f4131bb7dc8e0b22f2c6ea01a9a29a20debb375cf2cd29953666873a21453b",
+        "packages/adapters/android-widget/src/types/AndroidLayout.ts": "78bad8316f71d1322ec7c378da35dec327ba31641a19563098862be7dd77a225",
+        "packages/adapters/android-widget/src/types/AndroidWidgetOptions.ts": "caf6e2322cb0e686fcc8bae465af55306cbc4960e0fe8e92e8d86fccbc2efec6",
         "packages/adapters/android-widget/src/types/WidgetRepresentationLike.ts": "4da1766ecd26833dc5ff3c261236f24d60c274d5afed3cd0e2ffb5d80a92656a",
         "packages/adapters/android-widget/src/utils/attemptRender.ts": "9ee66ff45702932185d9cf16ac6e8f870c1179e117042775cef7ad47a2f474cf",
         "packages/adapters/android-widget/src/utils/constants/unavailable.ts": "abf5b34c4028da1db40e55aa1c0f13b67c77d013a1aa3136e9ba4dc0d143eb70",
-        "packages/adapters/android-widget/src/utils/publishToPlacements.ts": "206ba2f16312bcc489bab68645c02bb79fc04ea72bf950d5b6bcb70f76d000de",
-        "packages/adapters/expo/README.md": "5a8dc4d754d8446e775d1ca0bf63d42801cfa835a5ff6cafca2ab1ed65ba2f71",
-        "packages/adapters/expo/skills/expo-widget-adapter/SKILL.md": "9e9e928ff4da9b9750af63743cceef1398dab46adb90c556677a03e9e415d1da",
+        "packages/adapters/android-widget/src/utils/publishToPlacements.ts": "f769989e2afae2716429683b5b26d6aafe839907e97041643f3ee8f1ba40ca12",
+        "packages/adapters/expo/README.md": "b423860172a41d51dbb3349a7423e12c29768c49dae018c79c3547fb2588161f",
+        "packages/adapters/expo/skills/expo-widget-adapter/SKILL.md": "627151631dec621d0d385379c4a815da7e4e3a1a8e459d4e2f4565c9104b2262",
         "packages/adapters/expo/src/expoWidget.ts": "8dbbbd63e29b817e93a520881ebfeaf67ac28545ea347bf497655c50ce24dff9",
         "packages/adapters/expo/src/types/ExpoLayout.ts": "e0ef71c7dbaf7f48e5f6fe1355ecf7305a6fe53940e4e08aeed4d165015cd4f7",
         "packages/adapters/expo/src/types/ExpoWidgetEnvironmentLike.ts": "080f719504e09a4865236fc76206757a953841a3bc4b6e732d2bb785499c882f",
@@ -239,24 +239,24 @@
         "packages/adapters/expo/src/utils/constants/unavailable.ts": "baa48b82be1324cb06813e0d4885cdb68c1bf1544c66561d6ede3a0b7ddbe685",
         "packages/adapters/expo/src/utils/getInitialProps.ts": "a5b874a368c5b960674a78a91c7897e3c9fb31445802acc9644e46b676b115d7",
         "packages/adapters/expo/src/utils/getNullRefusal.ts": "af4e8fc8597b020af08430bc95f82c2ba1a23baa785e2b18820bdae55a9c3550",
-        "packages/adapters/voltra-ios/README.md": "1ce31eb5137b101ae3f0ef0c43a52cbe41d920bf3fded788bdac42beef14edc7",
-        "packages/adapters/voltra-ios/skills/voltra-ios-adapter/SKILL.md": "61f5b31e438cddb55607f18c2c950eab4fe183949d00cb8cb7aed9712a72db8e",
+        "packages/adapters/voltra-ios/README.md": "de336434d6210c8d9be5bfeb031e45cec26d10f404428a6b90dfa0124be01e3a",
+        "packages/adapters/voltra-ios/skills/voltra-ios-adapter/SKILL.md": "a13e4bab2d2493fa07dd553ac1699c82579d7136cffe06e6f301aeff58622477",
         "packages/adapters/voltra-ios/src/types/VoltraLayout.ts": "ffdd744db6b199e3b99d8e3f8ac61ca5d7750059cc7a003c1939dc38c1b0d99e",
         "packages/adapters/voltra-ios/src/types/VoltraPayloadOptions.ts": "90d4ac4065556a50c338fcdb5bc28d449e0100af7d346f0f737e5dc6652106be",
         "packages/adapters/voltra-ios/src/types/VoltraWidgetVariants.ts": "35572a49196d1e15e14863b05c4d868ed882b12ac1cdd139ea8f4ec6779c18b5",
         "packages/adapters/voltra-ios/src/utils/attemptRender.ts": "3d1a68057043051a50cb858b74bed40a0ce67959e1bcdced82f8183636db6251",
         "packages/adapters/voltra-ios/src/utils/constants/unavailable.ts": "5ed702a3e42acae00ff3ad4afd68a13884aca29ed3801bbabab2ec7330a57699",
         "packages/adapters/voltra-ios/src/voltraPayloadWidget.ts": "240aaf9866db1cd62e9f923ce484a698d3e625015a6463b4c23523542b77d712",
-        "packages/core/skills/define-widgets/SKILL.md": "f1f49ffa8f9422144bd5d2de61113d931c19391cd06906d9b64704ee0fb579a5",
-        "packages/core/skills/frame-runtime/SKILL.md": "63d8549929c97d6d4ba3488806f65977ba1b2b6285872c3b34068758389e4ae3",
+        "packages/core/skills/define-widgets/SKILL.md": "2dcfcfc123c183cf253a797433c2ae12ced1df7d0266f5252018b4b66b84969f",
+        "packages/core/skills/frame-runtime/SKILL.md": "a31f8b1c6f7a4f47b5e35fdae183acd1fbb35464b13b7a48e711fccc737b074d",
         "packages/core/skills/frame-runtime/references/diagnostics.md": "baa8e02b3af5582a3273b4b0393f6936fc663746db76331f4f0811cbef7d55d7",
         "packages/core/skills/frame-runtime/references/outcomes.md": "ff82cee97d787b760c4a0b88648580b2ea5aba0e3fc44524979e317c36000b60",
         "packages/core/skills/frame-runtime/references/timelines.md": "b7a317f0db6f2cac79e8c704ca751eebd171c5f429bbc175294bbf5f527220fa",
-        "packages/core/skills/platform-adapters/SKILL.md": "0792e9f4dfcc251a443dc609853948f9cbef333c5d8464f2e5da0bea2fefffee",
-        "packages/core/skills/test-widgets/SKILL.md": "0afb5fff434de5fcd952b6771afb913da319acc74b628b3b63deb1fa954c6637",
+        "packages/core/skills/platform-adapters/SKILL.md": "cd96701e80d817b4a43847deec7f6b23c754db767d2776058bbf263aed40619e",
+        "packages/core/skills/test-widgets/SKILL.md": "1762c14200f33607d8353877072934899268ab0835aa101ebb76b0a3fb585edc",
         "packages/core/skills/test-widgets/references/deadlines.md": "e83dd1762bcc0fab617b8f818ff9c68b7c60b315cc265b615d7db33b5dc96891",
         "packages/core/skills/test-widgets/references/jest.md": "dd789b4c32e26e6853f2de5a00667f16faa6e4cd6a612973a860d1d68b189db2",
-        "packages/core/skills/write-adapter/SKILL.md": "7ee030b85ad310bdaeb5049ec34fa468cbfec420b247eeb1ba038b8b8dfb1644",
+        "packages/core/skills/write-adapter/SKILL.md": "3b259345271432ccfacc27036d6f41845cf56de5a6a79011f9c6971c10800dee",
         "packages/core/skills/write-adapter/references/render-before-the-call.md": "4bcd1309a2763f1d9fc29ab63290488aa4953e85400a3d3fe0491e11502e2ee9",
         "packages/core/src/adapter.ts": "8f652d9c3f1c921b64d34b146a37b9f54400e55ec92b58bc459e8aae5d66b2b9",
         "packages/core/src/mock/createMockAdapter.ts": "1c8861c048356fb36eeb9181bc9eb9758f9c36fd0d5494f2c6819ff0bd404178",
@@ -290,7 +290,7 @@
         "packages/core/src/utils/internal/widgets/getUnavailableAnswer.ts": "9b5cdf36da32e4ee897f29ff0633dae3fa23d83f6755ddaff48f73ae2fe75a14",
         "packages/core/src/utils/internal/widgets/mapSubmissionResult.ts": "a453473fcee0d645e76358874309f73eb9dd9911b904d6d479104aac13d1b0fc",
         "packages/core/src/utils/widget.ts": "64ddd30795bdb0684083b6d956002185cc45c0282282f8c2a79d80a1ccccbd50",
-        "packages/react/skills/react-widgets/SKILL.md": "0ea89c3777ecbdc6994674a31be2718e46fe732646a9427713729a6a6bf9d671",
+        "packages/react/skills/react-widgets/SKILL.md": "b5f9b142b04b4aeecd17514b5b7b1227050088f2f0fe381745f43e7fcc4ba00a",
         "packages/react/skills/react-widgets/references/debug-screen.md": "2034d02facd80497ab06422e25afe6e37f00ac052d9f37f439c57ec65c8bb91d",
         "packages/react/skills/react-widgets/references/testing.md": "b48a561e17df4f5c02de79c0d8273aa4ee90b400c2a00870bde129456f40c0a5",
         "packages/react/src/context/FrameProvider.tsx": "da4c921c0f38a12b9a07bb70dbdbe1097eebcb3c9668e8a3b837b038e3c9d173",
@@ -302,11 +302,11 @@
         "packages/react/src/index.ts": "07055f8aa03d11b5866988c4ab7c35b6c8c44bf9ae49e052fa37fa46770d62aa",
         "packages/react/src/types/Register.ts": "4c80c2e41a1a4560a61001b96cbc22437de7cb64fa107f035345e73d0389606f"
       },
-      "head": "85361b0811df7a6f106850e15c66b2e277a57616",
+      "head": "f328bf42ed68992b52effcb19dbb2c7ebc37beb8",
       "outcome": "updated",
-      "reason": "The Expo adapter draws on SDK 58, needs an available answer and hands over the fallback: expo-widget-adapter, platform-adapters and frame-runtime say so. The other skills change their version only.",
+      "reason": "react-native-android-widget is supported up to 0.26, and the android-widget-adapter skill says that a layout gets the placement of the version passed. The other skills change their version only.",
       "evidence": [
-        "Changed: _artifacts/domain_map.yaml, _artifacts/skill_tree.yaml, docs/adapters.md, docs/getting-started.md, docs/limitations.md, docs/mental-model.md, docs/testing.md, docs/writing-an-adapter.md, packages/adapters/android-widget/README.md, packages/adapters/android-widget/skills/android-widget-adapter/SKILL.md, packages/adapters/expo/README.md, packages/adapters/expo/skills/expo-widget-adapter/SKILL.md, packages/adapters/expo/src/expoWidget.ts, packages/adapters/expo/src/types/ExpoWidgetEnvironmentLike.ts, packages/adapters/expo/src/types/ExpoWidgetOptions.ts, packages/adapters/expo/src/types/ExpoWidgetsLike.ts, packages/adapters/expo/src/utils/constants/unavailable.ts, packages/adapters/expo/src/utils/getInitialProps.ts, packages/adapters/voltra-ios/README.md, packages/adapters/voltra-ios/skills/voltra-ios-adapter/SKILL.md, packages/core/skills/define-widgets/SKILL.md, packages/core/skills/frame-runtime/SKILL.md, packages/core/skills/platform-adapters/SKILL.md, packages/core/skills/test-widgets/SKILL.md, packages/core/skills/write-adapter/SKILL.md, packages/core/src/testing/types/WidgetAdapterHarness.ts, packages/core/src/types/FrameOptions.ts, packages/core/src/utils/Frame.ts, packages/react/skills/react-widgets/SKILL.md at 85361b0811df7a6f106850e15c66b2e277a57616"
+        "Changed: docs/adapters.md, docs/limitations.md, packages/adapters/android-widget/README.md, packages/adapters/android-widget/skills/android-widget-adapter/SKILL.md, packages/adapters/android-widget/src/androidWidget.ts, packages/adapters/android-widget/src/types/AndroidLayout.ts, packages/adapters/android-widget/src/types/AndroidWidgetOptions.ts, packages/adapters/android-widget/src/utils/publishToPlacements.ts, packages/adapters/expo/README.md, packages/adapters/expo/skills/expo-widget-adapter/SKILL.md, packages/adapters/voltra-ios/README.md, packages/adapters/voltra-ios/skills/voltra-ios-adapter/SKILL.md, packages/core/skills/define-widgets/SKILL.md, packages/core/skills/frame-runtime/SKILL.md, packages/core/skills/platform-adapters/SKILL.md, packages/core/skills/test-widgets/SKILL.md, packages/core/skills/write-adapter/SKILL.md, packages/react/skills/react-widgets/SKILL.md at f328bf42ed68992b52effcb19dbb2c7ebc37beb8"
       ]
     },
     "source:scripts/verify-release.mjs": {
@@ -334,39 +334,39 @@
       ]
     },
     "source:README.md": {
-      "fingerprint": "e02d185f180b51aebfb9ad7c5006851c681d81765f0b856827841de9b95d1999",
+      "fingerprint": "f3c087cdd90ba832fd6e72a4d68de6f7cf0545eef6009ac5713248de8c861971",
       "snapshot": {
-        "README.md": "35d0334e907e5d73f2ff4c594f888afbd259c2e07a35d97ab14d53896c6208c6"
+        "README.md": "b55296b4e4dc346673adbd0afe7cec4a19e2d8219e27be619ad2c20fbb13a3ab"
       },
-      "head": "85361b0811df7a6f106850e15c66b2e277a57616",
+      "head": "f328bf42ed68992b52effcb19dbb2c7ebc37beb8",
       "outcome": "updated",
-      "reason": "The Expo adapter draws on SDK 58, needs an available answer and hands over the fallback: expo-widget-adapter, platform-adapters and frame-runtime say so. The other skills change their version only.",
+      "reason": "react-native-android-widget is supported up to 0.26, and the android-widget-adapter skill says that a layout gets the placement of the version passed. The other skills change their version only.",
       "evidence": [
-        "Changed: README.md at 85361b0811df7a6f106850e15c66b2e277a57616"
+        "Changed: README.md at f328bf42ed68992b52effcb19dbb2c7ebc37beb8"
       ]
     },
     "source:packages/core/README.md": {
-      "fingerprint": "14b4b2fd75ecfb8ee8cd1790dd97242f864116484faadf736ce4a8f031e9f86a",
+      "fingerprint": "c6dd0e8b56e0b7f29dd6783096dde9976a47c24ad3628fa0a61c22b8ce0819e2",
       "snapshot": {
-        "packages/core/README.md": "aaaab481aee6245b438305d058b52957c78c0225541548970f3859e72243746d"
+        "packages/core/README.md": "4b90d1a720dd94d7512748b1b895bd588658074d967f47ca36efc778ac04a242"
       },
-      "head": "85361b0811df7a6f106850e15c66b2e277a57616",
+      "head": "f328bf42ed68992b52effcb19dbb2c7ebc37beb8",
       "outcome": "updated",
-      "reason": "The Expo adapter draws on SDK 58, needs an available answer and hands over the fallback: expo-widget-adapter, platform-adapters and frame-runtime say so. The other skills change their version only.",
+      "reason": "react-native-android-widget is supported up to 0.26, and the android-widget-adapter skill says that a layout gets the placement of the version passed. The other skills change their version only.",
       "evidence": [
-        "Changed: packages/core/README.md at 85361b0811df7a6f106850e15c66b2e277a57616"
+        "Changed: packages/core/README.md at f328bf42ed68992b52effcb19dbb2c7ebc37beb8"
       ]
     },
     "source:packages/react/README.md": {
-      "fingerprint": "c7a6520f9707cdb870f672a3755b031d25854adbd118c1bc74042ad7c48e4a24",
+      "fingerprint": "78914aa365d1c3dec51ae619674e1dae6a7fa263ef4426f0a4e0f060c06754f7",
       "snapshot": {
-        "packages/react/README.md": "fa31fd2a87c8601cf41b27d68379cd98acddd26c7e59b66d45ac1f3bd915eeb0"
+        "packages/react/README.md": "6f0f3cd9b769f4bbd64783f60c389c661f06ebf502dce18ce3d450ee06906c47"
       },
-      "head": "85361b0811df7a6f106850e15c66b2e277a57616",
+      "head": "f328bf42ed68992b52effcb19dbb2c7ebc37beb8",
       "outcome": "updated",
-      "reason": "The Expo adapter draws on SDK 58, needs an available answer and hands over the fallback: expo-widget-adapter, platform-adapters and frame-runtime say so. The other skills change their version only.",
+      "reason": "react-native-android-widget is supported up to 0.26, and the android-widget-adapter skill says that a layout gets the placement of the version passed. The other skills change their version only.",
       "evidence": [
-        "Changed: packages/react/README.md at 85361b0811df7a6f106850e15c66b2e277a57616"
+        "Changed: packages/react/README.md at f328bf42ed68992b52effcb19dbb2c7ebc37beb8"
       ]
     },
     "source:scripts/snippets/ambient.d.ts": {
@@ -435,15 +435,15 @@
       ]
     },
     "source:CHANGELOG.md": {
-      "fingerprint": "6a6c77accf9beda7980da6be8afe067f4c4e13a7a6ed37e3cfe038f2fa6a6e0d",
+      "fingerprint": "70598d165ae8c914784fcb57498511b3041d0de84356c453b5d7c99679a64092",
       "snapshot": {
-        "CHANGELOG.md": "c805731d717ca0fdeae55a607fa10df04e61168904374f4a09e66fc87cf6e9ae"
+        "CHANGELOG.md": "74a5fcf5a6a5b7d2a0dcf45e8b309f77c87d307375f806170677c73364e047e8"
       },
-      "head": "85361b0811df7a6f106850e15c66b2e277a57616",
+      "head": "f328bf42ed68992b52effcb19dbb2c7ebc37beb8",
       "outcome": "updated",
-      "reason": "The Expo adapter draws on SDK 58, needs an available answer and hands over the fallback: expo-widget-adapter, platform-adapters and frame-runtime say so. The other skills change their version only.",
+      "reason": "react-native-android-widget is supported up to 0.26, and the android-widget-adapter skill says that a layout gets the placement of the version passed. The other skills change their version only.",
       "evidence": [
-        "Changed: CHANGELOG.md at 85361b0811df7a6f106850e15c66b2e277a57616"
+        "Changed: CHANGELOG.md at f328bf42ed68992b52effcb19dbb2c7ebc37beb8"
       ]
     },
     "source:scripts/verify-packages.mjs": {
@@ -2952,6 +2952,42 @@
       "reason": "The Expo adapter draws on SDK 58, needs an available answer and hands over the fallback: expo-widget-adapter, platform-adapters and frame-runtime say so. The other skills change their version only.",
       "evidence": [
         "Changed: packages/core/src/types/WidgetAdapterOf.ts at 85361b0811df7a6f106850e15c66b2e277a57616"
+      ]
+    },
+    "source:packages/adapters/android-widget/src/androidWidget.contracts.tsx": {
+      "fingerprint": "11e9819a82b8460e372b4dda9aa3372dba25738e2d0b8459db47d60867199bea",
+      "snapshot": {
+        "packages/adapters/android-widget/src/androidWidget.contracts.tsx": "52f91d1c251866c9e66ebbcd67becc47c150df0fed9a071dc6027b33d2916e71"
+      },
+      "head": "f328bf42ed68992b52effcb19dbb2c7ebc37beb8",
+      "outcome": "updated",
+      "reason": "react-native-android-widget is supported up to 0.26, and the android-widget-adapter skill says that a layout gets the placement of the version passed. The other skills change their version only.",
+      "evidence": [
+        "Changed: packages/adapters/android-widget/src/androidWidget.contracts.tsx at f328bf42ed68992b52effcb19dbb2c7ebc37beb8"
+      ]
+    },
+    "source:packages/adapters/android-widget/src/types/AndroidWidgetsLike.ts": {
+      "fingerprint": "1c0dbf26bde34c9c77b818ba4a18979da963f358c3c859340c422062f23068c8",
+      "snapshot": {
+        "packages/adapters/android-widget/src/types/AndroidWidgetsLike.ts": "2612035b3991a3d294d7f88a98191d36bdb6defe8604f741097f64cb985f9b49"
+      },
+      "head": "f328bf42ed68992b52effcb19dbb2c7ebc37beb8",
+      "outcome": "updated",
+      "reason": "react-native-android-widget is supported up to 0.26, and the android-widget-adapter skill says that a layout gets the placement of the version passed. The other skills change their version only.",
+      "evidence": [
+        "Changed: packages/adapters/android-widget/src/types/AndroidWidgetsLike.ts at f328bf42ed68992b52effcb19dbb2c7ebc37beb8"
+      ]
+    },
+    "source:packages/adapters/android-widget/src/types/WidgetInfoLike.ts": {
+      "fingerprint": "6cf53d38513e317f4cb29da145d8a3184837b2d3f0aea85356c19122cb85b5a8",
+      "snapshot": {
+        "packages/adapters/android-widget/src/types/WidgetInfoLike.ts": "2e22b0b5bc3e43b66e661d7a0dca3554683071a04e7affdf89693f16345be79c"
+      },
+      "head": "f328bf42ed68992b52effcb19dbb2c7ebc37beb8",
+      "outcome": "updated",
+      "reason": "react-native-android-widget is supported up to 0.26, and the android-widget-adapter skill says that a layout gets the placement of the version passed. The other skills change their version only.",
+      "evidence": [
+        "Changed: packages/adapters/android-widget/src/types/WidgetInfoLike.ts at f328bf42ed68992b52effcb19dbb2c7ebc37beb8"
       ]
     }
   }
