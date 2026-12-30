@@ -34,7 +34,7 @@ Each adapter's README lists what Frame does not normalize. The ones that matter 
 | Type contracts against the real SDK's types               | Yes           | Yes                | Yes                      |
 | A native development build                                | iOS simulator | iOS simulator      | Android emulator, API 36 |
 | A rendered home screen widget                             | Yes           | Yes                | Yes                      |
-| A physical device                                         | No            | No                 | No                       |
+| A physical device                                         | No            | No                 | Galaxy A14, Android 15   |
 
 On 2026-10-30, the packed 0.1.0 candidates ran in an isolated native application with Expo 57.0.26 and React Native 0.86.3. The iOS runs used an iPhone 17 Pro simulator on iOS 26.5; Android used a Pixel 10 emulator on API 36.
 
@@ -49,11 +49,19 @@ On 2026-12-30, the packed 0.2.0 candidate ran with Expo 58.1.5, React Native 0.8
 - **Android widget adapter, react-native-android-widget 0.22.1 and 0.26.1:** beside the Expo adapter in one application and one Frame. Before placement a publication answered `skipped`. After placement the launcher showed the published value, a duplicate answered `unchanged`, a schedule and a readback answered `unavailable`, and a context reset brought the fallback back.
 - **Voltra adapter, @use-voltra/ios-client 2.9.1:** a snapshot, a duplicate, a reload, a three-entry timeline that finished in the background and a context reset answered and showed what they should.
 
-These are manual native smoke checks, separate from the automated test suite. They do not establish physical-device behavior, long-term refresh budgets, every widget family or every launcher. A provider call returning still does not prove that a later host redraw happened.
+The same evening, the packed 0.2.1 ran in a release build of that application on a phone, a Samsung Galaxy A14 with Android 15, with react-native-android-widget 0.26.1:
+
+- Before placement a publication answered `skipped`. After placement the home screen showed the published value, and a duplicate answered `unchanged`.
+- Of five quick publications, four answered `superseded` and the home screen showed the last one.
+- A publication with a context reset right after it answered `expired`, and the home screen showed the fallback.
+- The value stayed on the home screen after the system had ended the application's process. After a force stop, the next start of the application drew the fallback.
+- A second widget of the same kind showed the fallback until the next publication.
+
+These are manual native smoke checks, separate from the automated test suite. They do not establish the behavior of iOS on a physical device, long-term refresh budgets, every widget family or every launcher. A provider call returning still does not prove that a later host redraw happened.
 
 ## What a phone could tell in ten minutes
 
-None of this has run on a phone. The example app has a card for each step, over `expo-widgets` on iOS:
+On an iPhone, none of this has run. The example app has a card for each step, over `expo-widgets`:
 
 1. `pnpm --filter example-expo ios --device`, and place the **Habit streak** widget.
 2. Publish, lock the phone, unlock it. Does the home screen show the value, and after how long?
@@ -63,7 +71,7 @@ None of this has run on a phone. The example app has a card for each step, over 
 6. Force quit the app right after a publication, open it again, and switch the account.
 7. Read back, and compare with the home screen.
 
-Steps 4 and 5 matter most. For Voltra and Android there is no example app: repeat steps 2 to 5 in an application that has them, and on Android also remove the widget, publish, and place it again.
+Steps 4 and 5 matter most. For Voltra there is no example app: repeat steps 2 to 5 in an application that has it. On Android, step 3 and a context reset ran on a phone, as said above. What is left there is to remove the widget, publish, and place it again.
 
 ## Native project setup
 
