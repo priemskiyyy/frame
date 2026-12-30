@@ -140,7 +140,9 @@ Native smoke check, 2026-10-30: the packed 0.1.0 candidate ran against the real 
 
 On 2026-12-30 it ran in release builds of an Expo 58.1.5 app beside the Expo adapter, on an Android emulator with API 36, with 0.22.1 and with 0.26.1: `skipped` before placement, then a published value on the launcher, `unchanged` for a duplicate, and the fallback after a context reset.
 
-What did not run: a physical device, other launchers, resizing, click actions or long-term background behavior. The native smoke check is separate from the automated test suite.
+The same evening the packed 0.2.1 ran with 0.26.1 on a phone, a Samsung Galaxy A14 with Android 15: the same answers, `superseded` for four of five quick publications with the last one on the home screen, and a value that stayed there after the system had ended the process.
+
+What did not run: other launchers, resizing, click actions or long-term background behavior. The native smoke check is separate from the automated test suite.
 
 ## License
 

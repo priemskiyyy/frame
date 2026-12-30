@@ -3,10 +3,10 @@
   "baseline": "246de8188d235b12fda0d4af582fe42497ccec3b",
   "items": {
     "skill:packages/adapters/android-widget/skills/android-widget-adapter/SKILL.md": {
-      "fingerprint": "e52393298f7b9c379f858d1b7061740d733846c38f6fb21b5ab31b5e364845a1",
+      "fingerprint": "e9af0279e0d3cc1d355c6dece429c1f21aa5de9f5270fc31f22748b2062eed88",
       "snapshot": {
-        "docs/limitations.md": "1273a7da8d074a6e6a413ac093ec64b48fca2c19209ee3abec553662de08cb10",
-        "packages/adapters/android-widget/README.md": "31cc151d4aa6a634e17086d8e02ab47d8ba45609f095b970f5527aa3f02c3aa2",
+        "docs/limitations.md": "bfd08420f8b3fbbb97059f16ce35b1955a00a676742daefb11663fe99e5469b8",
+        "packages/adapters/android-widget/README.md": "a8f7a430a4fcd4be415d69c2560e034e938ccf5d3d5ab8a6e78783a285ea4555",
         "packages/adapters/android-widget/skills/android-widget-adapter/SKILL.md": "4ce9b98ce1ad1bc1891c7e8197716b676c41cd10d90dbddcee956299584029e7",
         "packages/adapters/android-widget/src/androidWidget.ts": "f8f4131bb7dc8e0b22f2c6ea01a9a29a20debb375cf2cd29953666873a21453b",
         "packages/adapters/android-widget/src/types/AndroidLayout.ts": "78bad8316f71d1322ec7c378da35dec327ba31641a19563098862be7dd77a225",
@@ -16,11 +16,11 @@
         "packages/adapters/android-widget/src/utils/constants/unavailable.ts": "abf5b34c4028da1db40e55aa1c0f13b67c77d013a1aa3136e9ba4dc0d143eb70",
         "packages/adapters/android-widget/src/utils/publishToPlacements.ts": "f769989e2afae2716429683b5b26d6aafe839907e97041643f3ee8f1ba40ca12"
       },
-      "head": "f328bf42ed68992b52effcb19dbb2c7ebc37beb8",
-      "outcome": "updated",
-      "reason": "react-native-android-widget is supported up to 0.26, and the android-widget-adapter skill says that a layout gets the placement of the version passed. The other skills change their version only.",
+      "head": "d79b7ae47c427b81cf333ddda6098992da04e13d",
+      "outcome": "no-change",
+      "reason": "only what ran on a phone is new; the skills' calls stay",
       "evidence": [
-        "Changed: docs/limitations.md, packages/adapters/android-widget/README.md, packages/adapters/android-widget/skills/android-widget-adapter/SKILL.md, packages/adapters/android-widget/src/androidWidget.ts, packages/adapters/android-widget/src/types/AndroidLayout.ts, packages/adapters/android-widget/src/types/AndroidWidgetOptions.ts, packages/adapters/android-widget/src/utils/publishToPlacements.ts at f328bf42ed68992b52effcb19dbb2c7ebc37beb8"
+        "Changed: docs/limitations.md, packages/adapters/android-widget/README.md at d79b7ae47c427b81cf333ddda6098992da04e13d"
       ]
     },
     "skill:packages/adapters/expo/skills/expo-widget-adapter/SKILL.md": {
@@ -117,10 +117,10 @@
       ]
     },
     "skill:packages/core/skills/platform-adapters/SKILL.md": {
-      "fingerprint": "611006ba53aeb55052196fbe96ef9b99bacc9ebac393b8b92fed68b9ebe04bda",
+      "fingerprint": "3eed7393a1ad4a9433425b807e7ea32ecf0d51bb71a1f94bea2df992e48c6365",
       "snapshot": {
         "docs/adapters.md": "2c980b427e71e460efc91097fa6cd9a9eb6964bbb5a04d5494d5446cf353353b",
-        "docs/limitations.md": "1273a7da8d074a6e6a413ac093ec64b48fca2c19209ee3abec553662de08cb10",
+        "docs/limitations.md": "bfd08420f8b3fbbb97059f16ce35b1955a00a676742daefb11663fe99e5469b8",
         "docs/timelines.md": "8dff19bab5c4774aee0776f9b52c95f8ecaee3c7d2c9f1d9fab6ab096136e02c",
         "packages/core/skills/platform-adapters/SKILL.md": "cd96701e80d817b4a43847deec7f6b23c754db767d2776058bbf263aed40619e",
         "packages/core/src/types/FrameOptions.ts": "7321dd742e9f057734d2156fa272aaf0a1cd13378777728fcba27e82487032cb",
@@ -128,11 +128,11 @@
         "packages/core/src/utils/internal/widgets/WidgetHost.ts": "e6ce861b49e75964b65d1cc67f6a4fe0f00232cfaeff5046d7aefb32d6f152d2",
         "packages/core/src/utils/internal/widgets/getUnavailableAnswer.ts": "9b5cdf36da32e4ee897f29ff0633dae3fa23d83f6755ddaff48f73ae2fe75a14"
       },
-      "head": "f328bf42ed68992b52effcb19dbb2c7ebc37beb8",
-      "outcome": "updated",
-      "reason": "react-native-android-widget is supported up to 0.26, and the android-widget-adapter skill says that a layout gets the placement of the version passed. The other skills change their version only.",
+      "head": "d79b7ae47c427b81cf333ddda6098992da04e13d",
+      "outcome": "no-change",
+      "reason": "only what ran on a phone is new; the skills' calls stay",
       "evidence": [
-        "Changed: docs/adapters.md, docs/limitations.md, packages/core/skills/platform-adapters/SKILL.md at f328bf42ed68992b52effcb19dbb2c7ebc37beb8"
+        "Changed: docs/limitations.md at d79b7ae47c427b81cf333ddda6098992da04e13d"
       ]
     },
     "skill:packages/core/skills/test-widgets/SKILL.md": {
@@ -205,14 +205,14 @@
       ]
     },
     "planning:_artifacts": {
-      "fingerprint": "617c3379e9c1f6e9a0f888ff0ef73e7da36bba993b428e9478cb80c08fdb0780",
+      "fingerprint": "66b9a16d84b13e7cc6cfe9363e57100fdeedcd4f150a9d073153ac2859fe5dfb",
       "snapshot": {
         "_artifacts/domain_map.yaml": "3efd63cfa03a0983fbb226e318d5d5b44356bbaca55adc9f447f3b6856b43797",
         "_artifacts/skill_spec.md": "622c28be4e5b2cf011b65e1221aa7ed5f871387e8b2055866b7cdd8c2876f7c4",
         "_artifacts/skill_tree.yaml": "af3f4e7586b8ed461ae8aad7cdf244a92705be0af90dabcfd33c571b5e9a639f",
         "docs/adapters.md": "2c980b427e71e460efc91097fa6cd9a9eb6964bbb5a04d5494d5446cf353353b",
         "docs/getting-started.md": "fca8c9bd96a0d2690a1c47b2389c0e6dddc60acff847a9bd545cb0763ac9fbb8",
-        "docs/limitations.md": "1273a7da8d074a6e6a413ac093ec64b48fca2c19209ee3abec553662de08cb10",
+        "docs/limitations.md": "bfd08420f8b3fbbb97059f16ce35b1955a00a676742daefb11663fe99e5469b8",
         "docs/mental-model.md": "d19242fc9659f1d02e9101ec002d4a178c94db828c5c39e8cb047583c5901c50",
         "docs/outcomes.md": "3375998355330f5610628ebcc48d936f43ec8d756aada0e8555406192016cdf1",
         "docs/react.md": "6198c95e5866fa7fba117aa95e84821be1d20ba51c1ed821db302fb3fa787904",
@@ -220,7 +220,7 @@
         "docs/testing.md": "b6a727ed942409a685f6727d2bcd7a27bc2d53477eff3d9875637356b55f0534",
         "docs/timelines.md": "8dff19bab5c4774aee0776f9b52c95f8ecaee3c7d2c9f1d9fab6ab096136e02c",
         "docs/writing-an-adapter.md": "997b5d4292694e8b020457cf1740d1e12f4f706bbdda77ed33936531758135a9",
-        "packages/adapters/android-widget/README.md": "31cc151d4aa6a634e17086d8e02ab47d8ba45609f095b970f5527aa3f02c3aa2",
+        "packages/adapters/android-widget/README.md": "a8f7a430a4fcd4be415d69c2560e034e938ccf5d3d5ab8a6e78783a285ea4555",
         "packages/adapters/android-widget/skills/android-widget-adapter/SKILL.md": "4ce9b98ce1ad1bc1891c7e8197716b676c41cd10d90dbddcee956299584029e7",
         "packages/adapters/android-widget/src/androidWidget.ts": "f8f4131bb7dc8e0b22f2c6ea01a9a29a20debb375cf2cd29953666873a21453b",
         "packages/adapters/android-widget/src/types/AndroidLayout.ts": "78bad8316f71d1322ec7c378da35dec327ba31641a19563098862be7dd77a225",
@@ -302,11 +302,11 @@
         "packages/react/src/index.ts": "07055f8aa03d11b5866988c4ab7c35b6c8c44bf9ae49e052fa37fa46770d62aa",
         "packages/react/src/types/Register.ts": "4c80c2e41a1a4560a61001b96cbc22437de7cb64fa107f035345e73d0389606f"
       },
-      "head": "f328bf42ed68992b52effcb19dbb2c7ebc37beb8",
-      "outcome": "updated",
-      "reason": "react-native-android-widget is supported up to 0.26, and the android-widget-adapter skill says that a layout gets the placement of the version passed. The other skills change their version only.",
+      "head": "d79b7ae47c427b81cf333ddda6098992da04e13d",
+      "outcome": "no-change",
+      "reason": "only what ran on a phone is new; the skills' calls stay",
       "evidence": [
-        "Changed: docs/adapters.md, docs/limitations.md, packages/adapters/android-widget/README.md, packages/adapters/android-widget/skills/android-widget-adapter/SKILL.md, packages/adapters/android-widget/src/androidWidget.ts, packages/adapters/android-widget/src/types/AndroidLayout.ts, packages/adapters/android-widget/src/types/AndroidWidgetOptions.ts, packages/adapters/android-widget/src/utils/publishToPlacements.ts, packages/adapters/expo/README.md, packages/adapters/expo/skills/expo-widget-adapter/SKILL.md, packages/adapters/voltra-ios/README.md, packages/adapters/voltra-ios/skills/voltra-ios-adapter/SKILL.md, packages/core/skills/define-widgets/SKILL.md, packages/core/skills/frame-runtime/SKILL.md, packages/core/skills/platform-adapters/SKILL.md, packages/core/skills/test-widgets/SKILL.md, packages/core/skills/write-adapter/SKILL.md, packages/react/skills/react-widgets/SKILL.md at f328bf42ed68992b52effcb19dbb2c7ebc37beb8"
+        "Changed: docs/limitations.md, packages/adapters/android-widget/README.md at d79b7ae47c427b81cf333ddda6098992da04e13d"
       ]
     },
     "source:scripts/verify-release.mjs": {
@@ -334,15 +334,15 @@
       ]
     },
     "source:README.md": {
-      "fingerprint": "f3c087cdd90ba832fd6e72a4d68de6f7cf0545eef6009ac5713248de8c861971",
+      "fingerprint": "382e47c695356df977e843985037fb361b9d525e580ad6238b151eb7202093cd",
       "snapshot": {
-        "README.md": "b55296b4e4dc346673adbd0afe7cec4a19e2d8219e27be619ad2c20fbb13a3ab"
+        "README.md": "23b16aae277fe9724cbdf76d8fe135789def16535226151e5f5c397eec5e5ad9"
       },
-      "head": "f328bf42ed68992b52effcb19dbb2c7ebc37beb8",
-      "outcome": "updated",
-      "reason": "react-native-android-widget is supported up to 0.26, and the android-widget-adapter skill says that a layout gets the placement of the version passed. The other skills change their version only.",
+      "head": "d79b7ae47c427b81cf333ddda6098992da04e13d",
+      "outcome": "no-change",
+      "reason": "only what ran on a phone is new; the skills' calls stay",
       "evidence": [
-        "Changed: README.md at f328bf42ed68992b52effcb19dbb2c7ebc37beb8"
+        "Changed: README.md at d79b7ae47c427b81cf333ddda6098992da04e13d"
       ]
     },
     "source:packages/core/README.md": {
