@@ -5,7 +5,7 @@ metadata:
   purpose: "Teach how a Frame picks the first adapter that can work in the current runtime, so application code publishes through one handle on every platform and reads unavailable outcomes instead of branching on the platform or calling a provider that is not there."
   type: core
   library: "@priemskiyyy/frame"
-  library_version: "0.1.2"
+  library_version: "0.2.0"
 sources:
   - src/utils/internal/widgets/WidgetHost.ts
   - src/utils/internal/widgets/getUnavailableAnswer.ts
@@ -25,7 +25,7 @@ Read frame-runtime first.
 ## Rules
 
 - List every platform's adapters in one ordered `adapters` list; each widget is hosted by the first that opens (see Setup).
-- Give an adapter whose provider has no platform probe an `available` answer, such as `() => Platform.OS === "android"` (see An Android adapter that is always available).
+- Give an adapter whose provider has no platform probe an `available` answer: `() => Platform.OS === "ios"` for Expo, `() => Platform.OS === "android"` for the Android adapter (see An Android adapter that is always available).
 - Keep an SDK that throws at import, such as Voltra, in a platform file like `frame.ios.tsx` (see Keep a provider that cannot be imported out of a bundle).
 - Never branch on the platform around a publish; read the `unavailable` outcome instead (see Branching on the platform around publishes).
 - Run `frame.prepare()` at launch before hiding a feature for a widget that cannot be shown (see Say why a widget cannot be shown here).
@@ -70,7 +70,11 @@ const StreakCard: AndroidLayout<StreakData> = (data) => (
 export const frame = new Frame({
   widgets: { streak },
   adapters: [
-    expoWidget(streak, { sdk: ExpoWidgets, render: StreakView }),
+    expoWidget(streak, {
+      sdk: ExpoWidgets,
+      render: StreakView,
+      available: () => Platform.OS === "ios",
+    }),
     androidWidget(streak, {
       sdk: AndroidWidgets,
       render: StreakCard,
@@ -83,7 +87,7 @@ export const frame = new Frame({
 What this list does on each platform:
 
 - On iOS the Expo adapter opens, and the Android adapter is never opened.
-- On Android `expo-widgets` reports no shared directory, so the Expo adapter answers `unavailable` and the Android adapter is tried.
+- On Android the Expo adapter's `available` says no, so it answers `unavailable` and the Android adapter is tried.
 - On the web both answer `unavailable`, and every request answers `unavailable` with both reasons.
 
 `adapters` is typed by `widgets`: an adapter for a widget the Frame does not list is a type error, and throws `INVALID_CONFIGURATION` where the types were widened.
@@ -132,11 +136,11 @@ export const frame = new Frame({ widgets: { streak } });
 
 Whether an SDK can be imported where it does not run varies:
 
-| SDK                           | Off its platform                                                                                              |
-| ----------------------------- | ------------------------------------------------------------------------------------------------------------- |
-| `expo-widgets`                | Ships a stub for Android and the web. On an iOS binary without its native module (Expo Go) the import throws. |
-| `@use-voltra/ios-client`      | No stub: importing it on the web is expected to throw.                                                        |
-| `react-native-android-widget` | Imports everywhere and lists no widgets off Android.                                                          |
+| SDK                           | Off its platform                                                                                                              |
+| ----------------------------- | ----------------------------------------------------------------------------------------------------------------------------- |
+| `expo-widgets`                | Runs on Android since SDK 58 and ships a stub for the web. On a binary without its native module (Expo Go) the import throws. |
+| `@use-voltra/ios-client`      | No stub: importing it on the web is expected to throw.                                                                        |
+| `react-native-android-widget` | Imports everywhere and lists no widgets off Android.                                                                          |
 
 ### Say why a widget cannot be shown here
 
@@ -203,11 +207,11 @@ Word every status in a lookup that `satisfies Record<ReloadOutcome["status"], st
 
 An operation the hosting adapter does not provide answers `unavailable` with a reason naming the adapter and the method. Frame never emulates it with a timer or a second provider call.
 
-| Adapter        | How it knows it cannot work                                                          |
-| -------------- | ------------------------------------------------------------------------------------ |
-| Expo           | `expo-widgets` reports no shared widgets directory: no native side, or no App Group. |
-| Voltra iOS     | Voltra's `assertRunningOnApple`, or the application's `available` when given.        |
-| Android widget | The application's required `available`. The SDK has no platform probe.               |
+| Adapter        | How it knows it cannot work                                                                                       |
+| -------------- | ----------------------------------------------------------------------------------------------------------------- |
+| Expo           | The application's required `available`, then a missing shared widgets directory: no native side, or no App Group. |
+| Voltra iOS     | Voltra's `assertRunningOnApple`, or the application's `available` when given.                                     |
+| Android widget | The application's required `available`. The SDK has no platform probe.                                            |
 
 ## Common Mistakes
 

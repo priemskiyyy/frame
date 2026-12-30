@@ -2,7 +2,7 @@
 
 The Frame runtime: typed, validated, ordered publication of widget data, with outcomes that say only what is known. It has no dependencies and calls no provider by itself; an adapter does that, through the SDK your application already configured.
 
-Version 0.1.2 is a preview. APIs may change before 1.0. See the [verification limits](https://github.com/priemskiyyy/frame/blob/main/docs/limitations.md) before adopting an adapter.
+Version 0.2.0 is a preview. APIs may change before 1.0. See the [verification limits](https://github.com/priemskiyyy/frame/blob/main/docs/limitations.md) before adopting an adapter.
 
 ## Installation
 
@@ -40,10 +40,17 @@ export const streak = widget({
 import { Frame } from "@priemskiyyy/frame";
 import { expoWidget } from "@priemskiyyy/frame-expo";
 import * as ExpoWidgets from "expo-widgets";
+import { Platform } from "react-native";
 
 export const frame = new Frame({
   widgets: { streak },
-  adapters: [expoWidget(streak, { sdk: ExpoWidgets, render: StreakView })],
+  adapters: [
+    expoWidget(streak, {
+      sdk: ExpoWidgets,
+      render: StreakView,
+      available: () => Platform.OS === "ios",
+    }),
+  ],
 });
 ```
 

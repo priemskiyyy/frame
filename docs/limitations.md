@@ -42,6 +42,11 @@ On 2026-10-30, the packed 0.1.0 candidates ran in an isolated native application
 - **Voltra, @use-voltra/ios-client 2.3.2:** snapshots, replacements, reload and a three-entry timeline returned `submitted`; duplicates answered `unchanged`, and invalid data answered `invalid`. The installed home screen widget displayed the first and final scheduled values while the application stayed in the background. Readback correctly answered `unavailable`.
 - **Android, react-native-android-widget 0.22.1:** an unplaced widget answered `skipped`. After placement, snapshots and replacements returned `submitted`, and the launcher visibly displayed the replacement value. A duplicate answered `unchanged`, invalid data was refused, and unsupported reload and readback answered `unavailable`.
 
+On 2026-12-30, the packed 0.2.0 candidate ran with Expo 58.1.5, React Native 0.88.2 and expo-widgets 58.0.35 in release builds, on an iPhone 17 Pro simulator with iOS 26.5 and an Android emulator with API 36:
+
+- **iOS:** a widget placed before the first publication drew the fallback. A snapshot, a duplicate, a readback, a three-entry timeline that finished in the background and a context reset answered and showed what they should.
+- **Android:** the Expo adapter answered `unavailable` through `available`, and the next adapter hosted the widget. The Voltra and Android widget adapters did not run on Expo 58.
+
 These are manual native smoke checks, separate from the automated test suite. They do not establish physical-device behavior, long-term refresh budgets, every widget family or every launcher. A provider call returning still does not prove that a later host redraw happened.
 
 ## What a phone could tell in ten minutes

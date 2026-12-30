@@ -6,7 +6,7 @@ description: Install Frame, describe a widget, publish typed data to a home scre
 
 This page takes one widget from nothing to a published value on an iOS home screen, then reads the outcome. It uses Expo and `expo-widgets`; [adapters](adapters.md) lists the other providers.
 
-You need an Expo app on SDK 57 built as a development build, because Expo Go cannot host widgets, TypeScript 5.4 or newer, and React 19.2 for the hooks. Frame never configures `expo-widgets`: set it up as its own documentation says, with the config plugin, an App Group and a widget declared with the same name as the definition below.
+You need an Expo app on SDK 58 ([on SDK 57](adapters.md#expo-sdk-57-and-58), install Frame 0.1) built as a development build, because Expo Go cannot host widgets, TypeScript 5.4 or newer, and React 19.2 for the hooks. Frame never configures `expo-widgets`: set it up as its own documentation says, with the config plugin, an App Group and a widget declared with the same name as the definition below.
 
 ## Install
 
@@ -35,7 +35,7 @@ export const streak = widget({
 });
 ```
 
-`name` is the widget kind the provider installs. `schema` describes the final value, and a value it would change is refused, not fixed. `fallback` is what `reset()` shows.
+`name` is the widget kind the provider installs. `schema` describes the final value, and a value it would change is refused, not fixed. `fallback` is what `reset()` shows, and what a widget placed before the first publication draws.
 
 ## Say what draws it
 
@@ -48,6 +48,7 @@ import { expoWidget } from "@priemskiyyy/frame-expo";
 import type { ExpoLayout } from "@priemskiyyy/frame-expo";
 import { Text, VStack } from "@expo/ui/swift-ui";
 import * as ExpoWidgets from "expo-widgets";
+import { Platform } from "react-native";
 
 import { streak } from "./widgets/streak";
 
@@ -64,7 +65,13 @@ const StreakView: ExpoLayout<{ habit: string; days: number }> = (props) => {
 
 export const frame = new Frame({
   widgets: { streak },
-  adapters: [expoWidget(streak, { sdk: ExpoWidgets, render: StreakView })],
+  adapters: [
+    expoWidget(streak, {
+      sdk: ExpoWidgets,
+      render: StreakView,
+      available: () => Platform.OS === "ios",
+    }),
+  ],
 });
 ```
 

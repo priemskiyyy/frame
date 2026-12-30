@@ -37,7 +37,11 @@ import * as AndroidWidgets from "react-native-android-widget";
 const frame = new Frame({
   widgets: { streak },
   adapters: [
-    expoWidget(streak, { sdk: ExpoWidgets, render: StreakView }),
+    expoWidget(streak, {
+      sdk: ExpoWidgets,
+      render: StreakView,
+      available: () => Platform.OS === "ios",
+    }),
     androidWidget(streak, {
       sdk: AndroidWidgets,
       render: StreakCard,
@@ -47,7 +51,7 @@ const frame = new Frame({
 });
 ```
 
-On iOS the Expo adapter opens. On Android it answers `unavailable`, so the Android adapter is tried. Where neither can work, such as the web, every request answers `unavailable` with the reasons. An adapter never calls a provider that is not there, and a silent success is a defect.
+On iOS the Expo adapter opens. On Android its `available` says no, so the Android adapter is tried. Where neither can work, such as the web, every request answers `unavailable` with the reasons. An adapter never calls a provider that is not there, and a silent success is a defect.
 
 An adapter is cold. Creating one calls nothing, and it takes the SDK your application already configured as an option, never importing or configuring it.
 
