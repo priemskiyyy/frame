@@ -4,6 +4,12 @@ All notable changes to this project are documented here. The format follows [Kee
 
 ## [Unreleased]
 
+## [0.2.1] - 2026-12-30
+
+### Added
+
+- `@priemskiyyy/frame-android-widget`: Supports `react-native-android-widget` up to 0.26, the version an install brings today; the range was `>=0.22.1 <0.23`. `androidWidget` takes the type of a placement from the `sdk`, so a layout written against the `WidgetInfo` of 0.24 or newer compiles and sees `screenInfo.fontScale`.
+
 ## [0.2.0] - 2026-12-30
 
 Frame 0.2 draws iOS widgets on Expo SDK 58. An app on Expo SDK 57 stays on Frame 0.1.
@@ -61,7 +67,8 @@ Initial preview. The API may change before 1.0. See the documented native verifi
 - `examples/expo`: Frame Studio, a showcase app over a real widget and over the mock.
 - Native smoke checks for all three adapters, including rendered home screen widgets on iOS 26.5 and Android API 36; the verification limits record the operations and native setup corrections.
 
-[Unreleased]: https://github.com/priemskiyyy/frame/compare/v0.2.0...HEAD
+[Unreleased]: https://github.com/priemskiyyy/frame/compare/v0.2.1...HEAD
+[0.2.1]: https://github.com/priemskiyyy/frame/compare/v0.2.0...v0.2.1
 [0.2.0]: https://github.com/priemskiyyy/frame/compare/v0.1.2...v0.2.0
 [0.1.2]: https://github.com/priemskiyyy/frame/compare/v0.1.1...v0.1.2
 [0.1.1]: https://github.com/priemskiyyy/frame/compare/v0.1.0...v0.1.1
