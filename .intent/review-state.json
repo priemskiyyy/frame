@@ -3,11 +3,11 @@
   "baseline": "246de8188d235b12fda0d4af582fe42497ccec3b",
   "items": {
     "skill:packages/adapters/android-widget/skills/android-widget-adapter/SKILL.md": {
-      "fingerprint": "c3e40827f28ef9729b8c77f09eb567118d40307cf0814c4e1e2440b2d0229688",
+      "fingerprint": "9314517b7da4f97c170f9ebb098fa70b385fd758bac73a94416b9f5299de6cf2",
       "snapshot": {
-        "docs/limitations.md": "113337570c0383eb7d01731cbe26615b5dfa8f517a75495df591470592bad837",
-        "packages/adapters/android-widget/README.md": "6b2a72fffef3665fb6ba423561556a576cde6b8290814525bb62c64a67b8f0c1",
-        "packages/adapters/android-widget/skills/android-widget-adapter/SKILL.md": "01d64e50e4557b496aba0f1eb62ac63a890694232925efd9ca3f497747523187",
+        "docs/limitations.md": "2c5700b04ef4afcb7a0da484e8380cdab40d991c5b03b6a289f07c3e012e99c5",
+        "packages/adapters/android-widget/README.md": "a29c178f4eaa49a9a65649f92007c3e2e03b5ee681da1da068e2fda3eefd939f",
+        "packages/adapters/android-widget/skills/android-widget-adapter/SKILL.md": "0fa41aa4667d67ea2b673e50c64ff5a2f553d36aa78556a0a4ddf325c04238e1",
         "packages/adapters/android-widget/src/androidWidget.ts": "ba39f04915c251ecd2e12b78c9f2a44ca4fb068d6a2adde8992ef4b43d41f1fa",
         "packages/adapters/android-widget/src/types/AndroidLayout.ts": "ff4346c6847adad89fbd5b70c4d2442d4c2fa249a71d8d5e0d540f32912416cd",
         "packages/adapters/android-widget/src/types/AndroidWidgetOptions.ts": "088e3f748a13d5f52e156a652526b9447a3bb511ebdfe821aa86ebea4949b955",
@@ -16,41 +16,43 @@
         "packages/adapters/android-widget/src/utils/constants/unavailable.ts": "abf5b34c4028da1db40e55aa1c0f13b67c77d013a1aa3136e9ba4dc0d143eb70",
         "packages/adapters/android-widget/src/utils/publishToPlacements.ts": "206ba2f16312bcc489bab68645c02bb79fc04ea72bf950d5b6bcb70f76d000de"
       },
-      "head": "53e2b4c70676340d2e7b0dfeada679d7b2556f94",
-      "outcome": "no-change",
-      "reason": "Read against the change: nothing it says about resets, contexts, limits or openings became untrue",
+      "head": "85361b0811df7a6f106850e15c66b2e277a57616",
+      "outcome": "updated",
+      "reason": "The Expo adapter draws on SDK 58, needs an available answer and hands over the fallback: expo-widget-adapter, platform-adapters and frame-runtime say so. The other skills change their version only.",
       "evidence": [
-        "Changed: docs/limitations.md at 53e2b4c70676340d2e7b0dfeada679d7b2556f94"
+        "Changed: docs/limitations.md, packages/adapters/android-widget/README.md, packages/adapters/android-widget/skills/android-widget-adapter/SKILL.md at 85361b0811df7a6f106850e15c66b2e277a57616"
       ]
     },
     "skill:packages/adapters/expo/skills/expo-widget-adapter/SKILL.md": {
-      "fingerprint": "9c888fe7f79952884b7d00a48b5480c892adfbc3847f3bdec52d8b39f2335bbb",
+      "fingerprint": "120ddae5d99c4e6cc5dcc32d2895515dd7b398d82d5a6d75f1bf8d5bc18d7e42",
       "snapshot": {
-        "docs/getting-started.md": "9397ca5eec1a2d421b94f310d0cd7a030ea97d4f2a41a0566ff71004e375b22b",
+        "docs/getting-started.md": "fca8c9bd96a0d2690a1c47b2389c0e6dddc60acff847a9bd545cb0763ac9fbb8",
         "docs/recipes.md": "738762de4ae6d01bf87df69c800175827ed1fe1ca9a8087c280264b1976694df",
-        "packages/adapters/expo/README.md": "5ac90d765051130bd79c9c84c6b86b43e6a863d6d5c03aba34b9eb2e425058a8",
-        "packages/adapters/expo/skills/expo-widget-adapter/SKILL.md": "b6333433f0d789d5194fb2d8ab8370b819676006705b7c0bbbd2df719faed90c",
-        "packages/adapters/expo/src/expoWidget.ts": "eedf248aab87b7d5ffc34137489b05bf688eb7ebffdc23214fe635c953070267",
+        "packages/adapters/expo/README.md": "5a8dc4d754d8446e775d1ca0bf63d42801cfa835a5ff6cafca2ab1ed65ba2f71",
+        "packages/adapters/expo/skills/expo-widget-adapter/SKILL.md": "9e9e928ff4da9b9750af63743cceef1398dab46adb90c556677a03e9e415d1da",
+        "packages/adapters/expo/src/expoWidget.ts": "8dbbbd63e29b817e93a520881ebfeaf67ac28545ea347bf497655c50ce24dff9",
         "packages/adapters/expo/src/types/ExpoLayout.ts": "e0ef71c7dbaf7f48e5f6fe1355ecf7305a6fe53940e4e08aeed4d165015cd4f7",
-        "packages/adapters/expo/src/types/ExpoWidgetEnvironmentLike.ts": "cce0e377d5dc662f82e5a7b11abbf2465d3327da1b7a89073ce8774693e8c3a2",
-        "packages/adapters/expo/src/types/ExpoWidgetsLike.ts": "e9ff7b0cb7fa816776b11bac0e32d86e815e2fbe25da1773f35a957742051961",
-        "packages/adapters/expo/src/utils/constants/unavailable.ts": "482695abfb00bb5cb5f743c29b63a29d2256051f0f18444596f907b703cda65a",
+        "packages/adapters/expo/src/types/ExpoWidgetEnvironmentLike.ts": "080f719504e09a4865236fc76206757a953841a3bc4b6e732d2bb785499c882f",
+        "packages/adapters/expo/src/types/ExpoWidgetOptions.ts": "4823d92d1a50fb86cdc16b30120893f8ca559481940239d6f1bb853125613578",
+        "packages/adapters/expo/src/types/ExpoWidgetsLike.ts": "cd19704c85aeec35fcb89b193cc1392fb437b8254a403c1e2443047393b73567",
+        "packages/adapters/expo/src/utils/constants/unavailable.ts": "baa48b82be1324cb06813e0d4885cdb68c1bf1544c66561d6ede3a0b7ddbe685",
+        "packages/adapters/expo/src/utils/getInitialProps.ts": "a5b874a368c5b960674a78a91c7897e3c9fb31445802acc9644e46b676b115d7",
         "packages/adapters/expo/src/utils/getNullRefusal.ts": "af4e8fc8597b020af08430bc95f82c2ba1a23baa785e2b18820bdae55a9c3550"
       },
-      "head": "53e2b4c70676340d2e7b0dfeada679d7b2556f94",
-      "outcome": "no-change",
-      "reason": "Read against the change: nothing it says about resets, contexts, limits or openings became untrue",
+      "head": "85361b0811df7a6f106850e15c66b2e277a57616",
+      "outcome": "updated",
+      "reason": "The Expo adapter draws on SDK 58, needs an available answer and hands over the fallback: expo-widget-adapter, platform-adapters and frame-runtime say so. The other skills change their version only.",
       "evidence": [
-        "Changed: docs/recipes.md at 53e2b4c70676340d2e7b0dfeada679d7b2556f94"
+        "Changed: docs/getting-started.md, packages/adapters/expo/README.md, packages/adapters/expo/skills/expo-widget-adapter/SKILL.md, packages/adapters/expo/src/expoWidget.ts, packages/adapters/expo/src/types/ExpoWidgetEnvironmentLike.ts, packages/adapters/expo/src/types/ExpoWidgetOptions.ts, packages/adapters/expo/src/types/ExpoWidgetsLike.ts, packages/adapters/expo/src/utils/constants/unavailable.ts, packages/adapters/expo/src/utils/getInitialProps.ts at 85361b0811df7a6f106850e15c66b2e277a57616"
       ]
     },
     "skill:packages/adapters/voltra-ios/skills/voltra-ios-adapter/SKILL.md": {
-      "fingerprint": "80be5f2e17f8a1265089054692fe079f909c4b094cc49fbb4b81b396e923a777",
+      "fingerprint": "1354fa0821fd18d2239aa73073feece7ac8d974ef9b9b271198ca9208c00ca83",
       "snapshot": {
-        "docs/adapters.md": "c0db59e76d37e5fac678c7016eb31b29516f57a46c46bd3a9966e6fe969e88ca",
+        "docs/adapters.md": "6c9859a4a7fe35d63074da80c056f2d64a37daad673d03e295323198330fc276",
         "docs/recipes.md": "738762de4ae6d01bf87df69c800175827ed1fe1ca9a8087c280264b1976694df",
-        "packages/adapters/voltra-ios/README.md": "84b3ab0797690dd42ede6325b3c08b3f5841c5085303395454d1e75cd09141dd",
-        "packages/adapters/voltra-ios/skills/voltra-ios-adapter/SKILL.md": "0bb9e385b42f5c9ed3412c5e459c9c334e6f54bb28937c15d842215ff3a9babf",
+        "packages/adapters/voltra-ios/README.md": "1ce31eb5137b101ae3f0ef0c43a52cbe41d920bf3fded788bdac42beef14edc7",
+        "packages/adapters/voltra-ios/skills/voltra-ios-adapter/SKILL.md": "61f5b31e438cddb55607f18c2c950eab4fe183949d00cb8cb7aed9712a72db8e",
         "packages/adapters/voltra-ios/src/types/VoltraLayout.ts": "ffdd744db6b199e3b99d8e3f8ac61ca5d7750059cc7a003c1939dc38c1b0d99e",
         "packages/adapters/voltra-ios/src/types/VoltraPayloadOptions.ts": "90d4ac4065556a50c338fcdb5bc28d449e0100af7d346f0f737e5dc6652106be",
         "packages/adapters/voltra-ios/src/types/VoltraWidgetVariants.ts": "35572a49196d1e15e14863b05c4d868ed882b12ac1cdd139ea8f4ec6779c18b5",
@@ -58,20 +60,20 @@
         "packages/adapters/voltra-ios/src/utils/constants/unavailable.ts": "5ed702a3e42acae00ff3ad4afd68a13884aca29ed3801bbabab2ec7330a57699",
         "packages/adapters/voltra-ios/src/voltraPayloadWidget.ts": "240aaf9866db1cd62e9f923ce484a698d3e625015a6463b4c23523542b77d712"
       },
-      "head": "53e2b4c70676340d2e7b0dfeada679d7b2556f94",
-      "outcome": "no-change",
-      "reason": "Read against the change: nothing it says about resets, contexts, limits or openings became untrue",
+      "head": "85361b0811df7a6f106850e15c66b2e277a57616",
+      "outcome": "updated",
+      "reason": "The Expo adapter draws on SDK 58, needs an available answer and hands over the fallback: expo-widget-adapter, platform-adapters and frame-runtime say so. The other skills change their version only.",
       "evidence": [
-        "Changed: docs/adapters.md, docs/recipes.md at 53e2b4c70676340d2e7b0dfeada679d7b2556f94"
+        "Changed: docs/adapters.md, packages/adapters/voltra-ios/README.md, packages/adapters/voltra-ios/skills/voltra-ios-adapter/SKILL.md at 85361b0811df7a6f106850e15c66b2e277a57616"
       ]
     },
     "skill:packages/core/skills/define-widgets/SKILL.md": {
-      "fingerprint": "b8c1d65a259382367e463218f9a2d2008da7b2ed01516347195ffcefd9808e15",
+      "fingerprint": "fb9b838c95614ee85eee2c5ca1a9a0596b9629ebbb8c79ecf56ed6ea4ef00165",
       "snapshot": {
-        "docs/getting-started.md": "9397ca5eec1a2d421b94f310d0cd7a030ea97d4f2a41a0566ff71004e375b22b",
-        "docs/mental-model.md": "108653b7c07b774de4313ef8c274c0b9a52660f54a8fac5867b8da33bd3fbdbe",
+        "docs/getting-started.md": "fca8c9bd96a0d2690a1c47b2389c0e6dddc60acff847a9bd545cb0763ac9fbb8",
+        "docs/mental-model.md": "d19242fc9659f1d02e9101ec002d4a178c94db828c5c39e8cb047583c5901c50",
         "docs/outcomes.md": "3375998355330f5610628ebcc48d936f43ec8d756aada0e8555406192016cdf1",
-        "packages/core/skills/define-widgets/SKILL.md": "48a1703be22ad926d1d6bbcd2b46298049abbcbb6bf1da6d4eea48fd5f4f5d83",
+        "packages/core/skills/define-widgets/SKILL.md": "f1f49ffa8f9422144bd5d2de61113d931c19391cd06906d9b64704ee0fb579a5",
         "packages/core/src/types/FrameLimits.ts": "3054c7ccfd68b909419f99e65837e1e67ae984b69e88c1ea9513188f79452c36",
         "packages/core/src/types/JsonRecord.ts": "d2be0cf26786117e7d979ed302de10901e8d6eb711d07d06d6484ed36b8d99af",
         "packages/core/src/types/UnchangedSchema.ts": "ab5f2d7ce904f29467da879607492347b47ef687fb848ee0b0869638caabe571",
@@ -80,21 +82,21 @@
         "packages/core/src/utils/internal/validation/validateSnapshot.ts": "bf39b231714d89765bea005b8704352519746de3fb5c1b3f2cd3974d62dd726d",
         "packages/core/src/utils/widget.ts": "64ddd30795bdb0684083b6d956002185cc45c0282282f8c2a79d80a1ccccbd50"
       },
-      "head": "53e2b4c70676340d2e7b0dfeada679d7b2556f94",
+      "head": "85361b0811df7a6f106850e15c66b2e277a57616",
       "outcome": "updated",
-      "reason": "limits.nodes counts each entry of a timeline on its own, and bytes all of them together",
+      "reason": "The Expo adapter draws on SDK 58, needs an available answer and hands over the fallback: expo-widget-adapter, platform-adapters and frame-runtime say so. The other skills change their version only.",
       "evidence": [
-        "Changed: docs/mental-model.md, docs/outcomes.md, packages/core/skills/define-widgets/SKILL.md, packages/core/src/types/FrameLimits.ts at 53e2b4c70676340d2e7b0dfeada679d7b2556f94"
+        "Changed: docs/getting-started.md, docs/mental-model.md, packages/core/skills/define-widgets/SKILL.md at 85361b0811df7a6f106850e15c66b2e277a57616"
       ]
     },
     "skill:packages/core/skills/frame-runtime/SKILL.md": {
-      "fingerprint": "3c5fb9e9959e46c4daa0cde9613ec003698d1d13daa326dbff77bbf5bd4999ef",
+      "fingerprint": "8d07105bc43a1b481cdd58493471e6f6a77386bc0714622be4031ac1d3a3e8b3",
       "snapshot": {
-        "docs/mental-model.md": "108653b7c07b774de4313ef8c274c0b9a52660f54a8fac5867b8da33bd3fbdbe",
+        "docs/mental-model.md": "d19242fc9659f1d02e9101ec002d4a178c94db828c5c39e8cb047583c5901c50",
         "docs/outcomes.md": "3375998355330f5610628ebcc48d936f43ec8d756aada0e8555406192016cdf1",
         "docs/recipes.md": "738762de4ae6d01bf87df69c800175827ed1fe1ca9a8087c280264b1976694df",
         "docs/timelines.md": "8dff19bab5c4774aee0776f9b52c95f8ecaee3c7d2c9f1d9fab6ab096136e02c",
-        "packages/core/skills/frame-runtime/SKILL.md": "17b09ecde2a598118a6c028d6e1e1453ccf68afefcdcd3a84750032e7d34da64",
+        "packages/core/skills/frame-runtime/SKILL.md": "63d8549929c97d6d4ba3488806f65977ba1b2b6285872c3b34068758389e4ae3",
         "packages/core/skills/frame-runtime/references/diagnostics.md": "baa8e02b3af5582a3273b4b0393f6936fc663746db76331f4f0811cbef7d55d7",
         "packages/core/skills/frame-runtime/references/outcomes.md": "ff82cee97d787b760c4a0b88648580b2ea5aba0e3fc44524979e317c36000b60",
         "packages/core/skills/frame-runtime/references/timelines.md": "b7a317f0db6f2cac79e8c704ca751eebd171c5f429bbc175294bbf5f527220fa",
@@ -103,41 +105,41 @@
         "packages/core/src/types/PublicationOutcome.ts": "d2461986c365e2598168391cd7e915dcd245eef3aa125971b54a62c1eead2310",
         "packages/core/src/types/WidgetHandle.ts": "ab0f2581afeef5dd79e2180ac1554ecc5957a8cb3ea57e90873202ddd3199bf0",
         "packages/core/src/types/WidgetStatus.ts": "50fb562835166147c01ebff82fb25e8ec4bfb8ae5889c58455552f5e974f34b8",
-        "packages/core/src/utils/Frame.ts": "a9581fe406401b5f9a78d1095ccb905b02c6e518bb34afa1ebd5216599cc6e47",
+        "packages/core/src/utils/Frame.ts": "c39e3ec47eb2b4daca2abae914f578cf79c2373c27ad4b4f42ea541ca08b20b3",
         "packages/core/src/utils/internal/widgets/WidgetHost.ts": "e6ce861b49e75964b65d1cc67f6a4fe0f00232cfaeff5046d7aefb32d6f152d2",
         "packages/core/src/utils/internal/widgets/WidgetRuntime.ts": "254eb4790453e78a0515e96352832c00699db7dd57863b29bb87dc96f48aa8c6"
       },
-      "head": "e3a1a4f773d7034ce4d1e86589cd03c1f65d5ff4",
-      "outcome": "no-change",
-      "reason": "Read the skills beside the changed code. They say that Frame sends a blocked reset itself once the write domain is free, and that a retired handle shows nothing, which the code keeps now also when an application acts while a block is told.",
+      "head": "85361b0811df7a6f106850e15c66b2e277a57616",
+      "outcome": "updated",
+      "reason": "The Expo adapter draws on SDK 58, needs an available answer and hands over the fallback: expo-widget-adapter, platform-adapters and frame-runtime say so. The other skills change their version only.",
       "evidence": [
-        "Changed: packages/core/src/utils/internal/widgets/WidgetRuntime.ts at e3a1a4f773d7034ce4d1e86589cd03c1f65d5ff4"
+        "Changed: docs/mental-model.md, packages/core/skills/frame-runtime/SKILL.md, packages/core/src/utils/Frame.ts at 85361b0811df7a6f106850e15c66b2e277a57616"
       ]
     },
     "skill:packages/core/skills/platform-adapters/SKILL.md": {
-      "fingerprint": "fa58442b70f34f8bb506dd368f9e7e9e7315360b945e845816348c7ca96f50cb",
+      "fingerprint": "f9c1a63f0876d08d70679879437add88cc7cc698bf921832378e7479d91cc369",
       "snapshot": {
-        "docs/adapters.md": "c0db59e76d37e5fac678c7016eb31b29516f57a46c46bd3a9966e6fe969e88ca",
-        "docs/limitations.md": "113337570c0383eb7d01731cbe26615b5dfa8f517a75495df591470592bad837",
+        "docs/adapters.md": "6c9859a4a7fe35d63074da80c056f2d64a37daad673d03e295323198330fc276",
+        "docs/limitations.md": "2c5700b04ef4afcb7a0da484e8380cdab40d991c5b03b6a289f07c3e012e99c5",
         "docs/timelines.md": "8dff19bab5c4774aee0776f9b52c95f8ecaee3c7d2c9f1d9fab6ab096136e02c",
-        "packages/core/skills/platform-adapters/SKILL.md": "d2aa61868353532657b992838c750712565049b5226015f404788b353d839440",
-        "packages/core/src/types/FrameOptions.ts": "19ea5c391a90e8b17d4b579846af6bce8acedbe92f4689d9b8d149d65e92679d",
+        "packages/core/skills/platform-adapters/SKILL.md": "0792e9f4dfcc251a443dc609853948f9cbef333c5d8464f2e5da0bea2fefffee",
+        "packages/core/src/types/FrameOptions.ts": "7321dd742e9f057734d2156fa272aaf0a1cd13378777728fcba27e82487032cb",
         "packages/core/src/utils/internal/options/resolveAdapters.ts": "f57d982d5b555421abfd6c412213d2ec6b7e3347086eea573f5aad4c8c00917d",
         "packages/core/src/utils/internal/widgets/WidgetHost.ts": "e6ce861b49e75964b65d1cc67f6a4fe0f00232cfaeff5046d7aefb32d6f152d2",
         "packages/core/src/utils/internal/widgets/getUnavailableAnswer.ts": "9b5cdf36da32e4ee897f29ff0633dae3fa23d83f6755ddaff48f73ae2fe75a14"
       },
-      "head": "53e2b4c70676340d2e7b0dfeada679d7b2556f94",
+      "head": "85361b0811df7a6f106850e15c66b2e277a57616",
       "outcome": "updated",
-      "reason": "Retry after the outcome of a failed opening, not inside of its notice",
+      "reason": "The Expo adapter draws on SDK 58, needs an available answer and hands over the fallback: expo-widget-adapter, platform-adapters and frame-runtime say so. The other skills change their version only.",
       "evidence": [
-        "Changed: docs/adapters.md, docs/limitations.md, packages/core/skills/platform-adapters/SKILL.md at 53e2b4c70676340d2e7b0dfeada679d7b2556f94"
+        "Changed: docs/adapters.md, docs/limitations.md, packages/core/skills/platform-adapters/SKILL.md, packages/core/src/types/FrameOptions.ts at 85361b0811df7a6f106850e15c66b2e277a57616"
       ]
     },
     "skill:packages/core/skills/test-widgets/SKILL.md": {
-      "fingerprint": "84ba5f50cff863466739003c49e78fd9bd0113e088bf8d940d889faf88e0051f",
+      "fingerprint": "57859f914244977ec00f50136cc68b7f8c8f9fa026282e883b5962fdf88d9241",
       "snapshot": {
-        "docs/testing.md": "fdca3a6d71e8f139bec565598b99d080202e34dd2fdd33ee9c4dcc2fd3a8cd06",
-        "packages/core/skills/test-widgets/SKILL.md": "f6ec5f69498954f6bfe78dc51e2d94d046dea8794050d0bc5363a54c3af53523",
+        "docs/testing.md": "b6a727ed942409a685f6727d2bcd7a27bc2d53477eff3d9875637356b55f0534",
+        "packages/core/skills/test-widgets/SKILL.md": "0afb5fff434de5fcd952b6771afb913da319acc74b628b3b63deb1fa954c6637",
         "packages/core/skills/test-widgets/references/deadlines.md": "e83dd1762bcc0fab617b8f818ff9c68b7c60b315cc265b615d7db33b5dc96891",
         "packages/core/skills/test-widgets/references/jest.md": "dd789b4c32e26e6853f2de5a00667f16faa6e4cd6a612973a860d1d68b189db2",
         "packages/core/src/mock/createMockAdapter.ts": "1c8861c048356fb36eeb9181bc9eb9758f9c36fd0d5494f2c6819ff0bd404178",
@@ -146,23 +148,23 @@
         "packages/core/src/mock/types/MockPlan.ts": "7f45fbd7566a7feeac74a93ed3760668097b26024c9c609c58f1120f6c711841",
         "packages/core/src/mock/types/MockWidgetControl.ts": "69270b1007b81074733bfb374ebd5313095cfc1bcbbf312de0c776473e33186d"
       },
-      "head": "5b11c88ea740ed41ff91cf7927fa77f9ff614b31",
+      "head": "85361b0811df7a6f106850e15c66b2e277a57616",
       "outcome": "updated",
-      "reason": "Sign-out: what the report of a reset says, how to repeat one, and what a preserving context leaves; the conformance suite asks timelines and reloads too; Jest with pnpm; where Voltra keeps the server's answer",
+      "reason": "The Expo adapter draws on SDK 58, needs an available answer and hands over the fallback: expo-widget-adapter, platform-adapters and frame-runtime say so. The other skills change their version only.",
       "evidence": [
-        "Changed: docs/testing.md, packages/core/skills/test-widgets/references/jest.md at 5b11c88ea740ed41ff91cf7927fa77f9ff614b31"
+        "Changed: docs/testing.md, packages/core/skills/test-widgets/SKILL.md at 85361b0811df7a6f106850e15c66b2e277a57616"
       ]
     },
     "skill:packages/core/skills/write-adapter/SKILL.md": {
-      "fingerprint": "37202b810dba8f9d7ec403e499557bcc4ba7b112cad70f0b693932e61b7d0288",
+      "fingerprint": "a756d587071536c555a0de70978dd87228ea8bb699f08b422df6b126085ae400",
       "snapshot": {
-        "docs/testing.md": "fdca3a6d71e8f139bec565598b99d080202e34dd2fdd33ee9c4dcc2fd3a8cd06",
-        "docs/writing-an-adapter.md": "d6da8f1da081746a2ff15a6242824e3e69efb3d34e4307a73c7e87659078ec3e",
-        "packages/core/skills/write-adapter/SKILL.md": "c9d0d90553798b19157b923313d848c556d997c8843b98e866e4f57b34a31cc9",
+        "docs/testing.md": "b6a727ed942409a685f6727d2bcd7a27bc2d53477eff3d9875637356b55f0534",
+        "docs/writing-an-adapter.md": "997b5d4292694e8b020457cf1740d1e12f4f706bbdda77ed33936531758135a9",
+        "packages/core/skills/write-adapter/SKILL.md": "7ee030b85ad310bdaeb5049ec34fa468cbfec420b247eeb1ba038b8b8dfb1644",
         "packages/core/skills/write-adapter/references/render-before-the-call.md": "4bcd1309a2763f1d9fc29ab63290488aa4953e85400a3d3fe0491e11502e2ee9",
         "packages/core/src/adapter.ts": "8f652d9c3f1c921b64d34b146a37b9f54400e55ec92b58bc459e8aae5d66b2b9",
         "packages/core/src/testing/testWidgetAdapter.ts": "260c3de376a8e541664205db2bf11398fb881b91f986fece17c425e145302d0a",
-        "packages/core/src/testing/types/WidgetAdapterHarness.ts": "fd8981236b13e3fa503aadfe089b9a2769c1bc445add513e587e2f814a1fb9c3",
+        "packages/core/src/testing/types/WidgetAdapterHarness.ts": "b44f9046c955be6b1b055d7c8873fddb4eec9a094e8c215ae571c24e79d41a63",
         "packages/core/src/types/SubmissionEvidence.ts": "005ed643d5b27883838aa87d42e972ed369b8210e9147d0c1aa09090c3059887",
         "packages/core/src/types/SubmissionResult.ts": "8cd5f9500bb0f11ff60d9ae02f22bc11ae8bfe0225ee7f21db6314ab143b4900",
         "packages/core/src/types/WidgetAdapter.ts": "7f22b09c8777ff80675b588a3d9832c21b90bfb8d06db19d6955358e4a2ebc7d",
@@ -170,20 +172,20 @@
         "packages/core/src/types/WidgetSession.ts": "a154f06d98542855ef0795946c22628cdfe8a08ba407db242113f3611c41adef",
         "packages/core/src/utils/internal/widgets/mapSubmissionResult.ts": "a453473fcee0d645e76358874309f73eb9dd9911b904d6d479104aac13d1b0fc"
       },
-      "head": "12007f990861ea80807176b78165a98ed3f2ac11",
+      "head": "85361b0811df7a6f106850e15c66b2e277a57616",
       "outcome": "updated",
-      "reason": "write-adapter says when skipped is honest; the reset of a sign-out leaves alone what the new account has published",
+      "reason": "The Expo adapter draws on SDK 58, needs an available answer and hands over the fallback: expo-widget-adapter, platform-adapters and frame-runtime say so. The other skills change their version only.",
       "evidence": [
-        "Changed: docs/writing-an-adapter.md, packages/core/skills/write-adapter/SKILL.md at 12007f990861ea80807176b78165a98ed3f2ac11"
+        "Changed: docs/testing.md, docs/writing-an-adapter.md, packages/core/skills/write-adapter/SKILL.md, packages/core/src/testing/types/WidgetAdapterHarness.ts at 85361b0811df7a6f106850e15c66b2e277a57616"
       ]
     },
     "skill:packages/react/skills/react-widgets/SKILL.md": {
-      "fingerprint": "eba8e11d5cf85b0cec928635eb03f7d374176014dbc36cb5c1c71c8fecf05575",
+      "fingerprint": "af32922729788329c826effb023858314606c6cbcb6603db22c1ed50a85a1e79",
       "snapshot": {
         "docs/react.md": "6198c95e5866fa7fba117aa95e84821be1d20ba51c1ed821db302fb3fa787904",
         "docs/recipes.md": "738762de4ae6d01bf87df69c800175827ed1fe1ca9a8087c280264b1976694df",
-        "docs/testing.md": "fdca3a6d71e8f139bec565598b99d080202e34dd2fdd33ee9c4dcc2fd3a8cd06",
-        "packages/react/skills/react-widgets/SKILL.md": "5c96186488348982ae6adf80662efa558069385032c8fc3fe688269d21ea95b2",
+        "docs/testing.md": "b6a727ed942409a685f6727d2bcd7a27bc2d53477eff3d9875637356b55f0534",
+        "packages/react/skills/react-widgets/SKILL.md": "0ea89c3777ecbdc6994674a31be2718e46fe732646a9427713729a6a6bf9d671",
         "packages/react/skills/react-widgets/references/debug-screen.md": "2034d02facd80497ab06422e25afe6e37f00ac052d9f37f439c57ec65c8bb91d",
         "packages/react/skills/react-widgets/references/testing.md": "b48a561e17df4f5c02de79c0d8273aa4ee90b400c2a00870bde129456f40c0a5",
         "packages/react/src/context/FrameProvider.tsx": "da4c921c0f38a12b9a07bb70dbdbe1097eebcb3c9668e8a3b837b038e3c9d173",
@@ -195,31 +197,31 @@
         "packages/react/src/index.ts": "07055f8aa03d11b5866988c4ab7c35b6c8c44bf9ae49e052fa37fa46770d62aa",
         "packages/react/src/types/Register.ts": "4c80c2e41a1a4560a61001b96cbc22437de7cb64fa107f035345e73d0389606f"
       },
-      "head": "53e2b4c70676340d2e7b0dfeada679d7b2556f94",
-      "outcome": "no-change",
-      "reason": "Read against the change: nothing it says about resets, contexts, limits or openings became untrue",
+      "head": "85361b0811df7a6f106850e15c66b2e277a57616",
+      "outcome": "updated",
+      "reason": "The Expo adapter draws on SDK 58, needs an available answer and hands over the fallback: expo-widget-adapter, platform-adapters and frame-runtime say so. The other skills change their version only.",
       "evidence": [
-        "Changed: docs/recipes.md at 53e2b4c70676340d2e7b0dfeada679d7b2556f94"
+        "Changed: docs/testing.md, packages/react/skills/react-widgets/SKILL.md at 85361b0811df7a6f106850e15c66b2e277a57616"
       ]
     },
     "planning:_artifacts": {
-      "fingerprint": "ad0c9f4fb7e6c3c1d4a7fa10fb26935518ed31275fa981d779dee7ea260f62c6",
+      "fingerprint": "5db209b5f60ad07992b9a71a2b52fcb8327c3e547e96cc5652b54a4b8dfa0462",
       "snapshot": {
-        "_artifacts/domain_map.yaml": "e2f39bea59695e95228711cfd32b241bccf0ad43134886778f2674e6a4255450",
+        "_artifacts/domain_map.yaml": "3efd63cfa03a0983fbb226e318d5d5b44356bbaca55adc9f447f3b6856b43797",
         "_artifacts/skill_spec.md": "622c28be4e5b2cf011b65e1221aa7ed5f871387e8b2055866b7cdd8c2876f7c4",
-        "_artifacts/skill_tree.yaml": "56c258367175e273cab08c7bae6bc2d0a2226a61016516696ef86163d84724b8",
-        "docs/adapters.md": "c0db59e76d37e5fac678c7016eb31b29516f57a46c46bd3a9966e6fe969e88ca",
-        "docs/getting-started.md": "9397ca5eec1a2d421b94f310d0cd7a030ea97d4f2a41a0566ff71004e375b22b",
-        "docs/limitations.md": "113337570c0383eb7d01731cbe26615b5dfa8f517a75495df591470592bad837",
-        "docs/mental-model.md": "108653b7c07b774de4313ef8c274c0b9a52660f54a8fac5867b8da33bd3fbdbe",
+        "_artifacts/skill_tree.yaml": "af3f4e7586b8ed461ae8aad7cdf244a92705be0af90dabcfd33c571b5e9a639f",
+        "docs/adapters.md": "6c9859a4a7fe35d63074da80c056f2d64a37daad673d03e295323198330fc276",
+        "docs/getting-started.md": "fca8c9bd96a0d2690a1c47b2389c0e6dddc60acff847a9bd545cb0763ac9fbb8",
+        "docs/limitations.md": "2c5700b04ef4afcb7a0da484e8380cdab40d991c5b03b6a289f07c3e012e99c5",
+        "docs/mental-model.md": "d19242fc9659f1d02e9101ec002d4a178c94db828c5c39e8cb047583c5901c50",
         "docs/outcomes.md": "3375998355330f5610628ebcc48d936f43ec8d756aada0e8555406192016cdf1",
         "docs/react.md": "6198c95e5866fa7fba117aa95e84821be1d20ba51c1ed821db302fb3fa787904",
         "docs/recipes.md": "738762de4ae6d01bf87df69c800175827ed1fe1ca9a8087c280264b1976694df",
-        "docs/testing.md": "fdca3a6d71e8f139bec565598b99d080202e34dd2fdd33ee9c4dcc2fd3a8cd06",
+        "docs/testing.md": "b6a727ed942409a685f6727d2bcd7a27bc2d53477eff3d9875637356b55f0534",
         "docs/timelines.md": "8dff19bab5c4774aee0776f9b52c95f8ecaee3c7d2c9f1d9fab6ab096136e02c",
-        "docs/writing-an-adapter.md": "d6da8f1da081746a2ff15a6242824e3e69efb3d34e4307a73c7e87659078ec3e",
-        "packages/adapters/android-widget/README.md": "6b2a72fffef3665fb6ba423561556a576cde6b8290814525bb62c64a67b8f0c1",
-        "packages/adapters/android-widget/skills/android-widget-adapter/SKILL.md": "01d64e50e4557b496aba0f1eb62ac63a890694232925efd9ca3f497747523187",
+        "docs/writing-an-adapter.md": "997b5d4292694e8b020457cf1740d1e12f4f706bbdda77ed33936531758135a9",
+        "packages/adapters/android-widget/README.md": "a29c178f4eaa49a9a65649f92007c3e2e03b5ee681da1da068e2fda3eefd939f",
+        "packages/adapters/android-widget/skills/android-widget-adapter/SKILL.md": "0fa41aa4667d67ea2b673e50c64ff5a2f553d36aa78556a0a4ddf325c04238e1",
         "packages/adapters/android-widget/src/androidWidget.ts": "ba39f04915c251ecd2e12b78c9f2a44ca4fb068d6a2adde8992ef4b43d41f1fa",
         "packages/adapters/android-widget/src/types/AndroidLayout.ts": "ff4346c6847adad89fbd5b70c4d2442d4c2fa249a71d8d5e0d540f32912416cd",
         "packages/adapters/android-widget/src/types/AndroidWidgetOptions.ts": "088e3f748a13d5f52e156a652526b9447a3bb511ebdfe821aa86ebea4949b955",
@@ -227,32 +229,34 @@
         "packages/adapters/android-widget/src/utils/attemptRender.ts": "9ee66ff45702932185d9cf16ac6e8f870c1179e117042775cef7ad47a2f474cf",
         "packages/adapters/android-widget/src/utils/constants/unavailable.ts": "abf5b34c4028da1db40e55aa1c0f13b67c77d013a1aa3136e9ba4dc0d143eb70",
         "packages/adapters/android-widget/src/utils/publishToPlacements.ts": "206ba2f16312bcc489bab68645c02bb79fc04ea72bf950d5b6bcb70f76d000de",
-        "packages/adapters/expo/README.md": "5ac90d765051130bd79c9c84c6b86b43e6a863d6d5c03aba34b9eb2e425058a8",
-        "packages/adapters/expo/skills/expo-widget-adapter/SKILL.md": "b6333433f0d789d5194fb2d8ab8370b819676006705b7c0bbbd2df719faed90c",
-        "packages/adapters/expo/src/expoWidget.ts": "eedf248aab87b7d5ffc34137489b05bf688eb7ebffdc23214fe635c953070267",
+        "packages/adapters/expo/README.md": "5a8dc4d754d8446e775d1ca0bf63d42801cfa835a5ff6cafca2ab1ed65ba2f71",
+        "packages/adapters/expo/skills/expo-widget-adapter/SKILL.md": "9e9e928ff4da9b9750af63743cceef1398dab46adb90c556677a03e9e415d1da",
+        "packages/adapters/expo/src/expoWidget.ts": "8dbbbd63e29b817e93a520881ebfeaf67ac28545ea347bf497655c50ce24dff9",
         "packages/adapters/expo/src/types/ExpoLayout.ts": "e0ef71c7dbaf7f48e5f6fe1355ecf7305a6fe53940e4e08aeed4d165015cd4f7",
-        "packages/adapters/expo/src/types/ExpoWidgetEnvironmentLike.ts": "cce0e377d5dc662f82e5a7b11abbf2465d3327da1b7a89073ce8774693e8c3a2",
-        "packages/adapters/expo/src/types/ExpoWidgetsLike.ts": "e9ff7b0cb7fa816776b11bac0e32d86e815e2fbe25da1773f35a957742051961",
-        "packages/adapters/expo/src/utils/constants/unavailable.ts": "482695abfb00bb5cb5f743c29b63a29d2256051f0f18444596f907b703cda65a",
+        "packages/adapters/expo/src/types/ExpoWidgetEnvironmentLike.ts": "080f719504e09a4865236fc76206757a953841a3bc4b6e732d2bb785499c882f",
+        "packages/adapters/expo/src/types/ExpoWidgetOptions.ts": "4823d92d1a50fb86cdc16b30120893f8ca559481940239d6f1bb853125613578",
+        "packages/adapters/expo/src/types/ExpoWidgetsLike.ts": "cd19704c85aeec35fcb89b193cc1392fb437b8254a403c1e2443047393b73567",
+        "packages/adapters/expo/src/utils/constants/unavailable.ts": "baa48b82be1324cb06813e0d4885cdb68c1bf1544c66561d6ede3a0b7ddbe685",
+        "packages/adapters/expo/src/utils/getInitialProps.ts": "a5b874a368c5b960674a78a91c7897e3c9fb31445802acc9644e46b676b115d7",
         "packages/adapters/expo/src/utils/getNullRefusal.ts": "af4e8fc8597b020af08430bc95f82c2ba1a23baa785e2b18820bdae55a9c3550",
-        "packages/adapters/voltra-ios/README.md": "84b3ab0797690dd42ede6325b3c08b3f5841c5085303395454d1e75cd09141dd",
-        "packages/adapters/voltra-ios/skills/voltra-ios-adapter/SKILL.md": "0bb9e385b42f5c9ed3412c5e459c9c334e6f54bb28937c15d842215ff3a9babf",
+        "packages/adapters/voltra-ios/README.md": "1ce31eb5137b101ae3f0ef0c43a52cbe41d920bf3fded788bdac42beef14edc7",
+        "packages/adapters/voltra-ios/skills/voltra-ios-adapter/SKILL.md": "61f5b31e438cddb55607f18c2c950eab4fe183949d00cb8cb7aed9712a72db8e",
         "packages/adapters/voltra-ios/src/types/VoltraLayout.ts": "ffdd744db6b199e3b99d8e3f8ac61ca5d7750059cc7a003c1939dc38c1b0d99e",
         "packages/adapters/voltra-ios/src/types/VoltraPayloadOptions.ts": "90d4ac4065556a50c338fcdb5bc28d449e0100af7d346f0f737e5dc6652106be",
         "packages/adapters/voltra-ios/src/types/VoltraWidgetVariants.ts": "35572a49196d1e15e14863b05c4d868ed882b12ac1cdd139ea8f4ec6779c18b5",
         "packages/adapters/voltra-ios/src/utils/attemptRender.ts": "3d1a68057043051a50cb858b74bed40a0ce67959e1bcdced82f8183636db6251",
         "packages/adapters/voltra-ios/src/utils/constants/unavailable.ts": "5ed702a3e42acae00ff3ad4afd68a13884aca29ed3801bbabab2ec7330a57699",
         "packages/adapters/voltra-ios/src/voltraPayloadWidget.ts": "240aaf9866db1cd62e9f923ce484a698d3e625015a6463b4c23523542b77d712",
-        "packages/core/skills/define-widgets/SKILL.md": "48a1703be22ad926d1d6bbcd2b46298049abbcbb6bf1da6d4eea48fd5f4f5d83",
-        "packages/core/skills/frame-runtime/SKILL.md": "17b09ecde2a598118a6c028d6e1e1453ccf68afefcdcd3a84750032e7d34da64",
+        "packages/core/skills/define-widgets/SKILL.md": "f1f49ffa8f9422144bd5d2de61113d931c19391cd06906d9b64704ee0fb579a5",
+        "packages/core/skills/frame-runtime/SKILL.md": "63d8549929c97d6d4ba3488806f65977ba1b2b6285872c3b34068758389e4ae3",
         "packages/core/skills/frame-runtime/references/diagnostics.md": "baa8e02b3af5582a3273b4b0393f6936fc663746db76331f4f0811cbef7d55d7",
         "packages/core/skills/frame-runtime/references/outcomes.md": "ff82cee97d787b760c4a0b88648580b2ea5aba0e3fc44524979e317c36000b60",
         "packages/core/skills/frame-runtime/references/timelines.md": "b7a317f0db6f2cac79e8c704ca751eebd171c5f429bbc175294bbf5f527220fa",
-        "packages/core/skills/platform-adapters/SKILL.md": "d2aa61868353532657b992838c750712565049b5226015f404788b353d839440",
-        "packages/core/skills/test-widgets/SKILL.md": "f6ec5f69498954f6bfe78dc51e2d94d046dea8794050d0bc5363a54c3af53523",
+        "packages/core/skills/platform-adapters/SKILL.md": "0792e9f4dfcc251a443dc609853948f9cbef333c5d8464f2e5da0bea2fefffee",
+        "packages/core/skills/test-widgets/SKILL.md": "0afb5fff434de5fcd952b6771afb913da319acc74b628b3b63deb1fa954c6637",
         "packages/core/skills/test-widgets/references/deadlines.md": "e83dd1762bcc0fab617b8f818ff9c68b7c60b315cc265b615d7db33b5dc96891",
         "packages/core/skills/test-widgets/references/jest.md": "dd789b4c32e26e6853f2de5a00667f16faa6e4cd6a612973a860d1d68b189db2",
-        "packages/core/skills/write-adapter/SKILL.md": "c9d0d90553798b19157b923313d848c556d997c8843b98e866e4f57b34a31cc9",
+        "packages/core/skills/write-adapter/SKILL.md": "7ee030b85ad310bdaeb5049ec34fa468cbfec420b247eeb1ba038b8b8dfb1644",
         "packages/core/skills/write-adapter/references/render-before-the-call.md": "4bcd1309a2763f1d9fc29ab63290488aa4953e85400a3d3fe0491e11502e2ee9",
         "packages/core/src/adapter.ts": "8f652d9c3f1c921b64d34b146a37b9f54400e55ec92b58bc459e8aae5d66b2b9",
         "packages/core/src/mock/createMockAdapter.ts": "1c8861c048356fb36eeb9181bc9eb9758f9c36fd0d5494f2c6819ff0bd404178",
@@ -261,10 +265,10 @@
         "packages/core/src/mock/types/MockPlan.ts": "7f45fbd7566a7feeac74a93ed3760668097b26024c9c609c58f1120f6c711841",
         "packages/core/src/mock/types/MockWidgetControl.ts": "69270b1007b81074733bfb374ebd5313095cfc1bcbbf312de0c776473e33186d",
         "packages/core/src/testing/testWidgetAdapter.ts": "260c3de376a8e541664205db2bf11398fb881b91f986fece17c425e145302d0a",
-        "packages/core/src/testing/types/WidgetAdapterHarness.ts": "fd8981236b13e3fa503aadfe089b9a2769c1bc445add513e587e2f814a1fb9c3",
+        "packages/core/src/testing/types/WidgetAdapterHarness.ts": "b44f9046c955be6b1b055d7c8873fddb4eec9a094e8c215ae571c24e79d41a63",
         "packages/core/src/types/FrameDiagnostics.ts": "99ee9271b9fd568627a2a9610d49a1adbd05dd9a44f983381df79ec39c110e9b",
         "packages/core/src/types/FrameLimits.ts": "3054c7ccfd68b909419f99e65837e1e67ae984b69e88c1ea9513188f79452c36",
-        "packages/core/src/types/FrameOptions.ts": "19ea5c391a90e8b17d4b579846af6bce8acedbe92f4689d9b8d149d65e92679d",
+        "packages/core/src/types/FrameOptions.ts": "7321dd742e9f057734d2156fa272aaf0a1cd13378777728fcba27e82487032cb",
         "packages/core/src/types/JsonRecord.ts": "d2be0cf26786117e7d979ed302de10901e8d6eb711d07d06d6484ed36b8d99af",
         "packages/core/src/types/ObservableValue.ts": "b5d0f8c1e1aadb19e350e5802678384242df3827bb64eb090adb9565d0ee4ec5",
         "packages/core/src/types/PublicationOutcome.ts": "d2461986c365e2598168391cd7e915dcd245eef3aa125971b54a62c1eead2310",
@@ -277,7 +281,7 @@
         "packages/core/src/types/WidgetOptions.ts": "7ddf94774dfc0c6b2ecefb736cef73d57383ba836d6d05c43241c55e6edd598c",
         "packages/core/src/types/WidgetSession.ts": "a154f06d98542855ef0795946c22628cdfe8a08ba407db242113f3611c41adef",
         "packages/core/src/types/WidgetStatus.ts": "50fb562835166147c01ebff82fb25e8ec4bfb8ae5889c58455552f5e974f34b8",
-        "packages/core/src/utils/Frame.ts": "a9581fe406401b5f9a78d1095ccb905b02c6e518bb34afa1ebd5216599cc6e47",
+        "packages/core/src/utils/Frame.ts": "c39e3ec47eb2b4daca2abae914f578cf79c2373c27ad4b4f42ea541ca08b20b3",
         "packages/core/src/utils/internal/options/resolveAdapters.ts": "f57d982d5b555421abfd6c412213d2ec6b7e3347086eea573f5aad4c8c00917d",
         "packages/core/src/utils/internal/options/resolveFallbacks.ts": "8f91443834248c05bd481426b03c13afe9c69cfbc198fd5077290a571cb0a9ec",
         "packages/core/src/utils/internal/validation/validateSnapshot.ts": "bf39b231714d89765bea005b8704352519746de3fb5c1b3f2cd3974d62dd726d",
@@ -286,7 +290,7 @@
         "packages/core/src/utils/internal/widgets/getUnavailableAnswer.ts": "9b5cdf36da32e4ee897f29ff0633dae3fa23d83f6755ddaff48f73ae2fe75a14",
         "packages/core/src/utils/internal/widgets/mapSubmissionResult.ts": "a453473fcee0d645e76358874309f73eb9dd9911b904d6d479104aac13d1b0fc",
         "packages/core/src/utils/widget.ts": "64ddd30795bdb0684083b6d956002185cc45c0282282f8c2a79d80a1ccccbd50",
-        "packages/react/skills/react-widgets/SKILL.md": "5c96186488348982ae6adf80662efa558069385032c8fc3fe688269d21ea95b2",
+        "packages/react/skills/react-widgets/SKILL.md": "0ea89c3777ecbdc6994674a31be2718e46fe732646a9427713729a6a6bf9d671",
         "packages/react/skills/react-widgets/references/debug-screen.md": "2034d02facd80497ab06422e25afe6e37f00ac052d9f37f439c57ec65c8bb91d",
         "packages/react/skills/react-widgets/references/testing.md": "b48a561e17df4f5c02de79c0d8273aa4ee90b400c2a00870bde129456f40c0a5",
         "packages/react/src/context/FrameProvider.tsx": "da4c921c0f38a12b9a07bb70dbdbe1097eebcb3c9668e8a3b837b038e3c9d173",
@@ -298,11 +302,11 @@
         "packages/react/src/index.ts": "07055f8aa03d11b5866988c4ab7c35b6c8c44bf9ae49e052fa37fa46770d62aa",
         "packages/react/src/types/Register.ts": "4c80c2e41a1a4560a61001b96cbc22437de7cb64fa107f035345e73d0389606f"
       },
-      "head": "e3a1a4f773d7034ce4d1e86589cd03c1f65d5ff4",
-      "outcome": "no-change",
-      "reason": "Read the skills beside the changed code. They say that Frame sends a blocked reset itself once the write domain is free, and that a retired handle shows nothing, which the code keeps now also when an application acts while a block is told.",
+      "head": "85361b0811df7a6f106850e15c66b2e277a57616",
+      "outcome": "updated",
+      "reason": "The Expo adapter draws on SDK 58, needs an available answer and hands over the fallback: expo-widget-adapter, platform-adapters and frame-runtime say so. The other skills change their version only.",
       "evidence": [
-        "Changed: packages/core/src/utils/internal/widgets/WidgetRuntime.ts at e3a1a4f773d7034ce4d1e86589cd03c1f65d5ff4"
+        "Changed: _artifacts/domain_map.yaml, _artifacts/skill_tree.yaml, docs/adapters.md, docs/getting-started.md, docs/limitations.md, docs/mental-model.md, docs/testing.md, docs/writing-an-adapter.md, packages/adapters/android-widget/README.md, packages/adapters/android-widget/skills/android-widget-adapter/SKILL.md, packages/adapters/expo/README.md, packages/adapters/expo/skills/expo-widget-adapter/SKILL.md, packages/adapters/expo/src/expoWidget.ts, packages/adapters/expo/src/types/ExpoWidgetEnvironmentLike.ts, packages/adapters/expo/src/types/ExpoWidgetOptions.ts, packages/adapters/expo/src/types/ExpoWidgetsLike.ts, packages/adapters/expo/src/utils/constants/unavailable.ts, packages/adapters/expo/src/utils/getInitialProps.ts, packages/adapters/voltra-ios/README.md, packages/adapters/voltra-ios/skills/voltra-ios-adapter/SKILL.md, packages/core/skills/define-widgets/SKILL.md, packages/core/skills/frame-runtime/SKILL.md, packages/core/skills/platform-adapters/SKILL.md, packages/core/skills/test-widgets/SKILL.md, packages/core/skills/write-adapter/SKILL.md, packages/core/src/testing/types/WidgetAdapterHarness.ts, packages/core/src/types/FrameOptions.ts, packages/core/src/utils/Frame.ts, packages/react/skills/react-widgets/SKILL.md at 85361b0811df7a6f106850e15c66b2e277a57616"
       ]
     },
     "source:scripts/verify-release.mjs": {
@@ -330,39 +334,39 @@
       ]
     },
     "source:README.md": {
-      "fingerprint": "62d13e4914a179a64e9f173f32f555f3a8ba03c497fc39edb0d240fe40dfc464",
+      "fingerprint": "e02d185f180b51aebfb9ad7c5006851c681d81765f0b856827841de9b95d1999",
       "snapshot": {
-        "README.md": "97a1ba83fb877dfeda1fa5719fa485c7fcb104d6a44e16ec52dbe463d342c4f5"
+        "README.md": "35d0334e907e5d73f2ff4c594f888afbd259c2e07a35d97ab14d53896c6208c6"
       },
-      "head": "6a5c4cf70ff30f42bb343e549db188a2a7d94e6b",
-      "outcome": "no-change",
-      "reason": "Only the checks of this repository and types that TypeScript had inferred as any changed; the packed code, types and docs are the same",
+      "head": "85361b0811df7a6f106850e15c66b2e277a57616",
+      "outcome": "updated",
+      "reason": "The Expo adapter draws on SDK 58, needs an available answer and hands over the fallback: expo-widget-adapter, platform-adapters and frame-runtime say so. The other skills change their version only.",
       "evidence": [
-        "Changed: README.md at 6a5c4cf70ff30f42bb343e549db188a2a7d94e6b"
+        "Changed: README.md at 85361b0811df7a6f106850e15c66b2e277a57616"
       ]
     },
     "source:packages/core/README.md": {
-      "fingerprint": "847c0b163af25aed67e3ea949c262d4e45ff77300243cb9ab269e5373ef0b66c",
+      "fingerprint": "14b4b2fd75ecfb8ee8cd1790dd97242f864116484faadf736ce4a8f031e9f86a",
       "snapshot": {
-        "packages/core/README.md": "7073840753cab562ae1580e491de90198fc51cb429019bc8c43bc105d64cd7bb"
+        "packages/core/README.md": "aaaab481aee6245b438305d058b52957c78c0225541548970f3859e72243746d"
       },
-      "head": "53e2b4c70676340d2e7b0dfeada679d7b2556f94",
-      "outcome": "no-change",
-      "reason": "Tests, checks, types and docs whose behavior the updated core skills describe",
+      "head": "85361b0811df7a6f106850e15c66b2e277a57616",
+      "outcome": "updated",
+      "reason": "The Expo adapter draws on SDK 58, needs an available answer and hands over the fallback: expo-widget-adapter, platform-adapters and frame-runtime say so. The other skills change their version only.",
       "evidence": [
-        "Changed: packages/core/README.md at 53e2b4c70676340d2e7b0dfeada679d7b2556f94"
+        "Changed: packages/core/README.md at 85361b0811df7a6f106850e15c66b2e277a57616"
       ]
     },
     "source:packages/react/README.md": {
-      "fingerprint": "a6f143191f4d4ca7ace717fb4f6962f322a0d4e652744a6698cec69e74b614db",
+      "fingerprint": "c7a6520f9707cdb870f672a3755b031d25854adbd118c1bc74042ad7c48e4a24",
       "snapshot": {
-        "packages/react/README.md": "261de93ff33e211920bacb90c852680f1f928cca59ab4ebea763eefa58ef8ccb"
+        "packages/react/README.md": "fa31fd2a87c8601cf41b27d68379cd98acddd26c7e59b66d45ac1f3bd915eeb0"
       },
-      "head": "638f9c090f1dc908b7a3a3fa5b45e492d8856ac0",
-      "outcome": "no-change",
-      "reason": "README wording only: names the preview version",
+      "head": "85361b0811df7a6f106850e15c66b2e277a57616",
+      "outcome": "updated",
+      "reason": "The Expo adapter draws on SDK 58, needs an available answer and hands over the fallback: expo-widget-adapter, platform-adapters and frame-runtime say so. The other skills change their version only.",
       "evidence": [
-        "Changed: packages/react/README.md at a45b7dc6647550060dd5a828890093c8b6b53e0f"
+        "Changed: packages/react/README.md at 85361b0811df7a6f106850e15c66b2e277a57616"
       ]
     },
     "source:scripts/snippets/ambient.d.ts": {
@@ -431,15 +435,15 @@
       ]
     },
     "source:CHANGELOG.md": {
-      "fingerprint": "7062722343fe1357f7273051bd31d8e7da13ddb492ac7f7f0b845950291fef84",
+      "fingerprint": "6a6c77accf9beda7980da6be8afe067f4c4e13a7a6ed37e3cfe038f2fa6a6e0d",
       "snapshot": {
-        "CHANGELOG.md": "654653d62fb830c2e4c3649989c99c7774a8452bcd0306e26c6e7e9f25575556"
+        "CHANGELOG.md": "c805731d717ca0fdeae55a607fa10df04e61168904374f4a09e66fc87cf6e9ae"
       },
-      "head": "e3a1a4f773d7034ce4d1e86589cd03c1f65d5ff4",
-      "outcome": "no-change",
-      "reason": "Read the skills beside the changed code. They say that Frame sends a blocked reset itself once the write domain is free, and that a retired handle shows nothing, which the code keeps now also when an application acts while a block is told.",
+      "head": "85361b0811df7a6f106850e15c66b2e277a57616",
+      "outcome": "updated",
+      "reason": "The Expo adapter draws on SDK 58, needs an available answer and hands over the fallback: expo-widget-adapter, platform-adapters and frame-runtime say so. The other skills change their version only.",
       "evidence": [
-        "Changed: CHANGELOG.md at e3a1a4f773d7034ce4d1e86589cd03c1f65d5ff4"
+        "Changed: CHANGELOG.md at 85361b0811df7a6f106850e15c66b2e277a57616"
       ]
     },
     "source:scripts/verify-packages.mjs": {
@@ -527,15 +531,15 @@
       ]
     },
     "source:packages/adapters/expo/src/fakeExpoWidgets.fixture.ts": {
-      "fingerprint": "7df6a2186061cc3c0ccd9292414fd291f7404b98167d70a74c5ecb82b7a7ae36",
+      "fingerprint": "1e271afd4422efbb60a19150eba67fdbeae3dfb73f0277d365ad71845eaa747b",
       "snapshot": {
-        "packages/adapters/expo/src/fakeExpoWidgets.fixture.ts": "af592ac51774469d7093fffdce5015b77cb24ba7f89f902a50f2ab921318b8ed"
+        "packages/adapters/expo/src/fakeExpoWidgets.fixture.ts": "12060b3e1d1387811a8124ef71ac10dd0c2b2d8d5dd903e3521541eb61928ddd"
       },
-      "head": "5b11c88ea740ed41ff91cf7927fa77f9ff614b31",
+      "head": "85361b0811df7a6f106850e15c66b2e277a57616",
       "outcome": "updated",
-      "reason": "Sign-out: what the report of a reset says, how to repeat one, and what a preserving context leaves; the conformance suite asks timelines and reloads too; Jest with pnpm; where Voltra keeps the server's answer",
+      "reason": "The Expo adapter draws on SDK 58, needs an available answer and hands over the fallback: expo-widget-adapter, platform-adapters and frame-runtime say so. The other skills change their version only.",
       "evidence": [
-        "Changed: packages/adapters/expo/src/fakeExpoWidgets.fixture.ts at 5b11c88ea740ed41ff91cf7927fa77f9ff614b31"
+        "Changed: packages/adapters/expo/src/fakeExpoWidgets.fixture.ts at 85361b0811df7a6f106850e15c66b2e277a57616"
       ]
     },
     "source:packages/adapters/expo/tsconfig.json": {
@@ -707,15 +711,15 @@
       ]
     },
     "source:scripts/mutants.mjs": {
-      "fingerprint": "698ed03f9d8a1f4e790b681f028013e185ad88222ee87d8f9e55f825e04aad7a",
+      "fingerprint": "21da2c80d7e9b02dc41961b9afa785a91544030bb4427edb26066e5b4d80af79",
       "snapshot": {
-        "scripts/mutants.mjs": "d0e8d5e64e21a4816095d5602a1cb93228dab2115a5873b59524eb3b8c062de5"
+        "scripts/mutants.mjs": "993d581746755eae29b71adc3f3a3aeac2614499627838a287c87f7cd02d4199"
       },
-      "head": "e3a1a4f773d7034ce4d1e86589cd03c1f65d5ff4",
-      "outcome": "no-change",
-      "reason": "Read the skills beside the changed code. They say that Frame sends a blocked reset itself once the write domain is free, and that a retired handle shows nothing, which the code keeps now also when an application acts while a block is told.",
+      "head": "85361b0811df7a6f106850e15c66b2e277a57616",
+      "outcome": "updated",
+      "reason": "The Expo adapter draws on SDK 58, needs an available answer and hands over the fallback: expo-widget-adapter, platform-adapters and frame-runtime say so. The other skills change their version only.",
       "evidence": [
-        "Changed: scripts/mutants.mjs at e3a1a4f773d7034ce4d1e86589cd03c1f65d5ff4"
+        "Changed: scripts/mutants.mjs at 85361b0811df7a6f106850e15c66b2e277a57616"
       ]
     },
     "source:scripts/mutate.config.mjs": {
@@ -1199,15 +1203,15 @@
       ]
     },
     "source:examples/expo/src/frames/deviceFrame.ios.ts": {
-      "fingerprint": "c4874e7b1aaec474196de78532ff3ec6b1c3641a97eadd614b63f16bd902d31c",
+      "fingerprint": "08314947a74679bfec74f89cd090852a31db4c3602212b7d0caf99d6724d3a69",
       "snapshot": {
-        "examples/expo/src/frames/deviceFrame.ios.ts": "bf41cb899896baac4bf329d52f7af6b3c032d727e9da9c2a5c33f77d7e2929a2"
+        "examples/expo/src/frames/deviceFrame.ios.ts": "6365aa76f99e4bbadd1714bed69ce9dc10ec18edc81e0d7b5f7b4cdccd5be260"
       },
-      "head": "5b11c88ea740ed41ff91cf7927fa77f9ff614b31",
+      "head": "85361b0811df7a6f106850e15c66b2e277a57616",
       "outcome": "updated",
-      "reason": "Sign-out: what the report of a reset says, how to repeat one, and what a preserving context leaves; the conformance suite asks timelines and reloads too; Jest with pnpm; where Voltra keeps the server's answer",
+      "reason": "The Expo adapter draws on SDK 58, needs an available answer and hands over the fallback: expo-widget-adapter, platform-adapters and frame-runtime say so. The other skills change their version only.",
       "evidence": [
-        "Changed: examples/expo/src/frames/deviceFrame.ios.ts at 5b11c88ea740ed41ff91cf7927fa77f9ff614b31"
+        "Changed: examples/expo/src/frames/deviceFrame.ios.ts at 85361b0811df7a6f106850e15c66b2e277a57616"
       ]
     },
     "source:examples/expo/src/frames/deviceFrame.ts": {
@@ -1523,15 +1527,15 @@
       ]
     },
     "source:examples/expo/src/widgets/streak/streakView.tsx": {
-      "fingerprint": "6f154c50ef21989eb169fd0416c44be953130667c66560a66eb65265d21250be",
+      "fingerprint": "319283b8bd552b370d01eb45195f788cb4bf8309e79734cf0edcef1b6ed495c0",
       "snapshot": {
-        "examples/expo/src/widgets/streak/streakView.tsx": "cfcd6e9d4f660e7349b8493d302826a91a66d4c4e8ebb044e09cb8ed0b87b2fb"
+        "examples/expo/src/widgets/streak/streakView.tsx": "24a06ab93ff5c990c4d01bb6e46203fc249038237645696fe061afe2bf0347fb"
       },
-      "head": "5b11c88ea740ed41ff91cf7927fa77f9ff614b31",
+      "head": "85361b0811df7a6f106850e15c66b2e277a57616",
       "outcome": "updated",
-      "reason": "Sign-out: what the report of a reset says, how to repeat one, and what a preserving context leaves; the conformance suite asks timelines and reloads too; Jest with pnpm; where Voltra keeps the server's answer",
+      "reason": "The Expo adapter draws on SDK 58, needs an available answer and hands over the fallback: expo-widget-adapter, platform-adapters and frame-runtime say so. The other skills change their version only.",
       "evidence": [
-        "Changed: examples/expo/src/widgets/streak/streakView.tsx at 5b11c88ea740ed41ff91cf7927fa77f9ff614b31"
+        "Changed: examples/expo/src/widgets/streak/streakView.tsx at 85361b0811df7a6f106850e15c66b2e277a57616"
       ]
     },
     "source:examples/expo/src/widgets/streak/streakWidget.ts": {
@@ -1595,27 +1599,27 @@
       ]
     },
     "source:packages/adapters/expo/src/conformance.test.ts": {
-      "fingerprint": "7b67be4b99594094bac3361b21a032d2407736e40fb2ae94e861009e6c555554",
+      "fingerprint": "440e51b63b04ce908c1abd39492f1e8f80ff6e081f9ffdc6f1c1f5cf9c8d8eb3",
       "snapshot": {
-        "packages/adapters/expo/src/conformance.test.ts": "547ffa3e433b928475fcba8bdb85bbfd816d4332356db1e7ae2d423114b155dd"
+        "packages/adapters/expo/src/conformance.test.ts": "e6df2ae72a380ca148226fd9dc2824185aefa923df77e8704f1162c8166c52ff"
       },
-      "head": "5b11c88ea740ed41ff91cf7927fa77f9ff614b31",
+      "head": "85361b0811df7a6f106850e15c66b2e277a57616",
       "outcome": "updated",
-      "reason": "Sign-out: what the report of a reset says, how to repeat one, and what a preserving context leaves; the conformance suite asks timelines and reloads too; Jest with pnpm; where Voltra keeps the server's answer",
+      "reason": "The Expo adapter draws on SDK 58, needs an available answer and hands over the fallback: expo-widget-adapter, platform-adapters and frame-runtime say so. The other skills change their version only.",
       "evidence": [
-        "Changed: packages/adapters/expo/src/conformance.test.ts at 5b11c88ea740ed41ff91cf7927fa77f9ff614b31"
+        "Changed: packages/adapters/expo/src/conformance.test.ts at 85361b0811df7a6f106850e15c66b2e277a57616"
       ]
     },
     "source:packages/adapters/expo/src/expoWidget.test.ts": {
-      "fingerprint": "43c98e182feecffb33bed314d9ebe391933d4632e6a3ed42ff947e6a7484563c",
+      "fingerprint": "78032a5011e3db6ee2a91b151803d8fd49973852678c2ce9f4b482a99daf0d15",
       "snapshot": {
-        "packages/adapters/expo/src/expoWidget.test.ts": "288651eb382dd45e3dd5ec1aecf5908ed39f6df76cfa6d034bcc0e13f179a3e2"
+        "packages/adapters/expo/src/expoWidget.test.ts": "918407505c6156d170f8631133b40b9ef27af813f59364628bc2cc3c02fcff69"
       },
-      "head": "5b11c88ea740ed41ff91cf7927fa77f9ff614b31",
+      "head": "85361b0811df7a6f106850e15c66b2e277a57616",
       "outcome": "updated",
-      "reason": "Sign-out: what the report of a reset says, how to repeat one, and what a preserving context leaves; the conformance suite asks timelines and reloads too; Jest with pnpm; where Voltra keeps the server's answer",
+      "reason": "The Expo adapter draws on SDK 58, needs an available answer and hands over the fallback: expo-widget-adapter, platform-adapters and frame-runtime say so. The other skills change their version only.",
       "evidence": [
-        "Changed: packages/adapters/expo/src/expoWidget.test.ts at 5b11c88ea740ed41ff91cf7927fa77f9ff614b31"
+        "Changed: packages/adapters/expo/src/expoWidget.test.ts at 85361b0811df7a6f106850e15c66b2e277a57616"
       ]
     },
     "source:packages/adapters/expo/src/index.test.ts": {
@@ -2924,6 +2928,30 @@
       "reason": "Tests, checks, types and docs whose behavior the updated core skills describe",
       "evidence": [
         "Changed: packages/core/src/utils/Frame.preserve.test.ts at 53e2b4c70676340d2e7b0dfeada679d7b2556f94"
+      ]
+    },
+    "source:packages/adapters/expo/src/expo.contracts.tsx": {
+      "fingerprint": "a2eb4a6b640f2e8b8b48a22480030c21aed5751dd09e71783cd994ada6f6d55b",
+      "snapshot": {
+        "packages/adapters/expo/src/expo.contracts.tsx": "36c6fbdd18d51d526324332a8e6c201c6aa8c7a20bb82945f7c0ed805fd66559"
+      },
+      "head": "85361b0811df7a6f106850e15c66b2e277a57616",
+      "outcome": "updated",
+      "reason": "The Expo adapter draws on SDK 58, needs an available answer and hands over the fallback: expo-widget-adapter, platform-adapters and frame-runtime say so. The other skills change their version only.",
+      "evidence": [
+        "Changed: packages/adapters/expo/src/expo.contracts.tsx at 85361b0811df7a6f106850e15c66b2e277a57616"
+      ]
+    },
+    "source:packages/core/src/types/WidgetAdapterOf.ts": {
+      "fingerprint": "a109df75cea4d6c6299cb7d7cb24bd09895952491a803058b46da4a966f1ec34",
+      "snapshot": {
+        "packages/core/src/types/WidgetAdapterOf.ts": "f5e25f20bb66a35b31ff33c15eb44dbcf022082c60b326f0d0587ec74eb11830"
+      },
+      "head": "85361b0811df7a6f106850e15c66b2e277a57616",
+      "outcome": "updated",
+      "reason": "The Expo adapter draws on SDK 58, needs an available answer and hands over the fallback: expo-widget-adapter, platform-adapters and frame-runtime say so. The other skills change their version only.",
+      "evidence": [
+        "Changed: packages/core/src/types/WidgetAdapterOf.ts at 85361b0811df7a6f106850e15c66b2e277a57616"
       ]
     }
   }
