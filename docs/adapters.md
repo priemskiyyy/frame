@@ -12,7 +12,7 @@ An adapter draws one widget through one provider. Frame never imports a provider
 | ----------------------------------- | ----------------------------------------------------------- | --------- | ------------------------------------ | ---------------------- |
 | `@priemskiyyy/frame-expo`           | `expo-widgets` 58                                           | iOS       | snapshot, timeline, reload, readback | `sdk-call-returned`    |
 | `@priemskiyyy/frame-voltra-ios`     | `@use-voltra/ios-client` 2.3.2 and later 2.x (payload mode) | iOS       | snapshot, timeline, reload           | `sdk-promise-resolved` |
-| `@priemskiyyy/frame-android-widget` | `react-native-android-widget` 0.22                          | Android   | snapshot                             | `sdk-call-returned`    |
+| `@priemskiyyy/frame-android-widget` | `react-native-android-widget` 0.22 to 0.26                  | Android   | snapshot                             | `sdk-call-returned`    |
 
 Each package's README lists how a call is mapped and what Frame does not normalize. An operation a provider does not offer answers `unavailable` on every handle, so the code that calls it does not change per platform.
 

@@ -4,6 +4,7 @@ import type {
   WidgetDefinition,
 } from "@priemskiyyy/frame/adapter";
 import type { AndroidWidgetOptions } from "src/types/AndroidWidgetOptions";
+import type { WidgetInfoLike } from "src/types/WidgetInfoLike";
 import {
   NOT_AVAILABLE_REASON,
   NOT_AVAILABLE_REMEDIATION,
@@ -34,9 +35,13 @@ import { publishToPlacements } from "src/utils/publishToPlacements";
  * });
  * ```
  */
-export const androidWidget = <TName extends string, TData extends JsonRecord>(
+export const androidWidget = <
+  TName extends string,
+  TData extends JsonRecord,
+  TPlacement extends WidgetInfoLike,
+>(
   definition: WidgetDefinition<TName, TData>,
-  { sdk, render, available }: AndroidWidgetOptions<NoInfer<TData>>,
+  { sdk, render, available }: AndroidWidgetOptions<NoInfer<TData>, TPlacement>,
 ): WidgetAdapter<TData, TName> => ({
   name: "android-widget",
   definition,

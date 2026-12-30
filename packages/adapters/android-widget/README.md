@@ -10,7 +10,7 @@ Version 0.2.0 is a preview. APIs may change before 1.0. See the [verification li
 pnpm add @priemskiyyy/frame @priemskiyyy/frame-android-widget react-native-android-widget
 ```
 
-`@priemskiyyy/frame` is a peer at `>=0.2.0 <0.3`, and `react-native-android-widget` an optional peer at `>=0.22.1 <0.23`: the adapter never imports it, you pass it in. Its types mention React elements, so `@types/react` `>=19.2 <20` is an optional peer, as it is in every React Native app. Set the SDK up as its own documentation says (the config plugin, the widget provider, a development build); Frame does none of it. The definition's `name` must be the `name` you gave the widget in the SDK's config plugin, because that is what the SDK looks widgets up by.
+`@priemskiyyy/frame` is a peer at `>=0.2.0 <0.3`, and `react-native-android-widget` an optional peer at `>=0.22.1 <0.27`: the adapter never imports it, you pass it in. A layout receives the `WidgetInfo` of the version you pass, such as `screenInfo.fontScale` since 0.24. Its types mention React elements, so `@types/react` `>=19.2 <20` is an optional peer, as it is in every React Native app. Set the SDK up as its own documentation says (the config plugin, the widget provider, a development build); Frame does none of it. The definition's `name` must be the `name` you gave the widget in the SDK's config plugin, because that is what the SDK looks widgets up by.
 
 ## Create an adapter
 
@@ -113,7 +113,7 @@ The adapter waits for every update to settle before it throws, so a failed place
 
 ## What Frame does not normalize
 
-**A known upstream issue, react-native-android-widget 0.22.1.** `requestWidgetUpdate` renders each placed widget inside `widgetsInfo.forEach(async ...)` without awaiting it, so the promise it returns does not stand for completion, and a render error is lost. Neither `requestWidgetUpdate` nor `requestWidgetUpdateById` awaits the native `drawWidgetById`, which the SDK calls and does not wait for. This adapter therefore never calls `requestWidgetUpdate`: it lists with `getWidgetInfo` and calls `requestWidgetUpdateById` for each placed widget, which does await the render callback, so a render error rejects. The draw itself is still not awaited by the library, so the strongest evidence Frame can claim is `sdk-call-returned`, and nothing says the launcher redrew.
+**A known upstream issue, react-native-android-widget 0.22.1 to 0.26.1.** `requestWidgetUpdate` renders each placed widget inside `widgetsInfo.forEach(async ...)` without awaiting it, so the promise it returns does not stand for completion, and a render error is lost. Neither `requestWidgetUpdate` nor `requestWidgetUpdateById` awaits the native `drawWidgetById`, which the SDK calls and does not wait for. This adapter therefore never calls `requestWidgetUpdate`: it lists with `getWidgetInfo` and calls `requestWidgetUpdateById` for each placed widget, which does await the render callback, so a render error rejects. The draw itself is still not awaited by the library, so the strongest evidence Frame can claim is `sdk-call-returned`, and nothing says the launcher redrew.
 
 What follows from it:
 
@@ -134,7 +134,7 @@ The rest:
 
 ## Tests
 
-What ran: unit tests with an in-process fake modelled on react-native-android-widget 0.22.1 (`getWidgetInfo`, and `requestWidgetUpdateById`, which lists again, finds its id, awaits the render callback and draws); the conformance suite from `@priemskiyyy/frame/testing`, with its unavailability check answered through `available`; and type contracts compiled against the real installed 0.22.1 types, which prove the real module fits `AndroidWidgetsLike` and that a wrong object, or one with only `requestWidgetUpdate`, is refused.
+What ran: unit tests with an in-process fake modelled on react-native-android-widget 0.22.1 (`getWidgetInfo`, and `requestWidgetUpdateById`, which lists again, finds its id, awaits the render callback and draws); the conformance suite from `@priemskiyyy/frame/testing`, with its unavailability check answered through `available`; and type contracts compiled against the real installed 0.26.1 and 0.22.1 types, which prove the real modules fit `AndroidWidgetsLike` and that a wrong object, or one with only `requestWidgetUpdate`, is refused.
 
 Native smoke check, 2026-10-30: the packed 0.1.0 candidate ran against the real 0.22.1 module in an Expo 57.0.26 development build on a Pixel 10 emulator, API 36. Before placement it answered `skipped`; after placement, snapshots and replacements returned `submitted`, and the launcher visibly displayed the replacement value. A duplicate answered `unchanged`, invalid data was refused, and unsupported operations answered `unavailable`. The combined application needed [aligned WorkManager dependencies](https://github.com/priemskiyyy/frame/blob/main/docs/limitations.md#native-project-setup).
 

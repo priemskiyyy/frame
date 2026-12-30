@@ -17,13 +17,15 @@ import type { WidgetRepresentationLike } from "src/types/WidgetRepresentationLik
  * });
  * ```
  */
-export type AndroidWidgetsLike = {
-  getWidgetInfo: (widgetName: string) => Promise<WidgetInfoLike[]>;
+export type AndroidWidgetsLike<
+  TPlacement extends WidgetInfoLike = WidgetInfoLike,
+> = {
+  getWidgetInfo: (widgetName: string) => Promise<TPlacement[]>;
   requestWidgetUpdateById: (request: {
     widgetName: string;
     widgetId: number;
     renderWidget: (
-      placement: WidgetInfoLike,
+      placement: TPlacement,
     ) => Promise<WidgetRepresentationLike> | WidgetRepresentationLike;
   }) => Promise<void>;
 };

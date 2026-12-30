@@ -1,5 +1,6 @@
 import { Frame, widget } from "@priemskiyyy/frame";
 import * as AndroidWidgets from "react-native-android-widget";
+import * as OldestAndroidWidgets from "react-native-android-widget-0.22";
 import {
   FlexWidget,
   TextWidget,
@@ -9,6 +10,7 @@ import type {
   WidgetInfo,
   WidgetRepresentation,
 } from "react-native-android-widget";
+import type { WidgetInfo as OldestWidgetInfo } from "react-native-android-widget-0.22";
 import { z } from "zod";
 
 import { androidWidget } from "src/androidWidget";
@@ -48,7 +50,36 @@ export type SdkFitsTheStructuralSdk = Expect<
   typeof AndroidWidgets extends AndroidWidgetsLike ? true : false
 >;
 
-export type PlacementMirrorsTheSdk = Expect<Equal<WidgetInfoLike, WidgetInfo>>;
+export type OldestSdkFitsTheStructuralSdk = Expect<
+  typeof OldestAndroidWidgets extends AndroidWidgetsLike ? true : false
+>;
+
+/** The structural placement is what the oldest supported version reports, and a newer one only adds to it. */
+export type PlacementMirrorsTheOldestSdk = Expect<
+  Equal<WidgetInfoLike, OldestWidgetInfo>
+>;
+export type NewerPlacementOnlyAdds = Expect<
+  WidgetInfo extends WidgetInfoLike ? true : false
+>;
+
+androidWidget(streak, {
+  sdk: AndroidWidgets,
+  available: () => true,
+  render: (data, placement) => (
+    <TextWidget
+      text={`${data.days}`}
+      style={{ fontSize: 24 / placement.screenInfo.fontScale }}
+    />
+  ),
+});
+
+androidWidget(streak, {
+  sdk: OldestAndroidWidgets,
+  available: () => true,
+  // @ts-expect-error 0.22 does not report the font scale, so a layout that needs it does not fit
+  render: (data: { days: number }, placement: WidgetInfo) =>
+    StreakView(data, placement),
+});
 export type RepresentationFitsTheSdk = Expect<
   WidgetRepresentationLike extends WidgetRepresentation ? true : false
 >;

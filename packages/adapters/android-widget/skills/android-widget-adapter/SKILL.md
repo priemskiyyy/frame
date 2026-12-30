@@ -82,11 +82,11 @@ export const frame = new Frame({
 - The definition's `name` must be the `name` of the widget in the SDK's config plugin, because the SDK looks placed widgets up by it.
 - Creating or opening the adapter calls the SDK nothing.
 
-| Option      | Meaning                                                                                                                                        |
-| ----------- | ---------------------------------------------------------------------------------------------------------------------------------------------- |
-| `sdk`       | `import * as AndroidWidgets from "react-native-android-widget"`. Only `getWidgetInfo` and `requestWidgetUpdateById` are called.                |
-| `render`    | `AndroidLayout<TData>`: `(data, placement) => tree`, run synchronously once per placed widget before any update, given the SDK's `WidgetInfo`. |
-| `available` | Required. Asked on every opening. The SDK has no platform probe and lists no widgets off Android, which would read as `skipped` forever.       |
+| Option      | Meaning                                                                                                                                                              |
+| ----------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `sdk`       | `import * as AndroidWidgets from "react-native-android-widget"`. Only `getWidgetInfo` and `requestWidgetUpdateById` are called.                                      |
+| `render`    | `AndroidLayout<TData>`: `(data, placement) => tree`, run synchronously once per placed widget before any update, given the `WidgetInfo` of the SDK version you pass. |
+| `available` | Required. Asked on every opening. The SDK has no platform probe and lists no widgets off Android, which would read as `skipped` forever.                             |
 
 What a publish does, step by step:
 
