@@ -2,7 +2,7 @@
 
 Android home screen widgets for Frame, over the `react-native-android-widget` you inject. A publication is a snapshot: the adapter lists the placed widgets of one kind, renders each with your function, and asks the SDK to update each one. It has no timeline, reload or readback, because the SDK has none, so those three answer `unavailable` on a widget this adapter hosts. Frame never initializes, configures or closes the SDK.
 
-Version 0.2.0 is a preview. APIs may change before 1.0. See the [verification limits](https://github.com/priemskiyyy/frame/blob/main/docs/limitations.md) before adopting an adapter.
+Version 0.2.1 is a preview. APIs may change before 1.0. See the [verification limits](https://github.com/priemskiyyy/frame/blob/main/docs/limitations.md) before adopting an adapter.
 
 ## Installation
 
@@ -137,6 +137,8 @@ The rest:
 What ran: unit tests with an in-process fake modelled on react-native-android-widget 0.22.1 (`getWidgetInfo`, and `requestWidgetUpdateById`, which lists again, finds its id, awaits the render callback and draws); the conformance suite from `@priemskiyyy/frame/testing`, with its unavailability check answered through `available`; and type contracts compiled against the real installed 0.26.1 and 0.22.1 types, which prove the real modules fit `AndroidWidgetsLike` and that a wrong object, or one with only `requestWidgetUpdate`, is refused.
 
 Native smoke check, 2026-10-30: the packed 0.1.0 candidate ran against the real 0.22.1 module in an Expo 57.0.26 development build on a Pixel 10 emulator, API 36. Before placement it answered `skipped`; after placement, snapshots and replacements returned `submitted`, and the launcher visibly displayed the replacement value. A duplicate answered `unchanged`, invalid data was refused, and unsupported operations answered `unavailable`. The combined application needed [aligned WorkManager dependencies](https://github.com/priemskiyyy/frame/blob/main/docs/limitations.md#native-project-setup).
+
+On 2026-12-30 it ran in release builds of an Expo 58.1.5 app beside the Expo adapter, on an Android emulator with API 36, with 0.22.1 and with 0.26.1: `skipped` before placement, then a published value on the launcher, `unchanged` for a duplicate, and the fallback after a context reset.
 
 What did not run: a physical device, other launchers, resizing, click actions or long-term background behavior. The native smoke check is separate from the automated test suite.
 
