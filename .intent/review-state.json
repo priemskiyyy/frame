@@ -3,11 +3,11 @@
   "baseline": "246de8188d235b12fda0d4af582fe42497ccec3b",
   "items": {
     "skill:packages/adapters/android-widget/skills/android-widget-adapter/SKILL.md": {
-      "fingerprint": "e9af0279e0d3cc1d355c6dece429c1f21aa5de9f5270fc31f22748b2062eed88",
+      "fingerprint": "234db8a43e0e450e58376d73a2c19e84501f5c9d77a75fe005e1b788a413d29c",
       "snapshot": {
-        "docs/limitations.md": "bfd08420f8b3fbbb97059f16ce35b1955a00a676742daefb11663fe99e5469b8",
+        "docs/limitations.md": "feeb4779df1d319387794725c321799da22826596937729119d19c2a628ceaf1",
         "packages/adapters/android-widget/README.md": "a8f7a430a4fcd4be415d69c2560e034e938ccf5d3d5ab8a6e78783a285ea4555",
-        "packages/adapters/android-widget/skills/android-widget-adapter/SKILL.md": "4ce9b98ce1ad1bc1891c7e8197716b676c41cd10d90dbddcee956299584029e7",
+        "packages/adapters/android-widget/skills/android-widget-adapter/SKILL.md": "2327d109506059d7130f0875db529e0862b53368311815a1885544e10c142838",
         "packages/adapters/android-widget/src/androidWidget.ts": "f8f4131bb7dc8e0b22f2c6ea01a9a29a20debb375cf2cd29953666873a21453b",
         "packages/adapters/android-widget/src/types/AndroidLayout.ts": "78bad8316f71d1322ec7c378da35dec327ba31641a19563098862be7dd77a225",
         "packages/adapters/android-widget/src/types/AndroidWidgetOptions.ts": "caf6e2322cb0e686fcc8bae465af55306cbc4960e0fe8e92e8d86fccbc2efec6",
@@ -16,20 +16,20 @@
         "packages/adapters/android-widget/src/utils/constants/unavailable.ts": "abf5b34c4028da1db40e55aa1c0f13b67c77d013a1aa3136e9ba4dc0d143eb70",
         "packages/adapters/android-widget/src/utils/publishToPlacements.ts": "f769989e2afae2716429683b5b26d6aafe839907e97041643f3ee8f1ba40ca12"
       },
-      "head": "d79b7ae47c427b81cf333ddda6098992da04e13d",
+      "head": "b524087270d7af618e952721d3273a1aa909b7e8",
       "outcome": "no-change",
-      "reason": "only what ran on a phone is new; the skills' calls stay",
+      "reason": "0.2.2 only accepts plain data of another realm and adds a passage on Voltra's initialStatePath. What the skills teach is the same.",
       "evidence": [
-        "Changed: docs/limitations.md, packages/adapters/android-widget/README.md at d79b7ae47c427b81cf333ddda6098992da04e13d"
+        "Changed: docs/limitations.md, packages/adapters/android-widget/skills/android-widget-adapter/SKILL.md at b524087270d7af618e952721d3273a1aa909b7e8"
       ]
     },
     "skill:packages/adapters/expo/skills/expo-widget-adapter/SKILL.md": {
-      "fingerprint": "30d13d2da4720ce526f1ffb0f54af7505d59bc020f1bcf4d14c51ee16581fdaf",
+      "fingerprint": "d3304a83290057b6514cdb20ca6b0f9b8f04fefb13c92cf6dcbd0455add8adaa",
       "snapshot": {
-        "docs/getting-started.md": "fca8c9bd96a0d2690a1c47b2389c0e6dddc60acff847a9bd545cb0763ac9fbb8",
+        "docs/getting-started.md": "da7848c73bc1aae4c65bded616b0ef5a8a022737ad648c435d215f65dda4da82",
         "docs/recipes.md": "738762de4ae6d01bf87df69c800175827ed1fe1ca9a8087c280264b1976694df",
-        "packages/adapters/expo/README.md": "b423860172a41d51dbb3349a7423e12c29768c49dae018c79c3547fb2588161f",
-        "packages/adapters/expo/skills/expo-widget-adapter/SKILL.md": "627151631dec621d0d385379c4a815da7e4e3a1a8e459d4e2f4565c9104b2262",
+        "packages/adapters/expo/README.md": "3ee7c719462e2ff17af74e7bc08b694790a41e297e2ba8739da4a45c7f143e77",
+        "packages/adapters/expo/skills/expo-widget-adapter/SKILL.md": "aac0abb9236d817e51f6b84aa13c7ee3e64adc8ee449a35fd4e4006d9d8126ff",
         "packages/adapters/expo/src/expoWidget.ts": "8dbbbd63e29b817e93a520881ebfeaf67ac28545ea347bf497655c50ce24dff9",
         "packages/adapters/expo/src/types/ExpoLayout.ts": "e0ef71c7dbaf7f48e5f6fe1355ecf7305a6fe53940e4e08aeed4d165015cd4f7",
         "packages/adapters/expo/src/types/ExpoWidgetEnvironmentLike.ts": "080f719504e09a4865236fc76206757a953841a3bc4b6e732d2bb785499c882f",
@@ -39,20 +39,20 @@
         "packages/adapters/expo/src/utils/getInitialProps.ts": "a5b874a368c5b960674a78a91c7897e3c9fb31445802acc9644e46b676b115d7",
         "packages/adapters/expo/src/utils/getNullRefusal.ts": "af4e8fc8597b020af08430bc95f82c2ba1a23baa785e2b18820bdae55a9c3550"
       },
-      "head": "f328bf42ed68992b52effcb19dbb2c7ebc37beb8",
-      "outcome": "updated",
-      "reason": "react-native-android-widget is supported up to 0.26, and the android-widget-adapter skill says that a layout gets the placement of the version passed. The other skills change their version only.",
+      "head": "b524087270d7af618e952721d3273a1aa909b7e8",
+      "outcome": "no-change",
+      "reason": "0.2.2 only accepts plain data of another realm and adds a passage on Voltra's initialStatePath. What the skills teach is the same.",
       "evidence": [
-        "Changed: packages/adapters/expo/README.md, packages/adapters/expo/skills/expo-widget-adapter/SKILL.md at f328bf42ed68992b52effcb19dbb2c7ebc37beb8"
+        "Changed: docs/getting-started.md, packages/adapters/expo/README.md, packages/adapters/expo/skills/expo-widget-adapter/SKILL.md at b524087270d7af618e952721d3273a1aa909b7e8"
       ]
     },
     "skill:packages/adapters/voltra-ios/skills/voltra-ios-adapter/SKILL.md": {
-      "fingerprint": "58c323d383593ed5ad0d03e3a760e021c8ab5d89c08bda6b2239edc9237aa70d",
+      "fingerprint": "3aec0de43c9561e549d06512ce06b0bce31f4d4eeb64cb9fe34a03f5d1130f09",
       "snapshot": {
         "docs/adapters.md": "2c980b427e71e460efc91097fa6cd9a9eb6964bbb5a04d5494d5446cf353353b",
         "docs/recipes.md": "738762de4ae6d01bf87df69c800175827ed1fe1ca9a8087c280264b1976694df",
-        "packages/adapters/voltra-ios/README.md": "de336434d6210c8d9be5bfeb031e45cec26d10f404428a6b90dfa0124be01e3a",
-        "packages/adapters/voltra-ios/skills/voltra-ios-adapter/SKILL.md": "a13e4bab2d2493fa07dd553ac1699c82579d7136cffe06e6f301aeff58622477",
+        "packages/adapters/voltra-ios/README.md": "464840aeaa8bfefdcd8fceb33cbc927350778b3b67d8833c7c3cd2cfdc74104d",
+        "packages/adapters/voltra-ios/skills/voltra-ios-adapter/SKILL.md": "3b2a4ed32cbf5b831e3e1c662659baf6d1330fca3184642cd89a6d2aa8636f42",
         "packages/adapters/voltra-ios/src/types/VoltraLayout.ts": "ffdd744db6b199e3b99d8e3f8ac61ca5d7750059cc7a003c1939dc38c1b0d99e",
         "packages/adapters/voltra-ios/src/types/VoltraPayloadOptions.ts": "90d4ac4065556a50c338fcdb5bc28d449e0100af7d346f0f737e5dc6652106be",
         "packages/adapters/voltra-ios/src/types/VoltraWidgetVariants.ts": "35572a49196d1e15e14863b05c4d868ed882b12ac1cdd139ea8f4ec6779c18b5",
@@ -60,20 +60,20 @@
         "packages/adapters/voltra-ios/src/utils/constants/unavailable.ts": "5ed702a3e42acae00ff3ad4afd68a13884aca29ed3801bbabab2ec7330a57699",
         "packages/adapters/voltra-ios/src/voltraPayloadWidget.ts": "240aaf9866db1cd62e9f923ce484a698d3e625015a6463b4c23523542b77d712"
       },
-      "head": "f328bf42ed68992b52effcb19dbb2c7ebc37beb8",
-      "outcome": "updated",
-      "reason": "react-native-android-widget is supported up to 0.26, and the android-widget-adapter skill says that a layout gets the placement of the version passed. The other skills change their version only.",
+      "head": "b524087270d7af618e952721d3273a1aa909b7e8",
+      "outcome": "no-change",
+      "reason": "0.2.2 only accepts plain data of another realm and adds a passage on Voltra's initialStatePath. What the skills teach is the same.",
       "evidence": [
-        "Changed: docs/adapters.md, packages/adapters/voltra-ios/README.md, packages/adapters/voltra-ios/skills/voltra-ios-adapter/SKILL.md at f328bf42ed68992b52effcb19dbb2c7ebc37beb8"
+        "Changed: packages/adapters/voltra-ios/README.md, packages/adapters/voltra-ios/skills/voltra-ios-adapter/SKILL.md at b524087270d7af618e952721d3273a1aa909b7e8"
       ]
     },
     "skill:packages/core/skills/define-widgets/SKILL.md": {
-      "fingerprint": "67bf083503cb2107bacfed15006b34a16770e13e3094f995553099438fd0ed96",
+      "fingerprint": "98c3b4d6822123b6f48a997b5a7ce43fcad1180c46f3438008a76ea71a2f5048",
       "snapshot": {
-        "docs/getting-started.md": "fca8c9bd96a0d2690a1c47b2389c0e6dddc60acff847a9bd545cb0763ac9fbb8",
+        "docs/getting-started.md": "da7848c73bc1aae4c65bded616b0ef5a8a022737ad648c435d215f65dda4da82",
         "docs/mental-model.md": "d19242fc9659f1d02e9101ec002d4a178c94db828c5c39e8cb047583c5901c50",
         "docs/outcomes.md": "3375998355330f5610628ebcc48d936f43ec8d756aada0e8555406192016cdf1",
-        "packages/core/skills/define-widgets/SKILL.md": "2dcfcfc123c183cf253a797433c2ae12ced1df7d0266f5252018b4b66b84969f",
+        "packages/core/skills/define-widgets/SKILL.md": "cffe7de396f582f0987d3cc0fec5634d9c34ca2beaab088eb81ca454d1139163",
         "packages/core/src/types/FrameLimits.ts": "3054c7ccfd68b909419f99e65837e1e67ae984b69e88c1ea9513188f79452c36",
         "packages/core/src/types/JsonRecord.ts": "d2be0cf26786117e7d979ed302de10901e8d6eb711d07d06d6484ed36b8d99af",
         "packages/core/src/types/UnchangedSchema.ts": "ab5f2d7ce904f29467da879607492347b47ef687fb848ee0b0869638caabe571",
@@ -82,21 +82,21 @@
         "packages/core/src/utils/internal/validation/validateSnapshot.ts": "bf39b231714d89765bea005b8704352519746de3fb5c1b3f2cd3974d62dd726d",
         "packages/core/src/utils/widget.ts": "64ddd30795bdb0684083b6d956002185cc45c0282282f8c2a79d80a1ccccbd50"
       },
-      "head": "f328bf42ed68992b52effcb19dbb2c7ebc37beb8",
-      "outcome": "updated",
-      "reason": "react-native-android-widget is supported up to 0.26, and the android-widget-adapter skill says that a layout gets the placement of the version passed. The other skills change their version only.",
+      "head": "b524087270d7af618e952721d3273a1aa909b7e8",
+      "outcome": "no-change",
+      "reason": "0.2.2 only accepts plain data of another realm and adds a passage on Voltra's initialStatePath. What the skills teach is the same.",
       "evidence": [
-        "Changed: packages/core/skills/define-widgets/SKILL.md at f328bf42ed68992b52effcb19dbb2c7ebc37beb8"
+        "Changed: docs/getting-started.md, packages/core/skills/define-widgets/SKILL.md at b524087270d7af618e952721d3273a1aa909b7e8"
       ]
     },
     "skill:packages/core/skills/frame-runtime/SKILL.md": {
-      "fingerprint": "a9815b421250b5fe1e23311220af9f5aacd68b618f52aed18433e61f0e782789",
+      "fingerprint": "f2cb582fc50ab5199115c0b7c5b39d2dbac9a9ec6dab75956c065526538d8a35",
       "snapshot": {
         "docs/mental-model.md": "d19242fc9659f1d02e9101ec002d4a178c94db828c5c39e8cb047583c5901c50",
         "docs/outcomes.md": "3375998355330f5610628ebcc48d936f43ec8d756aada0e8555406192016cdf1",
         "docs/recipes.md": "738762de4ae6d01bf87df69c800175827ed1fe1ca9a8087c280264b1976694df",
         "docs/timelines.md": "8dff19bab5c4774aee0776f9b52c95f8ecaee3c7d2c9f1d9fab6ab096136e02c",
-        "packages/core/skills/frame-runtime/SKILL.md": "a31f8b1c6f7a4f47b5e35fdae183acd1fbb35464b13b7a48e711fccc737b074d",
+        "packages/core/skills/frame-runtime/SKILL.md": "8db0df551a5bec8b569623604efdfffc4b6de3ccdb6bdc357f8ead94ff1f90f2",
         "packages/core/skills/frame-runtime/references/diagnostics.md": "baa8e02b3af5582a3273b4b0393f6936fc663746db76331f4f0811cbef7d55d7",
         "packages/core/skills/frame-runtime/references/outcomes.md": "ff82cee97d787b760c4a0b88648580b2ea5aba0e3fc44524979e317c36000b60",
         "packages/core/skills/frame-runtime/references/timelines.md": "b7a317f0db6f2cac79e8c704ca751eebd171c5f429bbc175294bbf5f527220fa",
@@ -109,37 +109,37 @@
         "packages/core/src/utils/internal/widgets/WidgetHost.ts": "e6ce861b49e75964b65d1cc67f6a4fe0f00232cfaeff5046d7aefb32d6f152d2",
         "packages/core/src/utils/internal/widgets/WidgetRuntime.ts": "254eb4790453e78a0515e96352832c00699db7dd57863b29bb87dc96f48aa8c6"
       },
-      "head": "f328bf42ed68992b52effcb19dbb2c7ebc37beb8",
-      "outcome": "updated",
-      "reason": "react-native-android-widget is supported up to 0.26, and the android-widget-adapter skill says that a layout gets the placement of the version passed. The other skills change their version only.",
+      "head": "b524087270d7af618e952721d3273a1aa909b7e8",
+      "outcome": "no-change",
+      "reason": "0.2.2 only accepts plain data of another realm and adds a passage on Voltra's initialStatePath. What the skills teach is the same.",
       "evidence": [
-        "Changed: packages/core/skills/frame-runtime/SKILL.md at f328bf42ed68992b52effcb19dbb2c7ebc37beb8"
+        "Changed: packages/core/skills/frame-runtime/SKILL.md at b524087270d7af618e952721d3273a1aa909b7e8"
       ]
     },
     "skill:packages/core/skills/platform-adapters/SKILL.md": {
-      "fingerprint": "3eed7393a1ad4a9433425b807e7ea32ecf0d51bb71a1f94bea2df992e48c6365",
+      "fingerprint": "a60c48a8474ca3c1b52a048fc22bfeb3200827d0fb276cfb9f2ec8423b7c0ae3",
       "snapshot": {
         "docs/adapters.md": "2c980b427e71e460efc91097fa6cd9a9eb6964bbb5a04d5494d5446cf353353b",
-        "docs/limitations.md": "bfd08420f8b3fbbb97059f16ce35b1955a00a676742daefb11663fe99e5469b8",
+        "docs/limitations.md": "feeb4779df1d319387794725c321799da22826596937729119d19c2a628ceaf1",
         "docs/timelines.md": "8dff19bab5c4774aee0776f9b52c95f8ecaee3c7d2c9f1d9fab6ab096136e02c",
-        "packages/core/skills/platform-adapters/SKILL.md": "cd96701e80d817b4a43847deec7f6b23c754db767d2776058bbf263aed40619e",
+        "packages/core/skills/platform-adapters/SKILL.md": "1234b42df9edc0919deed1129702a6aaf150aded61f28b09f5946efcf502c8b4",
         "packages/core/src/types/FrameOptions.ts": "7321dd742e9f057734d2156fa272aaf0a1cd13378777728fcba27e82487032cb",
         "packages/core/src/utils/internal/options/resolveAdapters.ts": "f57d982d5b555421abfd6c412213d2ec6b7e3347086eea573f5aad4c8c00917d",
         "packages/core/src/utils/internal/widgets/WidgetHost.ts": "e6ce861b49e75964b65d1cc67f6a4fe0f00232cfaeff5046d7aefb32d6f152d2",
         "packages/core/src/utils/internal/widgets/getUnavailableAnswer.ts": "9b5cdf36da32e4ee897f29ff0633dae3fa23d83f6755ddaff48f73ae2fe75a14"
       },
-      "head": "d79b7ae47c427b81cf333ddda6098992da04e13d",
+      "head": "b524087270d7af618e952721d3273a1aa909b7e8",
       "outcome": "no-change",
-      "reason": "only what ran on a phone is new; the skills' calls stay",
+      "reason": "0.2.2 only accepts plain data of another realm and adds a passage on Voltra's initialStatePath. What the skills teach is the same.",
       "evidence": [
-        "Changed: docs/limitations.md at d79b7ae47c427b81cf333ddda6098992da04e13d"
+        "Changed: docs/limitations.md, packages/core/skills/platform-adapters/SKILL.md at b524087270d7af618e952721d3273a1aa909b7e8"
       ]
     },
     "skill:packages/core/skills/test-widgets/SKILL.md": {
-      "fingerprint": "abdf00818de2e56a20c1ff5b0ad3ed80e6d625d5c6279ebc549a3e5bf85e03af",
+      "fingerprint": "7c5ae66bc17b77583f95e77554732a487838f3fbfe32eecd4b335b5facb1d00f",
       "snapshot": {
         "docs/testing.md": "b6a727ed942409a685f6727d2bcd7a27bc2d53477eff3d9875637356b55f0534",
-        "packages/core/skills/test-widgets/SKILL.md": "1762c14200f33607d8353877072934899268ab0835aa101ebb76b0a3fb585edc",
+        "packages/core/skills/test-widgets/SKILL.md": "8bd77014d1943a641322d165e1cc0b0e31a7fc1ca33888df21445c2d08a28247",
         "packages/core/skills/test-widgets/references/deadlines.md": "e83dd1762bcc0fab617b8f818ff9c68b7c60b315cc265b615d7db33b5dc96891",
         "packages/core/skills/test-widgets/references/jest.md": "dd789b4c32e26e6853f2de5a00667f16faa6e4cd6a612973a860d1d68b189db2",
         "packages/core/src/mock/createMockAdapter.ts": "1c8861c048356fb36eeb9181bc9eb9758f9c36fd0d5494f2c6819ff0bd404178",
@@ -148,19 +148,19 @@
         "packages/core/src/mock/types/MockPlan.ts": "7f45fbd7566a7feeac74a93ed3760668097b26024c9c609c58f1120f6c711841",
         "packages/core/src/mock/types/MockWidgetControl.ts": "69270b1007b81074733bfb374ebd5313095cfc1bcbbf312de0c776473e33186d"
       },
-      "head": "f328bf42ed68992b52effcb19dbb2c7ebc37beb8",
-      "outcome": "updated",
-      "reason": "react-native-android-widget is supported up to 0.26, and the android-widget-adapter skill says that a layout gets the placement of the version passed. The other skills change their version only.",
+      "head": "b524087270d7af618e952721d3273a1aa909b7e8",
+      "outcome": "no-change",
+      "reason": "0.2.2 only accepts plain data of another realm and adds a passage on Voltra's initialStatePath. What the skills teach is the same.",
       "evidence": [
-        "Changed: packages/core/skills/test-widgets/SKILL.md at f328bf42ed68992b52effcb19dbb2c7ebc37beb8"
+        "Changed: packages/core/skills/test-widgets/SKILL.md at b524087270d7af618e952721d3273a1aa909b7e8"
       ]
     },
     "skill:packages/core/skills/write-adapter/SKILL.md": {
-      "fingerprint": "8eb5f0d9cf2aad705e5be7a1720c6d275b76b66541fd4e9e26911d17c054ded7",
+      "fingerprint": "eccfe46bce9bd357a9439b98b74e35425fbc7c7a3723637d0bfab4689110b804",
       "snapshot": {
         "docs/testing.md": "b6a727ed942409a685f6727d2bcd7a27bc2d53477eff3d9875637356b55f0534",
         "docs/writing-an-adapter.md": "997b5d4292694e8b020457cf1740d1e12f4f706bbdda77ed33936531758135a9",
-        "packages/core/skills/write-adapter/SKILL.md": "3b259345271432ccfacc27036d6f41845cf56de5a6a79011f9c6971c10800dee",
+        "packages/core/skills/write-adapter/SKILL.md": "27b5fd0d3f53f43fc77195b2bddd51fb4ae178278856b44751016935f7492356",
         "packages/core/skills/write-adapter/references/render-before-the-call.md": "4bcd1309a2763f1d9fc29ab63290488aa4953e85400a3d3fe0491e11502e2ee9",
         "packages/core/src/adapter.ts": "8f652d9c3f1c921b64d34b146a37b9f54400e55ec92b58bc459e8aae5d66b2b9",
         "packages/core/src/testing/testWidgetAdapter.ts": "260c3de376a8e541664205db2bf11398fb881b91f986fece17c425e145302d0a",
@@ -172,20 +172,20 @@
         "packages/core/src/types/WidgetSession.ts": "a154f06d98542855ef0795946c22628cdfe8a08ba407db242113f3611c41adef",
         "packages/core/src/utils/internal/widgets/mapSubmissionResult.ts": "a453473fcee0d645e76358874309f73eb9dd9911b904d6d479104aac13d1b0fc"
       },
-      "head": "f328bf42ed68992b52effcb19dbb2c7ebc37beb8",
-      "outcome": "updated",
-      "reason": "react-native-android-widget is supported up to 0.26, and the android-widget-adapter skill says that a layout gets the placement of the version passed. The other skills change their version only.",
+      "head": "b524087270d7af618e952721d3273a1aa909b7e8",
+      "outcome": "no-change",
+      "reason": "0.2.2 only accepts plain data of another realm and adds a passage on Voltra's initialStatePath. What the skills teach is the same.",
       "evidence": [
-        "Changed: packages/core/skills/write-adapter/SKILL.md at f328bf42ed68992b52effcb19dbb2c7ebc37beb8"
+        "Changed: packages/core/skills/write-adapter/SKILL.md at b524087270d7af618e952721d3273a1aa909b7e8"
       ]
     },
     "skill:packages/react/skills/react-widgets/SKILL.md": {
-      "fingerprint": "7a8e54d46f47d17b692685fd80247f8108aaf042286e9bf13c87a5ebfe78ae88",
+      "fingerprint": "55dea2853b42eba68b3d27e61efaf4c652e2f88c66601d0b67fa0fc4677d9f51",
       "snapshot": {
         "docs/react.md": "6198c95e5866fa7fba117aa95e84821be1d20ba51c1ed821db302fb3fa787904",
         "docs/recipes.md": "738762de4ae6d01bf87df69c800175827ed1fe1ca9a8087c280264b1976694df",
         "docs/testing.md": "b6a727ed942409a685f6727d2bcd7a27bc2d53477eff3d9875637356b55f0534",
-        "packages/react/skills/react-widgets/SKILL.md": "b5f9b142b04b4aeecd17514b5b7b1227050088f2f0fe381745f43e7fcc4ba00a",
+        "packages/react/skills/react-widgets/SKILL.md": "cd5a2cf14b4b12a2f7223a9597b3a15a395071bfe2868d404eea0b5aaad62a3d",
         "packages/react/skills/react-widgets/references/debug-screen.md": "2034d02facd80497ab06422e25afe6e37f00ac052d9f37f439c57ec65c8bb91d",
         "packages/react/skills/react-widgets/references/testing.md": "b48a561e17df4f5c02de79c0d8273aa4ee90b400c2a00870bde129456f40c0a5",
         "packages/react/src/context/FrameProvider.tsx": "da4c921c0f38a12b9a07bb70dbdbe1097eebcb3c9668e8a3b837b038e3c9d173",
@@ -197,22 +197,22 @@
         "packages/react/src/index.ts": "07055f8aa03d11b5866988c4ab7c35b6c8c44bf9ae49e052fa37fa46770d62aa",
         "packages/react/src/types/Register.ts": "4c80c2e41a1a4560a61001b96cbc22437de7cb64fa107f035345e73d0389606f"
       },
-      "head": "f328bf42ed68992b52effcb19dbb2c7ebc37beb8",
-      "outcome": "updated",
-      "reason": "react-native-android-widget is supported up to 0.26, and the android-widget-adapter skill says that a layout gets the placement of the version passed. The other skills change their version only.",
+      "head": "b524087270d7af618e952721d3273a1aa909b7e8",
+      "outcome": "no-change",
+      "reason": "0.2.2 only accepts plain data of another realm and adds a passage on Voltra's initialStatePath. What the skills teach is the same.",
       "evidence": [
-        "Changed: packages/react/skills/react-widgets/SKILL.md at f328bf42ed68992b52effcb19dbb2c7ebc37beb8"
+        "Changed: packages/react/skills/react-widgets/SKILL.md at b524087270d7af618e952721d3273a1aa909b7e8"
       ]
     },
     "planning:_artifacts": {
-      "fingerprint": "66b9a16d84b13e7cc6cfe9363e57100fdeedcd4f150a9d073153ac2859fe5dfb",
+      "fingerprint": "39825c729afdad3148fde5c238ada6efadc94be71aa3529e6d2c41025328ff54",
       "snapshot": {
         "_artifacts/domain_map.yaml": "3efd63cfa03a0983fbb226e318d5d5b44356bbaca55adc9f447f3b6856b43797",
         "_artifacts/skill_spec.md": "622c28be4e5b2cf011b65e1221aa7ed5f871387e8b2055866b7cdd8c2876f7c4",
         "_artifacts/skill_tree.yaml": "af3f4e7586b8ed461ae8aad7cdf244a92705be0af90dabcfd33c571b5e9a639f",
         "docs/adapters.md": "2c980b427e71e460efc91097fa6cd9a9eb6964bbb5a04d5494d5446cf353353b",
-        "docs/getting-started.md": "fca8c9bd96a0d2690a1c47b2389c0e6dddc60acff847a9bd545cb0763ac9fbb8",
-        "docs/limitations.md": "bfd08420f8b3fbbb97059f16ce35b1955a00a676742daefb11663fe99e5469b8",
+        "docs/getting-started.md": "da7848c73bc1aae4c65bded616b0ef5a8a022737ad648c435d215f65dda4da82",
+        "docs/limitations.md": "feeb4779df1d319387794725c321799da22826596937729119d19c2a628ceaf1",
         "docs/mental-model.md": "d19242fc9659f1d02e9101ec002d4a178c94db828c5c39e8cb047583c5901c50",
         "docs/outcomes.md": "3375998355330f5610628ebcc48d936f43ec8d756aada0e8555406192016cdf1",
         "docs/react.md": "6198c95e5866fa7fba117aa95e84821be1d20ba51c1ed821db302fb3fa787904",
@@ -221,7 +221,7 @@
         "docs/timelines.md": "8dff19bab5c4774aee0776f9b52c95f8ecaee3c7d2c9f1d9fab6ab096136e02c",
         "docs/writing-an-adapter.md": "997b5d4292694e8b020457cf1740d1e12f4f706bbdda77ed33936531758135a9",
         "packages/adapters/android-widget/README.md": "a8f7a430a4fcd4be415d69c2560e034e938ccf5d3d5ab8a6e78783a285ea4555",
-        "packages/adapters/android-widget/skills/android-widget-adapter/SKILL.md": "4ce9b98ce1ad1bc1891c7e8197716b676c41cd10d90dbddcee956299584029e7",
+        "packages/adapters/android-widget/skills/android-widget-adapter/SKILL.md": "2327d109506059d7130f0875db529e0862b53368311815a1885544e10c142838",
         "packages/adapters/android-widget/src/androidWidget.ts": "f8f4131bb7dc8e0b22f2c6ea01a9a29a20debb375cf2cd29953666873a21453b",
         "packages/adapters/android-widget/src/types/AndroidLayout.ts": "78bad8316f71d1322ec7c378da35dec327ba31641a19563098862be7dd77a225",
         "packages/adapters/android-widget/src/types/AndroidWidgetOptions.ts": "caf6e2322cb0e686fcc8bae465af55306cbc4960e0fe8e92e8d86fccbc2efec6",
@@ -229,8 +229,8 @@
         "packages/adapters/android-widget/src/utils/attemptRender.ts": "9ee66ff45702932185d9cf16ac6e8f870c1179e117042775cef7ad47a2f474cf",
         "packages/adapters/android-widget/src/utils/constants/unavailable.ts": "abf5b34c4028da1db40e55aa1c0f13b67c77d013a1aa3136e9ba4dc0d143eb70",
         "packages/adapters/android-widget/src/utils/publishToPlacements.ts": "f769989e2afae2716429683b5b26d6aafe839907e97041643f3ee8f1ba40ca12",
-        "packages/adapters/expo/README.md": "b423860172a41d51dbb3349a7423e12c29768c49dae018c79c3547fb2588161f",
-        "packages/adapters/expo/skills/expo-widget-adapter/SKILL.md": "627151631dec621d0d385379c4a815da7e4e3a1a8e459d4e2f4565c9104b2262",
+        "packages/adapters/expo/README.md": "3ee7c719462e2ff17af74e7bc08b694790a41e297e2ba8739da4a45c7f143e77",
+        "packages/adapters/expo/skills/expo-widget-adapter/SKILL.md": "aac0abb9236d817e51f6b84aa13c7ee3e64adc8ee449a35fd4e4006d9d8126ff",
         "packages/adapters/expo/src/expoWidget.ts": "8dbbbd63e29b817e93a520881ebfeaf67ac28545ea347bf497655c50ce24dff9",
         "packages/adapters/expo/src/types/ExpoLayout.ts": "e0ef71c7dbaf7f48e5f6fe1355ecf7305a6fe53940e4e08aeed4d165015cd4f7",
         "packages/adapters/expo/src/types/ExpoWidgetEnvironmentLike.ts": "080f719504e09a4865236fc76206757a953841a3bc4b6e732d2bb785499c882f",
@@ -239,24 +239,24 @@
         "packages/adapters/expo/src/utils/constants/unavailable.ts": "baa48b82be1324cb06813e0d4885cdb68c1bf1544c66561d6ede3a0b7ddbe685",
         "packages/adapters/expo/src/utils/getInitialProps.ts": "a5b874a368c5b960674a78a91c7897e3c9fb31445802acc9644e46b676b115d7",
         "packages/adapters/expo/src/utils/getNullRefusal.ts": "af4e8fc8597b020af08430bc95f82c2ba1a23baa785e2b18820bdae55a9c3550",
-        "packages/adapters/voltra-ios/README.md": "de336434d6210c8d9be5bfeb031e45cec26d10f404428a6b90dfa0124be01e3a",
-        "packages/adapters/voltra-ios/skills/voltra-ios-adapter/SKILL.md": "a13e4bab2d2493fa07dd553ac1699c82579d7136cffe06e6f301aeff58622477",
+        "packages/adapters/voltra-ios/README.md": "464840aeaa8bfefdcd8fceb33cbc927350778b3b67d8833c7c3cd2cfdc74104d",
+        "packages/adapters/voltra-ios/skills/voltra-ios-adapter/SKILL.md": "3b2a4ed32cbf5b831e3e1c662659baf6d1330fca3184642cd89a6d2aa8636f42",
         "packages/adapters/voltra-ios/src/types/VoltraLayout.ts": "ffdd744db6b199e3b99d8e3f8ac61ca5d7750059cc7a003c1939dc38c1b0d99e",
         "packages/adapters/voltra-ios/src/types/VoltraPayloadOptions.ts": "90d4ac4065556a50c338fcdb5bc28d449e0100af7d346f0f737e5dc6652106be",
         "packages/adapters/voltra-ios/src/types/VoltraWidgetVariants.ts": "35572a49196d1e15e14863b05c4d868ed882b12ac1cdd139ea8f4ec6779c18b5",
         "packages/adapters/voltra-ios/src/utils/attemptRender.ts": "3d1a68057043051a50cb858b74bed40a0ce67959e1bcdced82f8183636db6251",
         "packages/adapters/voltra-ios/src/utils/constants/unavailable.ts": "5ed702a3e42acae00ff3ad4afd68a13884aca29ed3801bbabab2ec7330a57699",
         "packages/adapters/voltra-ios/src/voltraPayloadWidget.ts": "240aaf9866db1cd62e9f923ce484a698d3e625015a6463b4c23523542b77d712",
-        "packages/core/skills/define-widgets/SKILL.md": "2dcfcfc123c183cf253a797433c2ae12ced1df7d0266f5252018b4b66b84969f",
-        "packages/core/skills/frame-runtime/SKILL.md": "a31f8b1c6f7a4f47b5e35fdae183acd1fbb35464b13b7a48e711fccc737b074d",
+        "packages/core/skills/define-widgets/SKILL.md": "cffe7de396f582f0987d3cc0fec5634d9c34ca2beaab088eb81ca454d1139163",
+        "packages/core/skills/frame-runtime/SKILL.md": "8db0df551a5bec8b569623604efdfffc4b6de3ccdb6bdc357f8ead94ff1f90f2",
         "packages/core/skills/frame-runtime/references/diagnostics.md": "baa8e02b3af5582a3273b4b0393f6936fc663746db76331f4f0811cbef7d55d7",
         "packages/core/skills/frame-runtime/references/outcomes.md": "ff82cee97d787b760c4a0b88648580b2ea5aba0e3fc44524979e317c36000b60",
         "packages/core/skills/frame-runtime/references/timelines.md": "b7a317f0db6f2cac79e8c704ca751eebd171c5f429bbc175294bbf5f527220fa",
-        "packages/core/skills/platform-adapters/SKILL.md": "cd96701e80d817b4a43847deec7f6b23c754db767d2776058bbf263aed40619e",
-        "packages/core/skills/test-widgets/SKILL.md": "1762c14200f33607d8353877072934899268ab0835aa101ebb76b0a3fb585edc",
+        "packages/core/skills/platform-adapters/SKILL.md": "1234b42df9edc0919deed1129702a6aaf150aded61f28b09f5946efcf502c8b4",
+        "packages/core/skills/test-widgets/SKILL.md": "8bd77014d1943a641322d165e1cc0b0e31a7fc1ca33888df21445c2d08a28247",
         "packages/core/skills/test-widgets/references/deadlines.md": "e83dd1762bcc0fab617b8f818ff9c68b7c60b315cc265b615d7db33b5dc96891",
         "packages/core/skills/test-widgets/references/jest.md": "dd789b4c32e26e6853f2de5a00667f16faa6e4cd6a612973a860d1d68b189db2",
-        "packages/core/skills/write-adapter/SKILL.md": "3b259345271432ccfacc27036d6f41845cf56de5a6a79011f9c6971c10800dee",
+        "packages/core/skills/write-adapter/SKILL.md": "27b5fd0d3f53f43fc77195b2bddd51fb4ae178278856b44751016935f7492356",
         "packages/core/skills/write-adapter/references/render-before-the-call.md": "4bcd1309a2763f1d9fc29ab63290488aa4953e85400a3d3fe0491e11502e2ee9",
         "packages/core/src/adapter.ts": "8f652d9c3f1c921b64d34b146a37b9f54400e55ec92b58bc459e8aae5d66b2b9",
         "packages/core/src/mock/createMockAdapter.ts": "1c8861c048356fb36eeb9181bc9eb9758f9c36fd0d5494f2c6819ff0bd404178",
@@ -290,7 +290,7 @@
         "packages/core/src/utils/internal/widgets/getUnavailableAnswer.ts": "9b5cdf36da32e4ee897f29ff0633dae3fa23d83f6755ddaff48f73ae2fe75a14",
         "packages/core/src/utils/internal/widgets/mapSubmissionResult.ts": "a453473fcee0d645e76358874309f73eb9dd9911b904d6d479104aac13d1b0fc",
         "packages/core/src/utils/widget.ts": "64ddd30795bdb0684083b6d956002185cc45c0282282f8c2a79d80a1ccccbd50",
-        "packages/react/skills/react-widgets/SKILL.md": "b5f9b142b04b4aeecd17514b5b7b1227050088f2f0fe381745f43e7fcc4ba00a",
+        "packages/react/skills/react-widgets/SKILL.md": "cd5a2cf14b4b12a2f7223a9597b3a15a395071bfe2868d404eea0b5aaad62a3d",
         "packages/react/skills/react-widgets/references/debug-screen.md": "2034d02facd80497ab06422e25afe6e37f00ac052d9f37f439c57ec65c8bb91d",
         "packages/react/skills/react-widgets/references/testing.md": "b48a561e17df4f5c02de79c0d8273aa4ee90b400c2a00870bde129456f40c0a5",
         "packages/react/src/context/FrameProvider.tsx": "da4c921c0f38a12b9a07bb70dbdbe1097eebcb3c9668e8a3b837b038e3c9d173",
@@ -302,11 +302,11 @@
         "packages/react/src/index.ts": "07055f8aa03d11b5866988c4ab7c35b6c8c44bf9ae49e052fa37fa46770d62aa",
         "packages/react/src/types/Register.ts": "4c80c2e41a1a4560a61001b96cbc22437de7cb64fa107f035345e73d0389606f"
       },
-      "head": "d79b7ae47c427b81cf333ddda6098992da04e13d",
+      "head": "b524087270d7af618e952721d3273a1aa909b7e8",
       "outcome": "no-change",
-      "reason": "only what ran on a phone is new; the skills' calls stay",
+      "reason": "0.2.2 only accepts plain data of another realm and adds a passage on Voltra's initialStatePath. What the skills teach is the same.",
       "evidence": [
-        "Changed: docs/limitations.md, packages/adapters/android-widget/README.md at d79b7ae47c427b81cf333ddda6098992da04e13d"
+        "Changed: docs/getting-started.md, docs/limitations.md, packages/adapters/android-widget/skills/android-widget-adapter/SKILL.md, packages/adapters/expo/README.md, packages/adapters/expo/skills/expo-widget-adapter/SKILL.md, packages/adapters/voltra-ios/README.md, packages/adapters/voltra-ios/skills/voltra-ios-adapter/SKILL.md, packages/core/skills/define-widgets/SKILL.md, packages/core/skills/frame-runtime/SKILL.md, packages/core/skills/platform-adapters/SKILL.md, packages/core/skills/test-widgets/SKILL.md, packages/core/skills/write-adapter/SKILL.md, packages/react/skills/react-widgets/SKILL.md at b524087270d7af618e952721d3273a1aa909b7e8"
       ]
     },
     "source:scripts/verify-release.mjs": {
@@ -334,39 +334,39 @@
       ]
     },
     "source:README.md": {
-      "fingerprint": "382e47c695356df977e843985037fb361b9d525e580ad6238b151eb7202093cd",
+      "fingerprint": "562099bb6c675c00845b06c4a6550dd972797fbdf9a11bbca82d296c3536389e",
       "snapshot": {
-        "README.md": "23b16aae277fe9724cbdf76d8fe135789def16535226151e5f5c397eec5e5ad9"
+        "README.md": "5b90bab204cb6087e6e3e472475f53d4ccb8edeedf65584ce0106d9e398ad30a"
       },
-      "head": "d79b7ae47c427b81cf333ddda6098992da04e13d",
+      "head": "b524087270d7af618e952721d3273a1aa909b7e8",
       "outcome": "no-change",
-      "reason": "only what ran on a phone is new; the skills' calls stay",
+      "reason": "0.2.2 only accepts plain data of another realm and adds a passage on Voltra's initialStatePath. What the skills teach is the same.",
       "evidence": [
-        "Changed: README.md at d79b7ae47c427b81cf333ddda6098992da04e13d"
+        "Changed: README.md at b524087270d7af618e952721d3273a1aa909b7e8"
       ]
     },
     "source:packages/core/README.md": {
-      "fingerprint": "c6dd0e8b56e0b7f29dd6783096dde9976a47c24ad3628fa0a61c22b8ce0819e2",
+      "fingerprint": "ab6785ddd63bfb7eb6d59f28f5b0f79b4236d2563409b10d4ddc928ddbbf65e4",
       "snapshot": {
-        "packages/core/README.md": "4b90d1a720dd94d7512748b1b895bd588658074d967f47ca36efc778ac04a242"
+        "packages/core/README.md": "3b04443c54dc00d07dbbdd518e71621507ca1b339de5356fec71c9f1459dcc49"
       },
-      "head": "f328bf42ed68992b52effcb19dbb2c7ebc37beb8",
-      "outcome": "updated",
-      "reason": "react-native-android-widget is supported up to 0.26, and the android-widget-adapter skill says that a layout gets the placement of the version passed. The other skills change their version only.",
+      "head": "b524087270d7af618e952721d3273a1aa909b7e8",
+      "outcome": "no-change",
+      "reason": "0.2.2 only accepts plain data of another realm and adds a passage on Voltra's initialStatePath. What the skills teach is the same.",
       "evidence": [
-        "Changed: packages/core/README.md at f328bf42ed68992b52effcb19dbb2c7ebc37beb8"
+        "Changed: packages/core/README.md at b524087270d7af618e952721d3273a1aa909b7e8"
       ]
     },
     "source:packages/react/README.md": {
-      "fingerprint": "78914aa365d1c3dec51ae619674e1dae6a7fa263ef4426f0a4e0f060c06754f7",
+      "fingerprint": "80450f04ba40978063c48e3a751503f810c76a97351f7d99f25cd8c51e9e7aba",
       "snapshot": {
-        "packages/react/README.md": "6f0f3cd9b769f4bbd64783f60c389c661f06ebf502dce18ce3d450ee06906c47"
+        "packages/react/README.md": "2cfb90f75f95f865ff3b2c42e7aa99d2bf469bdabc5d015c904a9e18afbdab0e"
       },
-      "head": "f328bf42ed68992b52effcb19dbb2c7ebc37beb8",
-      "outcome": "updated",
-      "reason": "react-native-android-widget is supported up to 0.26, and the android-widget-adapter skill says that a layout gets the placement of the version passed. The other skills change their version only.",
+      "head": "b524087270d7af618e952721d3273a1aa909b7e8",
+      "outcome": "no-change",
+      "reason": "0.2.2 only accepts plain data of another realm and adds a passage on Voltra's initialStatePath. What the skills teach is the same.",
       "evidence": [
-        "Changed: packages/react/README.md at f328bf42ed68992b52effcb19dbb2c7ebc37beb8"
+        "Changed: packages/react/README.md at b524087270d7af618e952721d3273a1aa909b7e8"
       ]
     },
     "source:scripts/snippets/ambient.d.ts": {
@@ -435,15 +435,15 @@
       ]
     },
     "source:CHANGELOG.md": {
-      "fingerprint": "70598d165ae8c914784fcb57498511b3041d0de84356c453b5d7c99679a64092",
+      "fingerprint": "bf0bea2ae25568a0fdbe96a2f5e8f63bf8543792449a3d2fd4804609b2814291",
       "snapshot": {
-        "CHANGELOG.md": "74a5fcf5a6a5b7d2a0dcf45e8b309f77c87d307375f806170677c73364e047e8"
+        "CHANGELOG.md": "9b7d58cb7a2422f9fdf5e994bb6992c0745d618a809912573df0e4ef012cc089"
       },
-      "head": "f328bf42ed68992b52effcb19dbb2c7ebc37beb8",
-      "outcome": "updated",
-      "reason": "react-native-android-widget is supported up to 0.26, and the android-widget-adapter skill says that a layout gets the placement of the version passed. The other skills change their version only.",
+      "head": "b524087270d7af618e952721d3273a1aa909b7e8",
+      "outcome": "no-change",
+      "reason": "0.2.2 only accepts plain data of another realm and adds a passage on Voltra's initialStatePath. What the skills teach is the same.",
       "evidence": [
-        "Changed: CHANGELOG.md at f328bf42ed68992b52effcb19dbb2c7ebc37beb8"
+        "Changed: CHANGELOG.md at b524087270d7af618e952721d3273a1aa909b7e8"
       ]
     },
     "source:scripts/verify-packages.mjs": {
@@ -615,15 +615,15 @@
       ]
     },
     "source:packages/core/src/utils/internal/transport/SnapshotWalker.ts": {
-      "fingerprint": "38f3e0b2d62c75e7584a1b8e8fad8b20346e57f0ca874ae8c785e8b26301d808",
+      "fingerprint": "c6691a6b9b008902b6953599b51c83dd588600807e6b15d20c13a93474de6e68",
       "snapshot": {
-        "packages/core/src/utils/internal/transport/SnapshotWalker.ts": "3c29526ff9f9ef7810ca71b690437db89b01314f38b15ae6d93b0a12bd6379c7"
+        "packages/core/src/utils/internal/transport/SnapshotWalker.ts": "e68193900fb1b117158c3c46a6ef9214e13bc6548d0e150dc07afd71f8f8a6b5"
       },
-      "head": "5b11c88ea740ed41ff91cf7927fa77f9ff614b31",
-      "outcome": "updated",
-      "reason": "Sign-out: what the report of a reset says, how to repeat one, and what a preserving context leaves; the conformance suite asks timelines and reloads too; Jest with pnpm; where Voltra keeps the server's answer",
+      "head": "b524087270d7af618e952721d3273a1aa909b7e8",
+      "outcome": "no-change",
+      "reason": "0.2.2 only accepts plain data of another realm and adds a passage on Voltra's initialStatePath. What the skills teach is the same.",
       "evidence": [
-        "Changed: packages/core/src/utils/internal/transport/SnapshotWalker.ts at 5b11c88ea740ed41ff91cf7927fa77f9ff614b31"
+        "Changed: packages/core/src/utils/internal/transport/SnapshotWalker.ts at b524087270d7af618e952721d3273a1aa909b7e8"
       ]
     },
     "source:packages/core/tsconfig.json": {
@@ -2187,15 +2187,15 @@
       ]
     },
     "source:packages/core/src/utils/internal/transport/captureSnapshot.test.ts": {
-      "fingerprint": "729c94d404f32cd1acb4dd6320e742a7b13691446129ae592569e3170425d9f2",
+      "fingerprint": "8c14641977a7bf8b960e87e54acc99e962841346faaab705b5c6ad526e041d98",
       "snapshot": {
-        "packages/core/src/utils/internal/transport/captureSnapshot.test.ts": "2550085f27709c9e319919225fc5aa62ed7cd4116cbd9cfb3d2c4bf97b489b43"
+        "packages/core/src/utils/internal/transport/captureSnapshot.test.ts": "96593dd6c83400db153b360210b02ad063adf9afb8e3413976443e2388a0d3c6"
       },
-      "head": "5b11c88ea740ed41ff91cf7927fa77f9ff614b31",
-      "outcome": "updated",
-      "reason": "Sign-out: what the report of a reset says, how to repeat one, and what a preserving context leaves; the conformance suite asks timelines and reloads too; Jest with pnpm; where Voltra keeps the server's answer",
+      "head": "b524087270d7af618e952721d3273a1aa909b7e8",
+      "outcome": "no-change",
+      "reason": "0.2.2 only accepts plain data of another realm and adds a passage on Voltra's initialStatePath. What the skills teach is the same.",
       "evidence": [
-        "Changed: packages/core/src/utils/internal/transport/captureSnapshot.test.ts at 5b11c88ea740ed41ff91cf7927fa77f9ff614b31"
+        "Changed: packages/core/src/utils/internal/transport/captureSnapshot.test.ts at b524087270d7af618e952721d3273a1aa909b7e8"
       ]
     },
     "source:packages/core/src/utils/internal/transport/captureSnapshot.ts": {
