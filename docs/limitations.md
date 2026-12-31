@@ -27,14 +27,14 @@ Each adapter's README lists what Frame does not normalize. The ones that matter 
 
 ## What has run
 
-| Evidence                                                  | Expo adapter  | Voltra iOS adapter | Android adapter          |
-| --------------------------------------------------------- | ------------- | ------------------ | ------------------------ |
-| Unit tests against a fake modelled on a named SDK version | Yes           | Yes                | Yes                      |
-| Conformance suite                                         | Yes           | Yes                | Yes                      |
-| Type contracts against the real SDK's types               | Yes           | Yes                | Yes                      |
-| A native development build                                | iOS simulator | iOS simulator      | Android emulator, API 36 |
-| A rendered home screen widget                             | Yes           | Yes                | Yes                      |
-| A physical device                                         | No            | No                 | Galaxy A14, Android 15   |
+| Evidence                                                  | Expo adapter            | Voltra iOS adapter      | Android adapter          |
+| --------------------------------------------------------- | ----------------------- | ----------------------- | ------------------------ |
+| Unit tests against a fake modelled on a named SDK version | Yes                     | Yes                     | Yes                      |
+| Conformance suite                                         | Yes                     | Yes                     | Yes                      |
+| Type contracts against the real SDK's types               | Yes                     | Yes                     | Yes                      |
+| A native development build                                | iOS simulator           | iOS simulator           | Android emulator, API 36 |
+| A rendered home screen widget                             | Yes                     | Yes                     | Yes                      |
+| A physical device                                         | iPhone 12 Pro, iOS 18.3 | iPhone 12 Pro, iOS 18.3 | Galaxy A14, Android 15   |
 
 On 2026-10-30, the packed 0.1.0 candidates ran in an isolated native application with Expo 57.0.26 and React Native 0.86.3. The iOS runs used an iPhone 17 Pro simulator on iOS 26.5; Android used a Pixel 10 emulator on API 36.
 
@@ -57,21 +57,23 @@ The same evening, the packed 0.2.1 ran in a release build of that application on
 - The value stayed on the home screen after the system had ended the application's process. After a force stop, the next start of the application drew the fallback.
 - A second widget of the same kind showed the fallback until the next publication.
 
-These are manual native smoke checks, separate from the automated test suite. They do not establish the behavior of iOS on a physical device, long-term refresh budgets, every widget family or every launcher. A provider call returning still does not prove that a later host redraw happened.
+On 2026-12-31, the packed 0.2.1 ran in release builds with Expo 58.1.5 on a phone, an iPhone 12 Pro with iOS 18.3, first with expo-widgets 58.0.35 and then with @use-voltra/ios-client 2.9.1. Both gave the same picture, each on a small widget on the home screen:
 
-## What a phone could tell in ten minutes
+- A published value was drawn, and the next one replaced it. A duplicate answered `unchanged`.
+- Of five quick publications, four answered `superseded` and the home screen showed the last one.
+- A schedule of three values, one a minute, moved on with the application killed.
+- After a context reset in the middle of that schedule the home screen showed the fallback, and the third value did not come when it was due. A publication with a context reset right after it answered `expired`, and the fallback was drawn.
+- A value published one second before the application was killed was drawn, and the next start with a context reset brought the fallback back.
+- Placed before the first publication, the Voltra widget drew Voltra's placeholder. With Voltra's [`initialStatePath`](https://github.com/priemskiyyy/frame/blob/main/packages/adapters/voltra-ios/README.md#before-the-first-publication) it drew the fallback.
 
-On an iPhone, none of this has run. The example app has a card for each step, over `expo-widgets`:
+These are manual native smoke checks, separate from the automated test suite. They do not establish long-term refresh budgets, every widget family or every launcher. A provider call returning still does not prove that a later host redraw happened.
 
-1. `pnpm --filter example-expo ios --device`, and place the **Habit streak** widget.
-2. Publish, lock the phone, unlock it. Does the home screen show the value, and after how long?
-3. Publish five times quickly. Is the last one there?
-4. Publish, switch the account, and go to the home screen at once. Does it show the fallback, and is the old value never seen again after another minute?
-5. Schedule three days, one a minute, close the app, and watch it move. Then schedule again, and switch the account before the second entry. Does the old schedule stay away?
-6. Force quit the app right after a publication, open it again, and switch the account.
-7. Read back, and compare with the home screen.
+## What a phone could still tell
 
-Steps 4 and 5 matter most. For Voltra there is no example app: repeat steps 2 to 5 in an application that has it. On Android, step 3 and a context reset ran on a phone, as said above. What is left there is to remove the widget, publish, and place it again.
+- **iPhone:** publish, lock the phone and unlock it. Does the home screen show the value, and after how long? Place a second widget of the same kind, or the same one in another size. Leave it alone for a day with a publication every hour, and see whether WidgetKit's refresh budget holds one back.
+- **Android:** remove the widget, publish, and place it again.
+
+The example app in `examples/expo` has a card for each step, over `expo-widgets`.
 
 ## Native project setup
 

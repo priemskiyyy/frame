@@ -35,7 +35,7 @@ export const streak = widget({
 });
 ```
 
-`name` is the widget kind the provider installs. `schema` describes the final value, and a value it would change is refused, not fixed. `fallback` is what `reset()` shows, and what a widget placed before the first publication draws.
+`name` is the widget kind the provider installs. `schema` describes the final value, and a value it would change is refused, not fixed. `fallback` is what `reset()` shows, and what a widget placed before the first publication draws. Voltra needs [one setting](https://github.com/priemskiyyy/frame/blob/main/packages/adapters/voltra-ios/README.md#before-the-first-publication) for the latter.
 
 ## Say what draws it
 
