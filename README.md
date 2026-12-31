@@ -84,7 +84,7 @@ The guides live in [`docs/`](docs):
 
 ## Status
 
-Version 0.2.1 is a preview. The API may change before 1.0. The adapters are tested against fakes modelled on named SDK versions and type-checked against the real SDKs. All three adapters have run in native simulator or emulator development builds, including rendered home screen widgets. All three also ran on a phone. Long-term refresh budgets remain unverified. Each adapter's README and the [verification limits](docs/limitations.md) say exactly what ran.
+Version 0.2.2 is a preview. The API may change before 1.0. The adapters are tested against fakes modelled on named SDK versions and type-checked against the real SDKs. All three adapters have run in native simulator or emulator development builds, including rendered home screen widgets. All three also ran on a phone. Long-term refresh budgets remain unverified. Each adapter's README and the [verification limits](docs/limitations.md) say exactly what ran.
 
 ## Development
 

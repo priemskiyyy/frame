@@ -4,6 +4,17 @@ All notable changes to this project are documented here. The format follows [Kee
 
 ## [Unreleased]
 
+## [0.2.2] - 2026-12-31
+
+### Fixed
+
+- `@priemskiyyy/frame`: Plain data of another JavaScript realm is plain data. A test in Jest gets such objects from `await response.json()` and `structuredClone()`, and Voltra's prebuild runs your widget files in a realm of its own. Frame called them a class instance: `publish` answered `invalid`, and `widget()` threw for its `fallback`. A Date, a Map or a real class instance is still refused.
+
+### Documentation
+
+- `@priemskiyyy/frame-voltra-ios`: How a Voltra widget draws the `fallback` before the first publication, with Voltra's `initialStatePath`. Without it Voltra draws a placeholder of its own, which the guide had not said.
+- `@priemskiyyy/frame-expo`, `@priemskiyyy/frame-voltra-ios`: What ran on an iPhone 12 Pro.
+
 ## [0.2.1] - 2026-12-30
 
 ### Added
@@ -67,7 +78,8 @@ Initial preview. The API may change before 1.0. See the documented native verifi
 - `examples/expo`: Frame Studio, a showcase app over a real widget and over the mock.
 - Native smoke checks for all three adapters, including rendered home screen widgets on iOS 26.5 and Android API 36; the verification limits record the operations and native setup corrections.
 
-[Unreleased]: https://github.com/priemskiyyy/frame/compare/v0.2.1...HEAD
+[Unreleased]: https://github.com/priemskiyyy/frame/compare/v0.2.2...HEAD
+[0.2.2]: https://github.com/priemskiyyy/frame/compare/v0.2.1...v0.2.2
 [0.2.1]: https://github.com/priemskiyyy/frame/compare/v0.2.0...v0.2.1
 [0.2.0]: https://github.com/priemskiyyy/frame/compare/v0.1.2...v0.2.0
 [0.1.2]: https://github.com/priemskiyyy/frame/compare/v0.1.1...v0.1.2
