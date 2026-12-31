@@ -195,7 +195,8 @@ export class SnapshotWalker {
 
     const prototype: object | null = Object.getPrototypeOf(node);
 
-    if (prototype !== Object.prototype && prototype !== null) {
+    // Another realm, such as Voltra's prerender or a test in Jest, has an Object.prototype of its own.
+    if (prototype !== null && Object.getPrototypeOf(prototype) !== null) {
       return this.#reject(
         "not-transportable",
         "A record must be plain data: a class instance, Date, Map or Set cannot be transported.",

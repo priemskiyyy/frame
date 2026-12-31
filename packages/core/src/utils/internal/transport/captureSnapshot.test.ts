@@ -1,3 +1,4 @@
+import { runInNewContext } from "node:vm";
 import fc from "fast-check";
 import type { JsonRecord } from "src/types/JsonRecord";
 import { DEFAULT_LIMITS } from "src/utils/constants/limits";
@@ -69,6 +70,23 @@ test("a number that is not finite is not transportable, and the issue says where
     ],
   });
   expect(capture({ days: Number.POSITIVE_INFINITY }).status).toBe("rejected");
+});
+
+test("plain data of another realm is plain, and its Date, Map or class instance is not", () => {
+  const read = (source: string) => capture(runInNewContext(source));
+
+  expect(read("({ days: 1, runs: [{ km: 5 }] })")).toEqual({
+    status: "captured",
+    canonical: '{"days":1,"runs":[{"km":5}]}',
+  });
+
+  for (const source of [
+    "({ at: new Date(0) })",
+    "({ map: new Map() })",
+    "({ run: new (class Run {})() })",
+  ]) {
+    expect(read(source)).toMatchObject({ reason: "not-transportable" });
+  }
 });
 
 test("a Date, Map, Set or class instance is not plain data", () => {
