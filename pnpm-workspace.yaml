@@ -21,4 +21,5 @@ allowBuilds:
 # Known holes in what the examples and the tools bring along.
 overrides:
   cross-spawn@7: ^7.1.1
+  css-select>domutils: ^4.1.2
   vite@8: ^8.3.7
