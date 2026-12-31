@@ -111,7 +111,14 @@ On 2026-12-30, the packed 0.2.0 candidate ran against `expo-widgets` 58.0.35 in 
 - **The example app in `examples/expo`,** on the same simulator, published its streak and the home screen drew it.
 - **Android emulator, API 36.** `expo-widgets` reported a widgets directory. With `available: () => Platform.OS === "ios"` the next adapter in the list hosted the widget and nothing of `expo-widgets` was called. With an `available` that always says yes, a schedule answered `submitted` although the module drops it, and a readback answered `failed`.
 
-What did not run: a physical device, WidgetKit's refresh budget over time, the web with the stub, and a widget placed in more than one family at once.
+On 2026-12-31 the packed 0.2.1 ran in a release build of that app on a phone, an iPhone 12 Pro with iOS 18.3, with a small widget on the home screen:
+
+- A published value was drawn, and the next one replaced it. Of five quick publications, four answered `superseded` and the last one was drawn. The same value again answered `unchanged`, and a readback returned it.
+- A schedule of three values, one a minute, moved on time with the app in the background. Scheduled again and with the app killed, it still moved.
+- After a context change in the middle of that schedule the fallback was drawn, and the third value did not come when it was due. A publication with a context change right after it answered `expired`, and the fallback was drawn.
+- A value published one second before the app was killed was drawn.
+
+What did not run: WidgetKit's refresh budget over time, the web with the stub, and a widget placed in more than one family at once.
 
 ## License
 

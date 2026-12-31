@@ -57,6 +57,51 @@ await streakWidget.reload();
 
 Creating the adapter, even at module scope, calls nothing. Off Apple it answers `unavailable`, so Frame moves on to the next adapter in the list, which is how one Frame serves iOS with this adapter and Android with another.
 
+## Before the first publication
+
+A widget that is placed before your app published anything draws Voltra's own placeholder, a gray shape, and not the `fallback`. Nothing of Frame has run then, and Voltra stores nothing that Frame could ask for. Give Voltra the drawing of the `fallback` at build time. Keep the definition and its `render` in a file of their own:
+
+```tsx
+// streak.tsx
+import { widget } from "@priemskiyyy/frame";
+import * as VoltraClient from "@use-voltra/ios-client";
+import { z } from "zod";
+
+export const streak = widget({
+  name: "streak",
+  schema: z.object({ days: z.number().int().nonnegative() }),
+  fallback: { days: 0 },
+});
+
+export const renderStreak = (data: { days: number }) => ({
+  systemSmall: (
+    <VoltraClient.Voltra.Text>{`${data.days} day streak`}</VoltraClient.Voltra.Text>
+  ),
+});
+```
+
+Export the drawing of its `fallback` from another file:
+
+```tsx
+// streak-initial.tsx
+import { renderStreak, streak } from "./streak";
+
+export default renderStreak(streak.fallback);
+```
+
+Then name that file as `initialStatePath` of the widget in Voltra's plugin configuration:
+
+```json
+{
+  "id": "streak",
+  "displayName": "Streak",
+  "description": "Your days in a row",
+  "initialStatePath": "./streak-initial.tsx"
+}
+```
+
+Voltra runs it while it prebuilds, in Node and with your project's Babel configuration. Where it finds no Babel preset, add a `babel.config.js` with `babel-preset-expo`. This needs Frame 0.2.2: earlier versions refused every `fallback` there.
+
 ## Options
 
 | Option      | Type                                    | Meaning                                                                                                                                                                                                  |
@@ -111,7 +156,9 @@ Native smoke check, 2026-10-30: the packed 0.1.0 candidate ran against the real 
 
 On 2026-12-30 the packed 0.2.0 ran with `@use-voltra/ios-client` 2.9.1 in a release build of an Expo 58.1.5 app, on an iPhone 17 Pro simulator with iOS 26.5: a snapshot, a duplicate, a reload, a three-entry timeline that finished in the background, and a context reset.
 
-What did not run: a physical device, every widget family, long-term WidgetKit refresh budgets, Live Activities or Dynamic Widgets. The native smoke check is separate from the automated test suite.
+On 2026-12-31 the packed 0.2.1 ran with 2.9.1 in a release build of that app on a phone, an iPhone 12 Pro with iOS 18.3, with a small widget on the home screen: a snapshot, a duplicate, five quick publications of which the last one was drawn, a schedule of three values with the app killed, a context change in the middle of it, after which the third value did not come when it was due, and a value published one second before the app was killed. A widget placed before the first publication drew Voltra's placeholder, and with `initialStatePath` and the repaired core the fallback.
+
+What did not run: every widget family, long-term WidgetKit refresh budgets, Live Activities or Dynamic Widgets. The native smoke check is separate from the automated test suite.
 
 ## License
 
